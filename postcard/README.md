@@ -20,8 +20,11 @@ Validation details and measured results: see the final test report.
 npm test                         # exact solver, state graph, seeded policy simulation
 npm run build
 # Optional independent browser checks with Playwright available on NODE_PATH:
-node tests/showcase-browser.mjs
-node tests/showcase-browser.mjs --release
+node tests/polish-browser.mjs
+node tests/polish-browser.mjs --release
 # Promo capture: normal-time native touch recording; requires Chromium, Playwright and FFmpeg.
 node promo/capture.mjs
 ```
+
+## 0.2.1 — Riviera video-reference polish
+The owner preferred the 18-second scene at <https://petrstastny1.github.io/ruffo/dockside-jam/scena.mp4>. This revision uses that visual direction while retaining the real convoy rules: 12 cars on 4×3, four scheduled ships, larger clear lane markings, contextual dotted routes, ramp/wake and shared road movement, and a quieter title/score HUD. New save namespace imports only the older language and settings; the old 16-car level remains in Git history. See [QA-POLISH.md](QA-POLISH.md) for measurements and known limits.

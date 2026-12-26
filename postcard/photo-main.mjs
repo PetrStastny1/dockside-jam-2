@@ -6,8 +6,8 @@ import {createAudio} from './audio.mjs';
 import {createPortal} from './portal.mjs';
 
 const canvas=document.querySelector('#harbor'), hud=document.querySelector('#hud'), boot=document.querySelector('#boot'), meter=document.querySelector('#chain-meter');
-// Isolated from every previous Dockside save.
-const KEY='dockside.jam.showcase.v1';
+// This 4 × 3 crossing is not replay-compatible with the 16-car showcase.
+const KEY='dockside.jam.sunny.v1', LEGACY_KEY='dockside.jam.showcase.v1';
 const audio=createAudio(), portal=createPortal({onBlocked:()=>lifecycle(),onMute:()=>lifecycle(),onAccount:()=>{load();if(scene)open(0,true)}});
 const defaults=()=>({lang:'en',records:{},tutorialSeen:false,settings:{music:true,sfx:true,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches},attempt:null});
 let profile=defaults(),scene,level,state,idx=0,commands=[],history=[],screen='play',returnScreen='play',press=null,started=false,committed=false,earned=0,finishToken=0,finishAt=0,guideKey='',tutorialSeen=false,pausedByVisibility=false,undoCount=0,keyboardId=null,earnedStars=0,newBest=false;
@@ -16,6 +16,13 @@ const safeNumber=(n,max=999999)=>Number.isFinite(n)?Math.min(max,Math.max(0,Math
 function load(){
   let p=null;try{p=JSON.parse(portal.getItem(KEY)||'null')}catch{}
   profile=defaults();
+  // Preserve preferences, not scores or move IDs from a different puzzle.
+  // Never write to the legacy key. The old crossing remains independently resumable.
+  if(!p||typeof p!=='object'){
+    try{const old=JSON.parse(portal.getItem(LEGACY_KEY)||'null');
+      if(old&&typeof old==='object')p={lang:old.lang,settings:old.settings};
+    }catch{}
+  }
   if(p&&typeof p==='object'){
     profile.lang=p.lang==='cs'?'cs':'en';profile.tutorialSeen=!!p.tutorialSeen;
     for(const n of ['music','sfx','reducedMotion'])if(typeof p.settings?.[n]==='boolean')profile.settings[n]=p.settings[n];

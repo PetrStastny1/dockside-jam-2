@@ -19,6 +19,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import {build} from 'vite';
 import * as C from '../rework-core.mjs';
+import {levels} from '../rework-levels.mjs';
 
 const require=createRequire(import.meta.url), {chromium}=require('playwright');
 const root=resolve(process.cwd()), output=resolve(root,'promo');
@@ -35,7 +36,7 @@ const frames=[];
 const frameDir=join(scratch,'frames');
 await fs.mkdir(frameDir);
 try {
-  for(const name of ['index.html','photo-main.mjs','photo-scene.mjs','rework-core.mjs','rework-levels.mjs','rework-ui.mjs','rework-ui.css','public/photo/background.webp','public/photo/ferry.webp','public/photo/cars.webp','public/photo/landscape.webp']) evidence.sha256[name]=await fileHash(join(root,name));
+  for(const name of ['index.html','audio.mjs','platform-adapter.mjs','portal.mjs','vite.config.mjs','photo-main.mjs','photo-scene.mjs','rework-core.mjs','rework-levels.mjs','rework-ui.mjs','rework-ui.css','public/photo/background.webp','public/photo/ferry.webp','public/photo/cars.webp','public/photo/landscape.webp']) evidence.sha256[name]=await fileHash(join(root,name));
   if(!process.env.QA_EXISTING_BUILD) await build({mode:'preview',logLevel:'error',define:{'import.meta.env.VITE_REVIEW_QA':'"1"'},build:{outDir:buildDir,emptyOutDir:false}});
   server=http.createServer(async(req,res)=>{
     try{
@@ -57,15 +58,25 @@ try {
   await page.waitForFunction(()=>window.__dockReview?.getState?.()?.status==='playing',null,{timeout:60000});
   const read=()=>page.evaluate(()=>window.__dockReview.getState()), point=id=>page.evaluate(id=>window.__dockReview.pointForCar(id),id), stateKey=s=>[C.key(s),s.moves,s.status].join('#');
   const first=await read();
-  const result=C.solve(first); assert(result.solved&&result.path.length>0,'no solving witness');
-  const tapWitness=['c0_0','c0_3','c2_3','c1_0','c3_0','c3_2','c3_1','c2_2'];
+  // Prefer a scenic authored leader sequence when supplied. Check against the
+  // standalone rules before playing; never write a move into the browser.
+  const optimum=C.optimum(first);assert(optimum.solved&&optimum.path.length);
+  const boardSignature=first.cars.map(c=>c.color[0]).join('');
+  const postcardWitness=boardSignature==='bggybgrgrgry'?'c0_0,c2_0,c3_0,c3_1,c3_2,c2_1,c0_2':'';
+  const witness=(process.env.PROMO_LEADERS||postcardWitness).split(',').filter(Boolean);
   let plannedState=first;
-  const plan=tapWitness.map(id=>{
+  const tutorialCar=levels.find(level=>level.id===first.levelId)?.tutorialCar;
+  const opening=C.autoChain(first,tutorialCar||optimum.path[0][0]);
+  const openingResult=C.dispatch(first,opening);
+  const tail=openingResult.ok?C.optimum(openingResult.after,{tapOnly:true}):null;
+  const plan=witness.length?witness.map(id=>{
     const route=C.autoChain(plannedState,id),next=C.dispatch(plannedState,route);
     assert(next.ok,'authored promo route invalid at '+id);plannedState=next.after;return route;
-  });
-  assert.equal(plannedState.status,'won','authored promo route did not win');
-  assert.equal(plan.length,result.path.length,'promo route not optimal');
+  }):tail?.solved?[opening,...tail.path]:optimum.path;
+  plannedState=first;
+  for(const trail of plan){const next=C.dispatch(plannedState,trail);assert(next.ok);plannedState=next.after;}
+  assert.equal(plannedState.status,'won','recording witness does not win');
+  evidence.optimalMoves=optimum.moves;evidence.openingIsFull=!!openingResult.bonus;
   evidence.plan=plan;evidence.beginCars=first.cars.length;evidence.levelId=first.levelId;
   console.log('Initial witness',JSON.stringify(plan));
   // Capture compositor output, ack each frame immediately; native CDP timestamps
@@ -78,7 +89,7 @@ try {
     frames.push({data:Buffer.from(evt.data,'base64'),timestamp:Number.isFinite(seconds)?seconds:null,arrived});
   });
   await wait(600);recording=true;
-  await session.send('Page.startScreencast',{format:'jpeg',quality:87,maxWidth:1080,maxHeight:1920,everyNthFrame:2});
+  await session.send('Page.startScreencast',{format:'jpeg',quality:87,maxWidth:width*dpr,maxHeight:height*dpr,everyNthFrame:Math.max(1,Number(process.env.PROMO_EVERY_NTH)||1)});
   for(let i=0;i<60&&!frames.length;i++)await wait(100);
   assert(frames.length>0,'no screencast frames');
   const begin=firstArrival;
@@ -107,14 +118,14 @@ try {
     }
     await page.waitForFunction(n=>window.__dockReview.getState().moves!==n,before.moves,{timeout:12000});
     const after=await read();assert.equal(stateKey(after),stateKey(predicted.after),'native input differs from pure move');
-    const record={kind,trail,wallMsFromStart:Math.round(down),commitMs:Math.round(stamp()-begin),remaining:after.cars.length,status:after.status,departures:predicted.departures?.length??0};
+    const record={kind,trail,wallMsFromStart:Math.round(down),commitMs:Math.round(stamp()-begin),remaining:after.cars.length,waiting:after.waiting.length,delivered:after.delivered,departed:[...after.departed],status:after.status,departures:predicted.departures?.length??0};
     evidence.actions.push(record);console.log('Native gesture',JSON.stringify(record));
     return after;
   }
-  await wait(1200-(stamp()-begin));
-  // 23–24s real-time clip, with each dispatch observed and an actual result.
-  // Leave ~5s for the final departures before the unmodified game's win panel.
-  const schedule=[1200,4200,7000,9250,11000,13000,15000,16800];
+  // Allow the full opening to read before the first touch. Distribute native
+  // gestures over the actual clock and let final traffic finish on its own.
+  const startMs=950,lastMs=+process.env.PROMO_FINAL_TOUCH_MS||11950;
+  const schedule=plan.map((_,i)=>startMs+(lastMs-startMs)*i/Math.max(1,plan.length-1));
   let state=first;
   for(let j=0;j<plan.length;j++){
     await wait(schedule[j]-(stamp()-begin));
@@ -127,7 +138,12 @@ try {
   evidence.endProfile=await page.evaluate(()=>window.__dockReview.getProfile());
   const title=await page.locator('[role="dialog"]:visible').getAttribute('aria-label');
   evidence.winPanelTitle=title;
-  await wait(Math.max(2100,23500-(stamp()-begin)));
+  assert.equal(state.delivered,first.totalCars,'win with missing cars');
+  evidence.finalCarsDelivered=state.delivered;
+  evidence.peakWaiting=Math.max(...evidence.actions.map(a=>a.waiting));
+  evidence.ferriesDeparted=state.departed.reduce((a,b)=>a+b,0);
+  if(postcardWitness){assert.equal(evidence.peakWaiting,5,'missed full queue');assert.equal(evidence.ferriesDeparted,4,'missed sailing');}
+  await wait(Math.max(1500,21300-(stamp()-begin)));
   stopArrival=stamp();recording=false;
   await session.send('Page.stopScreencast');
   evidence.durationCapturedMs=Math.round(stopArrival-begin);
@@ -142,7 +158,10 @@ try {
   const t0=timeSource?frames[0].timestamp:frames[0].arrived/1000;
   const ts=frames.map(f=>(timeSource?f.timestamp:f.arrived/1000)-t0);
   const duration=ts.at(-1)+Math.max(1/30,(stopArrival-frames.at(-1).arrived)/1000);
+  assert(Math.abs(duration-evidence.durationCapturedMs/1000)<0.25,'frame timeline diverges from real elapsed time');
   evidence.sourceDuration=duration;evidence.frames=frames.length;evidence.sourceMeanCaptureFps=frames.length/duration;
+  const gaps=ts.slice(1).map((t,i)=>t-ts[i]).sort((a,b)=>a-b);
+  evidence.sourceFrameGapMs={p95:Math.round(1000*gaps[Math.floor(gaps.length*.95)]),longest:Math.round(1000*gaps.at(-1))};
   const names=[];
   for(let i=0;i<frames.length;i++){
     const name=String(i).padStart(6,'0')+'.jpg';names.push(name);await fs.writeFile(join(frameDir,name),frames[i].data);
@@ -151,30 +170,7 @@ try {
   // recently captured real compositor frame at each output time. A slow
   // compositor period remains a hold, never accelerated or interpolated.
   // This avoids the JPEG concat demuxer's 25fps timestamp rounding.
-  let spans=[[0,duration]];
-  if(duration>30){
-    // Use real-time editorial cuts only: retain opening and first boat,
-    // a middle montage of queue/automatic boarding, and actual win.
-    // Time is not accelerated within any segment.
-    const action=evidence.actions.map(a=>[a.wallMsFromStart/1000,a.commitMs/1000]);
-    const win=evidence.winPanelAtMs/1000;
-    spans=[[0,Math.min(duration,action[0][1]+4.2)],
-      [Math.max(0,action[1][0]-.35),Math.min(duration,Math.max(action[2][1]+6,action[2][0]+7))],
-      [Math.max(0,Math.min(action[7][0]-.45,win-6.1)),Math.min(duration,win+2.25)]]
-      .sort((a,b)=>a[0]-b[0]).reduce((acc,r)=>{
-        if(acc.length&&r[0]<acc.at(-1)[1])acc.at(-1)[1]=Math.max(r[1],acc.at(-1)[1]);else acc.push(r);
-        return acc;
-      },[]);
-    // If even these actual scenes exceed the target, sacrifice idle sections
-    // of the middle sequence, keeping the complete victory result.
-    let length=spans.reduce((n,r)=>n+r[1]-r[0],0);
-    if(length>33){
-      const midpoint=action[2][0];
-      spans=[[0,Math.min(duration,6.6)],[Math.max(0,midpoint-.4),Math.min(duration,midpoint+9.9)],[Math.max(0,win-8.5),Math.min(duration,win+2.2)]]
-        .sort((a,b)=>a[0]-b[0]).reduce((acc,r)=>{if(acc.length&&r[0]<acc.at(-1)[1])acc.at(-1)[1]=Math.max(acc.at(-1)[1],r[1]);else acc.push(r);return acc},[]);
-    }
-  }
-  evidence.editorialSpans=spans;evidence.hasCuts=spans.length>1;
+  const spans=[[0,duration]];evidence.editorialSpans=spans;evidence.hasCuts=false;
   const sampled=join(scratch,'sampled');await fs.mkdir(sampled);
   let frame=0,frameCount=0;
   for(const [from,to] of spans){
@@ -191,17 +187,20 @@ try {
   function render(file,quality,maxrate,res){
     runFfmpeg(['-framerate','30','-i',join(sampled,'%06d.jpg'),'-filter_threads','1','-vf','scale='+res+':flags=lanczos:in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-an','-c:v','libx264','-threads','2','-preset','medium','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-crf',String(quality),'-maxrate',maxrate,'-bufsize',String(Math.round(parseInt(maxrate)*1.5))+'k','-movflags','+faststart',file]);
   }
-  const video=join(output,'Dockside-Jam-gameplay.mp4'), hq=join(output,'Dockside-Jam-gameplay-HQ.mp4');
-  render(video,24,'1350k','720:1280');
-  // Master uses less lossy compression; source compositor size is recorded in evidence.
-  render(hq,19,'3200k','720:1280');
-  evidence.outputs={};
-  for(const file of [video,hq]){
-    const p=spawnSync('ffprobe',['-v','error','-show_format','-show_streams','-of','json',file],{encoding:'utf8'});
-    assert.equal(p.status,0,p.stderr);
-    const meta=JSON.parse(p.stdout),stream=meta.streams.find(s=>s.codec_type==='video');
-    evidence.outputs[file.split('/').at(-1)]={duration:Number(meta.format.duration),size:Number(meta.format.size),codec:stream.codec_name,width:stream.width,height:stream.height,pix_fmt:stream.pix_fmt,frame_rate:stream.avg_frame_rate,sha256:await fileHash(file)};
-  }
+  const video=join(output,'Dockside-Jam-gameplay.mp4');
+  render(video,24,'965k','720:1280');
+  let size=(await fs.stat(video)).size;
+  if(size>3000000)render(video,26,'850k','720:1280');
+  const p=spawnSync('ffprobe',['-v','error','-show_format','-show_streams','-of','json',video],{encoding:'utf8'});
+  assert.equal(p.status,0,p.stderr);
+  const meta=JSON.parse(p.stdout),stream=meta.streams[0],bytes=await fs.readFile(video);
+  assert.equal(meta.streams.length,1,'unexpected audio or extra video track');
+  assert.equal(stream.codec_name,'h264');assert.equal(stream.pix_fmt,'yuv420p');assert.equal(stream.color_range,'tv');
+  assert.equal(stream.width,720);assert.equal(stream.height,1280);
+  assert.equal(stream.avg_frame_rate,'30/1');assert(bytes.length<=3000000,'file exceeds 3 MB');
+  const moov=bytes.indexOf('moov'),mdat=bytes.indexOf('mdat');assert(moov>0&&moov<mdat,'missing fast start');
+  evidence.outputs={[video.split('/').at(-1)]:{duration:Number(meta.format.duration),size:bytes.length,codec:stream.codec_name,width:stream.width,height:stream.height,pix_fmt:stream.pix_fmt,color_range:stream.color_range,frame_rate:stream.avg_frame_rate,fastStart:true,hasAudio:false,sha256:await fileHash(video)}};
+  runFfmpeg(['-v','error','-xerror','-i',video,'-f','null','-']);evidence.fullDecodePassed=true;
   for(const [name,time] of [['begin',.5],['middle',clipLength/2],['end',clipLength-.55]])
     runFfmpeg(['-ss',String(time),'-i',video,'-frames:v','1','-q:v','2',join(output,name+'.jpg')]);
   console.log(JSON.stringify({clipLength,sourceFrames:frames.length,sourceFps:evidence.sourceMeanCaptureFps,winPanelAtMs:evidence.winPanelAtMs,outputs:evidence.outputs},null,2));

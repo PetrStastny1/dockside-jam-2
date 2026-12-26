@@ -3,6 +3,7 @@
  * gameplay state is independent of every presentation timer. Only visual
  * devices (lighting, waves, and soft contact shadows) are procedural here.
  */
+import {dispatch as traceConvoy,preview as previewConvoy} from './rework-core.mjs';
 const TAU=Math.PI*2,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),ease=t=>t*t*(3-2*t);
 const KEYCOL={red:'#f04740',yellow:'#ffd329',green:'#66b73a',blue:'#2386eb',purple:'#b25aca',orange:'#f17a29',teal:'#22a39b'};
 const HUECOL={red:.003,yellow:.133,green:.292,blue:.578,purple:.784,orange:.07,teal:.48};
@@ -50,7 +51,7 @@ function box(x,y,w,h){return {x,y,w,h}}
 function rounded(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,Math.min(r,w/2,h/2));else ctx.rect(x,y,w,h)}
 function paintShadow(ctx,cx,cy,w,h,amount=.56){ctx.save();ctx.translate(cx+w*.070,cy+h*.055);ctx.scale(w*.56,h*.55);let g=ctx.createRadialGradient(0,0,.2,0,0,1.05);g.addColorStop(0,'rgba(22,24,20,'+amount+')');g.addColorStop(.58,'rgba(22,24,20,'+(amount*.58)+')');g.addColorStop(1,'rgba(22,24,20,0)');ctx.fillStyle=g;ctx.fillRect(-1.1,-1.1,2.2,2.2);ctx.restore()}
 function pathCurve(points){let seq=points.filter((p,i)=>!i||Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y)>1);if(seq.length<2)seq=[seq[0]||P(0,0),P((seq[0]?.x||0)+1,seq[0]?.y||0)];let p=seq[0],arr=[p],lerp=(a,b,t)=>P(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t);
- for(let i=1;i<seq.length-1;i++){let b=seq[i],a=seq[i-1],c=seq[i+1],rad=Math.min(12,Math.hypot(a.x-b.x,a.y-b.y)*.27,Math.hypot(c.x-b.x,c.y-b.y)*.27),f=lerp(b,a,rad/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))),q=lerp(b,c,rad/Math.max(1,Math.hypot(c.x-b.x,c.y-b.y)));arr.push(f);for(let z=1;z<=8;z++){let u=z/8,v=1-u;arr.push(P(v*v*f.x+2*v*u*b.x+u*u*q.x,v*v*f.y+2*v*u*b.y+u*u*q.y))}}
+ for(let i=1;i<seq.length-1;i++){let b=seq[i],a=seq[i-1],c=seq[i+1],rad=Math.min(45,Math.hypot(a.x-b.x,a.y-b.y)*.43,Math.hypot(c.x-b.x,c.y-b.y)*.43),f=lerp(b,a,rad/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))),q=lerp(b,c,rad/Math.max(1,Math.hypot(c.x-b.x,c.y-b.y)));arr.push(f);for(let z=1;z<=8;z++){let u=z/8,v=1-u;arr.push(P(v*v*f.x+2*v*u*b.x+u*u*q.x,v*v*f.y+2*v*u*b.y+u*u*q.y))}}
  arr.push(seq.at(-1));let sums=[0],dist=0;for(let i=1;i<arr.length;i++){dist+=Math.hypot(arr[i].x-arr[i-1].x,arr[i].y-arr[i-1].y);sums.push(dist)}
  return {length:dist,at(u){let where=clamp(u,0,1)*dist,idx=1;while(idx<sums.length-1&&sums[idx]<where)idx++;let a=arr[idx-1],b=arr[idx],q=(where-sums[idx-1])/Math.max(.001,sums[idx]-sums[idx-1]);return {...lerp(a,b,q),angle:Math.atan2(b.x-a.x,-(b.y-a.y))}}}
 }
@@ -89,11 +90,11 @@ function makeLayout(w,h,s){
   berth(d,k,b){let q=ships[d],cap=b?.capacity||4,odd=cap%2&&k===cap-1,rows=Math.ceil(cap/2),top=SOURCE.deckTop,bot=SOURCE.deckBottom,row=Math.floor(k/2),p=odd?.49:k%2?.672:.316;let cellH=(bot-top)*q.h/rows;
    return {x:q.x+q.w*p,y:q.y+q.h*top+(row+.5)*cellH,w:q.w*.263,h:cellH*.99}},
   ramp(d){let q=ships[d];return P(q.x+.50*q.w,q.y+.957*q.h)},
-  carBox(dir,row=null){let horiz=dir==='E'||dir==='W',r=row==null?rows*.5:row+.5,w=edge(1,r).x-edge(0,r).x;return {w:w*(horiz?.965:.84),h:ch*(horiz?.91:.985)}},
+  carBox(dir,row=null){let horiz=dir==='E'||dir==='W',r=row==null?rows*.5:row+.5,w=edge(1,r).x-edge(0,r).x;return {w:w*(horiz?.91:.84),h:ch*(horiz?.88:.872)}},
  };
 }
 export class HarborScene{
- constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});if(!this.ctx)throw Error('Could not create the harbour canvas');this.state=null;this.clock=0;this.last=null;this.jobs=[];this.boatJobs=[];this.arrivals=new Map();this.select=[];this.reach=[];this.reduced=false;this.imgs=null;this.width=0;this.height=0;this.dpr=1;this._dirty=true;this.colors=new Map();this.staticLayer=null;this.shadows=new Map();this.jolts=new Map();this.rings=[];this.fullBadge=[];
+ constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});if(!this.ctx)throw Error('Could not create the harbour canvas');this.state=null;this.clock=0;this.last=null;this.jobs=[];this.boatJobs=[];this.arrivals=new Map();this.select=[];this.lanePreview=null;this.reach=[];this.reduced=false;this.imgs=null;this.width=0;this.height=0;this.dpr=1;this._dirty=true;this.colors=new Map();this.staticLayer=null;this.shadows=new Map();this.jolts=new Map();this.rings=[];this.fullBadge=[];
  this._lost=false;this.onContextLoss=()=>{this._lost=true;this._dirty=true};this.onContextRestore=()=>{this.ctx=canvas.getContext('2d',{alpha:false});this._lost=false;this._dirty=true;this.resize(true);this.render()};canvas.addEventListener('contextlost',this.onContextLoss);canvas.addEventListener('contextrestored',this.onContextRestore);this.ready=this.load().then(()=>{this.resize(true);this.render()});this.resize();
  }
  async load(){let root='./photo/';const [bg,ship,atlas,landscape]=await Promise.all([image(root+'background.webp'),image(root+'ferry.webp'),image(root+'cars.webp'),image(root+'landscape.webp')]);this.imgs={bg,landscape,ship:scaleImage(extract(ship),1250),cars:{}};
@@ -104,10 +105,19 @@ export class HarborScene{
  this.dpr=Math.min(window.devicePixelRatio||1,2,Math.sqrt(3000000/(w*h)));let dw=Math.round(w*this.dpr),dh=Math.round(h*this.dpr);if(this.canvas.width!==dw||this.canvas.height!==dh){this.canvas.width=dw;this.canvas.height=dh}this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);this.layout=makeLayout(w,h,this.state);this.layoutVersion=(this.layoutVersion||0)+1;this.compileBg();this._dirty=true;
  if(this.state)this.render();
  }
- setState(state){const prev=this.state,rebuild=!this.staticLayer||!prev||prev.width!==state.width||prev.height!==state.height||prev.waitingCapacity!==state.waitingCapacity;this.state=state;this.jobs=[];this.boatJobs=[];this.arrivals.clear();this.jolts.clear();this.rings=[];this.fullBadge=[];this.select=[];this.reach=[];this.layout=makeLayout(this.width,this.height,state);this.layoutVersion=(this.layoutVersion||0)+1;if(rebuild)this.compileBg();this._dirty=true;this.render()}
+ setState(state){const prev=this.state,rebuild=!this.staticLayer||!prev||prev.width!==state.width||prev.height!==state.height||prev.waitingCapacity!==state.waitingCapacity;this.state=state;this.jobs=[];this.boatJobs=[];this.arrivals.clear();this.jolts.clear();this.rings=[];this.fullBadge=[];this.select=[];this.lanePreview=null;this.reach=[];this.layout=makeLayout(this.width,this.height,state);this.layoutVersion=(this.layoutVersion||0)+1;if(rebuild)this.compileBg();this._dirty=true;this.render()}
  setBoard(s){this.setState(s)}
  setReachable(ids){this.reach=ids?[...ids]:[];this._dirty=true}
- highlight(ids){this.select=Array.isArray(ids)?ids:ids==null?[]:[ids];this._dirty=true;this.render()}
+ highlight(ids){
+  this.select=Array.isArray(ids)?ids:ids==null?[]:[ids];
+  this.lanePreview=null;
+  if(this.select.length&&this.state?.status==='playing'){
+   const t=traceConvoy(this.state,this.select),head=this.select[0],dest=t.destinations[0];
+   if(t.ok&&dest){const boat=[...this.state.boats,...t.arrivals].find(b=>b?.key===dest.boatKey);
+    this.lanePreview={id:head,path:t.paths[head],dest,boat};}
+  }
+  this._dirty=true;this.render()
+ }
  setReducedMotion(on){this.reduced=!!on}
  currentFleet(key,d,sBefore){let b=sBefore?.boats[d];if(b?.key===key)return b;b=this.state?.boats[d];if(b?.key===key)return b;return this.boatJobs.find(j=>j.b.key===key)?.b}
  compileBg(){if(!this.imgs||!this.layout)return;let L=this.layout,B=this.imgs.bg;if(this.staticLayer){this.staticLayer.width=1;this.staticLayer.height=1}let g=this.staticLayer=surface(L.w*this.dpr,L.h*this.dpr),c=g.getContext('2d');c.imageSmoothingQuality='high';c.setTransform(this.dpr,0,0,this.dpr,0,0);
@@ -132,37 +142,91 @@ export class HarborScene{
  bakeGrid(){if(!this.layout||!this.staticLayer)return;let L=this.layout,g=surface(L.w*this.dpr,L.h*this.dpr),c=g.getContext('2d');c.setTransform(this.dpr,0,0,this.dpr,0,0);this.drawGrid(c);
  // Distress painted asphalt lines at the same scale as the photograph.
  let seed=812868,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),q=L.park;
- c.globalCompositeOperation='destination-out';for(let i=0;i<Math.min(7200,Math.floor(q.w*q.h/12));i++){let x=q.x+rand()*q.w,y=q.y+rand()*q.h,a=rand()*.36; c.fillStyle='rgba(0,0,0,'+a+')';c.fillRect(x,y,rand()*1.7+.3,rand()*1.3+.2)}
+ c.globalCompositeOperation='destination-out';for(let i=0;i<Math.min(12000,Math.floor(q.w*q.h/9));i++){let x=q.x+rand()*q.w,y=q.y+rand()*q.h,a=rand()*.83; c.fillStyle='rgba(0,0,0,'+a+')';c.fillRect(x,y,rand()*1.7+.3,rand()*1.3+.2)}
  this.staticLayer.getContext('2d').drawImage(g,0,0,L.w,L.h);g.width=1;g.height=1;
  }
  carSprite(color,dir){let id='car:'+color+dir;if(!this.colors.has(id))this.colors.set(id,recolor(this.imgs.cars[dir]||this.imgs.cars.N,color,'car'));return this.colors.get(id)}
  shipSprite(color){let id='ship:'+color;if(!this.colors.has(id)){let source=recolor(this.imgs.ship,color,'ship'),parts=splitRamp(source);this.colors.set(id,{source,...parts})}return this.colors.get(id)}
- drawCar(color,dir,p,dims,scale=1,angDelta=0,active=false){let ctx=this.ctx,b=this.carSprite(color,dir);let s=Math.min(dims.w/b.width,dims.h/b.height)*scale,w=b.width*s,h=b.height*s;if(w<=0||h<=0)return;paintShadow(ctx,p.x,p.y+h*.13,w,h*.75,.42);
+ drawCar(color,dir,p,dims,scale=1,angDelta=0,active=false){let ctx=this.ctx,b=this.carSprite(color,dir);let s=Math.min(dims.w/b.width,dims.h/b.height)*scale,w=b.width*s,h=b.height*s;if(w<=0||h<=0)return;paintShadow(ctx,p.x+w*.033,p.y+h*.16,w*1.12,h*.79,.58);
  if(!this.shadows.has(dir))this.shadows.set(dir,shadowCutout(this.imgs.cars[dir]||this.imgs.cars.N));
- ctx.save();ctx.translate(p.x+w*.071,p.y+h*.046);if(angDelta)ctx.rotate(angDelta);ctx.drawImage(this.shadows.get(dir),-w*.51,-h*.445,w*1.02,h*.98);ctx.restore();
+ ctx.save();ctx.translate(p.x+w*.085,p.y+h*.063);if(angDelta)ctx.rotate(angDelta);ctx.drawImage(this.shadows.get(dir),-w*.51,-h*.445,w*1.02,h*.98);ctx.restore();
  ctx.save();ctx.translate(p.x,p.y);if(angDelta)ctx.rotate(angDelta);
  if(active){ctx.shadowColor='#65d8ff';ctx.shadowBlur=Math.max(6,w*.13)}ctx.drawImage(b,-w/2,-h/2,w,h);if(active){ctx.shadowBlur=Math.max(3,w*.06);ctx.shadowColor='#edfaff';ctx.drawImage(b,-w/2,-h/2,w,h)}ctx.restore()}
- drawCue(c,select=false){let L=this.layout,ctx=this.ctx,p=L.xy(c.x,c.y),d=L.carBox(c.dir||'N',c.y),w=Math.min(d.w*.49,Math.max(d.w*.43,13)),h=L.ch*.44,rad=Math.max(4,w*.20);
- ctx.save();if(select){ctx.shadowColor='#5be6ff';ctx.shadowBlur=10;ctx.strokeStyle='#e7ffff';ctx.lineWidth=Math.max(2,L.base*2.7);rounded(ctx,p.x-w,p.y-h,w*2,h*2,rad);ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='#1e94fc';ctx.lineWidth=1.2;rounded(ctx,p.x-w-2,p.y-h-2,w*2+4,h*2+4,rad+2);ctx.stroke()}else{
- let y=p.y-h*.93;ctx.fillStyle='rgba(255,244,184,.85)';ctx.beginPath();ctx.moveTo(p.x,y-3);ctx.lineTo(p.x-4,y+2);ctx.lineTo(p.x+4,y+2);ctx.closePath();ctx.fill()}ctx.restore()}
- drawGrid(c=this.ctx){let L=this.layout,q=L.park;ctxSave(c);c.strokeStyle='rgba(255,244,221,.79)';c.lineWidth=Math.max(1.5,L.base*2.5);c.lineCap='round';c.lineJoin='round';
+ drawCue(car,select=false){if(!select)return;let L=this.layout,c=this.ctx,p=L.xy(car.x,car.y),d=L.carBox(car.dir||'N',car.y),b=this.carSprite(car.color,car.dir||'N'),s=Math.min(d.w/b.width,d.h/b.height);
+  const primary=car.id===this.select[0],rx=Math.min(d.w*.53,Math.max(b.width*s*.58,17)),ry=Math.min(L.ch*.49,Math.max(b.height*s*.52,13)),pulse=this.reduced?0:Math.sin(this.clock*4)*.03;
+  c.save();c.lineWidth=(primary?2.45:1.55)*Math.max(.82,L.base);c.shadowColor='#147bba';c.shadowBlur=primary?7:4;c.strokeStyle=primary?'#e4fffd':'rgba(172,255,255,.92)';
+  c.beginPath();c.ellipse(p.x,p.y+1,rx*(1+pulse),ry*(1+pulse),0,0,TAU);c.stroke();
+  if(primary){c.shadowBlur=0;c.lineWidth=Math.max(.85,L.base*.95);c.strokeStyle='rgba(99,212,239,.86)';c.beginPath();c.ellipse(p.x,p.y+1,rx*(1+pulse)+3,ry*(1+pulse)+3,0,0,TAU);c.stroke()}c.restore()
+ }
+ asphaltArrow(car){
+  const L=this.layout,c=this.ctx,p=L.xy(car.x,car.y),dir=car.dir||'N';
+  // Static body orientation is artwork, not a directional lock. Stencil
+  // only exits which the rules presently accept, along their true path.
+  if(this.arrowState!==this.state){
+   this.arrowState=this.state;
+   this.arrowPaths=new Map(this.state.cars.map(v=>{
+    const route=previewConvoy(this.state,[v.id]);return [v.id,route.ok?route.paths[v.id]:null];
+   }));
+  }
+  const route=this.arrowPaths.get(car.id);
+  if(!route||route.length<2)return;
+  const dx=route[1].x-route[0].x,dy=route[1].y-route[0].y,a=Math.atan2(dx,-dy);
+  const dim=L.carBox(dir,car.y),b=this.carSprite(car.color,dir),fit=Math.min(dim.w/b.width,dim.h/b.height);
+  const
+    length=Math.min(Math.max(8,Math.min(L.ch,L.cw)*.20),25),
+    carEdge=(Math.abs(dx)*b.width+Math.abs(dy)*b.height)*fit*.5;
+  // Place the stencil on asphalt along this route. If the aisle is too
+  // tight, omit it instead of printing an arrow on the bodywork.
+  let center=P(p.x+dx*(carEdge+length*.40+1.6),p.y+dy*(carEdge+length*.40+1.6));
+  const neighbour=this.state.cars.find(v=>v.x===car.x+Math.round(dx)&&v.y===car.y+Math.round(dy));
+  if(neighbour){let np=L.xy(neighbour.x,neighbour.y),nd=L.carBox(neighbour.dir,neighbour.y),nb=this.carSprite(neighbour.color,neighbour.dir),ns=Math.min(nd.w/nb.width,nd.h/nb.height);
+   const clear=(np.x-p.x)*dx+(np.y-p.y)*dy-carEdge-(Math.abs(dx)*nb.width+Math.abs(dy)*nb.height)*ns*.5;
+   if(clear<length+3)return;center=P(p.x+dx*(carEdge+clear/2),p.y+dy*(carEdge+clear/2))}
+  let r=length*.5;c.save();c.translate(center.x,center.y);c.rotate(a);c.fillStyle='rgba(253,243,216,.83)';c.beginPath();
+  c.moveTo(0,-r);c.lineTo(r*.8,-r*.10);c.lineTo(r*.30,-r*.10);c.lineTo(r*.30,r*.86);c.lineTo(-r*.31,r*.86);c.lineTo(-r*.31,-r*.10);c.lineTo(-r*.80,-r*.10);c.closePath();c.fill();c.restore()
+ }
+ drawRouteInk(curve,u=0,alpha=1){
+  if(!curve||curve.length<8||alpha<.025)return;const L=this.layout,c=this.ctx;
+  const step=Math.max(8,Math.min(15,9.3*Math.max(.80,L.base))),r=step*.205;
+  const from=clamp(u,0,1)*curve.length,phase=this.reduced?0:(this.clock*step*.89)%step;
+  c.save();c.globalAlpha=alpha;c.shadowBlur=0;
+  // One ribbon of white painted-light beads, with a turquoise pool at its tip.
+  for(let i=phase;i<curve.length;i+=step){if(i<from+step*.65)continue;const p=curve.at(i/curve.length);
+   c.beginPath();c.fillStyle='rgba(19,113,139,.65)';c.arc(p.x,p.y,r*1.52,0,TAU);c.fill();c.beginPath();c.fillStyle='#ccffff';c.arc(p.x,p.y,r,0,TAU);c.fill();
+  }
+  let tip=curve.at(1),pr=step*(.63+.08*(this.reduced?0:Math.sin(this.clock*4)));
+  c.strokeStyle='rgba(235,255,248,.86)';c.lineWidth=Math.max(1.6,r*.82);c.beginPath();c.arc(tip.x,tip.y,pr,0,TAU);c.stroke();c.restore()
+ }
+ drawGrid(c=this.ctx){let L=this.layout,q=L.park;ctxSave(c);c.strokeStyle='rgba(255,248,224,.87)';c.lineWidth=Math.max(2.2,L.base*3.4);c.lineCap='round';c.lineJoin='round';
  const edge=L.edge;
  let poly=[edge(0,0),edge(L.cols,0),edge(L.cols,L.rows),edge(0,L.rows)];c.beginPath();c.moveTo(poly[0].x+3,poly[0].y+3);c.lineTo(poly[1].x-3,poly[1].y+3);c.lineTo(poly[2].x-2,poly[2].y-3);c.lineTo(poly[3].x+2,poly[3].y-3);c.closePath();c.stroke();
  for(let j=0;j<L.rows;j++)for(let i=0;i<L.cols;i++){let a=edge(i,j),b=edge(i+1,j),d=edge(i,j+1);if(i+1<L.cols){c.beginPath();let aa=edge(i+1,j+.13),bb=edge(i+1,j+.88);c.moveTo(aa.x,aa.y);c.lineTo(bb.x,bb.y);c.stroke()}if(j+1<L.rows){c.beginPath();let aa=edge(i+.10,j+1),bb=edge(i+.90,j+1);c.moveTo(aa.x,aa.y);c.lineTo(bb.x,bb.y);c.stroke()}}
  c.restore();
  }
- drawWait(){let L=this.layout,c=this.ctx,q=L.wait,w=L.ww,h=L.wh;c.save();for(let i=0;i<(this.state?.waitingCapacity||5);i++){let p=L.waitAt(i);let ww=w*.84,hh=h*.80;rounded(c,p.x-ww/2,p.y-hh/2,ww,hh,Math.min(7,w*.12));c.fillStyle='rgba(41,32,28,.16)';c.fill();c.lineWidth=Math.max(1.1,L.base*1.55);c.strokeStyle='rgba(255,243,217,.82)';c.stroke();if(!this.state.waiting[i]){c.fillStyle='rgba(252,236,212,.68)';c.font='italic 750 '+Math.min(h*.43,ww*.57)+'px Georgia, serif';c.textAlign='center';c.textBaseline='middle';c.fillText('P',p.x,p.y+1)}}
+ drawWait(){let L=this.layout,c=this.ctx,q=L.wait,w=L.ww,h=L.wh;c.save();for(let i=0;i<(this.state?.waitingCapacity||5);i++){let p=L.waitAt(i);let ww=w*.84,hh=h*.80;rounded(c,p.x-ww/2,p.y-hh/2,ww,hh,Math.min(7,w*.12));c.fillStyle='rgba(41,32,28,.16)';c.fill();c.lineWidth=Math.max(1.1,L.base*1.55);c.strokeStyle='rgba(255,243,217,.82)';c.stroke();if(!this.state.waiting[i]){c.fillStyle='rgba(255,248,226,.78)';c.font='italic 800 '+Math.min(h*.47,ww*.60)+'px Georgia, serif';c.textAlign='center';c.textBaseline='middle';c.fillText('P',p.x,p.y+1)}}
  c.restore();for(let i=0;i<this.state.waiting.length;i++){let item=this.state.waiting[i];if(this.jobs.some(j=>j.id===item.id&&this.clock<j.end))continue;let p=L.waitAt(i);this.drawCar(item.color,'N',p,p,.90)}
  }
  boatMotion(b,d){let L=this.layout,t=this.clock,deps=this.boatJobs.find(j=>j.b.key===b.key),ar=this.arrivals.get(b.key);let q=L.ships[d],dx=0,dy=0,scl=1,ripple=0,fold=0;
- if(ar&&t<ar.start)return null;if(ar&&t<ar.end){let u=ease((t-ar.start)/(ar.end-ar.start));dy=-q.h*.78*(1-u);dx=(d===0?-q.w*.12:q.w*.12)*(1-u);scl=.91+.09*u;ripple=1-u;fold=1-ease(clamp((t-(ar.end-.30))/.30,0,1))}
- if(deps&&t>=deps.start){let u=clamp((t-deps.start)/(deps.end-deps.start),0,1);if(u>=1)return null;fold=ease(clamp(u/.30,0,1));let e=ease(clamp((u-.17)/.83,0,1));dy=-q.h*1.05*e;dx=(d===0?-q.w*.54:q.w*.54)*e;scl=1-.14*e;ripple=e}
+ if(ar&&t<ar.start)return null;if(ar&&t<ar.end){let u=ease((t-ar.start)/(ar.end-ar.start));dy=-(q.y+q.h*.99)*(1-u);dx=(d===0?-q.w*.12:q.w*.12)*(1-u);scl=.91+.09*u;ripple=1-u;fold=1-ease(clamp((t-(ar.end-.30))/.30,0,1))}
+ if(deps&&t>=deps.start){let u=clamp((t-deps.start)/(deps.end-deps.start),0,1);if(u>=1)return null;fold=ease(clamp(u/.30,0,1));let e=ease(clamp((u-.17)/.83,0,1));dy=-(q.y+q.h*1.02)*e;dx=(d===0?-q.w*.28:q.w*.28)*e;scl=1-.12*e;ripple=Math.sin(e*Math.PI*.7)}
  dy+=this.reduced?0:Math.sin(t*2.1+d)*.70;
  return {x:q.x+dx,y:q.y+dy,w:q.w*scl,h:q.h*scl,orig:q,ripple,fold}
  }
  drawWake(q){let ctx=this.ctx;ctx.save();ctx.beginPath();ctx.rect(this.layout.landscape?this.layout.shipPart.x:0,0,this.layout.w,this.layout.ground-2);ctx.clip();ctx.globalCompositeOperation='screen';let cx=q.x+q.w*.5,cy=q.y+q.h*.86,t=this.clock;
  // A photo-derived translucent wake, wider and quieter at its far end.
- if(this.foam&&q.ripple>.03){for(let side of [-1,1])for(let row=0;row<3;row++){let d=row/3,ww=q.w*(.25+d*.20),hh=q.h*(.10+d*.04);ctx.globalAlpha=(.43-d*.09)*Math.min(1,q.ripple*1.4);ctx.save();ctx.translate(cx+side*q.w*(.27+d*.21),cy+d*q.h*.30);ctx.rotate(side*(-.31-d*.09));ctx.drawImage(this.foam,-ww/2,Math.sin(t*2.3+row)*hh*.16-hh*.35,ww,hh*1.3);ctx.restore()}ctx.globalAlpha=1}
+ if(q.ripple>.035){
+  // Sculling propellers open a broad V behind the hull. The bubbly wakes
+  // are localized to water, remain textured and dissipate with distance.
+  for(let lane=0;lane<2;lane++)for(let n=0;n<40;n++){
+   const k=(n/40+t*.32)%1,side=lane?1:-1;let radius=q.w*(.018+k*.077),
+    px=cx+side*q.w*(.15+k*.37+Math.sin(n*2.37)*.038),py=cy+q.h*(k*.63),
+    fog=ctx.createRadialGradient(px,py,0,px,py,radius);
+   fog.addColorStop(0,'rgba(226,255,248,'+((.21+.15*Math.sin(n*1.86)**2)*(1-k)*q.ripple)+')');
+   fog.addColorStop(.64,'rgba(116,225,230,'+(.105*(1-k)*q.ripple)+')');
+   fog.addColorStop(1,'rgba(118,228,228,0)');ctx.fillStyle=fog;ctx.fillRect(px-radius,py-radius,radius*2,radius*2);
+  }
+ }
+ if(this.foam&&q.ripple>.03){for(let side of [-1,1])for(let row=0;row<3;row++){let d=row/3,ww=q.w*(.25+d*.20),hh=q.h*(.10+d*.04);ctx.globalAlpha=(.63-d*.11)*Math.min(1,q.ripple*1.65);ctx.save();ctx.translate(cx+side*q.w*(.27+d*.21),cy+d*q.h*.30);ctx.rotate(side*(-.31-d*.09));ctx.drawImage(this.foam,-ww/2,Math.sin(t*2.3+row)*hh*.16-hh*.35,ww,hh*1.3);ctx.restore()}ctx.globalAlpha=1}
  for(let i=0;i<32;i++){let side=i%2?1:-1,z=i/32,xx=cx+side*q.w*(.14+z*.51+Math.sin(i*2.7)*.039),yy=cy+q.h*(z*.37+Math.cos(i*1.17)*.034),w=q.w*(.008+Math.sin(i*4.9)**2*.020),h=q.w*(.003+Math.cos(i*.9)**2*.005);ctx.fillStyle='rgba(200,254,252,'+(.03+.16*(1-z)*q.ripple)+')';ctx.beginPath();ctx.ellipse(xx,yy,w,h,Math.sin(i*.72)*.43,0,TAU);ctx.fill()}ctx.restore()}
  drawSea(){if(this.reduced||!this.glints)return;let L=this.layout,c=this.ctx,t=this.clock;c.save();c.globalCompositeOperation='screen';for(let g of (L.landscape&&this.wideGlints?this.wideGlints:this.glints)){let v=Math.max(0,Math.sin(t*1.71+g.phase));if(v<.18)continue;let x,y;if(L.landscape&&this.wideGlints){x=g.x*L.w;y=g.y*L.h}else if(L.landscape){x=L.shipPart.x+(g.x-.11)/.89*L.shipPart.w;y=g.y/.400*L.ground}else{x=g.x*L.w;y=g.y*L.h}if(y>=L.ground||L.landscape&&x<L.shipPart.x)continue;c.fillStyle='rgba(223,254,255,'+(v*v*.35)+')';let radius=g.r*Math.max(.7,L.w/570);c.beginPath();c.ellipse(x,y,radius*1.55,Math.max(.35,radius*.35),-.10,0,TAU);c.fill()}c.restore()}
  drawShip(b,d){let L=this.layout,c=this.ctx,q=this.boatMotion(b,d);if(!q)return;let sprite=this.shipSprite(b.color);if(q.ripple>.1)this.drawWake(q);let visibleLoaded=b.loaded;
@@ -174,13 +238,23 @@ export class HarborScene{
  // Draw real capacity markings and cargo exactly, individually. Existing
  // painted reference ship plate contains no cars and no fake seat markers.
  for(let i=0;i<b.capacity;i++){let spot=L.berth(d,i,b),x=q.x+(spot.x-q.orig.x)*q.w/q.orig.w,y=q.y+(spot.y-q.orig.y)*q.h/q.orig.h,w=spot.w*q.w/q.orig.w,h=spot.h*q.h/q.orig.h;
-  c.save();c.lineWidth=Math.max(1,q.w*.011);c.strokeStyle='rgba(255,252,239,.70)';c.setLineDash([]);rounded(c,x-w*.58,y-h*.45,w*1.16,h*.90,Math.max(1,q.w*.03));c.stroke();c.restore();
+  c.save();c.lineWidth=Math.max(.85,q.w*.008);c.strokeStyle='rgba(255,250,226,.60)';c.lineJoin='round';
+  // A pair of tyre stops and a stencilled car on the steel deck, not floating UI boxes.
+  c.beginPath();c.moveTo(x-w*.55,y+h*.34);c.lineTo(x-w*.55,y+h*.44);c.lineTo(x-w*.32,y+h*.44);
+  c.moveTo(x+w*.55,y+h*.34);c.lineTo(x+w*.55,y+h*.44);c.lineTo(x+w*.32,y+h*.44);c.stroke();
+  if(i>=visibleLoaded){let ww=Math.min(w*.8,h*.68),hh=ww*.65;c.save();c.translate(x,y);c.scale(ww,hh);c.lineWidth=1.15/ww;c.beginPath();c.moveTo(-.47,.36);c.lineTo(-.47,-.02);c.lineTo(-.34,-.16);c.lineTo(-.24,-.43);c.lineTo(.22,-.43);c.lineTo(.36,-.16);c.lineTo(.46,-.02);c.lineTo(.46,.36);c.lineTo(.32,.36);c.lineTo(.32,.22);c.lineTo(-.32,.22);c.lineTo(-.32,.36);c.closePath();c.moveTo(-.32,-.12);c.lineTo(.32,-.12);c.stroke();c.restore()}c.restore();
   if(i<b.loaded&&!pending.some(j=>j.dest.slot===i)){
    let glow=this.rings.find(j=>j.key===b.key&&j.slot===i),age=glow?this.clock-glow.t:2;
    if(age>=0&&age<.55&&!this.reduced){c.save();c.globalAlpha=(1-age/.55)*.76;c.strokeStyle='#fff7c0';c.shadowColor='#ffcf6a';c.shadowBlur=6;c.lineWidth=Math.max(1.2,q.w*.009);rounded(c,x-w*(.55+age*.25),y-h*(.44+age*.14),w*(1.1+age*.5),h*(.88+age*.28),Math.max(1,q.w*.035));c.stroke();c.restore()}
    this.drawCar(b.color,'N',P(x,y),{w:w*1.15,h:h*.97},1)}}
- if(q.fold>=.01){let m=sprite.ramp,cut=.768,f=q.fold,top=q.y+cut*q.h;let h=(1-cut)*q.h*(1-f*.22);let y=top-f*h*.94;
-  c.drawImage(m,q.x,y,q.w,h)}
+ if(q.fold>=.01){let m=sprite.ramp,cut=.768,f=q.fold,top=q.y+cut*q.h;
+  // Pivot around the actual hinge. The outside of the loading gate rotates
+  // back into view after passing edge-on, rather than sliding up the deck.
+  const projected=Math.cos(f*Math.PI*.85),rh=q.h*(1-cut),thick=Math.max(1.2,q.w*.022)*Math.sin(f*Math.PI*.85);
+  c.save();c.translate(q.x,top);c.scale(1,projected);if(Math.abs(projected)>.022)c.drawImage(m,0,0,q.w,rh);c.restore();
+  if(thick>.45){c.save();c.strokeStyle=projected<0?'rgba(26,35,38,.78)':'rgba(249,231,173,.78)';c.lineWidth=thick;
+   c.beginPath();c.moveTo(q.x+q.w*.151,top+projected*rh*.95);c.lineTo(q.x+q.w*.847,top+projected*rh*.95);c.stroke();c.restore()}
+ }
  // A small enamel sign matches the original visual language and leaves livery visible.
  let next=this.state?.ferries?.[d]?.[b.index+1]?.color,txt=visibleLoaded+'/'+b.capacity,ww=q.w*.42,hh=Math.max(13,q.w*.12),x=q.x+(q.w-ww)/2,y=q.y+q.h*.325-hh*.48;
  c.save();rounded(c,x,y,ww,hh,hh*.42);c.fillStyle=visibleLoaded===b.capacity?'rgba(152,101,28,.96)':'rgba(13,42,59,.90)';c.fill();c.strokeStyle=visibleLoaded===b.capacity?'#ffde82':'rgba(240,223,181,.86)';c.lineWidth=.9;c.stroke();c.fillStyle='#ffefd2';c.font='800 '+(hh*.72)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x+ww*(next?.37:.5),y+hh*.53);if(next){c.fillStyle='#ead9ad';c.beginPath();c.moveTo(x+ww*.64,y+hh*.34);c.lineTo(x+ww*.71,y+hh*.50);c.lineTo(x+ww*.64,y+hh*.66);c.fill();c.fillStyle=KEYCOL[next]||'#fff';c.beginPath();c.arc(x+ww*.83,y+hh*.5,hh*.28,0,TAU);c.fill();c.strokeStyle='#ffebbb';c.stroke()}c.restore()
@@ -204,7 +278,12 @@ export class HarborScene{
  }pts.push(end);return pathCurve(pts)
  }
  animate(r){if(!r?.ok||!r.after)return;let now=this.clock,before=r.before,known=new Map((before.boats||[]).filter(Boolean).map(b=>[b.key,b]));for(let b of r.arrivals||[])known.set(b.key,b);
- const starts=new Map(),finishes=new Map(),autoPrevious=new Map(),pendingByDock=[now,now],red=this.reduced,waitThisTurn=new Map();this.select=[];
+ const starts=new Map(),finishes=new Map(),autoPrevious=new Map(),pendingByDock=[now,now],red=this.reduced,waitThisTurn=new Map();this.select=[];this.lanePreview=null;
+ const headway=red?.075:.28;
+ // Reserve both the entry aisle and the arrival slot even across rapid taps.
+ // The logical dispatch remains instant, while cars physically follow each other.
+ let lastGrid=this.jobs.filter(j=>j.from==null).reduce((a,j)=>Math.max(a,j.start),-Infinity);
+ let loc=this.layout;const stride=Math.max(255,loc.h*.66,loc.w*.43);
  for(let j of this.jobs){if(j.dest.boatKey)finishes.set(j.dest.boatKey,Math.max(finishes.get(j.dest.boatKey)||0,j.end))}
  // Read the core's chronological ferry events. It may service an older
  // waiting car immediately, or launch multiple ferries with one drawn convoy.
@@ -213,16 +292,19 @@ export class HarborScene{
     let car=before.cars.find(c=>c.id===e.id)||before.waiting.find(c=>c.id===e.id)||{id:e.id,color:e.color,dir:'N'},d=e.type==='board'?{type:'boat',boatKey:e.boatKey,dock:e.dock,slot:e.slot}:{type:'wait',slot:e.slot};
     const isAuto=e.type==='board'&&e.source!=='convoy',boat=known.get(d.boatKey),already=isAuto?waitThisTurn.get(e.id)||this.jobs.find(j=>j.id===e.id&&j.dest.type==='wait'):null;
     const originalSlot=isAuto?before.waiting.findIndex(c=>c.id===e.id):-1,from=isAuto?(already?.dest.slot??(originalSlot>=0?originalSlot:e.source.slot)):null;
-    let start=Math.max(now+(red?.025:.107)*i,already?already.end+.025:now,d.type==='boat'?(this.arrivals.get(d.boatKey)?.end||now)-.21:now);
+    let start=Math.max(now+(red?.037:.12)*i,already?already.end+.025:now,d.type==='boat'?(this.arrivals.get(d.boatKey)?.end||now)-.21:now);
     if(isAuto)start=Math.max(start,(autoPrevious.get(d.boatKey)??-Infinity)+(red?.04:.29));
-    let params={id:e.id,c:car,path:r.paths[e.id]||[],dest:d,boat,from:isAuto?from:null,start};let curve=this.route(e.id,params.path,d,boat,params.from),duration=red?.24:clamp(.46+curve.length*.0022,.63,1.62);
+    if(!isAuto){start=Math.max(start,lastGrid+headway);lastGrid=start}
+    let params={id:e.id,c:car,path:r.paths[e.id]||[],dest:d,boat,from:isAuto?from:null,start};let curve=this.route(e.id,params.path,d,boat,params.from),duration=red?.26:clamp(.51+curve.length/stride,.72,2.85);
     if(isAuto&&finishes.has(d.boatKey)){start=Math.max(start,finishes.get(d.boatKey)+(red?.035:.18)-duration);params.start=start}if(isAuto)autoPrevious.set(d.boatKey,start);
+    if(!red&&d.type==='boat'&&finishes.has(d.boatKey))start=Math.max(start,finishes.get(d.boatKey)+.19-duration);
+    if(!isAuto)lastGrid=start;params.start=start;
     let j={...params,curve,layoutVersion:this.layoutVersion||0,duration,end:start+duration};
     this.jobs.push(j);if(e.type==='wait')waitThisTurn.set(e.id,j);if(d.type==='boat')finishes.set(d.boatKey,Math.max(finishes.get(d.boatKey)||0,j.end));starts.set(e.id,start)
    }else if(e.type==='depart'){
-     let b=e.boat,home=this.arrivals.get(e.boatKey)?.end||now,from=Math.max(home+.04,finishes.get(e.boatKey)||now)+.08,end=from+(red?.30:1.04);this.boatJobs.push({b,d:e.dock,start:from,end});pendingByDock[e.dock]=end
+     let b=e.boat,home=this.arrivals.get(e.boatKey)?.end||now,from=Math.max(home+.04,finishes.get(e.boatKey)||now)+.08,end=from+(red?.30:1.63);this.boatJobs.push({b,d:e.dock,start:from,end});pendingByDock[e.dock]=end
    }else if(e.type==='arrive'){
-     let start=pendingByDock[e.dock],end=start+(red?.26:.82);this.arrivals.set(e.boat.key,{start,end,d:e.dock})
+     let start=pendingByDock[e.dock],end=start+(red?.26:1.12);this.arrivals.set(e.boat.key,{start,end,d:e.dock})
    }
  }
  this.state=r.after;this._dirty=true;this.render()
@@ -242,7 +324,12 @@ export class HarborScene{
  }
  render(){if(!this.imgs||!this.state||!this.layout||!this.staticLayer||this._lost||this.ctx.isContextLost?.())return;let c=this.ctx,L=this.layout;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.imageSmoothingQuality='high';c.drawImage(this.staticLayer,0,0,L.w,L.h);this.drawSea();
  const ships=[...(this.boatJobs||[]).map(d=>({d:d.d,b:d.b})),...(this.state.boats||[]).map((b,d)=>({b,d})).filter(v=>v.b)];for(let {b,d} of ships)this.drawShip(b,d);
- this.drawWait();let order=this.state.cars.slice().sort((a,b)=>a.y-b.y||a.x-b.x);for(let q of order){let p=L.xy(q.x,q.y),dims=L.carBox(q.dir||'N',q.y),active=this.select.includes(q.id);if(active)this.drawCue(q,true);this.drawCar(q.color,q.dir||'N',p,dims,1,0,active)}
+ this.drawWait();
+ let activeRoute=this.lanePreview?null:this.jobs.find(j=>this.clock>=j.start&&this.clock<j.end);
+ if(this.lanePreview){let j=this.lanePreview;if(j.layoutVersion!==this.layoutVersion){j.curve=this.route(j.id,j.path,j.dest,j.boat);j.layoutVersion=this.layoutVersion}this.drawRouteInk(j.curve,0,.98)}
+ else if(activeRoute&&!this.reduced){let j=activeRoute,u=clamp((this.clock-j.start)/j.duration,0,1);if(j.layoutVersion!==this.layoutVersion){j.curve=this.route(j.id,j.path,j.dest,j.boat,j.from);j.layoutVersion=this.layoutVersion}this.drawRouteInk(j.curve,ease(u),.88*(1-ease(clamp((u-.71)/.29,0,1))))}
+ for(const q of this.state.cars)this.asphaltArrow(q);
+ let order=this.state.cars.slice().sort((a,b)=>a.y-b.y||a.x-b.x);for(let q of order){let p=L.xy(q.x,q.y),dims=L.carBox(q.dir||'N',q.y),active=this.select.includes(q.id);if(active)this.drawCue(q,true);this.drawCar(q.color,q.dir||'N',p,dims,1,0,active)}
  const sel=this.select.map(id=>this.state.cars.find(c=>c.id===id)).filter(Boolean);if(sel.length>1){c.save();c.strokeStyle='#5de7fe';c.lineWidth=Math.max(2.4,L.base*2.8);c.setLineDash([2.5,5.5]);c.lineCap='round';c.shadowColor='#1b75ec';c.shadowBlur=3;for(let i=1;i<sel.length;i++){let a=L.xy(sel[i-1].x,sel[i-1].y),b=L.xy(sel[i].x,sel[i].y),v=P(b.x-a.x,b.y-a.y),l=Math.hypot(v.x,v.y);if(l<1)continue;c.beginPath();c.moveTo(a.x+v.x*.23,a.y+v.y*.23);c.lineTo(b.x-v.x*.23,b.y-v.y*.23);c.stroke()}c.restore()}
  this.drawMovers();this._dirty=false
  }

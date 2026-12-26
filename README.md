@@ -1,10 +1,10 @@
 # Dockside Jam 2 — First Harbor Review
 
-## Latest: Postcard Showcase
+## Latest: Riviera Postcard Showcase (v0.2.1)
 
 [Play the one-level photographic showcase](https://petrstastny1.github.io/dockside-jam-2/postcard/) · [Gameplay promo](https://petrstastny1.github.io/dockside-jam-2/postcard/media/Dockside-Jam-Promo.mp4) · [Source and validation](postcard/README.md).
 
-The showcase is a separate 2.5D variant; the original Three.js first-harbor review below remains available. No commercial-portal submission has been made.
+The 12-car, four-sailing showcase includes the visual refinements inspired by the owner's scene video. The showcase is a separate 2.5D variant; the original Three.js first-harbor review below remains available. No commercial-portal submission has been made.
 
 **Checkpoint only: 10 playable puzzles.** This project is a new, independent repository inspired by the owner's Dockside Jam v1.4 (release/dockside-jam-v1.4, commit 2374453f6097d74ef74d966b3a5e25ccfa7f180c). The old repository is unchanged. The remaining 470 levels/23-harbor expansion will not be developed until the owner approves this first harbor.
 
