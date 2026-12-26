@@ -1,0 +1,29 @@
+name: Postcard showcase validation
+on:
+  push:
+    paths:
+      - 'postcard/**'
+      - 'docs/postcard/**'
+      - '.github/workflows/postcard-showcase.yml'
+  pull_request:
+    paths:
+      - 'postcard/**'
+      - 'docs/postcard/**'
+      - '.github/workflows/postcard-showcase.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: postcard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: diff -r dist/assets ../docs/postcard/assets && diff -r dist/photo ../docs/postcard/photo && cmp dist/index.html ../docs/postcard/index.html && cmp dist/favicon.svg ../docs/postcard/favicon.svg

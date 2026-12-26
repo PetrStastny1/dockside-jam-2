@@ -1,0 +1,250 @@
+{
+  "method": "Independent rapid viewport stress: actual Chromium browser, real Canvas2D pixels, native mouse and touchscreen after each resize sequence.",
+  "rounds": [
+    {
+      "sizes": [
+        {
+          "w": 360,
+          "h": 640,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 836,
+          "h": 470,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 768,
+          "h": 1024,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1280,
+          "h": 720,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1920,
+          "h": 1080,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1280,
+          "h": 720,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        }
+      ],
+      "moved": {
+        "w": 1280,
+        "h": 720,
+        "variety": 10,
+        "marks": [],
+        "contextLost": false
+      },
+      "undo": {
+        "w": 1280,
+        "h": 720,
+        "variety": 10,
+        "marks": [],
+        "contextLost": false
+      }
+    },
+    {
+      "sizes": [
+        {
+          "w": 360,
+          "h": 640,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 836,
+          "h": 470,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 768,
+          "h": 1024,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1280,
+          "h": 720,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1920,
+          "h": 1080,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1280,
+          "h": 720,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        }
+      ],
+      "moved": {
+        "w": 1280,
+        "h": 720,
+        "variety": 10,
+        "marks": [],
+        "contextLost": false
+      },
+      "undo": {
+        "w": 1280,
+        "h": 720,
+        "variety": 10,
+        "marks": [],
+        "contextLost": false
+      }
+    },
+    {
+      "sizes": [
+        {
+          "w": 360,
+          "h": 640,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 836,
+          "h": 470,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 768,
+          "h": 1024,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1280,
+          "h": 720,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1920,
+          "h": 1080,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        },
+        {
+          "w": 1280,
+          "h": 720,
+          "variety": 10,
+          "marks": [],
+          "contextLost": false
+        }
+      ],
+      "moved": {
+        "w": 1280,
+        "h": 720,
+        "variety": 10,
+        "marks": [],
+        "contextLost": false
+      },
+      "undo": {
+        "w": 1280,
+        "h": 720,
+        "variety": 10,
+        "marks": [],
+        "contextLost": false
+      }
+    }
+  ],
+  "errors": [],
+  "complete": true
+}

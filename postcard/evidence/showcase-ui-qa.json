@@ -1,0 +1,61 @@
+{
+  "browser": "159.0.8154.112",
+  "layoutCases": 70,
+  "pointerCasePass": 8,
+  "actions": [
+    [
+      "pause",
+      null
+    ],
+    [
+      "resume",
+      null
+    ],
+    [
+      "pause",
+      null
+    ],
+    [
+      "resume",
+      null
+    ],
+    [
+      "pause",
+      null
+    ],
+    [
+      "settings",
+      null
+    ],
+    [
+      "toggleMusic",
+      null
+    ],
+    [
+      "setLanguage",
+      "cs"
+    ],
+    [
+      "back",
+      null
+    ],
+    [
+      "resume",
+      null
+    ],
+    [
+      "undo",
+      null
+    ],
+    [
+      "restart",
+      null
+    ],
+    [
+      "restart",
+      null
+    ]
+  ],
+  "issues": [],
+  "pageErrors": []
+}
