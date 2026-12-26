@@ -1,0 +1,27 @@
+# Dockside Jam — Postcard Showcase
+
+A fully playable **one-level vertical slice**, made specifically to assess the visual direction and the core convoy puzzle. It is not the previously planned 480-level campaign, and not a portal-approved release. The other review versions remain separate.
+
+## Play
+Tap a reachable car to dispatch the automatically selected same-paint convoy. Drag directly across side-adjacent matching cars to select a smaller chain if a ferry or the waiting lane cannot fit the whole convoy. Two ferries each have their own schedule; nonmatching cars enter the five-place holding lane and automatically board when their ferry arrives. A full ferry loaded with one convoy earns a bonus. Invalid selections consume no moves or currency. There is a final score, replay, undo, restart, pause, separate music/effects and reduced-motion options, and English/Czech UI. Personal records save locally under a new key so older checkpoints are untouched.
+
+## Build and verification
+Node 20.19+; npm ci --ignore-scripts --no-audit --no-fund; npm run build. Serve dist/ via a local HTTP server. The game has no external runtime dependencies, tracking or advertising. This is the ordinary HTML5 playtest edition; Poki/CrazyGames integrations and actual portal QA are not part of this one-level milestone.
+
+## Visual direction / asset provenance
+The art is explicitly photographic **2.5D**, not real-time Three.js. The harbor environment, ferry sprite and distinct independently moved and recolored car sprites were generated with the built-in image tool using the supplied reference. Every car is interactive; locations, ferry capacity, ramps, sinking, departure, arrivals and shadows are calculated live. Original local Web Audio procedural score and effects remain; no third-party music recording or paid external model assets. Runtime assets are optimized WebP, source visual files are retained privately. The owner should confirm rights to the supplied reference before commercial distribution. See ASSET-PROMPTS.md. No portal acceptance or human playtest claim.
+
+## Portal requirements baseline
+Reviewed official [Poki requirements](https://developers.poki.com/guide/requirements-quality) and [CrazyGames technical requirements](https://docs.crazygames.com/requirements/technical/) on 2026-12-26. Responsive full viewport, local assets, touch/mouse/keyboard, and fail-soft storage are the targets of this checkpoint. A later commercial build needs a full SDK/review pass with live portal tools and physical-device tests.
+
+Validation details and measured results: see the final test report.
+
+```sh
+npm test                         # exact solver, state graph, seeded policy simulation
+npm run build
+# Optional independent browser checks with Playwright available on NODE_PATH:
+node tests/showcase-browser.mjs
+node tests/showcase-browser.mjs --release
+# Promo capture: normal-time native touch recording; requires Chromium, Playwright and FFmpeg.
+node promo/capture.mjs
+```

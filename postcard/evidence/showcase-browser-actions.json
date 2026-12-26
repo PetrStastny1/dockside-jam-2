@@ -1,0 +1,430 @@
+{
+  "mode": "qa",
+  "method": "Native Chrome touchscreen and mouse. No simulated clock/render suppression. In QA pass only, read-only observer supplies coordinates and state, pure solver supplies witness; not physical phone or human playtest.",
+  "checks": [
+    [
+      "observer matches expected build",
+      true
+    ],
+    [
+      "enters game directly without modal",
+      true
+    ],
+    [
+      "showcase has 16 actual cars",
+      true
+    ],
+    [
+      "mouse move then undo restores exact state",
+      true
+    ],
+    [
+      "invalid parked car tap has no cost",
+      true
+    ],
+    [
+      "native phone tap/drag accepted",
+      true
+    ],
+    [
+      "guided first convoy immediately fills and sends a blue ferry",
+      true
+    ],
+    [
+      "touch pause immediately opens one dialog",
+      true
+    ],
+    [
+      "language & audio settings coherent",
+      true
+    ],
+    [
+      "resume leaves no modal",
+      true
+    ],
+    [
+      "saved in-level progress restored",
+      true
+    ],
+    [
+      "undo after reload restores original state",
+      true
+    ],
+    [
+      "restart zeroes puzzle",
+      true
+    ],
+    [
+      "manual shorter convoy can be drawn",
+      true
+    ],
+    [
+      "undo restores before manual draw",
+      true
+    ],
+    [
+      "native manual shorter purple route preserves a win",
+      true
+    ],
+    [
+      "strategic branch undo restores waiting state",
+      true
+    ],
+    [
+      "native longer automatic route has genuine consequence",
+      true
+    ],
+    [
+      "restart recovers from wrong convoy",
+      true
+    ],
+    [
+      "five purple cars visibly reserved in full waiting queue",
+      true
+    ],
+    [
+      "yellow ferry departure auto-loads violet queue",
+      true
+    ],
+    [
+      "native solution completes showcase",
+      true
+    ],
+    [
+      "all sixteen cars delivered at end",
+      true
+    ],
+    [
+      "win offers replay, not campaign next/map",
+      true
+    ],
+    [
+      "reload won state retains profile score",
+      true
+    ],
+    [
+      "replay returns directly to starting board",
+      true
+    ],
+    [
+      "no runtime errors/external requests",
+      true
+    ]
+  ],
+  "viewports": [],
+  "gestures": [
+    {
+      "point": {
+        "x": 185.53301492537315,
+        "y": 199.8
+      },
+      "kind": "mouse",
+      "action": "c0_0",
+      "moves": 1,
+      "status": "playing",
+      "remaining": 13,
+      "departures": 1
+    },
+    {
+      "point": {
+        "x": 66.665625,
+        "y": 483.612
+      },
+      "kind": "tap",
+      "action": "c0_0",
+      "moves": 1,
+      "status": "playing",
+      "remaining": 13,
+      "departures": 1
+    },
+    {
+      "point": {
+        "x": 66.665625,
+        "y": 483.612
+      },
+      "kind": "tap",
+      "action": [
+        "c0_0",
+        "c0_1",
+        "c0_2"
+      ],
+      "moves": 1,
+      "status": "playing",
+      "remaining": 13,
+      "departures": 1
+    },
+    {
+      "point": {
+        "x": 66.665625,
+        "y": 483.612
+      },
+      "kind": "touch-drag",
+      "action": [
+        "c0_0",
+        "c0_1"
+      ],
+      "moves": 1,
+      "status": "playing",
+      "remaining": 14,
+      "departures": 0
+    },
+    {
+      "point": {
+        "x": 66.665625,
+        "y": 483.612
+      },
+      "kind": "tap",
+      "action": "c0_0",
+      "moves": 1,
+      "status": "playing",
+      "remaining": 13,
+      "departures": 1
+    },
+    {
+      "point": {
+        "x": 152.221875,
+        "y": 483.612
+      },
+      "kind": "tap",
+      "action": "c1_0",
+      "moves": 2,
+      "status": "playing",
+      "remaining": 11,
+      "departures": 0
+    },
+    {
+      "point": {
+        "x": 150.369375,
+        "y": 628.78
+      },
+      "kind": "touch-drag",
+      "action": [
+        "c1_2",
+        "c1_3"
+      ],
+      "moves": 3,
+      "status": "playing",
+      "remaining": 9,
+      "departures": 0
+    },
+    {
+      "point": {
+        "x": 150.369375,
+        "y": 628.78
+      },
+      "kind": "tap",
+      "action": "c1_2",
+      "moves": 3,
+      "status": "playing",
+      "remaining": 8,
+      "departures": 0
+    },
+    {
+      "point": {
+        "x": 66.665625,
+        "y": 483.612
+      },
+      "kind": "tap",
+      "action": "c0_0",
+      "moves": 1,
+      "status": "playing",
+      "remaining": 13,
+      "departures": 1
+    },
+    {
+      "point": {
+        "x": 58.329375000000006,
+        "y": 701.364
+      },
+      "kind": "tap",
+      "action": "c0_3",
+      "moves": 2,
+      "status": "playing",
+      "remaining": 8,
+      "departures": 0
+    },
+    {
+      "point": {
+        "x": 240.55687500000002,
+        "y": 701.364
+      },
+      "kind": "tap",
+      "action": "c2_3",
+      "moves": 3,
+      "status": "playing",
+      "remaining": 6,
+      "departures": 2
+    },
+    {
+      "point": {
+        "x": 152.221875,
+        "y": 483.612
+      },
+      "kind": "tap",
+      "action": "c1_0",
+      "moves": 4,
+      "status": "playing",
+      "remaining": 4,
+      "departures": 0
+    },
+    {
+      "point": {
+        "x": 323.334375,
+        "y": 483.612
+      },
+      "kind": "tap",
+      "action": "c3_0",
+      "moves": 5,
+      "status": "playing",
+      "remaining": 3,
+      "departures": 0
+    },
+    {
+      "point": {
+        "x": 328.891875,
+        "y": 628.78
+      },
+      "kind": "tap",
+      "action": "c3_2",
+      "moves": 6,
+      "status": "playing",
+      "remaining": 2,
+      "departures": 1
+    },
+    {
+      "point": {
+        "x": 326.11312499999997,
+        "y": 556.196
+      },
+      "kind": "tap",
+      "action": "c3_1",
+      "moves": 7,
+      "status": "playing",
+      "remaining": 1,
+      "departures": 0
+    },
+    {
+      "point": {
+        "x": 239.630625,
+        "y": 628.78
+      },
+      "kind": "tap",
+      "action": "c2_2",
+      "moves": 8,
+      "status": "won",
+      "remaining": 0,
+      "departures": 1
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "hashes": {
+    "index.html": "9d6aba0c0644174e3094606248392f050b20771e7a2b4a59a8a475cd2ac301c8",
+    "assets/index-pUdkc0EJ.js": "588e2ba634db5d196ff96dc70406d210ee559c7f7dfab1f43fbc87b5ea12e517",
+    "assets/index-xBKPN64P.css": "1fc4c8aeb88a041c57ee690ea1277a0d4850633f16fe536e70d252a119b931bd",
+    "photo/background.webp": "bb50b5569b5e1362bff4efcc62fbad9e807dc8bccff7e765b8be3aa4b7bbf9b4",
+    "photo/ferry.webp": "2353a710872b0ad760386979ed04034631c9aa794b023a415896606452450764",
+    "photo/cars.webp": "ceb34f38294cf9a693e1a965165292011b36981693c6771962ae7e898a5a176c",
+    "photo/landscape.webp": "26bcc9a965b468660f0296c075af7d89ab2c9a5e197701dc9717dacee6a0dc09"
+  },
+  "browser": "159.0.8154.112",
+  "startupMs": 6239,
+  "solution": {
+    "solved": true,
+    "path": [
+      [
+        "c0_0",
+        "c0_1",
+        "c0_2"
+      ],
+      [
+        "c3_0"
+      ],
+      [
+        "c0_3",
+        "c1_3",
+        "c1_2",
+        "c1_1",
+        "c2_1"
+      ],
+      [
+        "c2_3",
+        "c3_3"
+      ],
+      [
+        "c3_2"
+      ],
+      [
+        "c1_0",
+        "c2_0"
+      ],
+      [
+        "c3_1"
+      ],
+      [
+        "c2_2"
+      ]
+    ],
+    "visited": 8,
+    "capped": false
+  },
+  "initialCars": 16,
+  "winningGesturesIdx": 8,
+  "solveWallMs": 30595,
+  "finalProfile": {
+    "lang": "cs",
+    "records": {
+      "1": {
+        "stars": 3,
+        "moves": 8,
+        "score": 1900
+      }
+    },
+    "tutorialSeen": true,
+    "settings": {
+      "music": false,
+      "sfx": false,
+      "reducedMotion": false
+    },
+    "attempt": {
+      "index": 0,
+      "moves": [
+        [
+          "c0_0",
+          "c0_1",
+          "c0_2"
+        ],
+        [
+          "c0_3",
+          "c1_3",
+          "c1_2",
+          "c1_1",
+          "c2_1"
+        ],
+        [
+          "c2_3",
+          "c3_3"
+        ],
+        [
+          "c1_0",
+          "c2_0"
+        ],
+        [
+          "c3_0"
+        ],
+        [
+          "c3_2"
+        ],
+        [
+          "c3_1"
+        ],
+        [
+          "c2_2"
+        ]
+      ],
+      "committed": true,
+      "undoCount": 0
+    }
+  },
+  "complete": true
+}
