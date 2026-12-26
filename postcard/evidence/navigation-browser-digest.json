@@ -1,0 +1,505 @@
+{
+  "method": "Actual native Chromium inputs, real Canvas2D drawImage tracing; atlas quadrants linked to source image crop, actual car body and ferry hull destination transforms recorded. No virtual clock, no game-state modifications. Test-only scene attachment compiled separately, never shipped.",
+  "browser": "159.0.8154.112",
+  "checks": [
+    {
+      "label": "facing 390×844 initial",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "actual atlas crop provenance matches all declared headings",
+      "ok": true
+    },
+    {
+      "label": "facing 390×844 alternate opening reveals east facing",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 390×844 after turn 1",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 390×844 after turn 2",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 390×844 after turn 3",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 390×844 after turn 4",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 390×844 after turn 5",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 390×844 after turn 6",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 390×844 after turn 7",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "seven native taps board all 12 cars 390×844",
+      "ok": true
+    },
+    {
+      "label": "finished result dialog 390×844",
+      "ok": true
+    },
+    {
+      "label": "actual render traces all six sailing events 390×844",
+      "ok": true,
+      "details": {
+        "keys": [
+          "0:0:departure",
+          "1:0:departure",
+          "1:1:arrival",
+          "1:1:departure",
+          "1:2:arrival",
+          "1:2:departure"
+        ]
+      }
+    },
+    {
+      "label": "actual opaque hull avoids island and quay 390×844",
+      "ok": true,
+      "details": {
+        "crossings": 0,
+        "samples": 277
+      }
+    },
+    {
+      "label": "facing 844×390 initial",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 844×390 after turn 1",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 844×390 after turn 2",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 844×390 after turn 3",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 844×390 after turn 4",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 844×390 after turn 5",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 844×390 after turn 6",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 844×390 after turn 7",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "seven native taps board all 12 cars 844×390",
+      "ok": true
+    },
+    {
+      "label": "finished result dialog 844×390",
+      "ok": true
+    },
+    {
+      "label": "actual render traces all six sailing events 844×390",
+      "ok": true,
+      "details": {
+        "keys": [
+          "0:0:departure",
+          "1:0:departure",
+          "1:1:arrival",
+          "1:1:departure",
+          "1:2:arrival",
+          "1:2:departure"
+        ]
+      }
+    },
+    {
+      "label": "actual opaque hull avoids island and quay 844×390",
+      "ok": true,
+      "details": {
+        "crossings": 0,
+        "samples": 275
+      }
+    },
+    {
+      "label": "facing 1280×720 initial",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 1280×720 after turn 1",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 1280×720 after turn 2",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 1280×720 after turn 3",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 1280×720 after turn 4",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 1280×720 after turn 5",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 1280×720 after turn 6",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "facing 1280×720 after turn 7",
+      "ok": true,
+      "details": []
+    },
+    {
+      "label": "seven native taps board all 12 cars 1280×720",
+      "ok": true
+    },
+    {
+      "label": "finished result dialog 1280×720",
+      "ok": true
+    },
+    {
+      "label": "actual render traces all six sailing events 1280×720",
+      "ok": true,
+      "details": {
+        "keys": [
+          "0:0:departure",
+          "1:0:departure",
+          "1:1:arrival",
+          "1:1:departure",
+          "1:2:arrival",
+          "1:2:departure"
+        ]
+      }
+    },
+    {
+      "label": "actual opaque hull avoids island and quay 1280×720",
+      "ok": true,
+      "details": {
+        "crossings": 0,
+        "samples": 273
+      }
+    },
+    {
+      "label": "no runtime errors/external requests",
+      "ok": true
+    }
+  ],
+  "sourceHashes": {
+    "navigation-geometry.mjs": "e5e673344e8a10366dea53050a7704079a8c4947d3e60fdeae43fc90258029fa",
+    "photo-scene.mjs": "3489526b243a891110199a1d663b06097d25b6887df16b6edf772e07257df568",
+    "photo-main.mjs": "0a0f7e4ce4c0defa466733ccc2f35f36dd1f462cdcc38e4befd0079a9353ead8",
+    "rework-core.mjs": "f2c9dd1149168185fa9226edfe03c772d7ef01abb32a71b52619812636701786",
+    "rework-levels.mjs": "88c71fc2d51f6aa9e07211e41e0393fe3b2725d8b11971772a68359fdcddac5b",
+    "public/photo/cars.webp": "ceb34f38294cf9a693e1a965165292011b36981693c6771962ae7e898a5a176c",
+    "public/photo/ferry.webp": "2353a710872b0ad760386979ed04034631c9aa794b023a415896606452450764",
+    "public/photo/background.webp": "bb50b5569b5e1362bff4efcc62fbad9e807dc8bccff7e765b8be3aa4b7bbf9b4",
+    "public/photo/landscape.webp": "26bcc9a965b468660f0296c075af7d89ab2c9a5e197701dc9717dacee6a0dc09"
+  },
+  "errors": [],
+  "external": [],
+  "atlas": {
+    "N": {
+      "source": "N",
+      "width": 309,
+      "height": 498
+    },
+    "E": {
+      "source": "E",
+      "width": 621,
+      "height": 349
+    },
+    "S": {
+      "source": "S",
+      "width": 307,
+      "height": 487
+    },
+    "W": {
+      "source": "W",
+      "width": 617,
+      "height": 344
+    }
+  },
+  "complete": true,
+  "viewports": [
+    {
+      "w": 390,
+      "h": 844,
+      "nativeClicks": [
+        {
+          "id": "c0_0",
+          "point": {
+            "x": 66.2025,
+            "y": 495.70933333333335
+          }
+        },
+        {
+          "id": "c2_0",
+          "point": {
+            "x": 237.93250000000003,
+            "y": 495.70933333333335
+          }
+        },
+        {
+          "id": "c3_0",
+          "point": {
+            "x": 323.7975,
+            "y": 495.70933333333335
+          }
+        },
+        {
+          "id": "c3_1",
+          "point": {
+            "x": 327.5025,
+            "y": 592.488
+          }
+        },
+        {
+          "id": "c3_2",
+          "point": {
+            "x": 331.2075,
+            "y": 689.2666666666667
+          }
+        },
+        {
+          "id": "c2_1",
+          "point": {
+            "x": 239.16750000000002,
+            "y": 592.488
+          }
+        },
+        {
+          "id": "c0_2",
+          "point": {
+            "x": 58.792500000000004,
+            "y": 689.2666666666667
+          }
+        }
+      ],
+      "shots": [
+        "0-0-departure",
+        "1-0-departure",
+        "1-1-arrival",
+        "1-1-departure",
+        "1-2-arrival",
+        "1-2-departure"
+      ],
+      "motionStats": {
+        "frames": 586,
+        "samples": 277,
+        "keys": [
+          "0:0:departure",
+          "1:0:departure",
+          "1:1:arrival",
+          "1:1:departure",
+          "1:2:arrival",
+          "1:2:departure"
+        ],
+        "crossings": [],
+        "maskedSamples": 328407
+      },
+      "facingChecks": 9,
+      "recordedMotionFrames": 277
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "nativeClicks": [
+        {
+          "id": "c0_0",
+          "point": {
+            "x": 118.00950200918486,
+            "y": 127.39000000000001
+          }
+        },
+        {
+          "id": "c2_0",
+          "point": {
+            "x": 286.8955008610792,
+            "y": 127.39000000000001
+          }
+        },
+        {
+          "id": "c3_0",
+          "point": {
+            "x": 371.3385002870265,
+            "y": 127.39000000000001
+          }
+        },
+        {
+          "id": "c3_1",
+          "point": {
+            "x": 369.0261001722159,
+            "y": 202.17000000000002
+          }
+        },
+        {
+          "id": "c3_2",
+          "point": {
+            "x": 366.7137000574053,
+            "y": 276.95000000000005
+          }
+        },
+        {
+          "id": "c2_1",
+          "point": {
+            "x": 279.9583005166475,
+            "y": 202.17000000000002
+          }
+        },
+        {
+          "id": "c0_2",
+          "point": {
+            "x": 85.63590040183698,
+            "y": 276.95000000000005
+          }
+        }
+      ],
+      "shots": [
+        "0-0-departure",
+        "1-0-departure",
+        "1-1-arrival",
+        "1-1-departure",
+        "1-2-arrival",
+        "1-2-departure"
+      ],
+      "motionStats": {
+        "frames": 606,
+        "samples": 275,
+        "keys": [
+          "0:0:departure",
+          "1:0:departure",
+          "1:1:arrival",
+          "1:1:departure",
+          "1:2:arrival",
+          "1:2:departure"
+        ],
+        "crossings": [],
+        "maskedSamples": 325745
+      },
+      "facingChecks": 8,
+      "recordedMotionFrames": 275
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "nativeClicks": [
+        {
+          "id": "c0_0",
+          "point": {
+            "x": 182.29810945273636,
+            "y": 217.92000000000002
+          }
+        },
+        {
+          "id": "c2_0",
+          "point": {
+            "x": 436.5277611940299,
+            "y": 217.92000000000002
+          }
+        },
+        {
+          "id": "c3_0",
+          "point": {
+            "x": 563.6425870646766,
+            "y": 217.92000000000002
+          }
+        },
+        {
+          "id": "c3_1",
+          "point": {
+            "x": 559.945552238806,
+            "y": 362.88
+          }
+        },
+        {
+          "id": "c3_2",
+          "point": {
+            "x": 556.2485174129354,
+            "y": 507.84000000000003
+          }
+        },
+        {
+          "id": "c2_1",
+          "point": {
+            "x": 425.43665671641793,
+            "y": 362.88
+          }
+        },
+        {
+          "id": "c0_2",
+          "point": {
+            "x": 130.53962189054727,
+            "y": 507.84000000000003
+          }
+        }
+      ],
+      "shots": [
+        "0-0-departure",
+        "1-0-departure",
+        "1-1-arrival",
+        "1-1-departure",
+        "1-2-arrival",
+        "1-2-departure"
+      ],
+      "motionStats": {
+        "frames": 627,
+        "samples": 273,
+        "keys": [
+          "0:0:departure",
+          "1:0:departure",
+          "1:1:arrival",
+          "1:1:departure",
+          "1:2:arrival",
+          "1:2:departure"
+        ],
+        "crossings": [],
+        "maskedSamples": 323387
+      },
+      "facingChecks": 8,
+      "recordedMotionFrames": 273
+    }
+  ],
+  "note": "Digest of independently instrumented actual Canvas2D rendering; detailed per-frame pose records produced by tests/navigation-browser.mjs remain available on rerun. No observer in published distribution."
+}

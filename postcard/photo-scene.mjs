@@ -4,6 +4,7 @@
  * devices (lighting, waves, and soft contact shadows) are procedural here.
  */
 import {dispatch as traceConvoy,preview as previewConvoy} from './rework-core.mjs';
+import {sampleSailing,clipWakeToWater} from './navigation-geometry.mjs';
 const TAU=Math.PI*2,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),ease=t=>t*t*(3-2*t);
 const KEYCOL={red:'#f04740',yellow:'#ffd329',green:'#66b73a',blue:'#2386eb',purple:'#b25aca',orange:'#f17a29',teal:'#22a39b'};
 const HUECOL={red:.003,yellow:.133,green:.292,blue:.578,purple:.784,orange:.07,teal:.48};
@@ -64,7 +65,7 @@ function makeLayout(w,h,s){
  if(!landscape){
    let pad=w*.036;const shore=h*.397,waitY=h*.419,waitH=h*.087,parkY=h*.530,parkH=h*.344;
    park=box(pad,parkY,w-2*pad,parkH);wait=box(w*.130,waitY,w*.740,waitH);
-   let sw=Math.min(w*.350,h*.186),shipH=Math.min(h*.314,sw*2.00),bottom=shore+h*.004;
+   let sw=Math.min(w*.350,h*.124),shipH=Math.min(h*.248,sw*2.00),bottom=shore+h*.004;
    ships=[box(w*.325-sw*.5,bottom-shipH,sw,shipH),box(w*.725-sw*.5,bottom-shipH,sw,shipH)];
    base=w/390;ground=shore;
  }else{
@@ -75,7 +76,7 @@ function makeLayout(w,h,s){
    landLeftTop=w*(.112-.083*clamp((pTop/h-.14)/.67,0,1));landLeftBottom=w*(.035);rightGrid=w*.490;
    park=box(landLeftBottom,pTop,rightGrid-landLeftBottom,pBot-pTop);
    routeLaneY=Math.max(h*.161,pTop-(pBot-pTop)/Math.max(rows,1)*.47);
-   let right=w-split,sw=Math.min(w*.180,h*.300),shipH=Math.min(h*.469,sw*1.83),bottom=h*.550;
+   let right=w-split,sw=Math.min(w*.180,h*.193),shipH=Math.min(h*.350,sw*1.83),bottom=h*.550;
    ships=[box(w*.671-sw*.5,bottom-shipH,sw,shipH),box(w*.875-sw*.5,bottom-shipH,sw,shipH)];
    wait=box(w*.579,h*.625,w*.367,h*.146);
    base=Math.min(h/680,w/1000);ground=bottom-h*.007;
@@ -152,23 +153,32 @@ export class HarborScene{
  ctx.save();ctx.translate(p.x+w*.085,p.y+h*.063);if(angDelta)ctx.rotate(angDelta);ctx.drawImage(this.shadows.get(dir),-w*.51,-h*.445,w*1.02,h*.98);ctx.restore();
  ctx.save();ctx.translate(p.x,p.y);if(angDelta)ctx.rotate(angDelta);
  if(active){ctx.shadowColor='#65d8ff';ctx.shadowBlur=Math.max(6,w*.13)}ctx.drawImage(b,-w/2,-h/2,w,h);if(active){ctx.shadowBlur=Math.max(3,w*.06);ctx.shadowColor='#edfaff';ctx.drawImage(b,-w/2,-h/2,w,h)}ctx.restore()}
- drawCue(car,select=false){if(!select)return;let L=this.layout,c=this.ctx,p=L.xy(car.x,car.y),d=L.carBox(car.dir||'N',car.y),b=this.carSprite(car.color,car.dir||'N'),s=Math.min(d.w/b.width,d.h/b.height);
+ drawCue(car,select=false){if(!select)return;let L=this.layout,c=this.ctx,p=L.xy(car.x,car.y),dir=this.parkedFacing(car),d=L.carBox(dir,car.y),b=this.carSprite(car.color,dir),s=Math.min(d.w/b.width,d.h/b.height);
   const primary=car.id===this.select[0],rx=Math.min(d.w*.53,Math.max(b.width*s*.58,17)),ry=Math.min(L.ch*.49,Math.max(b.height*s*.52,13)),pulse=this.reduced?0:Math.sin(this.clock*4)*.03;
   c.save();c.lineWidth=(primary?2.45:1.55)*Math.max(.82,L.base);c.shadowColor='#147bba';c.shadowBlur=primary?7:4;c.strokeStyle=primary?'#e4fffd':'rgba(172,255,255,.92)';
   c.beginPath();c.ellipse(p.x,p.y+1,rx*(1+pulse),ry*(1+pulse),0,0,TAU);c.stroke();
   if(primary){c.shadowBlur=0;c.lineWidth=Math.max(.85,L.base*.95);c.strokeStyle='rgba(99,212,239,.86)';c.beginPath();c.ellipse(p.x,p.y+1,rx*(1+pulse)+3,ry*(1+pulse)+3,0,0,TAU);c.stroke()}c.restore()
  }
- asphaltArrow(car){
-  const L=this.layout,c=this.ctx,p=L.xy(car.x,car.y),dir=car.dir||'N';
-  // Static body orientation is artwork, not a directional lock. Stencil
-  // only exits which the rules presently accept, along their true path.
-  if(this.arrowState!==this.state){
-   this.arrowState=this.state;
-   this.arrowPaths=new Map(this.state.cars.map(v=>{
-    const route=previewConvoy(this.state,[v.id]);return [v.id,route.ok?route.paths[v.id]:null];
+ // The same cache determines both the revealed driving direction and its
+ // stencil. The core stays immutable, including original parked headings.
+ routesFor(state=this.state){
+  if(this.arrowState!==state){
+   this.arrowState=state;
+   this.arrowPaths=new Map(state.cars.map(v=>{
+    const route=previewConvoy(state,[v.id]);return [v.id,route.ok?route.paths[v.id]:null];
    }));
   }
-  const route=this.arrowPaths.get(car.id);
+  return this.arrowPaths
+ }
+ parkedFacing(car,state=this.state){
+  const route=this.routesFor(state).get(car.id);
+  if(!route||route.length<2)return car.dir||'N';
+  const dx=route[1].x-route[0].x,dy=route[1].y-route[0].y;
+  return dx===1?'E':dx===-1?'W':dy===1?'S':'N'
+ }
+ asphaltArrow(car){
+  const L=this.layout,c=this.ctx,p=L.xy(car.x,car.y),dir=this.parkedFacing(car);
+  const route=this.routesFor().get(car.id);
   if(!route||route.length<2)return;
   const dx=route[1].x-route[0].x,dy=route[1].y-route[0].y,a=Math.atan2(dx,-dy);
   const dim=L.carBox(dir,car.y),b=this.carSprite(car.color,dir),fit=Math.min(dim.w/b.width,dim.h/b.height);
@@ -179,7 +189,7 @@ export class HarborScene{
   // tight, omit it instead of printing an arrow on the bodywork.
   let center=P(p.x+dx*(carEdge+length*.40+1.6),p.y+dy*(carEdge+length*.40+1.6));
   const neighbour=this.state.cars.find(v=>v.x===car.x+Math.round(dx)&&v.y===car.y+Math.round(dy));
-  if(neighbour){let np=L.xy(neighbour.x,neighbour.y),nd=L.carBox(neighbour.dir,neighbour.y),nb=this.carSprite(neighbour.color,neighbour.dir),ns=Math.min(nd.w/nb.width,nd.h/nb.height);
+  if(neighbour){let np=L.xy(neighbour.x,neighbour.y),ndir=this.parkedFacing(neighbour),nd=L.carBox(ndir,neighbour.y),nb=this.carSprite(neighbour.color,ndir),ns=Math.min(nd.w/nb.width,nd.h/nb.height);
    const clear=(np.x-p.x)*dx+(np.y-p.y)*dy-carEdge-(Math.abs(dx)*nb.width+Math.abs(dy)*nb.height)*ns*.5;
    if(clear<length+3)return;center=P(p.x+dx*(carEdge+clear/2),p.y+dy*(carEdge+clear/2))}
   let r=length*.5;c.save();c.translate(center.x,center.y);c.rotate(a);c.fillStyle='rgba(253,243,216,.83)';c.beginPath();
@@ -206,13 +216,18 @@ export class HarborScene{
  drawWait(){let L=this.layout,c=this.ctx,q=L.wait,w=L.ww,h=L.wh;c.save();for(let i=0;i<(this.state?.waitingCapacity||5);i++){let p=L.waitAt(i);let ww=w*.84,hh=h*.80;rounded(c,p.x-ww/2,p.y-hh/2,ww,hh,Math.min(7,w*.12));c.fillStyle='rgba(41,32,28,.16)';c.fill();c.lineWidth=Math.max(1.1,L.base*1.55);c.strokeStyle='rgba(255,243,217,.82)';c.stroke();if(!this.state.waiting[i]){c.fillStyle='rgba(255,248,226,.78)';c.font='italic 800 '+Math.min(h*.47,ww*.60)+'px Georgia, serif';c.textAlign='center';c.textBaseline='middle';c.fillText('P',p.x,p.y+1)}}
  c.restore();for(let i=0;i<this.state.waiting.length;i++){let item=this.state.waiting[i];if(this.jobs.some(j=>j.id===item.id&&this.clock<j.end))continue;let p=L.waitAt(i);this.drawCar(item.color,'N',p,p,.90)}
  }
- boatMotion(b,d){let L=this.layout,t=this.clock,deps=this.boatJobs.find(j=>j.b.key===b.key),ar=this.arrivals.get(b.key);let q=L.ships[d],dx=0,dy=0,scl=1,ripple=0,fold=0;
- if(ar&&t<ar.start)return null;if(ar&&t<ar.end){let u=ease((t-ar.start)/(ar.end-ar.start));dy=-(q.y+q.h*.99)*(1-u);dx=(d===0?-q.w*.12:q.w*.12)*(1-u);scl=.91+.09*u;ripple=1-u;fold=1-ease(clamp((t-(ar.end-.30))/.30,0,1))}
- if(deps&&t>=deps.start){let u=clamp((t-deps.start)/(deps.end-deps.start),0,1);if(u>=1)return null;fold=ease(clamp(u/.30,0,1));let e=ease(clamp((u-.17)/.83,0,1));dy=-(q.y+q.h*1.02)*e;dx=(d===0?-q.w*.28:q.w*.28)*e;scl=1-.12*e;ripple=Math.sin(e*Math.PI*.7)}
- dy+=this.reduced?0:Math.sin(t*2.1+d)*.70;
- return {x:q.x+dx,y:q.y+dy,w:q.w*scl,h:q.h*scl,orig:q,ripple,fold}
+ boatMotion(b,d){let L=this.layout,t=this.clock,deps=this.boatJobs.find(j=>j.b.key===b.key),ar=this.arrivals.get(b.key);let q=L.ships[d],progress=0,ripple=0,fold=0;
+ // One geometrically safe waterway for the entire cutout, traveled in
+ // reverse while arriving. The hinged ramp is stowed before sailing.
+ if(ar&&t<ar.start)return null;if(ar&&t<ar.end){let u=ease((t-ar.start)/(ar.end-ar.start));progress=1-u;ripple=1-u;fold=1-ease(clamp((t-(ar.end-.30))/.30,0,1))}
+ if(deps&&t>=deps.start){let u=clamp((t-deps.start)/(deps.end-deps.start),0,1);if(u>=1)return null;fold=ease(clamp(u/.30,0,1));progress=ease(clamp((u-.30)/.70,0,1));ripple=Math.sin(progress*Math.PI*.7)}
+ const pose=sampleSailing(L,d,progress);
+ pose.y+=this.reduced?0:Math.sin(t*2.1+d)*.70*(1-progress);
+ return {...pose,orig:q,ripple,fold,progress}
  }
- drawWake(q){let ctx=this.ctx;ctx.save();ctx.beginPath();ctx.rect(this.layout.landscape?this.layout.shipPart.x:0,0,this.layout.w,this.layout.ground-2);ctx.clip();ctx.globalCompositeOperation='screen';let cx=q.x+q.w*.5,cy=q.y+q.h*.86,t=this.clock;
+ drawWake(q){let ctx=this.ctx;ctx.save();clipWakeToWater(ctx,this.layout);
+ if(q.angle){const x=q.x+q.w*.5,y=q.y+q.h*.5;ctx.translate(x,y);ctx.rotate(q.angle);ctx.translate(-x,-y)}
+ ctx.globalCompositeOperation='screen';let cx=q.x+q.w*.5,cy=q.y+q.h*.86,t=this.clock;
  // A photo-derived translucent wake, wider and quieter at its far end.
  if(q.ripple>.035){
   // Sculling propellers open a broad V behind the hull. The bubbly wakes
@@ -232,7 +247,11 @@ export class HarborScene{
  drawShip(b,d){let L=this.layout,c=this.ctx,q=this.boatMotion(b,d);if(!q)return;let sprite=this.shipSprite(b.color);if(q.ripple>.1)this.drawWake(q);let visibleLoaded=b.loaded;
  const pending=this.jobs.filter(j=>j.dest.boatKey===b.key&&this.clock<j.end);visibleLoaded-=pending.length;visibleLoaded=Math.max(0,visibleLoaded);
  let spring=this.reduced?0:visibleLoaded*Math.max(.7,L.base*.85);let jolt=this.jolts.get(b.key);if(!this.reduced&&jolt!==undefined){let a=this.clock-jolt;if(a>=0&&a<.52)spring+=Math.sin(a*16)*Math.exp(-a*7)*q.h*.009}
- q.y+=spring;
+ q.y+=spring*(1-q.progress);
+ // Rotation applies to hull, rigging, loading stencils, cars, ramp and
+ // capacity sign together, while the water mask remains in world space.
+ c.save();
+ if(q.angle){const x=q.x+q.w*.5,y=q.y+q.h*.5;c.translate(x,y);c.rotate(q.angle);c.translate(-x,-y)}
  if(q.fold<.01)c.drawImage(sprite.source,q.x,q.y,q.w,q.h);
  else c.drawImage(sprite.body,q.x,q.y,q.w,q.h);
  // Draw real capacity markings and cargo exactly, individually. Existing
@@ -257,7 +276,7 @@ export class HarborScene{
  }
  // A small enamel sign matches the original visual language and leaves livery visible.
  let next=this.state?.ferries?.[d]?.[b.index+1]?.color,txt=visibleLoaded+'/'+b.capacity,ww=q.w*.42,hh=Math.max(13,q.w*.12),x=q.x+(q.w-ww)/2,y=q.y+q.h*.325-hh*.48;
- c.save();rounded(c,x,y,ww,hh,hh*.42);c.fillStyle=visibleLoaded===b.capacity?'rgba(152,101,28,.96)':'rgba(13,42,59,.90)';c.fill();c.strokeStyle=visibleLoaded===b.capacity?'#ffde82':'rgba(240,223,181,.86)';c.lineWidth=.9;c.stroke();c.fillStyle='#ffefd2';c.font='800 '+(hh*.72)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x+ww*(next?.37:.5),y+hh*.53);if(next){c.fillStyle='#ead9ad';c.beginPath();c.moveTo(x+ww*.64,y+hh*.34);c.lineTo(x+ww*.71,y+hh*.50);c.lineTo(x+ww*.64,y+hh*.66);c.fill();c.fillStyle=KEYCOL[next]||'#fff';c.beginPath();c.arc(x+ww*.83,y+hh*.5,hh*.28,0,TAU);c.fill();c.strokeStyle='#ffebbb';c.stroke()}c.restore()
+ c.save();rounded(c,x,y,ww,hh,hh*.42);c.fillStyle=visibleLoaded===b.capacity?'rgba(152,101,28,.96)':'rgba(13,42,59,.90)';c.fill();c.strokeStyle=visibleLoaded===b.capacity?'#ffde82':'rgba(240,223,181,.86)';c.lineWidth=.9;c.stroke();c.fillStyle='#ffefd2';c.font='800 '+(hh*.72)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x+ww*(next?.37:.5),y+hh*.53);if(next){c.fillStyle='#ead9ad';c.beginPath();c.moveTo(x+ww*.64,y+hh*.34);c.lineTo(x+ww*.71,y+hh*.50);c.lineTo(x+ww*.64,y+hh*.66);c.fill();c.fillStyle=KEYCOL[next]||'#fff';c.beginPath();c.arc(x+ww*.83,y+hh*.5,hh*.28,0,TAU);c.fill();c.strokeStyle='#ffebbb';c.stroke()}c.restore();c.restore()
  }
  pointForCar(id){let c=this.state?.cars.find(a=>a.id===id);if(!c)return null;let p=this.layout.xy(c.x,c.y),r=this.canvas.getBoundingClientRect();return {x:r.left+p.x,y:r.top+p.y}}
  pick(clientX,clientY){if(!this.state||this._lost)return null;let L=this.layout,r=this.canvas.getBoundingClientRect(),x=clientX-r.left,y=clientY-r.top,best=null,dist=1000;
@@ -295,7 +314,7 @@ export class HarborScene{
     let start=Math.max(now+(red?.037:.12)*i,already?already.end+.025:now,d.type==='boat'?(this.arrivals.get(d.boatKey)?.end||now)-.21:now);
     if(isAuto)start=Math.max(start,(autoPrevious.get(d.boatKey)??-Infinity)+(red?.04:.29));
     if(!isAuto){start=Math.max(start,lastGrid+headway);lastGrid=start}
-    let params={id:e.id,c:car,path:r.paths[e.id]||[],dest:d,boat,from:isAuto?from:null,start};let curve=this.route(e.id,params.path,d,boat,params.from),duration=red?.26:clamp(.51+curve.length/stride,.72,2.85);
+    let params={id:e.id,c:car,heading:isAuto?'N':this.parkedFacing(car,before),path:r.paths[e.id]||[],dest:d,boat,from:isAuto?from:null,start};let curve=this.route(e.id,params.path,d,boat,params.from),duration=red?.26:clamp(.51+curve.length/stride,.72,2.85);
     if(isAuto&&finishes.has(d.boatKey)){start=Math.max(start,finishes.get(d.boatKey)+(red?.035:.18)-duration);params.start=start}if(isAuto)autoPrevious.set(d.boatKey,start);
     if(!red&&d.type==='boat'&&finishes.has(d.boatKey))start=Math.max(start,finishes.get(d.boatKey)+.19-duration);
     if(!isAuto)lastGrid=start;params.start=start;
@@ -310,7 +329,12 @@ export class HarborScene{
  this.state=r.after;this._dirty=true;this.render()
  }
  drawMovers(){let L=this.layout,t=this.clock;for(let j of this.jobs){if(t>=j.end)continue;let u=clamp((t-j.start)/j.duration,0,1);if(j.from!=null&&t<j.start){if(!this.jobs.some(k=>k!==j&&k.id===j.id&&k.end<=j.start&&t<k.end)){let p=L.waitAt(j.from);this.drawCar(j.c.color,'N',p,p,.90)}continue}
- if(j.layoutVersion!==this.layoutVersion){j.curve=this.route(j.id,j.path,j.dest,j.boat,j.from);j.layoutVersion=this.layoutVersion}let curve=j.curve,p=curve.at(ease(u)),angle=p.angle,dir=t<j.start?j.c.dir||'N':DIRA[((Math.round(angle/(Math.PI/2))%4)+4)%4],base=L.carBox(dir,j.c.y),dest=j.dest.type==='wait'?L.waitAt(j.dest.slot):L.berth(j.dest.dock,j.dest.slot,j.boat),blend=ease(clamp((u-.48)/.52,0,1)),dims={w:base.w+(dest.w-base.w)*blend,h:base.h+(dest.h-base.h)*blend};
+ if(j.layoutVersion!==this.layoutVersion){j.curve=this.route(j.id,j.path,j.dest,j.boat,j.from);j.layoutVersion=this.layoutVersion}let curve=j.curve,p=curve.at(ease(u)),angle=p.angle,heading=j.heading||j.c.dir||'N',startAngle=DIRA.indexOf(heading)*Math.PI/2;
+ // Keep the queued car's visible parked heading; when a follower needs to
+ // pivot, animate the shortest angular turn instead of snapping at start.
+ const turn=ease(clamp(u/.16,0,1));
+ if(u<.16){const delta=Math.atan2(Math.sin(angle-startAngle),Math.cos(angle-startAngle));angle=startAngle+delta*turn}
+ const dir=t<j.start?heading:DIRA[((Math.round(angle/(Math.PI/2))%4)+4)%4],base=L.carBox(dir,j.c.y),dest=j.dest.type==='wait'?L.waitAt(j.dest.slot):L.berth(j.dest.dock,j.dest.slot,j.boat),blend=ease(clamp((u-.48)/.52,0,1));let dims={w:base.w+(dest.w-base.w)*blend,h:base.h+(dest.h-base.h)*blend};
  if(t<j.start){let b=j.path[0];if(b){let p=L.xy(b.x,b.y);this.drawCar(j.c.color,dir,p,base)}continue}if(!this.reduced){p.y-=.85*Math.sin(u*Math.PI);if(j.dest.type==='boat'&&u>.65&&u<.91)p.y-=Math.sin((u-.65)/.26*Math.PI)*Math.max(1.0,L.base*1.8)}let theta=angle-Math.round(angle/(Math.PI/2))*Math.PI/2;if(L.landscape&&p.x>L.w*.491&&p.x<L.w*.552&&p.y<L.h*.61||!L.landscape&&(p.x<L.w*.125||p.x>L.w*.875)&&p.y<L.park.y&&p.y>L.ground)dims={w:dims.w*.76,h:dims.h*.76};this.drawCar(j.c.color,dir,p,dims,1,theta)}
  }
  emitSound(name){try{this.onSound?.(name)}catch{}}
@@ -329,7 +353,7 @@ export class HarborScene{
  if(this.lanePreview){let j=this.lanePreview;if(j.layoutVersion!==this.layoutVersion){j.curve=this.route(j.id,j.path,j.dest,j.boat);j.layoutVersion=this.layoutVersion}this.drawRouteInk(j.curve,0,.98)}
  else if(activeRoute&&!this.reduced){let j=activeRoute,u=clamp((this.clock-j.start)/j.duration,0,1);if(j.layoutVersion!==this.layoutVersion){j.curve=this.route(j.id,j.path,j.dest,j.boat,j.from);j.layoutVersion=this.layoutVersion}this.drawRouteInk(j.curve,ease(u),.88*(1-ease(clamp((u-.71)/.29,0,1))))}
  for(const q of this.state.cars)this.asphaltArrow(q);
- let order=this.state.cars.slice().sort((a,b)=>a.y-b.y||a.x-b.x);for(let q of order){let p=L.xy(q.x,q.y),dims=L.carBox(q.dir||'N',q.y),active=this.select.includes(q.id);if(active)this.drawCue(q,true);this.drawCar(q.color,q.dir||'N',p,dims,1,0,active)}
+ let order=this.state.cars.slice().sort((a,b)=>a.y-b.y||a.x-b.x);for(let q of order){let p=L.xy(q.x,q.y),dir=this.parkedFacing(q),dims=L.carBox(dir,q.y),active=this.select.includes(q.id);if(active)this.drawCue(q,true);this.drawCar(q.color,dir,p,dims,1,0,active)}
  const sel=this.select.map(id=>this.state.cars.find(c=>c.id===id)).filter(Boolean);if(sel.length>1){c.save();c.strokeStyle='#5de7fe';c.lineWidth=Math.max(2.4,L.base*2.8);c.setLineDash([2.5,5.5]);c.lineCap='round';c.shadowColor='#1b75ec';c.shadowBlur=3;for(let i=1;i<sel.length;i++){let a=L.xy(sel[i-1].x,sel[i-1].y),b=L.xy(sel[i].x,sel[i].y),v=P(b.x-a.x,b.y-a.y),l=Math.hypot(v.x,v.y);if(l<1)continue;c.beginPath();c.moveTo(a.x+v.x*.23,a.y+v.y*.23);c.lineTo(b.x-v.x*.23,b.y-v.y*.23);c.stroke()}c.restore()}
  this.drawMovers();this._dirty=false
  }

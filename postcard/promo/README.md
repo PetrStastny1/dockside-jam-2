@@ -17,3 +17,5 @@ node promo/check-video.mjs
 ```
 
 This re-decodes the entire MP4, checks its checksum and container/stream constraints, and fails for unexpected black intervals or a capture that did not win. The browser trace in `capture-report.json` includes the source file hashes, each committed native input, seats delivered, the peak waiting count, final ferry totals and verified local results.
+
+Navigation revision: the capture also emits thirteen additional real frames at fixed wall-time intervals, covering ferry departure/arrival and the final board. These are inspection evidence alongside the renderer's geometry-specific tests.
