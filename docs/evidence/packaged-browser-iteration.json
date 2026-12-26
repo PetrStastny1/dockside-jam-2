@@ -1,0 +1,156 @@
+{
+  "browser": "159.0.8154.112",
+  "methods": "Exact built local edition in nested iframe; locally mocked or denied SDK, real Chromium touch at actual canvas, not physical hardware or a portal-test environment.",
+  "results": [
+    {
+      "ed": "preview",
+      "mode": "local-mock",
+      "readyMs": 11560,
+      "canvas": {
+        "w": 390,
+        "h": 844,
+        "webgl": true
+      },
+      "realCanvasTap": true,
+      "sdkCalls": [],
+      "status": "PASS",
+      "indexSha256": "fdf962c2c64e8cb3f882877a24e9a0a2c9ed2122aa733c90621b67cd61fcded3",
+      "errors": [],
+      "consoleErrors": [],
+      "external": []
+    },
+    {
+      "ed": "poki",
+      "mode": "local-mock",
+      "readyMs": 7770,
+      "canvas": {
+        "w": 390,
+        "h": 844,
+        "webgl": true
+      },
+      "realCanvasTap": true,
+      "sdkCalls": [
+        "init",
+        "loaded"
+      ],
+      "status": "PASS",
+      "indexSha256": "64dc257228124cd8e9bad90d4ecd51a694a230c2214eb0502d28a637a943a14a",
+      "errors": [],
+      "consoleErrors": [],
+      "external": [
+        "https://game-cdn.poki.com/scripts/v2/poki-sdk.js"
+      ]
+    },
+    {
+      "ed": "crazygames-basic",
+      "mode": "local-mock",
+      "readyMs": 5513,
+      "canvas": {
+        "w": 390,
+        "h": 844,
+        "webgl": true
+      },
+      "realCanvasTap": true,
+      "sdkCalls": [
+        "init",
+        "loading",
+        "loaded"
+      ],
+      "status": "PASS",
+      "indexSha256": "6b08707982b5a143362435f9a6f58d41e1b4e1685352689aba9d38c611eccc9d",
+      "errors": [],
+      "consoleErrors": [],
+      "external": [
+        "https://sdk.crazygames.com/crazygames-sdk-v3.js"
+      ]
+    },
+    {
+      "ed": "crazygames-full",
+      "mode": "local-mock",
+      "readyMs": 4526,
+      "canvas": {
+        "w": 390,
+        "h": 844,
+        "webgl": true
+      },
+      "realCanvasTap": true,
+      "sdkCalls": [
+        "init",
+        "loading",
+        "loaded"
+      ],
+      "status": "PASS",
+      "indexSha256": "590bd801f968893144343ff0f7e234be2d919d655d1db54cacb8d043fc31ad02",
+      "errors": [],
+      "consoleErrors": [],
+      "external": [
+        "https://sdk.crazygames.com/crazygames-sdk-v3.js"
+      ]
+    },
+    {
+      "ed": "poki",
+      "mode": "sdk-denied",
+      "readyMs": 2908,
+      "canvas": {
+        "w": 390,
+        "h": 844,
+        "webgl": true
+      },
+      "realCanvasTap": true,
+      "sdkCalls": [],
+      "status": "PASS",
+      "indexSha256": "64dc257228124cd8e9bad90d4ecd51a694a230c2214eb0502d28a637a943a14a",
+      "errors": [],
+      "consoleErrors": [
+        [
+          "https://game-cdn.poki.com/scripts/v2/poki-sdk.js",
+          "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        ]
+      ],
+      "external": [
+        "https://game-cdn.poki.com/scripts/v2/poki-sdk.js"
+      ]
+    },
+    {
+      "ed": "crazygames-full",
+      "mode": "sdk-denied",
+      "readyMs": 5715,
+      "canvas": {
+        "w": 390,
+        "h": 844,
+        "webgl": true
+      },
+      "realCanvasTap": true,
+      "sdkCalls": [],
+      "status": "PASS",
+      "indexSha256": "590bd801f968893144343ff0f7e234be2d919d655d1db54cacb8d043fc31ad02",
+      "errors": [],
+      "consoleErrors": [
+        [
+          "https://sdk.crazygames.com/crazygames-sdk-v3.js",
+          "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        ]
+      ],
+      "external": [
+        "https://sdk.crazygames.com/crazygames-sdk-v3.js"
+      ]
+    },
+    {
+      "ed": "preview",
+      "mode": "storage-denied",
+      "readyMs": 9426,
+      "canvas": {
+        "w": 390,
+        "h": 844,
+        "webgl": true
+      },
+      "realCanvasTap": true,
+      "sdkCalls": [],
+      "status": "PASS",
+      "indexSha256": "30615bf02b8d41569ce2b36478c755d940a68338b6657c24f3af5a90c9d71677",
+      "errors": [],
+      "consoleErrors": [],
+      "external": []
+    }
+  ]
+}

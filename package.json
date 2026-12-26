@@ -1,0 +1,31 @@
+{
+  "name": "dockside-jam-2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dockside Jam 2 | Harbor 1 review build",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --mode preview",
+    "build:poki": "vite build --mode poki",
+    "build:cg-basic": "vite build --mode crazygames-basic",
+    "build:cg-full": "vite build --mode crazygames-full",
+    "preview": "vite preview --mode preview --host 127.0.0.1",
+    "test:portal": "node --test tests/portal.test.mjs",
+    "verify:preview": "node tools/verify-preview.mjs",
+    "qa:audio": "node tests/audio-browser.mjs",
+    "package:preview": "python3 tools/package-preview.py",
+    "qa:packages": "node tests/packaged-browser.mjs",
+    "qa:perf": "node tests/performance-browser.mjs",
+    "test": "node --test tests/core.test.mjs tests/core-harbor.test.mjs tests/portal.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "7.1.12"
+  }
+}

@@ -1,0 +1,685 @@
+{
+  "started": "2026-12-26T08:29:17.015Z",
+  "clockScale": 1,
+  "method": "Native touch or mouse input at projected live mesh center; state observer only reads; actual production bundle, no forced transitions; nested local iframe also tested. DPR1 unless otherwise described. Software browser engines, not physical devices.",
+  "runs": [
+    {
+      "engine": "webkit",
+      "w": 390,
+      "h": 844,
+      "fixture": false,
+      "snapshot": {
+        "state": {
+          "levelId": "H01-01",
+          "width": 4,
+          "height": 3,
+          "cars": [
+            {
+              "id": "c-1-0",
+              "color": "red",
+              "x": 1,
+              "y": 0,
+              "dir": "N",
+              "length": 1
+            },
+            {
+              "id": "c-1-1",
+              "color": "red",
+              "x": 1,
+              "y": 1,
+              "dir": "S",
+              "length": 1
+            },
+            {
+              "id": "c-2-1",
+              "color": "red",
+              "x": 2,
+              "y": 1,
+              "dir": "E",
+              "length": 1
+            },
+            {
+              "id": "c-3-0",
+              "color": "blue",
+              "x": 3,
+              "y": 0,
+              "dir": "N",
+              "length": 1
+            },
+            {
+              "id": "c-3-1",
+              "color": "blue",
+              "x": 3,
+              "y": 1,
+              "dir": "E",
+              "length": 1
+            }
+          ],
+          "rocks": [],
+          "ferries": [
+            [
+              {
+                "color": "red",
+                "capacity": 3
+              }
+            ],
+            [
+              {
+                "color": "blue",
+                "capacity": 2
+              }
+            ]
+          ],
+          "boats": [
+            {
+              "id": "0:0",
+              "slot": 0,
+              "scheduleIndex": 0,
+              "color": "red",
+              "capacity": 3,
+              "loaded": []
+            },
+            {
+              "id": "1:0",
+              "slot": 1,
+              "scheduleIndex": 0,
+              "color": "blue",
+              "capacity": 2,
+              "loaded": []
+            }
+          ],
+          "next": [
+            1,
+            1
+          ],
+          "departed": [
+            0,
+            0
+          ],
+          "waiting": [],
+          "waitingCapacity": 5,
+          "originalWaitingCapacity": 5,
+          "extraSlotUsed": false,
+          "shuffles": 0,
+          "moves": 0,
+          "bonus": 0,
+          "delivered": 0,
+          "totalCars": 5,
+          "status": "playing"
+        },
+        "settled": true,
+        "window": null,
+        "profile": {
+          "version": 1,
+          "lang": "en",
+          "coins": 0,
+          "records": {},
+          "next": 0,
+          "attempt": {
+            "id": "H01-01",
+            "commands": [],
+            "aid": false,
+            "undoCount": 0,
+            "started": false,
+            "completed": false
+          },
+          "streak": 0,
+          "longest": 0,
+          "daily": "",
+          "chests": 0,
+          "sfx": true,
+          "music": true,
+          "mute": false,
+          "reduce": true,
+          "owned": [
+            "classic"
+          ],
+          "ferrySkin": "classic",
+          "carSkin": "classic"
+        },
+        "level": "H01-01"
+      },
+      "canvas": {
+        "left": 0,
+        "top": 0,
+        "w": 390,
+        "h": 844,
+        "pixels": [
+          390,
+          844
+        ]
+      },
+      "buttons": [
+        {
+          "action": "sound",
+          "aria": "Sound",
+          "text": "",
+          "w": 44,
+          "h": 44,
+          "clipped": false
+        },
+        {
+          "action": "pause",
+          "aria": "Pause",
+          "text": "",
+          "w": 44,
+          "h": 44,
+          "clipped": false
+        },
+        {
+          "action": "shuffle",
+          "aria": "Shuffle",
+          "text": "Shuffle",
+          "w": 62,
+          "h": 70,
+          "clipped": false
+        },
+        {
+          "action": "extra",
+          "aria": "Extra spot",
+          "text": "Extra spot",
+          "w": 67,
+          "h": 70,
+          "clipped": false
+        },
+        {
+          "action": "settings",
+          "aria": "Settings",
+          "text": "Settings",
+          "w": 62,
+          "h": 70,
+          "clipped": false
+        }
+      ],
+      "allCars": [
+        {
+          "id": "c-1-0",
+          "p": {
+            "x": 157.29607250755288,
+            "y": 486.48501394791754
+          }
+        },
+        {
+          "id": "c-1-1",
+          "p": {
+            "x": 157.29607250755288,
+            "y": 545.0879239115611
+          }
+        },
+        {
+          "id": "c-2-1",
+          "p": {
+            "x": 232.70392749244712,
+            "y": 545.0879239115611
+          }
+        },
+        {
+          "id": "c-3-0",
+          "p": {
+            "x": 308.1117824773414,
+            "y": 486.48501394791754
+          }
+        },
+        {
+          "id": "c-3-1",
+          "p": {
+            "x": 308.1117824773414,
+            "y": 545.0879239115611
+          }
+        }
+      ],
+      "nativeInput": true,
+      "after": {
+        "state": {
+          "levelId": "H01-01",
+          "width": 4,
+          "height": 3,
+          "cars": [
+            {
+              "id": "c-3-0",
+              "color": "blue",
+              "x": 3,
+              "y": 0,
+              "dir": "N",
+              "length": 1
+            },
+            {
+              "id": "c-3-1",
+              "color": "blue",
+              "x": 3,
+              "y": 1,
+              "dir": "E",
+              "length": 1
+            }
+          ],
+          "rocks": [],
+          "ferries": [
+            [
+              {
+                "color": "red",
+                "capacity": 3
+              }
+            ],
+            [
+              {
+                "color": "blue",
+                "capacity": 2
+              }
+            ]
+          ],
+          "boats": [
+            null,
+            {
+              "id": "1:0",
+              "slot": 1,
+              "scheduleIndex": 0,
+              "color": "blue",
+              "capacity": 2,
+              "loaded": []
+            }
+          ],
+          "next": [
+            1,
+            1
+          ],
+          "departed": [
+            1,
+            0
+          ],
+          "waiting": [],
+          "waitingCapacity": 5,
+          "originalWaitingCapacity": 5,
+          "extraSlotUsed": false,
+          "shuffles": 0,
+          "moves": 1,
+          "bonus": 1,
+          "delivered": 3,
+          "totalCars": 5,
+          "status": "playing"
+        },
+        "settled": false,
+        "window": null,
+        "profile": {
+          "version": 1,
+          "lang": "en",
+          "coins": 0,
+          "records": {},
+          "next": 0,
+          "attempt": {
+            "id": "H01-01",
+            "commands": [
+              {
+                "k": "move",
+                "id": "c-1-0"
+              }
+            ],
+            "aid": false,
+            "undoCount": 0,
+            "started": true,
+            "completed": false
+          },
+          "streak": 0,
+          "longest": 0,
+          "daily": "",
+          "chests": 0,
+          "sfx": true,
+          "music": true,
+          "mute": false,
+          "reduce": true,
+          "owned": [
+            "classic"
+          ],
+          "ferrySkin": "classic",
+          "carSkin": "classic"
+        },
+        "level": "H01-01"
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "external": []
+    },
+    {
+      "engine": "webkit",
+      "w": 836,
+      "h": 470,
+      "fixture": false,
+      "snapshot": {
+        "state": {
+          "levelId": "H01-01",
+          "width": 4,
+          "height": 3,
+          "cars": [
+            {
+              "id": "c-1-0",
+              "color": "red",
+              "x": 1,
+              "y": 0,
+              "dir": "N",
+              "length": 1
+            },
+            {
+              "id": "c-1-1",
+              "color": "red",
+              "x": 1,
+              "y": 1,
+              "dir": "S",
+              "length": 1
+            },
+            {
+              "id": "c-2-1",
+              "color": "red",
+              "x": 2,
+              "y": 1,
+              "dir": "E",
+              "length": 1
+            },
+            {
+              "id": "c-3-0",
+              "color": "blue",
+              "x": 3,
+              "y": 0,
+              "dir": "N",
+              "length": 1
+            },
+            {
+              "id": "c-3-1",
+              "color": "blue",
+              "x": 3,
+              "y": 1,
+              "dir": "E",
+              "length": 1
+            }
+          ],
+          "rocks": [],
+          "ferries": [
+            [
+              {
+                "color": "red",
+                "capacity": 3
+              }
+            ],
+            [
+              {
+                "color": "blue",
+                "capacity": 2
+              }
+            ]
+          ],
+          "boats": [
+            {
+              "id": "0:0",
+              "slot": 0,
+              "scheduleIndex": 0,
+              "color": "red",
+              "capacity": 3,
+              "loaded": []
+            },
+            {
+              "id": "1:0",
+              "slot": 1,
+              "scheduleIndex": 0,
+              "color": "blue",
+              "capacity": 2,
+              "loaded": []
+            }
+          ],
+          "next": [
+            1,
+            1
+          ],
+          "departed": [
+            0,
+            0
+          ],
+          "waiting": [],
+          "waitingCapacity": 5,
+          "originalWaitingCapacity": 5,
+          "extraSlotUsed": false,
+          "shuffles": 0,
+          "moves": 0,
+          "bonus": 0,
+          "delivered": 0,
+          "totalCars": 5,
+          "status": "playing"
+        },
+        "settled": true,
+        "window": null,
+        "profile": {
+          "version": 1,
+          "lang": "en",
+          "coins": 0,
+          "records": {},
+          "next": 0,
+          "attempt": {
+            "id": "H01-01",
+            "commands": [],
+            "aid": false,
+            "undoCount": 0,
+            "started": false,
+            "completed": false
+          },
+          "streak": 0,
+          "longest": 0,
+          "daily": "",
+          "chests": 0,
+          "sfx": true,
+          "music": true,
+          "mute": false,
+          "reduce": true,
+          "owned": [
+            "classic"
+          ],
+          "ferrySkin": "classic",
+          "carSkin": "classic"
+        },
+        "level": "H01-01"
+      },
+      "canvas": {
+        "left": 0,
+        "top": 0,
+        "w": 836,
+        "h": 470,
+        "pixels": [
+          836,
+          470
+        ]
+      },
+      "buttons": [
+        {
+          "action": "sound",
+          "aria": "Sound",
+          "text": "",
+          "w": 46,
+          "h": 46,
+          "clipped": false
+        },
+        {
+          "action": "pause",
+          "aria": "Pause",
+          "text": "",
+          "w": 46,
+          "h": 46,
+          "clipped": false
+        },
+        {
+          "action": "shuffle",
+          "aria": "Shuffle",
+          "text": "Shuffle",
+          "w": 62,
+          "h": 70,
+          "clipped": false
+        },
+        {
+          "action": "extra",
+          "aria": "Extra spot",
+          "text": "Extra spot",
+          "w": 67,
+          "h": 70,
+          "clipped": false
+        },
+        {
+          "action": "settings",
+          "aria": "Settings",
+          "text": "Settings",
+          "w": 62,
+          "h": 70,
+          "clipped": false
+        }
+      ],
+      "allCars": [
+        {
+          "id": "c-1-0",
+          "p": {
+            "x": 397.46817756103434,
+            "y": 270.1155687061538
+          }
+        },
+        {
+          "id": "c-1-1",
+          "p": {
+            "x": 397.46817756103434,
+            "y": 302.0280144857413
+          }
+        },
+        {
+          "id": "c-2-1",
+          "p": {
+            "x": 438.5318224389657,
+            "y": 302.0280144857413
+          }
+        },
+        {
+          "id": "c-3-0",
+          "p": {
+            "x": 479.59546731689704,
+            "y": 270.1155687061538
+          }
+        },
+        {
+          "id": "c-3-1",
+          "p": {
+            "x": 479.59546731689704,
+            "y": 302.0280144857413
+          }
+        }
+      ],
+      "nativeInput": true,
+      "after": {
+        "state": {
+          "levelId": "H01-01",
+          "width": 4,
+          "height": 3,
+          "cars": [
+            {
+              "id": "c-3-0",
+              "color": "blue",
+              "x": 3,
+              "y": 0,
+              "dir": "N",
+              "length": 1
+            },
+            {
+              "id": "c-3-1",
+              "color": "blue",
+              "x": 3,
+              "y": 1,
+              "dir": "E",
+              "length": 1
+            }
+          ],
+          "rocks": [],
+          "ferries": [
+            [
+              {
+                "color": "red",
+                "capacity": 3
+              }
+            ],
+            [
+              {
+                "color": "blue",
+                "capacity": 2
+              }
+            ]
+          ],
+          "boats": [
+            null,
+            {
+              "id": "1:0",
+              "slot": 1,
+              "scheduleIndex": 0,
+              "color": "blue",
+              "capacity": 2,
+              "loaded": []
+            }
+          ],
+          "next": [
+            1,
+            1
+          ],
+          "departed": [
+            1,
+            0
+          ],
+          "waiting": [],
+          "waitingCapacity": 5,
+          "originalWaitingCapacity": 5,
+          "extraSlotUsed": false,
+          "shuffles": 0,
+          "moves": 1,
+          "bonus": 1,
+          "delivered": 3,
+          "totalCars": 5,
+          "status": "playing"
+        },
+        "settled": false,
+        "window": null,
+        "profile": {
+          "version": 1,
+          "lang": "en",
+          "coins": 0,
+          "records": {},
+          "next": 0,
+          "attempt": {
+            "id": "H01-01",
+            "commands": [
+              {
+                "k": "move",
+                "id": "c-1-0"
+              }
+            ],
+            "aid": false,
+            "undoCount": 0,
+            "started": true,
+            "completed": false
+          },
+          "streak": 0,
+          "longest": 0,
+          "daily": "",
+          "chests": 0,
+          "sfx": true,
+          "music": true,
+          "mute": false,
+          "reduce": true,
+          "owned": [
+            "classic"
+          ],
+          "ferrySkin": "classic",
+          "carSkin": "classic"
+        },
+        "level": "H01-01"
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "external": []
+    }
+  ],
+  "errors": [
+    {
+      "engine": "firefox",
+      "error": "page.waitForFunction: Timeout 15000ms exceeded."
+    }
+  ],
+  "webkit": "26.5",
+  "firefox": "153.0"
+}

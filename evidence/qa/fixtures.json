@@ -1,0 +1,9 @@
+{
+  "results": [
+    "orthogonal component joins L and singletons but not diagonal neighbors",
+    "five waiting places; full convoy failure is atomic; sixth slot single-use; undo restores",
+    "group spanning two full ships is genuine one-tap double bonus, exact event ordering",
+    "valid rejected shuffle preserves state; accepted deterministic shuffle retains exact manifest and has winning route"
+  ],
+  "passed": 4
+}

@@ -1,0 +1,43 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> dockside-jam-2@0.1.0 test
+> node --test tests/core.test.mjs tests/core-harbor.test.mjs tests/portal.test.mjs
+
+H01-01 4 states; 9 accepted leads; 1 atomic rejected taps
+H01-02 16 states; 56 accepted leads; 16 atomic rejected taps
+H01-03 24 states; 64 accepted leads; 40 atomic rejected taps
+H01-04 34 states; 89 accepted leads; 146 atomic rejected taps
+H01-05 125 states; 346 accepted leads; 856 atomic rejected taps
+H01-06 41 states; 100 accepted leads; 155 atomic rejected taps
+H01-07 69 states; 184 accepted leads; 478 atomic rejected taps
+H01-08 71 states; 199 accepted leads; 471 atomic rejected taps
+H01-09 246 states; 876 accepted leads; 1760 atomic rejected taps
+H01-10 213 states; 724 accepted leads; 3277 atomic rejected taps
+TOTAL 843 states; 2647 accepted leads; 7200 rejected taps; 9847 click transitions
+✔ every reachable state and every potential clicked leader of the first harbor (2123.872249ms)
+✔ side adjacency is transitive, diagonal-only neighbour stays parked; clicked direction must be clear (8.747888ms)
+✔ a different clear member of a component chooses its own exit for the whole convoy (1.125199ms)
+✔ foreign blocking, rock, unknown id are no-op and do not count moves (0.826392ms)
+✔ auto boarding is FIFO over compatible waiters, departures immediately advance finite schedule (2.467302ms)
+✔ a partial boat loaded by multiple convoys earns no full-convoy bonus (0.520481ms)
+✔ atomic reserve across departure + overflow: no partial state/event mutation on failure (3.063324ms)
+✔ capacity applies to the whole batch and may recover when same-slot next boat accepts older waiting cars (1.010025ms)
+✔ matching boat tie uses first slot; a convoy spans multiple boats without extra taps (2.732427ms)
+✔ loss iff actual legal move absent; solver result replay uses identical state transition (1.57587ms)
+✔ fair seeded shuffle is deterministic and witnessed; undo never touches old state (5.627118ms)
+✔ long footprints extend backwards, side adjacency and forward-ray egress remain true (0.591393ms)
+✔ validate impossible manifest, overlaps, board edges (0.881855ms)
+✔ preview physically local, playable without window/document/storage, no ad (2.564554ms)
+✔ Poki startup and deduplicated loading/gameplay, no local ad-unlock timer and explicit reward (1.461456ms)
+✔ CG Basic no ad operations, locale, host mute and distinct account (1.269529ms)
+✔ CG Full pending ad locks until callback, errors no reward, duplicate callback ignored (0.741703ms)
+✔ CG storage read failure/account isolation, UTF8 quota and preserving cloud progress (2.597606ms)
+✔ missing CG SDK must never overwrite private local progress (0.511033ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2309.70594

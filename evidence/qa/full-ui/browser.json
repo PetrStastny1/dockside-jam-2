@@ -1,0 +1,2331 @@
+{
+  "started": "2026-12-26T08:30:22.714Z",
+  "clockScale": 20,
+  "skipRasterDuringReplay": true,
+  "method": "Native touch or mouse input at projected live mesh center; state observer only reads; actual production bundle, no forced transitions; nested local iframe also tested. DPR1 unless otherwise described. Software browser engines, not physical devices.",
+  "runs": [],
+  "errors": [],
+  "chromium": "159.0.8154.112",
+  "replay": {
+    "levels": [
+      {
+        "id": "H01-01",
+        "taps": [
+          {
+            "id": "c-1-0",
+            "at": {
+              "x": 157.29607250755288,
+              "y": 486.48501394791754
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-0",
+            "at": {
+              "x": 308.1117824773414,
+              "y": 486.48501394791754
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-2-1",
+        "final": {
+          "state": {
+            "levelId": "H01-01",
+            "width": 4,
+            "height": 3,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "red",
+                  "capacity": 3
+                }
+              ],
+              [
+                {
+                  "color": "blue",
+                  "capacity": 2
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              1,
+              1
+            ],
+            "departed": [
+              1,
+              1
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 2,
+            "bonus": 2,
+            "delivered": 5,
+            "totalCars": 5,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 91,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              }
+            },
+            "next": 1,
+            "attempt": {
+              "id": "H01-01",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-1-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-0"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 1,
+            "longest": 1,
+            "daily": "2026-12-26",
+            "chests": 0,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-01"
+        }
+      },
+      {
+        "id": "H01-02",
+        "taps": [
+          {
+            "id": "c-0-0",
+            "at": {
+              "x": 81.88821752265862,
+              "y": 457.18355896609586
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-3",
+            "at": {
+              "x": 81.88821752265862,
+              "y": 632.9922888570264
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-0",
+            "at": {
+              "x": 232.70392749244712,
+              "y": 457.18355896609586
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-2",
+            "at": {
+              "x": 308.1117824773414,
+              "y": 574.3893788933829
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-0-1",
+        "final": {
+          "state": {
+            "levelId": "H01-02",
+            "width": 4,
+            "height": 4,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "red",
+                  "capacity": 4
+                }
+              ],
+              [
+                {
+                  "color": "blue",
+                  "capacity": 5
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              1,
+              1
+            ],
+            "departed": [
+              1,
+              1
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 4,
+            "bonus": 0,
+            "delivered": 9,
+            "totalCars": 9,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 151,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              },
+              "H01-02": {
+                "stars": 3,
+                "moves": 4
+              }
+            },
+            "next": 2,
+            "attempt": {
+              "id": "H01-02",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-0-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-2"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 2,
+            "longest": 2,
+            "daily": "2026-12-26",
+            "chests": 0,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-02"
+        }
+      },
+      {
+        "id": "H01-03",
+        "taps": [
+          {
+            "id": "c-0-0",
+            "at": {
+              "x": 81.88821752265862,
+              "y": 457.18355896609586
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-2",
+            "at": {
+              "x": 81.88821752265862,
+              "y": 574.3893788933829
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-0",
+            "at": {
+              "x": 232.70392749244712,
+              "y": 457.18355896609586
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-0",
+            "at": {
+              "x": 308.1117824773414,
+              "y": 457.18355896609586
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-3",
+            "at": {
+              "x": 308.1117824773414,
+              "y": 632.9922888570264
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-0-3",
+        "final": {
+          "state": {
+            "levelId": "H01-03",
+            "width": 4,
+            "height": 4,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "blue",
+                  "capacity": 2
+                },
+                {
+                  "color": "yellow",
+                  "capacity": 4
+                }
+              ],
+              [
+                {
+                  "color": "red",
+                  "capacity": 3
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              2,
+              1
+            ],
+            "departed": [
+              2,
+              1
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 5,
+            "bonus": 2,
+            "delivered": 9,
+            "totalCars": 9,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 227,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              },
+              "H01-02": {
+                "stars": 3,
+                "moves": 4
+              },
+              "H01-03": {
+                "stars": 3,
+                "moves": 5
+              }
+            },
+            "next": 3,
+            "attempt": {
+              "id": "H01-03",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-0-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-3"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 3,
+            "longest": 3,
+            "daily": "2026-12-26",
+            "chests": 0,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-03"
+        }
+      },
+      {
+        "id": "H01-04",
+        "taps": [
+          {
+            "id": "c-0-0",
+            "at": {
+              "x": 84.51448677922257,
+              "y": 427.74553121953227
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-3",
+            "at": {
+              "x": 84.51448677922257,
+              "y": 599.4722720175882
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-1-2",
+            "at": {
+              "x": 158.17149559307418,
+              "y": 542.2300250849029
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-1-3",
+            "at": {
+              "x": 158.17149559307418,
+              "y": 599.4722720175882
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-1",
+            "at": {
+              "x": 305.4855132207774,
+              "y": 484.98777815221763
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-3",
+            "at": {
+              "x": 231.82850440692582,
+              "y": 599.4722720175882
+            },
+            "waiting": 4,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-3",
+            "at": {
+              "x": 305.4855132207774,
+              "y": 599.4722720175882
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-0-4",
+        "final": {
+          "state": {
+            "levelId": "H01-04",
+            "width": 4,
+            "height": 5,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "blue",
+                  "capacity": 3
+                },
+                {
+                  "color": "green",
+                  "capacity": 4
+                }
+              ],
+              [
+                {
+                  "color": "yellow",
+                  "capacity": 3
+                },
+                {
+                  "color": "red",
+                  "capacity": 3
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              2,
+              2
+            ],
+            "departed": [
+              2,
+              2
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 7,
+            "bonus": 1,
+            "delivered": 13,
+            "totalCars": 13,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 295,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              },
+              "H01-02": {
+                "stars": 3,
+                "moves": 4
+              },
+              "H01-03": {
+                "stars": 3,
+                "moves": 5
+              },
+              "H01-04": {
+                "stars": 3,
+                "moves": 7
+              }
+            },
+            "next": 4,
+            "attempt": {
+              "id": "H01-04",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-0-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-1-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-1-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-3"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 4,
+            "longest": 4,
+            "daily": "2026-12-26",
+            "chests": 0,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-04"
+        }
+      },
+      {
+        "id": "H01-05",
+        "taps": [
+          {
+            "id": "c-0-2",
+            "at": {
+              "x": 56.717451523545726,
+              "y": 534.8590105671101
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-1-4",
+            "at": {
+              "x": 125.85872576177286,
+              "y": 642.3247346555643
+            },
+            "waiting": 1,
+            "status": "playing"
+          },
+          {
+            "id": "c-1-2",
+            "at": {
+              "x": 125.85872576177286,
+              "y": 534.8590105671101
+            },
+            "waiting": 1,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-4",
+            "at": {
+              "x": 195,
+              "y": 642.3247346555643
+            },
+            "waiting": 1,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-4",
+            "at": {
+              "x": 333.2825484764543,
+              "y": 642.3247346555643
+            },
+            "waiting": 1,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-3",
+            "at": {
+              "x": 56.717451523545726,
+              "y": 588.5918726113372
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-2",
+            "at": {
+              "x": 333.2825484764543,
+              "y": 534.8590105671101
+            },
+            "waiting": 4,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-1",
+            "at": {
+              "x": 264.14127423822714,
+              "y": 481.12614852288294
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-1-1",
+            "at": {
+              "x": 125.85872576177286,
+              "y": 481.12614852288294
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-1",
+            "at": {
+              "x": 333.2825484764543,
+              "y": 481.12614852288294
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-0-1",
+        "final": {
+          "state": {
+            "levelId": "H01-05",
+            "width": 5,
+            "height": 5,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "green",
+                  "capacity": 3
+                },
+                {
+                  "color": "purple",
+                  "capacity": 2
+                },
+                {
+                  "color": "blue",
+                  "capacity": 3
+                }
+              ],
+              [
+                {
+                  "color": "yellow",
+                  "capacity": 5
+                },
+                {
+                  "color": "green",
+                  "capacity": 3
+                },
+                {
+                  "color": "red",
+                  "capacity": 5
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              3,
+              3
+            ],
+            "departed": [
+              3,
+              3
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 10,
+            "bonus": 2,
+            "delivered": 21,
+            "totalCars": 21,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 371,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              },
+              "H01-02": {
+                "stars": 3,
+                "moves": 4
+              },
+              "H01-03": {
+                "stars": 3,
+                "moves": 5
+              },
+              "H01-04": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-05": {
+                "stars": 3,
+                "moves": 10
+              }
+            },
+            "next": 5,
+            "attempt": {
+              "id": "H01-05",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-0-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-1-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-1-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-1-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-1"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 5,
+            "longest": 5,
+            "daily": "2026-12-26",
+            "chests": 0,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-05"
+        }
+      },
+      {
+        "id": "H01-06",
+        "taps": [
+          {
+            "id": "c-0-1",
+            "at": {
+              "x": 56.717451523545726,
+              "y": 507.99257954499654
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-1-3",
+            "at": {
+              "x": 125.85872576177286,
+              "y": 615.4583036334508
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-3",
+            "at": {
+              "x": 56.717451523545726,
+              "y": 615.4583036334508
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-0",
+            "at": {
+              "x": 264.14127423822714,
+              "y": 454.2597175007694
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-2",
+            "at": {
+              "x": 195,
+              "y": 561.7254415892237
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-1",
+            "at": {
+              "x": 264.14127423822714,
+              "y": 507.99257954499654
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-2",
+            "at": {
+              "x": 333.2825484764543,
+              "y": 561.7254415892237
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-0-2",
+        "final": {
+          "state": {
+            "levelId": "H01-06",
+            "width": 5,
+            "height": 4,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "red",
+                  "capacity": 4
+                },
+                {
+                  "color": "green",
+                  "capacity": 3
+                }
+              ],
+              [
+                {
+                  "color": "blue",
+                  "capacity": 3
+                },
+                {
+                  "color": "yellow",
+                  "capacity": 4
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              2,
+              2
+            ],
+            "departed": [
+              2,
+              2
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 7,
+            "bonus": 2,
+            "delivered": 14,
+            "totalCars": 14,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 447,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              },
+              "H01-02": {
+                "stars": 3,
+                "moves": 4
+              },
+              "H01-03": {
+                "stars": 3,
+                "moves": 5
+              },
+              "H01-04": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-05": {
+                "stars": 3,
+                "moves": 10
+              },
+              "H01-06": {
+                "stars": 3,
+                "moves": 7
+              }
+            },
+            "next": 6,
+            "attempt": {
+              "id": "H01-06",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-0-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-1-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-2"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 6,
+            "longest": 6,
+            "daily": "2026-12-26",
+            "chests": 0,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-06"
+        }
+      },
+      {
+        "id": "H01-07",
+        "taps": [
+          {
+            "id": "c-0-0",
+            "at": {
+              "x": 56.717451523545726,
+              "y": 427.39328647865574
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-0",
+            "at": {
+              "x": 195,
+              "y": 427.39328647865574
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-1",
+            "at": {
+              "x": 195,
+              "y": 481.12614852288294
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-3",
+            "at": {
+              "x": 56.717451523545726,
+              "y": 588.5918726113372
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-4",
+            "at": {
+              "x": 195,
+              "y": 642.3247346555643
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-4",
+            "at": {
+              "x": 264.14127423822714,
+              "y": 642.3247346555643
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-0",
+            "at": {
+              "x": 264.14127423822714,
+              "y": 427.39328647865574
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-1",
+            "at": {
+              "x": 333.2825484764543,
+              "y": 481.12614852288294
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-0-1",
+        "final": {
+          "state": {
+            "levelId": "H01-07",
+            "width": 5,
+            "height": 5,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "red",
+                  "capacity": 3
+                },
+                {
+                  "color": "blue",
+                  "capacity": 2
+                },
+                {
+                  "color": "yellow",
+                  "capacity": 5
+                }
+              ],
+              [
+                {
+                  "color": "blue",
+                  "capacity": 2
+                },
+                {
+                  "color": "green",
+                  "capacity": 2
+                },
+                {
+                  "color": "red",
+                  "capacity": 4
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              3,
+              3
+            ],
+            "departed": [
+              3,
+              3
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 8,
+            "bonus": 3,
+            "delivered": 18,
+            "totalCars": 18,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 531,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              },
+              "H01-02": {
+                "stars": 3,
+                "moves": 4
+              },
+              "H01-03": {
+                "stars": 3,
+                "moves": 5
+              },
+              "H01-04": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-05": {
+                "stars": 3,
+                "moves": 10
+              },
+              "H01-06": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-07": {
+                "stars": 3,
+                "moves": 8
+              }
+            },
+            "next": 7,
+            "attempt": {
+              "id": "H01-07",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-0-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-1"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 7,
+            "longest": 7,
+            "daily": "2026-12-26",
+            "chests": 0,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-07"
+        }
+      },
+      {
+        "id": "H01-08",
+        "taps": [
+          {
+            "id": "c-1-0",
+            "at": {
+              "x": 125.85872576177286,
+              "y": 427.39328647865574
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-1",
+            "at": {
+              "x": 195,
+              "y": 481.12614852288294
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-4",
+            "at": {
+              "x": 264.14127423822714,
+              "y": 642.3247346555643
+            },
+            "waiting": 4,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-0",
+            "at": {
+              "x": 333.2825484764543,
+              "y": 427.39328647865574
+            },
+            "waiting": 4,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-3",
+            "at": {
+              "x": 333.2825484764543,
+              "y": 588.5918726113372
+            },
+            "waiting": 2,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-1",
+            "at": {
+              "x": 56.717451523545726,
+              "y": 481.12614852288294
+            },
+            "waiting": 4,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-0",
+            "at": {
+              "x": 56.717451523545726,
+              "y": 427.39328647865574
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-1-3",
+            "at": {
+              "x": 125.85872576177286,
+              "y": 588.5918726113372
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-0-0",
+        "final": {
+          "state": {
+            "levelId": "H01-08",
+            "width": 5,
+            "height": 5,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "yellow",
+                  "capacity": 3
+                },
+                {
+                  "color": "blue",
+                  "capacity": 2
+                },
+                {
+                  "color": "blue",
+                  "capacity": 3
+                }
+              ],
+              [
+                {
+                  "color": "red",
+                  "capacity": 4
+                },
+                {
+                  "color": "green",
+                  "capacity": 4
+                },
+                {
+                  "color": "purple",
+                  "capacity": 4
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              3,
+              3
+            ],
+            "departed": [
+              3,
+              3
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 8,
+            "bonus": 4,
+            "delivered": 20,
+            "totalCars": 20,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 623,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              },
+              "H01-02": {
+                "stars": 3,
+                "moves": 4
+              },
+              "H01-03": {
+                "stars": 3,
+                "moves": 5
+              },
+              "H01-04": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-05": {
+                "stars": 3,
+                "moves": 10
+              },
+              "H01-06": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-07": {
+                "stars": 3,
+                "moves": 8
+              },
+              "H01-08": {
+                "stars": 3,
+                "moves": 8
+              }
+            },
+            "next": 8,
+            "attempt": {
+              "id": "H01-08",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-1-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-1-3"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 8,
+            "longest": 8,
+            "daily": "2026-12-26",
+            "chests": 0,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-08"
+        }
+      },
+      {
+        "id": "H01-09",
+        "taps": [
+          {
+            "id": "c-0-2",
+            "at": {
+              "x": 48.1764705882353,
+              "y": 517.8637713287688
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-1-4",
+            "at": {
+              "x": 106.90588235294119,
+              "y": 609.1464216721381
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-0",
+            "at": {
+              "x": 224.36470588235295,
+              "y": 426.58112098539937
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-0",
+            "at": {
+              "x": 48.1764705882353,
+              "y": 426.58112098539937
+            },
+            "waiting": 1,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-1",
+            "at": {
+              "x": 165.63529411764705,
+              "y": 472.2224461570841
+            },
+            "waiting": 1,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-4",
+            "at": {
+              "x": 224.36470588235295,
+              "y": 609.1464216721381
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-2",
+            "at": {
+              "x": 224.36470588235295,
+              "y": 517.8637713287688
+            },
+            "waiting": 5,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-4",
+            "at": {
+              "x": 283.0941176470588,
+              "y": 609.1464216721381
+            },
+            "waiting": 5,
+            "status": "playing"
+          },
+          {
+            "id": "c-5-1",
+            "at": {
+              "x": 341.8235294117647,
+              "y": 472.2224461570841
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-5-3",
+            "at": {
+              "x": 341.8235294117647,
+              "y": 563.5050965004535
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-0-0",
+        "final": {
+          "state": {
+            "levelId": "H01-09",
+            "width": 6,
+            "height": 5,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "blue",
+                  "capacity": 5
+                },
+                {
+                  "color": "yellow",
+                  "capacity": 3
+                },
+                {
+                  "color": "red",
+                  "capacity": 3
+                },
+                {
+                  "color": "green",
+                  "capacity": 5
+                }
+              ],
+              [
+                {
+                  "color": "purple",
+                  "capacity": 2
+                },
+                {
+                  "color": "red",
+                  "capacity": 3
+                },
+                {
+                  "color": "yellow",
+                  "capacity": 3
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              4,
+              3
+            ],
+            "departed": [
+              4,
+              3
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 10,
+            "bonus": 3,
+            "delivered": 24,
+            "totalCars": 24,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 707,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              },
+              "H01-02": {
+                "stars": 3,
+                "moves": 4
+              },
+              "H01-03": {
+                "stars": 3,
+                "moves": 5
+              },
+              "H01-04": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-05": {
+                "stars": 3,
+                "moves": 10
+              },
+              "H01-06": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-07": {
+                "stars": 3,
+                "moves": 8
+              },
+              "H01-08": {
+                "stars": 3,
+                "moves": 8
+              },
+              "H01-09": {
+                "stars": 3,
+                "moves": 10
+              }
+            },
+            "next": 9,
+            "attempt": {
+              "id": "H01-09",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-0-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-1-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-5-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-5-3"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 9,
+            "longest": 9,
+            "daily": "2026-12-26",
+            "chests": 0,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-09"
+        }
+      },
+      {
+        "id": "H01-10",
+        "taps": [
+          {
+            "id": "c-0-2",
+            "at": {
+              "x": 48.1764705882353,
+              "y": 495.04310874292634
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-4",
+            "at": {
+              "x": 48.1764705882353,
+              "y": 586.3257590862958
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-0-5",
+            "at": {
+              "x": 48.1764705882353,
+              "y": 631.9670842579804
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-1-1",
+            "at": {
+              "x": 106.90588235294119,
+              "y": 449.4017835712417
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-5",
+            "at": {
+              "x": 165.63529411764705,
+              "y": 631.9670842579804
+            },
+            "waiting": 5,
+            "status": "playing"
+          },
+          {
+            "id": "c-5-0",
+            "at": {
+              "x": 341.8235294117647,
+              "y": 403.760458399557
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-5-5",
+            "at": {
+              "x": 341.8235294117647,
+              "y": 631.9670842579804
+            },
+            "waiting": 1,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-0",
+            "at": {
+              "x": 283.0941176470588,
+              "y": 403.760458399557
+            },
+            "waiting": 4,
+            "status": "playing"
+          },
+          {
+            "id": "c-4-3",
+            "at": {
+              "x": 283.0941176470588,
+              "y": 540.6844339146111
+            },
+            "waiting": 3,
+            "status": "playing"
+          },
+          {
+            "id": "c-3-2",
+            "at": {
+              "x": 224.36470588235295,
+              "y": 495.04310874292634
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-0",
+            "at": {
+              "x": 165.63529411764705,
+              "y": 403.760458399557
+            },
+            "waiting": 0,
+            "status": "playing"
+          },
+          {
+            "id": "c-2-3",
+            "at": {
+              "x": 165.63529411764705,
+              "y": 540.6844339146111
+            },
+            "waiting": 0,
+            "status": "won"
+          }
+        ],
+        "blocked": "c-0-4",
+        "final": {
+          "state": {
+            "levelId": "H01-10",
+            "width": 6,
+            "height": 6,
+            "cars": [],
+            "rocks": [],
+            "ferries": [
+              [
+                {
+                  "color": "orange",
+                  "capacity": 5
+                },
+                {
+                  "color": "yellow",
+                  "capacity": 4
+                },
+                {
+                  "color": "blue",
+                  "capacity": 3
+                },
+                {
+                  "color": "purple",
+                  "capacity": 3
+                }
+              ],
+              [
+                {
+                  "color": "red",
+                  "capacity": 5
+                },
+                {
+                  "color": "blue",
+                  "capacity": 3
+                },
+                {
+                  "color": "green",
+                  "capacity": 3
+                },
+                {
+                  "color": "orange",
+                  "capacity": 4
+                }
+              ]
+            ],
+            "boats": [
+              null,
+              null
+            ],
+            "next": [
+              4,
+              4
+            ],
+            "departed": [
+              4,
+              4
+            ],
+            "waiting": [],
+            "waitingCapacity": 5,
+            "originalWaitingCapacity": 5,
+            "extraSlotUsed": false,
+            "shuffles": 0,
+            "moves": 12,
+            "bonus": 3,
+            "delivered": 30,
+            "totalCars": 30,
+            "status": "won"
+          },
+          "settled": true,
+          "window": "won",
+          "profile": {
+            "version": 1,
+            "lang": "en",
+            "coins": 911,
+            "records": {
+              "H01-01": {
+                "stars": 3,
+                "moves": 2
+              },
+              "H01-02": {
+                "stars": 3,
+                "moves": 4
+              },
+              "H01-03": {
+                "stars": 3,
+                "moves": 5
+              },
+              "H01-04": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-05": {
+                "stars": 3,
+                "moves": 10
+              },
+              "H01-06": {
+                "stars": 3,
+                "moves": 7
+              },
+              "H01-07": {
+                "stars": 3,
+                "moves": 8
+              },
+              "H01-08": {
+                "stars": 3,
+                "moves": 8
+              },
+              "H01-09": {
+                "stars": 3,
+                "moves": 10
+              },
+              "H01-10": {
+                "stars": 3,
+                "moves": 12
+              }
+            },
+            "next": 9,
+            "attempt": {
+              "id": "H01-10",
+              "commands": [
+                {
+                  "k": "move",
+                  "id": "c-0-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-4"
+                },
+                {
+                  "k": "move",
+                  "id": "c-0-5"
+                },
+                {
+                  "k": "move",
+                  "id": "c-1-1"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-5"
+                },
+                {
+                  "k": "move",
+                  "id": "c-5-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-5-5"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-4-3"
+                },
+                {
+                  "k": "move",
+                  "id": "c-3-2"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-0"
+                },
+                {
+                  "k": "move",
+                  "id": "c-2-3"
+                }
+              ],
+              "aid": false,
+              "undoCount": 0,
+              "started": true,
+              "completed": true
+            },
+            "streak": 10,
+            "longest": 10,
+            "daily": "2026-12-26",
+            "chests": 1,
+            "sfx": true,
+            "music": true,
+            "mute": false,
+            "reduce": true,
+            "owned": [
+              "classic",
+              "brass"
+            ],
+            "ferrySkin": "classic",
+            "carSkin": "classic"
+          },
+          "level": "H01-10"
+        }
+      }
+    ],
+    "snapshots": [
+      {
+        "before": {
+          "version": 1,
+          "lang": "en",
+          "coins": 911,
+          "records": {
+            "H01-01": {
+              "stars": 3,
+              "moves": 2
+            },
+            "H01-02": {
+              "stars": 3,
+              "moves": 4
+            },
+            "H01-03": {
+              "stars": 3,
+              "moves": 5
+            },
+            "H01-04": {
+              "stars": 3,
+              "moves": 7
+            },
+            "H01-05": {
+              "stars": 3,
+              "moves": 10
+            },
+            "H01-06": {
+              "stars": 3,
+              "moves": 7
+            },
+            "H01-07": {
+              "stars": 3,
+              "moves": 8
+            },
+            "H01-08": {
+              "stars": 3,
+              "moves": 8
+            },
+            "H01-09": {
+              "stars": 3,
+              "moves": 10
+            },
+            "H01-10": {
+              "stars": 3,
+              "moves": 12
+            }
+          },
+          "next": 9,
+          "attempt": {
+            "id": "H01-10",
+            "commands": [
+              {
+                "k": "move",
+                "id": "c-0-2"
+              },
+              {
+                "k": "move",
+                "id": "c-0-4"
+              },
+              {
+                "k": "move",
+                "id": "c-0-5"
+              },
+              {
+                "k": "move",
+                "id": "c-1-1"
+              },
+              {
+                "k": "move",
+                "id": "c-2-5"
+              },
+              {
+                "k": "move",
+                "id": "c-5-0"
+              },
+              {
+                "k": "move",
+                "id": "c-5-5"
+              },
+              {
+                "k": "move",
+                "id": "c-4-0"
+              },
+              {
+                "k": "move",
+                "id": "c-4-3"
+              },
+              {
+                "k": "move",
+                "id": "c-3-2"
+              },
+              {
+                "k": "move",
+                "id": "c-2-0"
+              },
+              {
+                "k": "move",
+                "id": "c-2-3"
+              }
+            ],
+            "aid": false,
+            "undoCount": 0,
+            "started": true,
+            "completed": true
+          },
+          "streak": 10,
+          "longest": 10,
+          "daily": "2026-12-26",
+          "chests": 1,
+          "sfx": true,
+          "music": true,
+          "mute": false,
+          "reduce": true,
+          "owned": [
+            "classic",
+            "brass"
+          ],
+          "ferrySkin": "classic",
+          "carSkin": "classic"
+        },
+        "after": {
+          "version": 1,
+          "lang": "en",
+          "coins": 911,
+          "records": {
+            "H01-01": {
+              "stars": 3,
+              "moves": 2
+            },
+            "H01-02": {
+              "stars": 3,
+              "moves": 4
+            },
+            "H01-03": {
+              "stars": 3,
+              "moves": 5
+            },
+            "H01-04": {
+              "stars": 3,
+              "moves": 7
+            },
+            "H01-05": {
+              "stars": 3,
+              "moves": 10
+            },
+            "H01-06": {
+              "stars": 3,
+              "moves": 7
+            },
+            "H01-07": {
+              "stars": 3,
+              "moves": 8
+            },
+            "H01-08": {
+              "stars": 3,
+              "moves": 8
+            },
+            "H01-09": {
+              "stars": 3,
+              "moves": 10
+            },
+            "H01-10": {
+              "stars": 3,
+              "moves": 12
+            }
+          },
+          "next": 9,
+          "attempt": {
+            "id": "H01-10",
+            "commands": [],
+            "aid": false,
+            "undoCount": 0,
+            "started": false,
+            "completed": false
+          },
+          "streak": 10,
+          "longest": 10,
+          "daily": "2026-12-26",
+          "chests": 1,
+          "sfx": true,
+          "music": true,
+          "mute": false,
+          "reduce": true,
+          "owned": [
+            "classic",
+            "brass"
+          ],
+          "ferrySkin": "classic",
+          "carSkin": "classic"
+        }
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [],
+    "external": []
+  }
+}

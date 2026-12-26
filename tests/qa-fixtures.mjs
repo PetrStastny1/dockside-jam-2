@@ -1,0 +1,23 @@
+/* Independent authored edge cases, not duplicates of generated campaign data. */
+import assert from 'node:assert/strict';import {initial,getConvoy,getLegalMoves,key,move,extraSlot,shuffle,undo,hasClearRay,solve,cells} from '../src/core.mjs';import {writeFileSync,mkdirSync} from 'node:fs';
+const out=new URL('../evidence/qa/',import.meta.url),results=[];mkdirSync(out,{recursive:true});
+const c=(id,color,x,y,dir='N')=>({id,color,x,y,dir}),f=(color,capacity)=>({color,capacity});const eq=(a,b)=>assert.equal(JSON.stringify(a),JSON.stringify(b));
+function fixture(name,fn){fn();results.push(name);console.log('PASS',name)}
+fixture('orthogonal component joins L and singletons but not diagonal neighbors',()=>{
+ const s=initial({id:'side',width:5,height:4,cars:[c('R1','red',0,0),c('R2','red',1,0,'E'),c('R3','red',1,1,'N'),c('R4','red',2,2,'S'),c('B','blue',4,3,'S')],ferries:[[f('red',4)],[f('blue',1)]]});
+ eq(getConvoy(s,'R1'),['R1','R2','R3']);eq(getConvoy(s,'R4'),['R4']); const a=move(s,'R3');assert(!a.ok&&a.reason.startsWith('blocked'));eq(a.after,s);const b=move(s,'R1');assert(b.ok);eq([...b.group].sort(),['R1','R2','R3']);assert.equal(b.after.boats[0].loaded.length,3);assert.equal(b.after.bonus,0);assert.equal(b.paths.length,3);assert.equal(b.after.moves,1);assert.equal(s.moves,0);const final=move(b.after,'R4');assert(final.ok);assert.equal(final.after.bonus,0,'two convoys must not earn full-ship bonus');assert.equal(final.after.delivered,4);
+});
+fixture('five waiting places; full convoy failure is atomic; sixth slot single-use; undo restores',()=>{
+ const cars=[c('R1','red',0,0),c('R2','red',1,0),c('Y1','yellow',2,0),c('Y2','yellow',3,0),c('G1','green',4,0),c('B1','blue',0,2,'S'),c('B2','blue',1,2,'S'),c('B3','blue',2,2,'S'),c('B4','blue',3,2,'S'),c('B5','blue',4,2,'S'),c('B6','blue',5,0,'E')];
+ const s=initial({id:'space',width:6,height:4,cars,ferries:[[f('red',2),f('blue',6)],[f('yellow',2),f('green',1)]]});
+ const a=move(s,'B1');assert(a.ok&&a.after.waiting.length===5&&a.after.cars.length===6);const hold=JSON.stringify(a.after),blocked=move(a.after,'B6');assert(!blocked.ok&&blocked.reason==='waiting-full');assert.equal(JSON.stringify(a.after),hold);assert.equal(blocked.paths.length,0);assert.equal(blocked.events.length,0);assert.equal(blocked.after,a.after);const e=extraSlot(a.after);assert(e.ok&&e.after.waitingCapacity===6);assert(!extraSlot(e.after).ok);const last=move(e.after,'B6');assert(last.ok&&last.after.waiting.length===6);const h=[s,a.after,e.after],u=undo(h);assert.equal(u.state,e.after);assert.equal(u.history.length,2);assert.equal(h.length,3);
+ const red=move(last.after,'R1');assert(red.ok);assert.equal(red.after.waiting.length,0);assert.equal(red.after.delivered,8);assert.equal(red.after.bonus,1,'only red boat filled by a single convoy');assert.equal(red.events.filter(x=>x.type==='depart').length,2);eq(red.events.filter(x=>x.type==='board'&&x.from==='waiting').map(x=>x.id),last.after.waiting.map(x=>x.id));assert.equal(s.waiting.length,0);
+ const yellow=move(red.after,'Y1'),green=move(yellow.after,'G1');assert(green.after.status==='won');assert.equal(green.after.delivered,cars.length);assert.equal(green.after.waiting.length,0);
+});
+fixture('group spanning two full ships is genuine one-tap double bonus, exact event ordering',()=>{
+ const s=initial({id:'ships',width:4,height:3,cars:[c('R1','red',0,0),c('R2','red',1,0,'E'),c('R3','red',2,0,'E'),c('R4','red',3,0)],ferries:[[f('red',2),f('red',2)],[]]});const a=move(s,'R1');assert(a.ok&&a.after.status==='won');assert.equal(a.after.bonus,2);assert.equal(a.events.filter(e=>e.type==='depart').length,2);assert.equal(a.events.filter(e=>e.type==='board').length,4);let count={};for(const e of a.events){if(e.type==='board')count[e.boatId]=(count[e.boatId]||0)+1;else if(e.type==='depart')assert.equal(count[e.boatId],2)}
+});
+fixture('valid rejected shuffle preserves state; accepted deterministic shuffle retains exact manifest and has winning route',()=>{
+ const s=initial({id:'shuffle',width:4,height:4,cars:[c('R1','red',0,0),c('R2','red',0,2,'W'),c('B1','blue',1,1),c('B2','blue',1,3,'S'),c('G1','green',3,1,'E')],ferries:[[f('red',2),f('green',1)],[f('blue',2)]]});const a=shuffle(s,42),b=shuffle(s,42);assert(a.ok);eq(a,b);assert.notEqual(key(a.after),key(s));eq(a.after.waiting,s.waiting);eq(a.after.boats,s.boats);eq(a.after.cars.map(c=>[c.id,c.color]),s.cars.map(c=>[c.id,c.color]));let z=a.after;for(const id of a.solution){const r=move(z,id);assert(r.ok);z=r.after;}assert.equal(z.status,'won');assert.equal(s.shuffles,0);
+});
+writeFileSync(new URL('fixtures.json',out),JSON.stringify({results,passed:results.length},null,2));

@@ -1,0 +1,33 @@
+{
+  "pass": true,
+  "browser": "159.0.8154.112",
+  "indexSha256": "c5a65535520700683cfa1a52c11902bdee9fe70c5425b18b8f66bbe00d48070b",
+  "method": "Unmodified production preview beneath /private/harbor/. Real headless Chromium touchscreen, no debug observer, no clock manipulation; public tutorial anchor and visible symmetric tile row used. Mobile emulation, not physical iPhone.",
+  "red": {
+    "x": 157.296,
+    "y": 486.485
+  },
+  "blue": {
+    "x": 308.112,
+    "y": 486.485
+  },
+  "before": [
+    "Ferry 1 red 0/3",
+    "Ferry 2 blue 0/2"
+  ],
+  "afterFirst": [
+    "Dock empty",
+    "Ferry 2 blue 0/2"
+  ],
+  "afterSecond": [
+    "Dock empty",
+    "Dock empty"
+  ],
+  "firstInputToLogicalDepartureMs": 4010,
+  "wallToResultMs": 14814,
+  "wallSinceLoadMs": 41296,
+  "result": "WELCOME TO THE HARBOR\nBon voyage!\n★\n★\n★\nCoins earned\n+91\n\n Full boat! ×2\n\nDaily harbor gift!\n\n Next chest: 9 levels\n1/10\nNext level\nReplay\nMap",
+  "nextId": "H01-02",
+  "errors": [],
+  "external": []
+}
