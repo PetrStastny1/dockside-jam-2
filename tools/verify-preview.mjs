@@ -18,7 +18,7 @@ for(const k of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g)){
 const all=[];
 for(const f of entries){const b=await fs.readFile(f);manifest.files[relative(dir,f)]={bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')};if(/\.(?:js|css|html)$/.test(f))all.push(b.toString());assert(!f.endsWith('.map'))}
 const body=all.join('\n'),m=manifest.edition;
-assert(!body.includes('__djQA')&&!body.includes('__DOCK_QA__'),'QA-only state observer accidentally included in playable release');
+assert(!body.includes('__djQA')&&!body.includes('__DOCK_QA__')&&!body.includes('__dockReview'),'QA-only state observer accidentally included in playable release');
 const poki=body.includes('https://game-cdn.poki.com/scripts/v2/poki-sdk.js'),cg=body.includes('https://sdk.crazygames.com/crazygames-sdk-v3.js');
 assert.equal(poki,m==='poki');assert.equal(cg,m.startsWith('crazygames-'));
 if(!cg&&m!=='poki')assert(!body.includes('rewardedBreak(')&&!body.includes('requestAd('));

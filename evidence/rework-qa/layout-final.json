@@ -1,0 +1,99 @@
+{
+  "rows": [
+    {
+      "w": 390,
+      "h": 844,
+      "canvas": [
+        390,
+        844
+      ],
+      "cars": 18,
+      "minSpacingCSSPx": 61.41,
+      "shortButtons": [],
+      "outside": [],
+      "buttonsOffscreen": [],
+      "blocked": [],
+      "GL": "WebKit WebGL"
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "canvas": [
+        360,
+        640
+      ],
+      "cars": 18,
+      "minSpacingCSSPx": 49.89,
+      "shortButtons": [],
+      "outside": [],
+      "buttonsOffscreen": [],
+      "blocked": [],
+      "GL": "WebKit WebGL"
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "canvas": [
+        844,
+        390
+      ],
+      "cars": 18,
+      "minSpacingCSSPx": 47.08,
+      "shortButtons": [],
+      "outside": [],
+      "buttonsOffscreen": [],
+      "blocked": [],
+      "GL": "WebKit WebGL"
+    },
+    {
+      "w": 836,
+      "h": 470,
+      "canvas": [
+        836,
+        470
+      ],
+      "cars": 18,
+      "minSpacingCSSPx": 55.74,
+      "shortButtons": [],
+      "outside": [],
+      "buttonsOffscreen": [],
+      "blocked": [],
+      "GL": "WebKit WebGL"
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "canvas": [
+        1280,
+        720
+      ],
+      "cars": 18,
+      "minSpacingCSSPx": 85.35,
+      "shortButtons": [],
+      "outside": [],
+      "buttonsOffscreen": [],
+      "blocked": [],
+      "GL": "WebKit WebGL"
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "canvas": [
+        1478,
+        831
+      ],
+      "cars": 18,
+      "minSpacingCSSPx": 128.03,
+      "shortButtons": [],
+      "outside": [],
+      "buttonsOffscreen": [],
+      "blocked": [],
+      "GL": "WebKit WebGL"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "method": "Single real headless Chrome 159 WebGL2 scene on Linux SwiftShader. Fixture begins at L5 after four saved completions, no input/game state or rendering mocks. DPR1; physical touch/performance, retention and fun not proven.",
+  "browser": "159.0.8154.112",
+  "passed": true
+}

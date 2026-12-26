@@ -3,20 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#126a7b"><link rel="icon" href="data:,">
-<title>Dockside Jam 2 — The Ferry Puzzle</title>
-<meta name="description" content="Send colorful convoys to waiting ferries in a sunny 3D harbor.">
+<meta name="theme-color" content="#126a7b">
+<link rel="icon" href="data:,">
+<title>Dockside Jam — The sunny harbor</title>
+<meta name="description" content="Send colorful cars to their ferries. Draw a convoy, fill a boat and set sail.">
+<style>html,body,#game{width:100%;height:100%;margin:0;overflow:hidden;background:#14768c}#game{position:relative;isolation:isolate}#harbor{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}#hud{position:absolute;inset:0;pointer-events:none}#boot{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(140deg,#055a85,#39b9bb);color:#fff8e6;font:bold clamp(28px,6vw,48px) Georgia,serif;text-align:center;z-index:99}#boot[hidden]{display:none}#chain-meter{pointer-events:none;position:absolute;z-index:11;background:#fff9e6;color:#12486a;font:800 16px system-ui;padding:7px 14px;border:2px solid #fff;border-radius:20px;box-shadow:0 3px 12px #163c4a66;white-space:nowrap;transform:translate(-50%,-115%)}#chain-meter[hidden]{display:none}</style>
 </head>
-<body>
-<main id="game" aria-label="Dockside Jam 2">
- <canvas id="harbor" aria-label="Interactive 3D harbor" tabindex="0"></canvas>
- <div id="hud"></div>
- <div id="selection" class="selection" hidden aria-live="polite"></div>
- <div id="tutorial" class="tutorial" hidden aria-hidden="true"><svg viewBox="0 0 64 72"><path d="M22 39V14a6 6 0 0 1 12 0v19l4-4a6 6 0 0 1 9 2l6 3a8 8 0 0 1 6 8v8c0 11-7 19-17 19H31c-8 0-13-5-17-12L4 42c-3-7 4-10 9-5l9 8z" fill="#fff3d3" stroke="#31546a" stroke-width="3"/><path d="M8 16h6M10 9l5 4M43 7l-4 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
- <div id="toast" role="status" hidden></div>
- <div id="overlay" hidden></div>
- <div id="loadscreen"><div class="load-anchor"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M8 10h8M3 14c0 4 3 7 9 7s9-3 9-7M3 14l3 2M21 14l-3 2"/><circle cx="12" cy="4" r="2.8"/></svg></div><h1>DOCKSIDE<br>JAM</h1><p>Preparing the harbor…</p><div class="loadbar"><i></i></div></div>
-</main>
-<script type="module" src="/src/main.mjs"></script>
-</body>
-</html>
+<body><main id="game">
+<canvas id="harbor" aria-label="Interactive harbor: tap a car or draw a convoy" tabindex="0"></canvas>
+<div id="hud"></div>
+<div id="chain-meter" hidden aria-hidden="true"></div>
+<div id="boot">⚓<br>Dockside Jam</div>
+</main><script type="module" src="/src/rework-main.mjs"></script></body></html>

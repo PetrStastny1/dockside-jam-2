@@ -1,0 +1,218 @@
+{
+  "method": "Real unaccelerated Chromium headless, native CDP touch gestures, local immutable QA build in temporary directory. Compile-time read-only observer provides exact projected centers and state. Pure solver gives legal witness, not a human playtest. SwiftShader is not physical iPhone.",
+  "started": "2026-12-26T11:27:10.600Z",
+  "console": [],
+  "errors": [],
+  "external": [],
+  "levels": [
+    {
+      "level": "hb-01",
+      "witness": 2,
+      "browserMoves": [
+        {
+          "kind": "touch-draw",
+          "trail": [
+            "c0_0",
+            "c0_1",
+            "c1_1"
+          ],
+          "remaining": 3,
+          "departures": 1,
+          "transfers": 0
+        },
+        {
+          "kind": "tap",
+          "trail": [
+            "c3_0",
+            "c3_1",
+            "c3_2"
+          ],
+          "remaining": 0,
+          "departures": 1,
+          "transfers": 0
+        }
+      ],
+      "status": "won",
+      "profile": {
+        "1": {
+          "stars": 3,
+          "moves": 2
+        }
+      }
+    },
+    {
+      "level": "hb-02",
+      "witness": 4,
+      "browserMoves": [
+        {
+          "kind": "touch-draw",
+          "trail": [
+            "c0_0",
+            "c0_1",
+            "c0_2",
+            "c1_2"
+          ],
+          "remaining": 5,
+          "departures": 0,
+          "transfers": 0
+        },
+        {
+          "kind": "tap",
+          "trail": [
+            "c1_0",
+            "c1_1"
+          ],
+          "remaining": 3,
+          "departures": 0,
+          "transfers": 0
+        },
+        {
+          "kind": "tap",
+          "trail": [
+            "c2_2",
+            "c2_3"
+          ],
+          "remaining": 1,
+          "departures": 1,
+          "transfers": 0
+        },
+        {
+          "kind": "tap",
+          "trail": [
+            "c2_1"
+          ],
+          "remaining": 0,
+          "departures": 1,
+          "transfers": 0
+        }
+      ],
+      "status": "won",
+      "profile": {
+        "1": {
+          "stars": 3,
+          "moves": 2
+        },
+        "2": {
+          "stars": 3,
+          "moves": 4
+        }
+      }
+    },
+    {
+      "level": "hb-03",
+      "witness": 4,
+      "browserMoves": [
+        {
+          "kind": "touch-draw",
+          "trail": [
+            "c3_0",
+            "c3_1",
+            "c3_2",
+            "c3_3"
+          ],
+          "remaining": 9,
+          "departures": 1,
+          "transfers": 0
+        },
+        {
+          "kind": "tap",
+          "trail": [
+            "c0_0",
+            "c1_0",
+            "c1_1"
+          ],
+          "remaining": 6,
+          "departures": 1,
+          "transfers": 0
+        },
+        {
+          "kind": "tap",
+          "trail": [
+            "c2_0",
+            "c2_1",
+            "c2_2"
+          ],
+          "remaining": 3,
+          "departures": 1,
+          "transfers": 0
+        },
+        {
+          "kind": "tap",
+          "trail": [
+            "c0_1",
+            "c0_2",
+            "c0_3"
+          ],
+          "remaining": 0,
+          "departures": 1,
+          "transfers": 0
+        }
+      ],
+      "status": "won",
+      "profile": {
+        "1": {
+          "stars": 3,
+          "moves": 2
+        },
+        "2": {
+          "stars": 3,
+          "moves": 4
+        },
+        "3": {
+          "stars": 3,
+          "moves": 4
+        }
+      }
+    }
+  ],
+  "controls": [
+    [
+      "immediate level 1, no modal",
+      true
+    ],
+    [
+      "first native tap boards/departs",
+      true
+    ],
+    [
+      "undo restores fresh state",
+      true
+    ],
+    [
+      "explicit native drag dispatch",
+      true
+    ],
+    [
+      "exactly one pause dialog",
+      true
+    ],
+    [
+      "Czech localized settings and toggles",
+      true
+    ],
+    [
+      "reload preserves active in-level progress",
+      true
+    ],
+    [
+      "restart resets level",
+      true
+    ],
+    [
+      "real UI completes hb-01",
+      true
+    ],
+    [
+      "real UI completes hb-02",
+      true
+    ],
+    [
+      "real UI completes hb-03",
+      true
+    ]
+  ],
+  "viewports": [],
+  "browser": "159.0.8154.112",
+  "startupWallMs": 8135,
+  "firstGestureToObservedCommitMs": 164
+}

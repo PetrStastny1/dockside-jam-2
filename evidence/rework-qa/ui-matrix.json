@@ -1,0 +1,52 @@
+{
+  "browser": "159.0.8154.112",
+  "screenCaseCount": 84,
+  "actions": [
+    [
+      "pause",
+      null
+    ],
+    [
+      "settings",
+      null
+    ],
+    [
+      "toggleMusic",
+      null
+    ],
+    [
+      "setLanguage",
+      "cs"
+    ],
+    [
+      "back",
+      null
+    ],
+    [
+      "map",
+      null
+    ],
+    [
+      "level",
+      3
+    ],
+    [
+      "undo",
+      null
+    ],
+    [
+      "restart",
+      null
+    ],
+    [
+      "next",
+      null
+    ],
+    [
+      "undo",
+      null
+    ]
+  ],
+  "issues": [],
+  "pageErrors": []
+}
