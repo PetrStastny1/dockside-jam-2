@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "path": "assets/index-C1PEzWFo.js",
+      "bytes": 67416,
+      "sha256": "16ed803748c5b89efa34a9cfbbba6e3562d26442cb693811c62f4d7b41f85542"
+    },
+    {
+      "path": "assets/index-DUow4t8Z.css",
+      "bytes": 25410,
+      "sha256": "f968e59fc46535106a6bd6cd315f2429155e3c0065d1ee7bcc30e703b3da0038"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 927,
+      "sha256": "a3d4805f5115bbe2d5a554626776446a19805f1eb0856487f901b60a9ee5d0a2"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2379,
+      "sha256": "4617c31910785ed617763239423cb6ffe8f34e0f52d26e148c876eb7c3f633bd"
+    },
+    {
+      "path": "photo/background.webp",
+      "bytes": 706326,
+      "sha256": "bb50b5569b5e1362bff4efcc62fbad9e807dc8bccff7e765b8be3aa4b7bbf9b4"
+    },
+    {
+      "path": "photo/cars.webp",
+      "bytes": 283294,
+      "sha256": "ceb34f38294cf9a693e1a965165292011b36981693c6771962ae7e898a5a176c"
+    },
+    {
+      "path": "photo/ferry.webp",
+      "bytes": 471294,
+      "sha256": "2353a710872b0ad760386979ed04034631c9aa794b023a415896606452450764"
+    },
+    {
+      "path": "photo/landscape.webp",
+      "bytes": 593632,
+      "sha256": "26bcc9a965b468660f0296c075af7d89ab2c9a5e197701dc9717dacee6a0dc09"
+    }
+  ],
+  "sizeBytes": 2150678,
+  "noReviewObject": true,
+  "noExternalScripts": true,
+  "mechanism": "Read-only static audit of frozen Vite production directory; browser network and run checked separately."
+}

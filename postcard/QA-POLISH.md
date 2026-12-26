@@ -1,0 +1,27 @@
+# Dockside Jam — Riviera polish v0.2.1 (26 December 2026)
+
+Owner requested one further polish of the existing single-level showcase towards his visual and animation reference [scena.mp4](https://petrstastny1.github.io/ruffo/dockside-jam/scena.mp4). The source is visual guidance, not footage used by the game. Existing independent photographic sprites and background plates retained. This is a separate 2.5D treatment, not a real-time 3D engine. No commercial portal submission.
+
+## What changed
+- Reference-like 4×3 authored parking layout with 12 cars in four matching colors and an immediate blue two-car convoy that departs on the first input. Four real scheduled ferries, two initial docks, five waiting spaces, same core deterministic rules. More room and bold, weathered lanes, asphalt arrows, contextual actual route preview, oval selected-car halo, individual car deck stencils, smoother curved routes, timed ramp gate, foam wake, headway at the shared road. Cleaner serif title, compact paper caption, less intrusive score and tutorial, preserved 44px controls and accessibility.
+- The first video scene already has cars on both vessels; the playable level starts empty to explain the mechanic without fake passengers. Owner-approved prior game v0.2.0 is preserved in Git history at `2899f8e930011cf05458688572ec260fbc28a2df`. New stage ID `showcase-riviera-01`, new key `dockside.jam.sunny.v1` reads prior settings/language only; actual older records and moves remain byte-for-byte unchanged.
+
+## Exact rule checks
+`npm test` (7/7 PASS): 2,315 canonical reachable classes, 8,477 legal distinct transitions, 2,157 solvable; 158 insoluble classes including 44 terminal jams caused by planning choices, not engine bugs. Exact optimum seven, 12/12 cars, four actual departures, one perfect load, score 1,275, no undo. A shorter two-car manual drag prevents a proven trap caused by an automatic four-car convoy. Five waiting spaces genuinely fill and board once their ship arrives. 9,000 deterministic simulated taps (3,000 each): uniformly random legal 1,765 wins (58.83%), cautious 1,990 (66.33%), guided cautious 1,976 (65.87%); no losses in first 3 accepted moves. These are not human retention measurements.
+
+## Actual browser verification
+Independent UI: Chromium 159, six viewport bounds including 320×568, 390×844, 844×390 and 1280×720. Native touch, bilingual labels/settings, pause, Escape, reduced motion, save/reload/undo/restart, legacy save byte identity; each HUD control at least 44 CSS px. Renderer independently played all 12 on the integrated layout with 7 real native pointer gestures, and inspected portrait and wide output. Earlier v0.2.0 context recovery improvements retained. See final independent QA artifacts for exact production binary checks and viewport stress.
+
+## Limits
+Human enjoyment and actual physical iPhone performance not established. No signed-in portal SDK or portal acceptance; game remains a single user-review level. Rights to the original owner-supplied reference should be confirmed before commercial publishing. Overlapping visual commands may share parts of the quay; never promise real physics simulation. No external runtime assets or tracking.
+
+Final refinement: parked-car arrows now show only the actual legal first route segment (cached per immutable state, not per animation frame), and are omitted for blocked cars. The result screen correctly pluralizes one perfect load in both locales. Independent renderer retested all 12 cars, seven native gestures, zero page errors after these changes. Final production HTML/JS SHA256: `4617c31910785ed617763239423cb6ffe8f34e0f52d26e148c876eb7c3f633bd` / `16ed803748c5b89efa34a9cfbbba6e3562d26442cb693811c62f4d7b41f85542`.
+
+## Updated promo
+Final 23.4-second continuous real browser capture, 1,183 native compositor frames, one drag and six taps, all 12 cars and four actual sailings, three stars / 1,275 points. 720×1280 H.264 30 FPS, silent, faststart, TV-range YUV420p, 2,392,386 bytes; full decode succeeded with no black intervals, visual opening/queue/final card inspected. Promo SHA256 `aa06908519f250ea459c4a3dffacf080662133116d34cd11f8137a1149c078be`; source/video match final file hashes. Evidence `evidence/polish-promo.json`. Video is delivered separately and not loaded by the game.
+
+Final independent production (immutable copy, no observer): 11/11 passing, seven real native taps, 12/12 cars, score 1,275, 3★; resize and replay, legacy preference migration proved byte-preserving, zero runtime errors/external requests. Earlier detailed 28/28 action checks cover manual drag, legal/rejected touch, mouse, Undo and other UI controls (pre-arrow/punctuation-only fix). Exact distribution size is ~2.15 MB excluding the promotional video.
+
+Final layout and resize stress: six independent checks all passed, 8 tested viewports from 360×640 through 1920×1080 with all 12 car centers nonblank, reachable by input, and all visible controls ≥44 CSS px; actual pointer action after repeated resizes succeeded. Evidence `evidence/polish-browser-layouts.json`.
+
+Observed limitation: under deliberately rapid consecutive inputs in the shared software-rendered Chromium environment, the final animation cascade and result took 28.4 seconds from last input. The normal-speed promo completed the actual seven-gesture playthrough and result within 23.4 seconds total. Physical-phone timing remains unverified; queued animation timing is a future tuning point if players report waiting.

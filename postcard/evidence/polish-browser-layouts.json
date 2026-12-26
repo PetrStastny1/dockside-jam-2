@@ -1,0 +1,538 @@
+{
+  "mode": "qa",
+  "method": "Native Chrome touchscreen and mouse. No simulated clock/render suppression. In QA pass only, read-only observer supplies coordinates and state, pure solver supplies witness; not physical phone or human playtest.",
+  "checks": [
+    [
+      "observer matches expected build",
+      true
+    ],
+    [
+      "enters game directly without modal",
+      true
+    ],
+    [
+      "rendered opening equals authored game state",
+      true
+    ],
+    [
+      "8 viewports: board clickable, nonblank, controls within bounds and 44px+",
+      true
+    ],
+    [
+      "post-resize storm still painted + interactable",
+      true
+    ],
+    [
+      "actual pointer survives repeated resizes",
+      true
+    ]
+  ],
+  "viewports": [
+    {
+      "w": 360,
+      "h": 640,
+      "canvas": [
+        360,
+        640
+      ],
+      "paintSamples": [
+        "178,138,116,255",
+        "140,117,110,255",
+        "0,99,127,255",
+        "168,132,110,255",
+        "143,118,106,255"
+      ],
+      "paintVariety": 5,
+      "contextEvents": [],
+      "count": 12,
+      "outside": [],
+      "blocked": [],
+      "smallButtons": [],
+      "clipped": [],
+      "nearestCSSPx": 73.4,
+      "buttons": [
+        {
+          "cmd": "pause",
+          "w": 44,
+          "h": 44,
+          "x": 312.28125,
+          "y": 33.03125
+        },
+        {
+          "cmd": "restart",
+          "w": 54.71875,
+          "h": 54.71875,
+          "x": 192.59375,
+          "y": 571.609375
+        }
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "canvas": [
+        390,
+        844
+      ],
+      "paintSamples": [
+        "180,140,115,255",
+        "140,117,108,255",
+        "1,99,127,255",
+        "170,133,110,255",
+        "143,118,106,255"
+      ],
+      "paintVariety": 5,
+      "contextEvents": [],
+      "count": 12,
+      "outside": [],
+      "blocked": [],
+      "smallButtons": [],
+      "clipped": [],
+      "nearestCSSPx": 85.86,
+      "buttons": [
+        {
+          "cmd": "pause",
+          "w": 44,
+          "h": 44,
+          "x": 341.484375,
+          "y": 34.953125
+        },
+        {
+          "cmd": "restart",
+          "w": 59.265625,
+          "h": 59.265625,
+          "x": 208.6484375,
+          "y": 769.921875
+        }
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "canvas": [
+        844,
+        390
+      ],
+      "paintSamples": [
+        "162,125,101,255",
+        "120,0,0,255",
+        "189,145,120,255",
+        "19,110,216,255",
+        "155,132,116,255"
+      ],
+      "paintVariety": 5,
+      "contextEvents": [],
+      "count": 12,
+      "outside": [],
+      "blocked": [],
+      "smallButtons": [],
+      "clipped": [],
+      "nearestCSSPx": 74.82,
+      "buttons": [
+        {
+          "cmd": "pause",
+          "w": 44,
+          "h": 44,
+          "x": 739.609375,
+          "y": 6
+        },
+        {
+          "cmd": "restart",
+          "w": 49,
+          "h": 49,
+          "x": 786.8125,
+          "y": 330.8125
+        }
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 836,
+      "h": 470,
+      "canvas": [
+        836,
+        470
+      ],
+      "paintSamples": [
+        "174,133,112,255",
+        "55,46,40,255",
+        "185,141,117,255",
+        "24,110,210,255",
+        "122,97,83,255"
+      ],
+      "paintVariety": 5,
+      "contextEvents": [],
+      "count": 12,
+      "outside": [],
+      "blocked": [],
+      "smallButtons": [],
+      "clipped": [],
+      "nearestCSSPx": 83.02,
+      "buttons": [
+        {
+          "cmd": "pause",
+          "w": 44,
+          "h": 44,
+          "x": 724.75,
+          "y": 6
+        },
+        {
+          "cmd": "restart",
+          "w": 49.8125,
+          "h": 49.8125,
+          "x": 776.328125,
+          "y": 408.328125
+        }
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "canvas": [
+        768,
+        1024
+      ],
+      "paintSamples": [
+        "181,140,114,255",
+        "102,86,78,255",
+        "2,100,129,255",
+        "173,135,110,255",
+        "119,99,90,255"
+      ],
+      "paintVariety": 5,
+      "contextEvents": [],
+      "count": 12,
+      "outside": [],
+      "blocked": [],
+      "smallButtons": [],
+      "clipped": [],
+      "nearestCSSPx": 117.44,
+      "buttons": [
+        {
+          "cmd": "pause",
+          "w": 44,
+          "h": 44,
+          "x": 709.265625,
+          "y": 43
+        },
+        {
+          "cmd": "restart",
+          "w": 72,
+          "h": 72,
+          "x": 407,
+          "y": 930
+        }
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "canvas": [
+        1024,
+        768
+      ],
+      "paintSamples": [
+        "141,109,89,255",
+        "132,107,91,255",
+        "188,144,117,255",
+        "10,114,228,255",
+        "126,99,86,255"
+      ],
+      "paintVariety": 5,
+      "contextEvents": [],
+      "count": 12,
+      "outside": [],
+      "blocked": [],
+      "smallButtons": [],
+      "clipped": [],
+      "nearestCSSPx": 101.69,
+      "buttons": [
+        {
+          "cmd": "pause",
+          "w": 44,
+          "h": 44,
+          "x": 906.609375,
+          "y": 6
+        },
+        {
+          "cmd": "restart",
+          "w": 72,
+          "h": 72,
+          "x": 935.875,
+          "y": 677.875
+        }
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "canvas": [
+        1280,
+        720
+      ],
+      "paintSamples": [
+        "171,130,109,255",
+        "57,48,42,255",
+        "188,144,118,255",
+        "28,113,207,255",
+        "122,96,83,255"
+      ],
+      "paintVariety": 5,
+      "contextEvents": [],
+      "count": 12,
+      "outside": [],
+      "blocked": [],
+      "smallButtons": [],
+      "clipped": [],
+      "nearestCSSPx": 127.11,
+      "buttons": [
+        {
+          "cmd": "pause",
+          "w": 44,
+          "h": 44,
+          "x": 1162.609375,
+          "y": 6
+        },
+        {
+          "cmd": "restart",
+          "w": 72,
+          "h": 72,
+          "x": 1192.890625,
+          "y": 630.890625
+        }
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "paintSamples": [
+        "168,128,106,255",
+        "58,48,42,255",
+        "191,148,120,255",
+        "29,114,208,255",
+        "125,98,85,255"
+      ],
+      "paintVariety": 5,
+      "contextEvents": [],
+      "count": 12,
+      "outside": [],
+      "blocked": [],
+      "smallButtons": [],
+      "clipped": [],
+      "nearestCSSPx": 190.67,
+      "buttons": [
+        {
+          "cmd": "pause",
+          "w": 44,
+          "h": 44,
+          "x": 1802.609375,
+          "y": 6
+        },
+        {
+          "cmd": "restart",
+          "w": 72,
+          "h": 72,
+          "x": 1831,
+          "y": 989
+        }
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "canvas": [
+        390,
+        844
+      ],
+      "paintSamples": [
+        "180,140,115,255",
+        "140,117,108,255",
+        "1,99,127,255",
+        "170,133,110,255",
+        "143,118,106,255"
+      ],
+      "paintVariety": 5,
+      "contextEvents": [],
+      "count": 12,
+      "outside": [],
+      "blocked": [],
+      "smallButtons": [],
+      "clipped": [],
+      "nearestCSSPx": 85.86,
+      "buttons": [
+        {
+          "cmd": "pause",
+          "w": 44,
+          "h": 44,
+          "x": 341.484375,
+          "y": 34.953125
+        },
+        {
+          "cmd": "restart",
+          "w": 59.265625,
+          "h": 59.265625,
+          "x": 208.6484375,
+          "y": 769.921875
+        }
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    }
+  ],
+  "gestures": [
+    {
+      "point": {
+        "x": 237.93250000000003,
+        "y": 495.70933333333335
+      },
+      "kind": "tap",
+      "action": "c2_0",
+      "moves": 1,
+      "status": "playing",
+      "remaining": 8,
+      "departures": 0
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "hashes": {
+    "index.html": "33f54ea28d4a3941faff340593a63aac56b5e420cbb0cdabe4401a0a1e6dbb4c",
+    "assets/index-DBKBDizO.js": "ed5c8f628811d5c811d3aa4a8fb9b186bec99fe570a95134ce1b78fd54cd2726",
+    "assets/index-DUow4t8Z.css": "f968e59fc46535106a6bd6cd315f2429155e3c0065d1ee7bcc30e703b3da0038",
+    "photo/ferry.webp": "2353a710872b0ad760386979ed04034631c9aa794b023a415896606452450764",
+    "photo/background.webp": "bb50b5569b5e1362bff4efcc62fbad9e807dc8bccff7e765b8be3aa4b7bbf9b4",
+    "photo/cars.webp": "ceb34f38294cf9a693e1a965165292011b36981693c6771962ae7e898a5a176c",
+    "photo/landscape.webp": "26bcc9a965b468660f0296c075af7d89ab2c9a5e197701dc9717dacee6a0dc09"
+  },
+  "browser": "159.0.8154.112",
+  "startupMs": 4890,
+  "witness": {
+    "steps": [
+      {
+        "id": "c2_0",
+        "departures": 0,
+        "auto": 0,
+        "waiting": 4,
+        "bonuses": 0,
+        "delivered": 0
+      },
+      {
+        "id": "c0_0",
+        "departures": 1,
+        "auto": 0,
+        "waiting": 4,
+        "bonuses": 1,
+        "delivered": 2
+      },
+      {
+        "id": "c3_0",
+        "departures": 0,
+        "auto": 0,
+        "waiting": 4,
+        "bonuses": 1,
+        "delivered": 3
+      },
+      {
+        "id": "c3_1",
+        "departures": 0,
+        "auto": 0,
+        "waiting": 5,
+        "bonuses": 1,
+        "delivered": 3
+      },
+      {
+        "id": "c3_2",
+        "departures": 1,
+        "auto": 0,
+        "waiting": 5,
+        "bonuses": 1,
+        "delivered": 4
+      },
+      {
+        "id": "c2_1",
+        "departures": 0,
+        "auto": 0,
+        "waiting": 5,
+        "bonuses": 1,
+        "delivered": 6
+      },
+      {
+        "id": "c0_2",
+        "departures": 2,
+        "auto": 5,
+        "waiting": 0,
+        "bonuses": 1,
+        "delivered": 12
+      }
+    ],
+    "optimalTapMoves": 7,
+    "par": 7,
+    "totalCars": 12,
+    "expectedCleanScore": 1275
+  },
+  "opening": {
+    "cars": 12,
+    "grid": [
+      4,
+      3
+    ],
+    "boats": [
+      {
+        "key": "0:0",
+        "dock": 0,
+        "index": 0,
+        "color": "blue",
+        "capacity": 2,
+        "loaded": 0
+      },
+      {
+        "key": "1:0",
+        "dock": 1,
+        "index": 0,
+        "color": "yellow",
+        "capacity": 2,
+        "loaded": 0
+      }
+    ],
+    "waiting": [],
+    "delivered": 0
+  },
+  "complete": true
+}
