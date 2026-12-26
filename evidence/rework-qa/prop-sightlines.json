@@ -1,0 +1,6 @@
+{
+  "method": "CPU ray intersections of exact final Three.js camera with actual merged decorative harbor geometry (cafe incl. awnings, foliage, lighthouse, props), for center plus four interior points per parked vehicle. Does not test DOM occlusion or human legibility.",
+  "checks": 4230,
+  "centres": 846,
+  "failures": []
+}

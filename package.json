@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Dockside Jam 2 | Harbor 1 review build",
+  "description": "Dockside Jam 2 | sunny harbor review build",
   "engines": {
     "node": ">=20.19.0"
   },
@@ -20,7 +20,7 @@
     "package:preview": "python3 tools/package-preview.py",
     "qa:packages": "node tests/packaged-browser.mjs",
     "qa:perf": "node tests/performance-browser.mjs",
-    "test": "node --test tests/core.test.mjs tests/core-harbor.test.mjs tests/portal.test.mjs"
+    "test": "node --test tests/core.test.mjs tests/core-harbor.test.mjs tests/portal.test.mjs tests/rework-core.test.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

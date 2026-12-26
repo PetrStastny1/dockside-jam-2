@@ -1,0 +1,376 @@
+{
+  "trialsPerLevelPerPolicy": 1000,
+  "policies": "Random uniform among legal leaders (tap) or distinct legal explicit trails (draw); matching filters same list to occupied ferry colors first. No planning. 0 accidental invalid taps, unlimited thinking time. Not human difficulty.",
+  "rows": [
+    {
+      "level": "hb-01",
+      "launchChoices": 12,
+      "solved": true,
+      "witnessSteps": 2,
+      "witnessNonDefaultDrags": 0,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 2.68,
+          "meanWinningFullBoats": 1.32
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 2.68,
+          "meanWinningFullBoats": 1.32
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 4.44,
+          "meanWinningFullBoats": 0.33
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 4.44,
+          "meanWinningFullBoats": 0.33
+        }
+      }
+    },
+    {
+      "level": "hb-02",
+      "launchChoices": 10,
+      "solved": true,
+      "witnessSteps": 4,
+      "witnessNonDefaultDrags": 0,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 4.3,
+          "meanWinningFullBoats": 0
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 4.3,
+          "meanWinningFullBoats": 0
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 6.63,
+          "meanWinningFullBoats": 0
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 6.63,
+          "meanWinningFullBoats": 0
+        }
+      }
+    },
+    {
+      "level": "hb-03",
+      "launchChoices": 12,
+      "solved": true,
+      "witnessSteps": 4,
+      "witnessNonDefaultDrags": 0,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 5.36,
+          "meanWinningFullBoats": 2.08
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 5.16,
+          "meanWinningFullBoats": 2.84
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 8.84,
+          "meanWinningFullBoats": 0.49
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 8.68,
+          "meanWinningFullBoats": 0.82
+        }
+      }
+    },
+    {
+      "level": "hb-04",
+      "launchChoices": 10,
+      "solved": true,
+      "witnessSteps": 9,
+      "witnessNonDefaultDrags": 0,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 735,
+          "winPercent": 73.5,
+          "meanWinningMoves": 9.41,
+          "meanWinningFullBoats": 0
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 845,
+          "winPercent": 84.5,
+          "meanWinningMoves": 9.09,
+          "meanWinningFullBoats": 0
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 870,
+          "winPercent": 87,
+          "meanWinningMoves": 12.24,
+          "meanWinningFullBoats": 0
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 941,
+          "winPercent": 94.1,
+          "meanWinningMoves": 12.08,
+          "meanWinningFullBoats": 0
+        }
+      }
+    },
+    {
+      "level": "hb-05",
+      "launchChoices": 7,
+      "solved": true,
+      "witnessSteps": 11,
+      "witnessNonDefaultDrags": 0,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 199,
+          "winPercent": 19.900000000000002,
+          "meanWinningMoves": 11.13,
+          "meanWinningFullBoats": 0
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 396,
+          "winPercent": 39.6,
+          "meanWinningMoves": 10.48,
+          "meanWinningFullBoats": 0
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 330,
+          "winPercent": 33,
+          "meanWinningMoves": 14.79,
+          "meanWinningFullBoats": 0
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 483,
+          "winPercent": 48.3,
+          "meanWinningMoves": 14.73,
+          "meanWinningFullBoats": 0
+        }
+      }
+    },
+    {
+      "level": "hb-06",
+      "launchChoices": 10,
+      "solved": true,
+      "witnessSteps": 4,
+      "witnessNonDefaultDrags": 0,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 4.17,
+          "meanWinningFullBoats": 3.34
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 4,
+          "meanWinningFullBoats": 4
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 8.34,
+          "meanWinningFullBoats": 0.52
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 1000,
+          "winPercent": 100,
+          "meanWinningMoves": 8.27,
+          "meanWinningFullBoats": 0.81
+        }
+      }
+    },
+    {
+      "level": "hb-07",
+      "launchChoices": 8,
+      "solved": true,
+      "witnessSteps": 10,
+      "witnessNonDefaultDrags": 1,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 697,
+          "winPercent": 69.69999999999999,
+          "meanWinningMoves": 10.01,
+          "meanWinningFullBoats": 0
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 756,
+          "winPercent": 75.6,
+          "meanWinningMoves": 9.26,
+          "meanWinningFullBoats": 0
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 910,
+          "winPercent": 91,
+          "meanWinningMoves": 12.23,
+          "meanWinningFullBoats": 0
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 931,
+          "winPercent": 93.10000000000001,
+          "meanWinningMoves": 11.95,
+          "meanWinningFullBoats": 0
+        }
+      }
+    },
+    {
+      "level": "hb-08",
+      "launchChoices": 7,
+      "solved": true,
+      "witnessSteps": 9,
+      "witnessNonDefaultDrags": 0,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 581,
+          "winPercent": 58.099999999999994,
+          "meanWinningMoves": 9.69,
+          "meanWinningFullBoats": 1.11
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 799,
+          "winPercent": 79.9,
+          "meanWinningMoves": 9.46,
+          "meanWinningFullBoats": 1.52
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 774,
+          "winPercent": 77.4,
+          "meanWinningMoves": 12.95,
+          "meanWinningFullBoats": 0.32
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 918,
+          "winPercent": 91.8,
+          "meanWinningMoves": 12.92,
+          "meanWinningFullBoats": 0.39
+        }
+      }
+    },
+    {
+      "level": "hb-09",
+      "launchChoices": 9,
+      "solved": true,
+      "witnessSteps": 10,
+      "witnessNonDefaultDrags": 0,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 695,
+          "winPercent": 69.5,
+          "meanWinningMoves": 10.99,
+          "meanWinningFullBoats": 1.01
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 745,
+          "winPercent": 74.5,
+          "meanWinningMoves": 10.57,
+          "meanWinningFullBoats": 1.26
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 742,
+          "winPercent": 74.2,
+          "meanWinningMoves": 14.06,
+          "meanWinningFullBoats": 0.26
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 786,
+          "winPercent": 78.60000000000001,
+          "meanWinningMoves": 13.92,
+          "meanWinningFullBoats": 0.32
+        }
+      }
+    },
+    {
+      "level": "hb-10",
+      "launchChoices": 7,
+      "solved": true,
+      "witnessSteps": 12,
+      "witnessNonDefaultDrags": 0,
+      "policies": {
+        "tap-random": {
+          "trials": 1000,
+          "wins": 260,
+          "winPercent": 26,
+          "meanWinningMoves": 12.46,
+          "meanWinningFullBoats": 0
+        },
+        "tap-matching": {
+          "trials": 1000,
+          "wins": 409,
+          "winPercent": 40.9,
+          "meanWinningMoves": 11.91,
+          "meanWinningFullBoats": 0
+        },
+        "draw-random": {
+          "trials": 1000,
+          "wins": 407,
+          "winPercent": 40.699999999999996,
+          "meanWinningMoves": 16.19,
+          "meanWinningFullBoats": 0
+        },
+        "draw-matching": {
+          "trials": 1000,
+          "wins": 622,
+          "winPercent": 62.2,
+          "meanWinningMoves": 15.92,
+          "meanWinningFullBoats": 0
+        }
+      }
+    }
+  ]
+}
