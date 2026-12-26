@@ -1,0 +1,12 @@
+{
+  "started": "2026-12-26T08:24:56.861Z",
+  "method": "Native touch or mouse input at projected live mesh center; state observer only reads; actual production bundle, no forced transitions; nested local iframe also tested. DPR1 unless otherwise described. Software browser engines, not physical devices.",
+  "runs": [],
+  "errors": [
+    {
+      "engine": "chromium",
+      "error": "timed out {\"state\":{\"levelId\":\"H01-01\",\"width\":4,\"height\":3,\"cars\":[],\"rocks\":[],\"ferries\":[[{\"color\":\"red\",\"capacity\":3}],[{\"color\":\"blue\",\"capacity\":2}]],\"boats\":[null,null],\"next\":[1,1],\"departed\":[1,1],\"waiting\":[],\"waitingCapacity\":5,\"originalWaitingCapacity\":5,\"extraSlotUsed\":false,\"shuffles\":0,\"moves\":2,\"bonus\":2,\"delivered\":5,\"totalCars\":5,\"status\":\"won\"},\"settled\":false,\"window\":null,\"profile\":{\"version\":1,\"lang\":\"en\",\"coins\":0,\"records\":{},\"next\":0,\"attempt\":{\"id\":\"H01-01\",\"commands\":[{\"k\":\"move\",\"id\":\"c-1-0\"},{\"k\":\"move\",\"id\":\"c-3-0\"}],\"aid\":false,\"undoCount\":0,\"started\":true,\"completed\":false},\"streak\":0,\"longest\":0,\"daily\":\"\",\"chests\":0,\"sfx\":true,\"music\":true,\"reduce\":true,\"owned\":[\"classic\"],\"ferrySkin\":\"classic\",\"carSkin\":\"classic\"},\"level\":\"H01-01\"}"
+    }
+  ],
+  "chromium": "159.0.8154.112"
+}

@@ -1,0 +1,93 @@
+{
+  "browser": "159.0.8154.112",
+  "methods": "Exact preview under nested /harbor/ local HTTP. Cache disabled, emulated 4 Mbps/80ms. Chromium Linux SwiftShader software-WebGL; 2s nominal steady window and first legal convoy input; recorded actual wall duration via supported keyboard when no QA observer; level 10 with test-only pre-seeded valid localStorage progression, no runtime/game-script changes; requested DPR and actual canvas DPR separate. WebGL draw-frame counter uses instrumented local draw submission methods (not actual GPU presentation); idle deliberately throttles ambient animation; Input-to-next rAF is not physical display latency nor completion of animation; no physical phone. Host scheduling and software GPU limit throughput.",
+  "indexSha256": "c5a65535520700683cfa1a52c11902bdee9fe70c5425b18b8f66bbe00d48070b",
+  "results": [
+    {
+      "w": 390,
+      "h": 844,
+      "startLevel": 1,
+      "requestedDPR": 2,
+      "cpuThrottle": 1,
+      "coldMs": 4562,
+      "actualCanvasDPR": 1.3,
+      "canvasPixels": [
+        507,
+        1097
+      ],
+      "transfer": 625176,
+      "id": "c-1-0 via keyboard",
+      "input": {
+        "frames": 5,
+        "wallMs": 2383.9,
+        "wallRafHz": 2.1,
+        "webGLDrawFrames": 4,
+        "webGLDrawFrameHz": 1.68,
+        "gapSamples": 4,
+        "avgRafHz": 3.75,
+        "p95GapMs": 866.6999999999998,
+        "maxGapMs": 866.6999999999998,
+        "inputToNextRafMs": [
+          482.10000000009313
+        ]
+      },
+      "idle": {
+        "frames": 25,
+        "wallMs": 2003.4,
+        "wallRafHz": 12.48,
+        "webGLDrawFrames": 9,
+        "webGLDrawFrameHz": 4.49,
+        "gapSamples": 24,
+        "avgRafHz": 13.85,
+        "p95GapMs": 16.700000000000728,
+        "maxGapMs": 1349.8999999999996,
+        "inputToNextRafMs": []
+      },
+      "errs": [],
+      "externalRequests": []
+    },
+    {
+      "w": 836,
+      "h": 470,
+      "startLevel": 1,
+      "requestedDPR": 1,
+      "cpuThrottle": 1,
+      "coldMs": 3353,
+      "actualCanvasDPR": 1,
+      "canvasPixels": [
+        836,
+        470
+      ],
+      "transfer": 625176,
+      "id": "c-1-0 via keyboard",
+      "input": {
+        "frames": 4,
+        "wallMs": 2363.6,
+        "wallRafHz": 1.69,
+        "webGLDrawFrames": 3,
+        "webGLDrawFrameHz": 1.27,
+        "gapSamples": 3,
+        "avgRafHz": 2.34,
+        "p95GapMs": 1016.6999999999998,
+        "maxGapMs": 1016.6999999999998,
+        "inputToNextRafMs": [
+          374.60000000009313
+        ]
+      },
+      "idle": {
+        "frames": 20,
+        "wallMs": 2015.2,
+        "wallRafHz": 9.92,
+        "webGLDrawFrames": 7,
+        "webGLDrawFrameHz": 3.47,
+        "gapSamples": 19,
+        "avgRafHz": 11.63,
+        "p95GapMs": 750,
+        "maxGapMs": 750,
+        "inputToNextRafMs": []
+      },
+      "errs": [],
+      "externalRequests": []
+    }
+  ]
+}

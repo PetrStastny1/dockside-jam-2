@@ -1,0 +1,1732 @@
+{
+  "method": "Exact exhaustive recursion over the production deterministic state graph; repeated invalid clicks are non-penalizing self-loops. Random-click policy picks uniformly among all individually legal car leads; random-convoy policy picks uniformly among distinct convoys; cautious policy uses physically visible active color, departures and queue pressure, no lookahead; shortest-path planner has a replayed witness. No human performance measured.",
+  "levels": [
+    {
+      "id": "H01-01",
+      "name": {
+        "en": "Welcome to the harbor",
+        "cs": "Vítej v přístavu"
+      },
+      "difficulty": "tutorial",
+      "board": "4x3",
+      "cars": 5,
+      "initialChoices": [
+        {
+          "lead": "c-1-0",
+          "color": "red",
+          "size": 3,
+          "clickableLeads": 2,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-3-0",
+          "color": "blue",
+          "size": 2,
+          "clickableLeads": 2,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        }
+      ],
+      "shortestMoves": 2,
+      "randomClicksWin": 1,
+      "randomConvoyWin": 1,
+      "cautiousWin": 1,
+      "planningWin": 1,
+      "states": 4,
+      "edges": 4,
+      "terminalWins": 1,
+      "terminalLosses": 0,
+      "fullWaitingStates": 0,
+      "maxQueue": 0,
+      "blockedClicks": 1,
+      "fullQueueClicks": 0,
+      "leadsChecked": 9,
+      "opportunityStates": 1,
+      "nontrivialDecisionStates": 0,
+      "proof": {
+        "path": [
+          "c-1-0",
+          "c-3-0"
+        ],
+        "moves": [
+          {
+            "id": "c-1-0",
+            "group": [
+              "c-1-0",
+              "c-1-1",
+              "c-2-1"
+            ],
+            "boatsDeparted": [
+              "0:0"
+            ],
+            "waiting": 0,
+            "bonus": 1
+          },
+          {
+            "id": "c-3-0",
+            "group": [
+              "c-3-0",
+              "c-3-1"
+            ],
+            "boatsDeparted": [
+              "1:0"
+            ],
+            "waiting": 0,
+            "bonus": 2
+          }
+        ],
+        "bonus": 2,
+        "productionSolver": [
+          "c-1-0",
+          "c-3-0"
+        ]
+      }
+    },
+    {
+      "id": "H01-02",
+      "name": {
+        "en": "Two convoys, one color",
+        "cs": "Dvě kolony, jedna barva"
+      },
+      "difficulty": "tutorial",
+      "board": "4x4",
+      "cars": 9,
+      "initialChoices": [
+        {
+          "lead": "c-0-0",
+          "color": "red",
+          "size": 3,
+          "clickableLeads": 2,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-0-3",
+          "color": "blue",
+          "size": 3,
+          "clickableLeads": 3,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-2-0",
+          "color": "blue",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-3-2",
+          "color": "red",
+          "size": 1,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        }
+      ],
+      "shortestMoves": 4,
+      "randomClicksWin": 1,
+      "randomConvoyWin": 1,
+      "cautiousWin": 1,
+      "planningWin": 1,
+      "states": 16,
+      "edges": 32,
+      "terminalWins": 1,
+      "terminalLosses": 0,
+      "fullWaitingStates": 0,
+      "maxQueue": 0,
+      "blockedClicks": 16,
+      "fullQueueClicks": 0,
+      "leadsChecked": 56,
+      "opportunityStates": 11,
+      "nontrivialDecisionStates": 0,
+      "proof": {
+        "path": [
+          "c-0-0",
+          "c-0-3",
+          "c-2-0",
+          "c-3-2"
+        ],
+        "moves": [
+          {
+            "id": "c-0-0",
+            "group": [
+              "c-0-0",
+              "c-0-1",
+              "c-1-1"
+            ],
+            "boatsDeparted": [],
+            "waiting": 0,
+            "bonus": 0
+          },
+          {
+            "id": "c-0-3",
+            "group": [
+              "c-0-3",
+              "c-1-3",
+              "c-1-2"
+            ],
+            "boatsDeparted": [],
+            "waiting": 0,
+            "bonus": 0
+          },
+          {
+            "id": "c-2-0",
+            "group": [
+              "c-2-0",
+              "c-2-1"
+            ],
+            "boatsDeparted": [
+              "1:0"
+            ],
+            "waiting": 0,
+            "bonus": 0
+          },
+          {
+            "id": "c-3-2",
+            "group": [
+              "c-3-2"
+            ],
+            "boatsDeparted": [
+              "0:0"
+            ],
+            "waiting": 0,
+            "bonus": 0
+          }
+        ],
+        "bonus": 0,
+        "productionSolver": [
+          "c-0-0",
+          "c-3-2",
+          "c-0-3",
+          "c-2-0"
+        ]
+      }
+    },
+    {
+      "id": "H01-03",
+      "name": {
+        "en": "Make room for yellow",
+        "cs": "Místo pro žluté"
+      },
+      "difficulty": "tutorial",
+      "board": "4x4",
+      "cars": 9,
+      "initialChoices": [
+        {
+          "lead": "c-0-0",
+          "color": "red",
+          "size": 3,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-0-2",
+          "color": "yellow",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-2-0",
+          "color": "yellow",
+          "size": 1,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-3-0",
+          "color": "blue",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        }
+      ],
+      "shortestMoves": 5,
+      "randomClicksWin": 1,
+      "randomConvoyWin": 1,
+      "cautiousWin": 1,
+      "planningWin": 1,
+      "states": 24,
+      "edges": 52,
+      "terminalWins": 1,
+      "terminalLosses": 0,
+      "fullWaitingStates": 0,
+      "maxQueue": 4,
+      "blockedClicks": 40,
+      "fullQueueClicks": 0,
+      "leadsChecked": 64,
+      "opportunityStates": 18,
+      "nontrivialDecisionStates": 0,
+      "proof": {
+        "path": [
+          "c-0-0",
+          "c-0-2",
+          "c-2-0",
+          "c-3-0",
+          "c-3-3"
+        ],
+        "moves": [
+          {
+            "id": "c-0-0",
+            "group": [
+              "c-0-0",
+              "c-1-0",
+              "c-1-1"
+            ],
+            "boatsDeparted": [
+              "1:0"
+            ],
+            "waiting": 0,
+            "bonus": 1
+          },
+          {
+            "id": "c-0-2",
+            "group": [
+              "c-0-2",
+              "c-0-3"
+            ],
+            "boatsDeparted": [],
+            "waiting": 2,
+            "bonus": 1
+          },
+          {
+            "id": "c-2-0",
+            "group": [
+              "c-2-0"
+            ],
+            "boatsDeparted": [],
+            "waiting": 3,
+            "bonus": 1
+          },
+          {
+            "id": "c-3-0",
+            "group": [
+              "c-3-0",
+              "c-3-1"
+            ],
+            "boatsDeparted": [
+              "0:0"
+            ],
+            "waiting": 0,
+            "bonus": 2
+          },
+          {
+            "id": "c-3-3",
+            "group": [
+              "c-3-3"
+            ],
+            "boatsDeparted": [
+              "0:1"
+            ],
+            "waiting": 0,
+            "bonus": 2
+          }
+        ],
+        "bonus": 2,
+        "productionSolver": [
+          "c-0-0",
+          "c-3-0",
+          "c-0-2",
+          "c-2-0",
+          "c-3-3"
+        ]
+      }
+    },
+    {
+      "id": "H01-04",
+      "name": {
+        "en": "Crossing schedules",
+        "cs": "Propletené jízdní řády"
+      },
+      "difficulty": "normal",
+      "board": "4x5",
+      "cars": 13,
+      "initialChoices": [
+        {
+          "lead": "c-0-0",
+          "color": "yellow",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.75,
+          "cautiousWin": 0.80689833
+        },
+        {
+          "lead": "c-0-3",
+          "color": "green",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-1-2",
+          "color": "blue",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.66666667,
+          "cautiousWin": 0.79693655
+        },
+        {
+          "lead": "c-3-1",
+          "color": "red",
+          "size": 3,
+          "clickableLeads": 2,
+          "completable": true,
+          "randomWin": 0.66666667,
+          "cautiousWin": 0.5904694
+        }
+      ],
+      "shortestMoves": 7,
+      "randomClicksWin": 0.75,
+      "randomConvoyWin": 0.83333333,
+      "cautiousWin": 0.80689833,
+      "planningWin": 1,
+      "states": 34,
+      "edges": 68,
+      "terminalWins": 1,
+      "terminalLosses": 1,
+      "fullWaitingStates": 14,
+      "maxQueue": 5,
+      "blockedClicks": 135,
+      "fullQueueClicks": 7,
+      "leadsChecked": 89,
+      "opportunityStates": 23,
+      "nontrivialDecisionStates": 2,
+      "proof": {
+        "path": [
+          "c-0-0",
+          "c-0-3",
+          "c-1-2",
+          "c-1-3",
+          "c-3-1",
+          "c-2-3",
+          "c-3-3"
+        ],
+        "moves": [
+          {
+            "id": "c-0-0",
+            "group": [
+              "c-0-0",
+              "c-1-0"
+            ],
+            "boatsDeparted": [],
+            "waiting": 0,
+            "bonus": 0
+          },
+          {
+            "id": "c-0-3",
+            "group": [
+              "c-0-3",
+              "c-0-4"
+            ],
+            "boatsDeparted": [],
+            "waiting": 2,
+            "bonus": 0
+          },
+          {
+            "id": "c-1-2",
+            "group": [
+              "c-1-2",
+              "c-2-2"
+            ],
+            "boatsDeparted": [],
+            "waiting": 2,
+            "bonus": 0
+          },
+          {
+            "id": "c-1-3",
+            "group": [
+              "c-1-3"
+            ],
+            "boatsDeparted": [
+              "1:0"
+            ],
+            "waiting": 2,
+            "bonus": 0
+          },
+          {
+            "id": "c-3-1",
+            "group": [
+              "c-3-1",
+              "c-2-1",
+              "c-3-2"
+            ],
+            "boatsDeparted": [
+              "1:1"
+            ],
+            "waiting": 2,
+            "bonus": 1
+          },
+          {
+            "id": "c-2-3",
+            "group": [
+              "c-2-3",
+              "c-2-4"
+            ],
+            "boatsDeparted": [],
+            "waiting": 4,
+            "bonus": 1
+          },
+          {
+            "id": "c-3-3",
+            "group": [
+              "c-3-3"
+            ],
+            "boatsDeparted": [
+              "0:0",
+              "0:1"
+            ],
+            "waiting": 0,
+            "bonus": 1
+          }
+        ],
+        "bonus": 1,
+        "productionSolver": [
+          "c-0-0",
+          "c-1-2",
+          "c-0-3",
+          "c-1-3",
+          "c-3-1",
+          "c-2-3",
+          "c-3-3"
+        ]
+      }
+    },
+    {
+      "id": "H01-05",
+      "name": {
+        "en": "Full holding lane",
+        "cs": "Plná čekací řada"
+      },
+      "difficulty": "hard",
+      "board": "5x5",
+      "cars": 21,
+      "initialChoices": [
+        {
+          "lead": "c-0-2",
+          "color": "green",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.19444444,
+          "cautiousWin": 0.47560552
+        },
+        {
+          "lead": "c-1-1",
+          "color": "red",
+          "size": 3,
+          "clickableLeads": 2,
+          "completable": false,
+          "randomWin": 0,
+          "cautiousWin": 0
+        },
+        {
+          "lead": "c-1-4",
+          "color": "green",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.19444444,
+          "cautiousWin": 0.48300571
+        },
+        {
+          "lead": "c-4-4",
+          "color": "blue",
+          "size": 3,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.77777778,
+          "cautiousWin": 0.86462437
+        }
+      ],
+      "shortestMoves": 10,
+      "randomClicksWin": 0.23333333,
+      "randomConvoyWin": 0.375,
+      "cautiousWin": 0.47313799,
+      "planningWin": 1,
+      "states": 125,
+      "edges": 275,
+      "terminalWins": 1,
+      "terminalLosses": 2,
+      "fullWaitingStates": 27,
+      "maxQueue": 5,
+      "blockedClicks": 677,
+      "fullQueueClicks": 167,
+      "leadsChecked": 346,
+      "opportunityStates": 89,
+      "nontrivialDecisionStates": 14,
+      "proof": {
+        "path": [
+          "c-0-2",
+          "c-1-4",
+          "c-1-2",
+          "c-2-4",
+          "c-4-4",
+          "c-0-3",
+          "c-4-2",
+          "c-3-1",
+          "c-1-1",
+          "c-4-1"
+        ],
+        "moves": [
+          {
+            "id": "c-0-2",
+            "group": [
+              "c-0-2",
+              "c-0-1"
+            ],
+            "boatsDeparted": [],
+            "waiting": 0,
+            "bonus": 0
+          },
+          {
+            "id": "c-1-4",
+            "group": [
+              "c-1-4",
+              "c-1-3"
+            ],
+            "boatsDeparted": [
+              "0:0"
+            ],
+            "waiting": 1,
+            "bonus": 0
+          },
+          {
+            "id": "c-1-2",
+            "group": [
+              "c-1-2",
+              "c-2-2"
+            ],
+            "boatsDeparted": [],
+            "waiting": 1,
+            "bonus": 0
+          },
+          {
+            "id": "c-2-4",
+            "group": [
+              "c-2-4",
+              "c-2-3"
+            ],
+            "boatsDeparted": [
+              "0:1"
+            ],
+            "waiting": 1,
+            "bonus": 1
+          },
+          {
+            "id": "c-4-4",
+            "group": [
+              "c-4-4",
+              "c-3-4",
+              "c-3-3"
+            ],
+            "boatsDeparted": [
+              "0:2"
+            ],
+            "waiting": 1,
+            "bonus": 2
+          },
+          {
+            "id": "c-0-3",
+            "group": [
+              "c-0-3"
+            ],
+            "boatsDeparted": [],
+            "waiting": 2,
+            "bonus": 2
+          },
+          {
+            "id": "c-4-2",
+            "group": [
+              "c-4-2",
+              "c-3-2"
+            ],
+            "boatsDeparted": [],
+            "waiting": 4,
+            "bonus": 2
+          },
+          {
+            "id": "c-3-1",
+            "group": [
+              "c-3-1",
+              "c-3-0",
+              "c-4-0"
+            ],
+            "boatsDeparted": [
+              "1:0",
+              "1:1"
+            ],
+            "waiting": 0,
+            "bonus": 2
+          },
+          {
+            "id": "c-1-1",
+            "group": [
+              "c-1-1",
+              "c-2-1",
+              "c-2-0"
+            ],
+            "boatsDeparted": [],
+            "waiting": 0,
+            "bonus": 2
+          },
+          {
+            "id": "c-4-1",
+            "group": [
+              "c-4-1"
+            ],
+            "boatsDeparted": [
+              "1:2"
+            ],
+            "waiting": 0,
+            "bonus": 2
+          }
+        ],
+        "bonus": 2,
+        "productionSolver": [
+          "c-0-2",
+          "c-1-4",
+          "c-2-4",
+          "c-4-4",
+          "c-1-2",
+          "c-0-3",
+          "c-4-2",
+          "c-3-1",
+          "c-1-1",
+          "c-4-1"
+        ]
+      }
+    },
+    {
+      "id": "H01-06",
+      "name": {
+        "en": "Breezy afternoon",
+        "cs": "Klidné odpoledne"
+      },
+      "difficulty": "rest",
+      "board": "5x4",
+      "cars": 14,
+      "initialChoices": [
+        {
+          "lead": "c-0-1",
+          "color": "green",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-1-3",
+          "color": "red",
+          "size": 4,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-3-0",
+          "color": "blue",
+          "size": 3,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-3-1",
+          "color": "yellow",
+          "size": 1,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        }
+      ],
+      "shortestMoves": 7,
+      "randomClicksWin": 1,
+      "randomConvoyWin": 1,
+      "cautiousWin": 1,
+      "planningWin": 1,
+      "states": 41,
+      "edges": 90,
+      "terminalWins": 1,
+      "terminalLosses": 0,
+      "fullWaitingStates": 0,
+      "maxQueue": 3,
+      "blockedClicks": 155,
+      "fullQueueClicks": 0,
+      "leadsChecked": 100,
+      "opportunityStates": 33,
+      "nontrivialDecisionStates": 0,
+      "proof": {
+        "path": [
+          "c-0-1",
+          "c-1-3",
+          "c-0-3",
+          "c-3-0",
+          "c-2-2",
+          "c-3-1",
+          "c-4-2"
+        ],
+        "moves": [
+          {
+            "id": "c-0-1",
+            "group": [
+              "c-0-1",
+              "c-1-1"
+            ],
+            "boatsDeparted": [],
+            "waiting": 2,
+            "bonus": 0
+          },
+          {
+            "id": "c-1-3",
+            "group": [
+              "c-1-3",
+              "c-1-2",
+              "c-2-3",
+              "c-0-2"
+            ],
+            "boatsDeparted": [
+              "0:0"
+            ],
+            "waiting": 0,
+            "bonus": 1
+          },
+          {
+            "id": "c-0-3",
+            "group": [
+              "c-0-3"
+            ],
+            "boatsDeparted": [
+              "0:1"
+            ],
+            "waiting": 0,
+            "bonus": 1
+          },
+          {
+            "id": "c-3-0",
+            "group": [
+              "c-3-0",
+              "c-2-0",
+              "c-2-1"
+            ],
+            "boatsDeparted": [
+              "1:0"
+            ],
+            "waiting": 0,
+            "bonus": 2
+          },
+          {
+            "id": "c-2-2",
+            "group": [
+              "c-2-2"
+            ],
+            "boatsDeparted": [],
+            "waiting": 0,
+            "bonus": 2
+          },
+          {
+            "id": "c-3-1",
+            "group": [
+              "c-3-1"
+            ],
+            "boatsDeparted": [],
+            "waiting": 0,
+            "bonus": 2
+          },
+          {
+            "id": "c-4-2",
+            "group": [
+              "c-4-2",
+              "c-4-3"
+            ],
+            "boatsDeparted": [
+              "1:1"
+            ],
+            "waiting": 0,
+            "bonus": 2
+          }
+        ],
+        "bonus": 2,
+        "productionSolver": [
+          "c-1-3",
+          "c-3-0",
+          "c-0-1",
+          "c-0-3",
+          "c-4-3",
+          "c-2-2",
+          "c-3-1"
+        ]
+      }
+    },
+    {
+      "id": "H01-07",
+      "name": {
+        "en": "Double booking",
+        "cs": "Dvojí rezervace"
+      },
+      "difficulty": "normal",
+      "board": "5x5",
+      "cars": 18,
+      "initialChoices": [
+        {
+          "lead": "c-0-0",
+          "color": "green",
+          "size": 2,
+          "clickableLeads": 2,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        },
+        {
+          "lead": "c-2-0",
+          "color": "blue",
+          "size": 1,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.91466667,
+          "cautiousWin": 0.76736289
+        },
+        {
+          "lead": "c-2-4",
+          "color": "red",
+          "size": 1,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.88,
+          "cautiousWin": 0.79523053
+        },
+        {
+          "lead": "c-4-3",
+          "color": "yellow",
+          "size": 3,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.76,
+          "cautiousWin": 0.86497846
+        }
+      ],
+      "shortestMoves": 8,
+      "randomClicksWin": 0.91093333,
+      "randomConvoyWin": 0.83883102,
+      "cautiousWin": 0.80699492,
+      "planningWin": 1,
+      "states": 69,
+      "edges": 146,
+      "terminalWins": 1,
+      "terminalLosses": 2,
+      "fullWaitingStates": 22,
+      "maxQueue": 5,
+      "blockedClicks": 389,
+      "fullQueueClicks": 68,
+      "leadsChecked": 184,
+      "opportunityStates": 46,
+      "nontrivialDecisionStates": 6,
+      "proof": {
+        "path": [
+          "c-0-0",
+          "c-2-0",
+          "c-2-1",
+          "c-0-3",
+          "c-2-4",
+          "c-3-4",
+          "c-3-0",
+          "c-4-1"
+        ],
+        "moves": [
+          {
+            "id": "c-0-0",
+            "group": [
+              "c-0-0",
+              "c-1-0"
+            ],
+            "boatsDeparted": [],
+            "waiting": 2,
+            "bonus": 0
+          },
+          {
+            "id": "c-2-0",
+            "group": [
+              "c-2-0"
+            ],
+            "boatsDeparted": [],
+            "waiting": 2,
+            "bonus": 0
+          },
+          {
+            "id": "c-2-1",
+            "group": [
+              "c-2-1",
+              "c-1-1",
+              "c-2-2",
+              "c-0-1"
+            ],
+            "boatsDeparted": [
+              "0:0"
+            ],
+            "waiting": 3,
+            "bonus": 1
+          },
+          {
+            "id": "c-0-3",
+            "group": [
+              "c-0-3",
+              "c-1-3",
+              "c-2-3"
+            ],
+            "boatsDeparted": [
+              "0:1",
+              "1:0",
+              "1:1"
+            ],
+            "waiting": 0,
+            "bonus": 3
+          },
+          {
+            "id": "c-2-4",
+            "group": [
+              "c-2-4"
+            ],
+            "boatsDeparted": [],
+            "waiting": 0,
+            "bonus": 3
+          },
+          {
+            "id": "c-3-4",
+            "group": [
+              "c-3-4",
+              "c-3-3",
+              "c-4-3"
+            ],
+            "boatsDeparted": [],
+            "waiting": 0,
+            "bonus": 3
+          },
+          {
+            "id": "c-3-0",
+            "group": [
+              "c-3-0",
+              "c-4-0"
+            ],
+            "boatsDeparted": [
+              "0:2"
+            ],
+            "waiting": 0,
+            "bonus": 3
+          },
+          {
+            "id": "c-4-1",
+            "group": [
+              "c-4-1",
+              "c-4-2"
+            ],
+            "boatsDeparted": [
+              "1:2"
+            ],
+            "waiting": 0,
+            "bonus": 3
+          }
+        ],
+        "bonus": 3,
+        "productionSolver": [
+          "c-2-0",
+          "c-2-4",
+          "c-2-1",
+          "c-0-0",
+          "c-0-3",
+          "c-4-1",
+          "c-3-4",
+          "c-3-0"
+        ]
+      }
+    },
+    {
+      "id": "H01-08",
+      "name": {
+        "en": "The purple corner",
+        "cs": "Fialový kout"
+      },
+      "difficulty": "normal",
+      "board": "5x5",
+      "cars": 20,
+      "initialChoices": [
+        {
+          "lead": "c-1-0",
+          "color": "blue",
+          "size": 2,
+          "clickableLeads": 2,
+          "completable": true,
+          "randomWin": 0.55555556,
+          "cautiousWin": 0.68688136
+        },
+        {
+          "lead": "c-1-3",
+          "color": "blue",
+          "size": 3,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.33333333,
+          "cautiousWin": 0.5
+        },
+        {
+          "lead": "c-4-0",
+          "color": "green",
+          "size": 3,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.775,
+          "cautiousWin": 0.86926837
+        },
+        {
+          "lead": "c-3-4",
+          "color": "purple",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 1,
+          "cautiousWin": 1
+        }
+      ],
+      "shortestMoves": 8,
+      "randomClicksWin": 0.64388889,
+      "randomConvoyWin": 0.72222222,
+      "cautiousWin": 0.77894509,
+      "planningWin": 1,
+      "states": 71,
+      "edges": 143,
+      "terminalWins": 1,
+      "terminalLosses": 1,
+      "fullWaitingStates": 23,
+      "maxQueue": 5,
+      "blockedClicks": 410,
+      "fullQueueClicks": 53,
+      "leadsChecked": 199,
+      "opportunityStates": 48,
+      "nontrivialDecisionStates": 5,
+      "proof": {
+        "path": [
+          "c-1-0",
+          "c-2-1",
+          "c-4-0",
+          "c-0-1",
+          "c-0-0",
+          "c-1-3",
+          "c-3-2",
+          "c-3-4"
+        ],
+        "moves": [
+          {
+            "id": "c-1-0",
+            "group": [
+              "c-1-0",
+              "c-2-0"
+            ],
+            "boatsDeparted": [],
+            "waiting": 2,
+            "bonus": 0
+          },
+          {
+            "id": "c-2-1",
+            "group": [
+              "c-2-1",
+              "c-1-1",
+              "c-3-1",
+              "c-1-2"
+            ],
+            "boatsDeparted": [
+              "1:0"
+            ],
+            "waiting": 2,
+            "bonus": 1
+          },
+          {
+            "id": "c-4-0",
+            "group": [
+              "c-4-0",
+              "c-3-0",
+              "c-4-1"
+            ],
+            "boatsDeparted": [],
+            "waiting": 2,
+            "bonus": 1
+          },
+          {
+            "id": "c-0-1",
+            "group": [
+              "c-0-1",
+              "c-0-2"
+            ],
+            "boatsDeparted": [],
+            "waiting": 4,
+            "bonus": 1
+          },
+          {
+            "id": "c-0-0",
+            "group": [
+              "c-0-0"
+            ],
+            "boatsDeparted": [
+              "1:1"
+            ],
+            "waiting": 2,
+            "bonus": 1
+          },
+          {
+            "id": "c-1-3",
+            "group": [
+              "c-1-3",
+              "c-2-3",
+              "c-2-2"
+            ],
+            "boatsDeparted": [],
+            "waiting": 5,
+            "bonus": 1
+          },
+          {
+            "id": "c-3-2",
+            "group": [
+              "c-3-2",
+              "c-4-2",
+              "c-4-3"
+            ],
+            "boatsDeparted": [
+              "0:0",
+              "0:1",
+              "0:2"
+            ],
+            "waiting": 0,
+            "bonus": 4
+          },
+          {
+            "id": "c-3-4",
+            "group": [
+              "c-3-4",
+              "c-4-4"
+            ],
+            "boatsDeparted": [
+              "1:2"
+            ],
+            "waiting": 0,
+            "bonus": 4
+          }
+        ],
+        "bonus": 4,
+        "productionSolver": [
+          "c-1-0",
+          "c-2-1",
+          "c-4-0",
+          "c-0-1",
+          "c-0-0",
+          "c-3-4",
+          "c-4-3",
+          "c-1-3"
+        ]
+      }
+    },
+    {
+      "id": "H01-09",
+      "name": {
+        "en": "Busy seafront",
+        "cs": "Rušné nábřeží"
+      },
+      "difficulty": "normal",
+      "board": "6x5",
+      "cars": 24,
+      "initialChoices": [
+        {
+          "lead": "c-1-1",
+          "color": "red",
+          "size": 4,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.5162037,
+          "cautiousWin": 0.70361736
+        },
+        {
+          "lead": "c-0-2",
+          "color": "yellow",
+          "size": 3,
+          "clickableLeads": 2,
+          "completable": true,
+          "randomWin": 0.59244792,
+          "cautiousWin": 0.82028362
+        },
+        {
+          "lead": "c-2-1",
+          "color": "green",
+          "size": 3,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.28703704,
+          "cautiousWin": 0.48613491
+        },
+        {
+          "lead": "c-3-0",
+          "color": "blue",
+          "size": 1,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.54756236,
+          "cautiousWin": 0.76489356
+        },
+        {
+          "lead": "c-5-1",
+          "color": "purple",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.30208333,
+          "cautiousWin": 0.6919831
+        },
+        {
+          "lead": "c-5-3",
+          "color": "yellow",
+          "size": 1,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.40520125,
+          "cautiousWin": 0.73873022
+        }
+      ],
+      "shortestMoves": 10,
+      "randomClicksWin": 0.46328336,
+      "randomConvoyWin": 0.61903935,
+      "cautiousWin": 0.71604847,
+      "planningWin": 1,
+      "states": 246,
+      "edges": 587,
+      "terminalWins": 1,
+      "terminalLosses": 2,
+      "fullWaitingStates": 60,
+      "maxQueue": 5,
+      "blockedClicks": 1467,
+      "fullQueueClicks": 281,
+      "leadsChecked": 876,
+      "opportunityStates": 181,
+      "nontrivialDecisionStates": 23,
+      "proof": {
+        "path": [
+          "c-1-1",
+          "c-1-3",
+          "c-3-0",
+          "c-0-2",
+          "c-2-1",
+          "c-3-4",
+          "c-3-2",
+          "c-4-4",
+          "c-5-1",
+          "c-5-3"
+        ],
+        "moves": [
+          {
+            "id": "c-1-1",
+            "group": [
+              "c-1-1",
+              "c-0-1",
+              "c-1-2",
+              "c-0-0"
+            ],
+            "boatsDeparted": [],
+            "waiting": 4,
+            "bonus": 0
+          },
+          {
+            "id": "c-1-3",
+            "group": [
+              "c-1-3",
+              "c-1-4",
+              "c-2-3",
+              "c-2-4"
+            ],
+            "boatsDeparted": [],
+            "waiting": 4,
+            "bonus": 0
+          },
+          {
+            "id": "c-3-0",
+            "group": [
+              "c-3-0"
+            ],
+            "boatsDeparted": [
+              "0:0"
+            ],
+            "waiting": 4,
+            "bonus": 0
+          },
+          {
+            "id": "c-0-2",
+            "group": [
+              "c-0-2",
+              "c-0-3",
+              "c-0-4"
+            ],
+            "boatsDeparted": [
+              "0:1",
+              "0:2"
+            ],
+            "waiting": 1,
+            "bonus": 2
+          },
+          {
+            "id": "c-2-1",
+            "group": [
+              "c-2-1",
+              "c-3-1",
+              "c-4-1"
+            ],
+            "boatsDeparted": [],
+            "waiting": 1,
+            "bonus": 2
+          },
+          {
+            "id": "c-3-4",
+            "group": [
+              "c-3-4",
+              "c-3-3"
+            ],
+            "boatsDeparted": [],
+            "waiting": 3,
+            "bonus": 2
+          },
+          {
+            "id": "c-3-2",
+            "group": [
+              "c-3-2",
+              "c-4-2"
+            ],
+            "boatsDeparted": [],
+            "waiting": 5,
+            "bonus": 2
+          },
+          {
+            "id": "c-4-4",
+            "group": [
+              "c-4-4",
+              "c-4-3"
+            ],
+            "boatsDeparted": [
+              "0:3"
+            ],
+            "waiting": 5,
+            "bonus": 2
+          },
+          {
+            "id": "c-5-1",
+            "group": [
+              "c-5-1",
+              "c-5-2"
+            ],
+            "boatsDeparted": [
+              "1:0",
+              "1:1"
+            ],
+            "waiting": 0,
+            "bonus": 3
+          },
+          {
+            "id": "c-5-3",
+            "group": [
+              "c-5-3"
+            ],
+            "boatsDeparted": [
+              "1:2"
+            ],
+            "waiting": 0,
+            "bonus": 3
+          }
+        ],
+        "bonus": 3,
+        "productionSolver": [
+          "c-5-1",
+          "c-3-0",
+          "c-0-0",
+          "c-1-3",
+          "c-0-2",
+          "c-3-4",
+          "c-2-1",
+          "c-4-4",
+          "c-3-2",
+          "c-5-3"
+        ]
+      }
+    },
+    {
+      "id": "H01-10",
+      "name": {
+        "en": "Last ferry out",
+        "cs": "Poslední trajekt"
+      },
+      "difficulty": "hard",
+      "board": "6x6",
+      "cars": 30,
+      "initialChoices": [
+        {
+          "lead": "c-0-2",
+          "color": "yellow",
+          "size": 3,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.33333333,
+          "cautiousWin": 0.5
+        },
+        {
+          "lead": "c-0-5",
+          "color": "orange",
+          "size": 2,
+          "clickableLeads": 2,
+          "completable": true,
+          "randomWin": 0.22879171,
+          "cautiousWin": 0.42688785
+        },
+        {
+          "lead": "c-1-1",
+          "color": "orange",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.2024341,
+          "cautiousWin": 0.43247617
+        },
+        {
+          "lead": "c-2-0",
+          "color": "purple",
+          "size": 3,
+          "clickableLeads": 1,
+          "completable": false,
+          "randomWin": 0,
+          "cautiousWin": 0
+        },
+        {
+          "lead": "c-5-5",
+          "color": "red",
+          "size": 4,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.19867846,
+          "cautiousWin": 0.41520724
+        },
+        {
+          "lead": "c-5-0",
+          "color": "orange",
+          "size": 2,
+          "clickableLeads": 1,
+          "completable": true,
+          "randomWin": 0.27725745,
+          "cautiousWin": 0.46482773
+        }
+      ],
+      "shortestMoves": 12,
+      "randomClicksWin": 0.20989811,
+      "randomConvoyWin": 0.28620988,
+      "cautiousWin": 0.42186758,
+      "planningWin": 1,
+      "states": 213,
+      "edges": 531,
+      "terminalWins": 1,
+      "terminalLosses": 14,
+      "fullWaitingStates": 72,
+      "maxQueue": 5,
+      "blockedClicks": 2648,
+      "fullQueueClicks": 417,
+      "leadsChecked": 724,
+      "opportunityStates": 150,
+      "nontrivialDecisionStates": 35,
+      "proof": {
+        "path": [
+          "c-0-2",
+          "c-0-4",
+          "c-0-5",
+          "c-1-1",
+          "c-2-5",
+          "c-5-5",
+          "c-5-0",
+          "c-4-0",
+          "c-4-3",
+          "c-3-2",
+          "c-2-0",
+          "c-2-3"
+        ],
+        "moves": [
+          {
+            "id": "c-0-2",
+            "group": [
+              "c-0-2",
+              "c-1-2",
+              "c-1-3"
+            ],
+            "boatsDeparted": [],
+            "waiting": 3,
+            "bonus": 0
+          },
+          {
+            "id": "c-0-4",
+            "group": [
+              "c-0-4"
+            ],
+            "boatsDeparted": [],
+            "waiting": 3,
+            "bonus": 0
+          },
+          {
+            "id": "c-0-5",
+            "group": [
+              "c-0-5",
+              "c-1-5"
+            ],
+            "boatsDeparted": [],
+            "waiting": 3,
+            "bonus": 0
+          },
+          {
+            "id": "c-1-1",
+            "group": [
+              "c-1-1",
+              "c-2-1"
+            ],
+            "boatsDeparted": [],
+            "waiting": 3,
+            "bonus": 0
+          },
+          {
+            "id": "c-2-5",
+            "group": [
+              "c-2-5",
+              "c-3-5"
+            ],
+            "boatsDeparted": [],
+            "waiting": 5,
+            "bonus": 0
+          },
+          {
+            "id": "c-5-5",
+            "group": [
+              "c-5-5",
+              "c-4-5",
+              "c-5-4",
+              "c-4-4"
+            ],
+            "boatsDeparted": [
+              "1:0"
+            ],
+            "waiting": 3,
+            "bonus": 0
+          },
+          {
+            "id": "c-5-0",
+            "group": [
+              "c-5-0",
+              "c-5-1"
+            ],
+            "boatsDeparted": [
+              "0:0"
+            ],
+            "waiting": 1,
+            "bonus": 0
+          },
+          {
+            "id": "c-4-0",
+            "group": [
+              "c-4-0",
+              "c-4-1",
+              "c-4-2"
+            ],
+            "boatsDeparted": [],
+            "waiting": 4,
+            "bonus": 0
+          },
+          {
+            "id": "c-4-3",
+            "group": [
+              "c-4-3",
+              "c-3-3",
+              "c-5-3",
+              "c-5-2"
+            ],
+            "boatsDeparted": [
+              "1:1",
+              "1:2"
+            ],
+            "waiting": 3,
+            "bonus": 1
+          },
+          {
+            "id": "c-3-2",
+            "group": [
+              "c-3-2"
+            ],
+            "boatsDeparted": [
+              "0:1",
+              "0:2"
+            ],
+            "waiting": 0,
+            "bonus": 2
+          },
+          {
+            "id": "c-2-0",
+            "group": [
+              "c-2-0",
+              "c-3-0",
+              "c-3-1"
+            ],
+            "boatsDeparted": [
+              "0:3"
+            ],
+            "waiting": 0,
+            "bonus": 3
+          },
+          {
+            "id": "c-2-3",
+            "group": [
+              "c-2-3",
+              "c-2-4",
+              "c-3-4"
+            ],
+            "boatsDeparted": [
+              "1:3"
+            ],
+            "waiting": 0,
+            "bonus": 3
+          }
+        ],
+        "bonus": 3,
+        "productionSolver": [
+          "c-5-5",
+          "c-0-5",
+          "c-1-1",
+          "c-5-0",
+          "c-0-2",
+          "c-0-4",
+          "c-2-5",
+          "c-4-0",
+          "c-4-3",
+          "c-3-2",
+          "c-2-0",
+          "c-2-3"
+        ]
+      }
+    }
+  ]
+}

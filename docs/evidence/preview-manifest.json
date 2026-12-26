@@ -1,0 +1,22 @@
+{
+  "edition": "preview",
+  "files": {
+    "assets/index-CuPQnD-R.css": {
+      "bytes": 12970,
+      "sha256": "3ddc7f4f01c2712f2a40714493e68bf7b0f4d32d37995c496dda461bd89d6099"
+    },
+    "assets/index-DfNwjhqn.js": {
+      "bytes": 609658,
+      "sha256": "54ca9bbfcf7e6e9281b8ef25b428df47cf8283241fff9837b894ad8f6bcf5142"
+    },
+    "index.html": {
+      "bytes": 1648,
+      "sha256": "c5a65535520700683cfa1a52c11902bdee9fe70c5425b18b8f66bbe00d48070b"
+    },
+    "licenses/three-MIT.txt": {
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    }
+  },
+  "totalBytes": 625357
+}

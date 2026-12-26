@@ -1,0 +1,604 @@
+{
+  "coreSHA256": "ba5efe754a5f1d8f46c5e571cc06f252e336eb531b0498f993e3e0840d854559",
+  "levelSHA256": "5d05fce332a2dfae39d0a8995f6a8dbc499eb5aab8588e82fcbd8d8b105f19d2",
+  "protocol": "BFS all individual tap candidates with production pure transitions, dedup by stable state key; independent graph, no pre-authored stored path; exact reachability if complete. No shuffled/undo branches. Random taps with 250 cap and seeded random legal; cautious greedily minimizes waiting after legal move, not human beginner.",
+  "graphRows": [
+    {
+      "id": "H01-01",
+      "carCount": 5,
+      "states": 4,
+      "examined": 4,
+      "complete": true,
+      "wins": 1,
+      "loses": 0,
+      "unwinnable": 0,
+      "optimum": 2,
+      "minWitness": [
+        "c-1-0",
+        "c-3-0"
+      ],
+      "lossWitness": null,
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.009
+    },
+    {
+      "id": "H01-02",
+      "carCount": 9,
+      "states": 16,
+      "examined": 16,
+      "complete": true,
+      "wins": 1,
+      "loses": 0,
+      "unwinnable": 0,
+      "optimum": 4,
+      "minWitness": [
+        "c-0-0",
+        "c-0-3",
+        "c-2-0",
+        "c-3-2"
+      ],
+      "lossWitness": null,
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.024
+    },
+    {
+      "id": "H01-03",
+      "carCount": 9,
+      "states": 24,
+      "examined": 24,
+      "complete": true,
+      "wins": 1,
+      "loses": 0,
+      "unwinnable": 0,
+      "optimum": 5,
+      "minWitness": [
+        "c-0-0",
+        "c-0-2",
+        "c-2-0",
+        "c-3-0",
+        "c-3-3"
+      ],
+      "lossWitness": null,
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.016
+    },
+    {
+      "id": "H01-04",
+      "carCount": 13,
+      "states": 34,
+      "examined": 34,
+      "complete": true,
+      "wins": 1,
+      "loses": 1,
+      "unwinnable": 2,
+      "optimum": 7,
+      "minWitness": [
+        "c-0-0",
+        "c-0-3",
+        "c-1-2",
+        "c-1-3",
+        "c-3-1",
+        "c-2-3",
+        "c-3-3"
+      ],
+      "lossWitness": [
+        "c-0-0",
+        "c-1-2",
+        "c-3-1",
+        "c-2-3"
+      ],
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.039
+    },
+    {
+      "id": "H01-05",
+      "carCount": 21,
+      "states": 125,
+      "examined": 125,
+      "complete": true,
+      "wins": 1,
+      "loses": 2,
+      "unwinnable": 24,
+      "optimum": 10,
+      "minWitness": [
+        "c-0-2",
+        "c-1-4",
+        "c-1-2",
+        "c-2-4",
+        "c-4-4",
+        "c-0-3",
+        "c-4-2",
+        "c-3-1",
+        "c-1-1",
+        "c-4-1"
+      ],
+      "lossWitness": [
+        "c-0-2",
+        "c-1-1",
+        "c-1-4",
+        "c-1-2",
+        "c-2-4",
+        "c-4-4",
+        "c-0-3"
+      ],
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.13
+    },
+    {
+      "id": "H01-06",
+      "carCount": 14,
+      "states": 41,
+      "examined": 41,
+      "complete": true,
+      "wins": 1,
+      "loses": 0,
+      "unwinnable": 0,
+      "optimum": 7,
+      "minWitness": [
+        "c-0-1",
+        "c-1-3",
+        "c-0-3",
+        "c-3-0",
+        "c-2-2",
+        "c-3-1",
+        "c-4-2"
+      ],
+      "lossWitness": null,
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.02
+    },
+    {
+      "id": "H01-07",
+      "carCount": 18,
+      "states": 69,
+      "examined": 69,
+      "complete": true,
+      "wins": 1,
+      "loses": 2,
+      "unwinnable": 5,
+      "optimum": 8,
+      "minWitness": [
+        "c-0-0",
+        "c-2-0",
+        "c-2-1",
+        "c-0-3",
+        "c-2-4",
+        "c-3-4",
+        "c-3-0",
+        "c-4-1"
+      ],
+      "lossWitness": [
+        "c-2-0",
+        "c-2-1",
+        "c-2-4",
+        "c-4-1"
+      ],
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.058
+    },
+    {
+      "id": "H01-08",
+      "carCount": 20,
+      "states": 71,
+      "examined": 71,
+      "complete": true,
+      "wins": 1,
+      "loses": 1,
+      "unwinnable": 3,
+      "optimum": 8,
+      "minWitness": [
+        "c-1-0",
+        "c-2-1",
+        "c-3-4",
+        "c-4-0",
+        "c-4-3",
+        "c-0-1",
+        "c-0-0",
+        "c-1-3"
+      ],
+      "lossWitness": [
+        "c-1-0",
+        "c-1-3",
+        "c-2-1",
+        "c-4-0"
+      ],
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.068
+    },
+    {
+      "id": "H01-09",
+      "carCount": 24,
+      "states": 246,
+      "examined": 246,
+      "complete": true,
+      "wins": 1,
+      "loses": 2,
+      "unwinnable": 22,
+      "optimum": 10,
+      "minWitness": [
+        "c-0-2",
+        "c-1-4",
+        "c-3-0",
+        "c-0-0",
+        "c-2-1",
+        "c-3-4",
+        "c-3-2",
+        "c-4-4",
+        "c-5-1",
+        "c-5-3"
+      ],
+      "lossWitness": [
+        "c-0-2",
+        "c-1-4",
+        "c-5-1",
+        "c-0-1",
+        "c-2-1",
+        "c-3-0",
+        "c-5-3"
+      ],
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.352
+    },
+    {
+      "id": "H01-10",
+      "carCount": 30,
+      "states": 213,
+      "examined": 213,
+      "complete": true,
+      "wins": 1,
+      "loses": 14,
+      "unwinnable": 81,
+      "optimum": 12,
+      "minWitness": [
+        "c-0-2",
+        "c-0-4",
+        "c-0-5",
+        "c-1-1",
+        "c-2-5",
+        "c-5-0",
+        "c-5-5",
+        "c-4-0",
+        "c-4-3",
+        "c-3-2",
+        "c-2-0",
+        "c-2-3"
+      ],
+      "lossWitness": [
+        "c-0-5",
+        "c-1-1",
+        "c-2-0",
+        "c-2-5",
+        "c-5-5"
+      ],
+      "first": "playing",
+      "waitingCapacity": 5,
+      "seconds": 0.486
+    }
+  ],
+  "simulation": [
+    {
+      "id": "H01-01",
+      "tap-any": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 2.245,
+        "meanMoves": 2,
+        "meanRejected": 0.245,
+        "meanMaxQueue": 0
+      },
+      "random-legal": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 2,
+        "meanMoves": 2,
+        "meanRejected": 0,
+        "meanMaxQueue": 0
+      },
+      "cautious": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 2,
+        "meanMoves": 2,
+        "meanRejected": 0,
+        "meanMaxQueue": 0
+      }
+    },
+    {
+      "id": "H01-02",
+      "tap-any": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 5.501,
+        "meanMoves": 4,
+        "meanRejected": 1.501,
+        "meanMaxQueue": 0
+      },
+      "random-legal": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 4,
+        "meanMoves": 4,
+        "meanRejected": 0,
+        "meanMaxQueue": 0
+      },
+      "cautious": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 4,
+        "meanMoves": 4,
+        "meanRejected": 0,
+        "meanMaxQueue": 0
+      }
+    },
+    {
+      "id": "H01-03",
+      "tap-any": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 8.845,
+        "meanMoves": 5,
+        "meanRejected": 3.845,
+        "meanMaxQueue": 1.512
+      },
+      "random-legal": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 5,
+        "meanMoves": 5,
+        "meanRejected": 0,
+        "meanMaxQueue": 1.703
+      },
+      "cautious": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 5,
+        "meanMoves": 5,
+        "meanRejected": 0,
+        "meanMaxQueue": 0
+      }
+    },
+    {
+      "id": "H01-04",
+      "tap-any": {
+        "won": 749,
+        "lost": 251,
+        "timeout": 0,
+        "meanTaps": 16.425,
+        "meanMoves": 6.247,
+        "meanRejected": 10.178,
+        "meanMaxQueue": 4.933
+      },
+      "random-legal": {
+        "won": 812,
+        "lost": 188,
+        "timeout": 0,
+        "meanTaps": 6.436,
+        "meanMoves": 6.436,
+        "meanRejected": 0,
+        "meanMaxQueue": 4.825
+      },
+      "cautious": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 7,
+        "meanMoves": 7,
+        "meanRejected": 0,
+        "meanMaxQueue": 4
+      }
+    },
+    {
+      "id": "H01-05",
+      "tap-any": {
+        "won": 245,
+        "lost": 755,
+        "timeout": 0,
+        "meanTaps": 48.613,
+        "meanMoves": 7.735,
+        "meanRejected": 40.878,
+        "meanMaxQueue": 4.829
+      },
+      "random-legal": {
+        "won": 413,
+        "lost": 587,
+        "timeout": 0,
+        "meanTaps": 8.239,
+        "meanMoves": 8.239,
+        "meanRejected": 0,
+        "meanMaxQueue": 4.7
+      },
+      "cautious": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 10,
+        "meanMoves": 10,
+        "meanRejected": 0,
+        "meanMaxQueue": 4
+      }
+    },
+    {
+      "id": "H01-06",
+      "tap-any": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 18.293,
+        "meanMoves": 7,
+        "meanRejected": 11.293,
+        "meanMaxQueue": 1.55
+      },
+      "random-legal": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 7,
+        "meanMoves": 7,
+        "meanRejected": 0,
+        "meanMaxQueue": 1.563
+      },
+      "cautious": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 7,
+        "meanMoves": 7,
+        "meanRejected": 0,
+        "meanMaxQueue": 0
+      }
+    },
+    {
+      "id": "H01-07",
+      "tap-any": {
+        "won": 909,
+        "lost": 91,
+        "timeout": 0,
+        "meanTaps": 33.464,
+        "meanMoves": 7.636,
+        "meanRejected": 25.828,
+        "meanMaxQueue": 4.811
+      },
+      "random-legal": {
+        "won": 799,
+        "lost": 201,
+        "timeout": 0,
+        "meanTaps": 7.196,
+        "meanMoves": 7.196,
+        "meanRejected": 0,
+        "meanMaxQueue": 4.796
+      },
+      "cautious": {
+        "won": 751,
+        "lost": 249,
+        "timeout": 0,
+        "meanTaps": 7.004,
+        "meanMoves": 7.004,
+        "meanRejected": 0,
+        "meanMaxQueue": 4
+      }
+    },
+    {
+      "id": "H01-08",
+      "tap-any": {
+        "won": 626,
+        "lost": 374,
+        "timeout": 0,
+        "meanTaps": 31.468,
+        "meanMoves": 6.504,
+        "meanRejected": 24.964,
+        "meanMaxQueue": 4.798
+      },
+      "random-legal": {
+        "won": 775,
+        "lost": 225,
+        "timeout": 0,
+        "meanTaps": 7.1,
+        "meanMoves": 7.1,
+        "meanRejected": 0,
+        "meanMaxQueue": 4.793
+      },
+      "cautious": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 8,
+        "meanMoves": 8,
+        "meanRejected": 0,
+        "meanMaxQueue": 4
+      }
+    },
+    {
+      "id": "H01-09",
+      "tap-any": {
+        "won": 449,
+        "lost": 551,
+        "timeout": 0,
+        "meanTaps": 33.591,
+        "meanMoves": 8.347,
+        "meanRejected": 25.244,
+        "meanMaxQueue": 4.478
+      },
+      "random-legal": {
+        "won": 610,
+        "lost": 390,
+        "timeout": 0,
+        "meanTaps": 8.83,
+        "meanMoves": 8.83,
+        "meanRejected": 0,
+        "meanMaxQueue": 4.473
+      },
+      "cautious": {
+        "won": 1000,
+        "lost": 0,
+        "timeout": 0,
+        "meanTaps": 10,
+        "meanMoves": 10,
+        "meanRejected": 0,
+        "meanMaxQueue": 1.346
+      }
+    },
+    {
+      "id": "H01-10",
+      "tap-any": {
+        "won": 216,
+        "lost": 784,
+        "timeout": 0,
+        "meanTaps": 49.884,
+        "meanMoves": 8.288,
+        "meanRejected": 41.596,
+        "meanMaxQueue": 4.546
+      },
+      "random-legal": {
+        "won": 268,
+        "lost": 732,
+        "timeout": 0,
+        "meanTaps": 8.298,
+        "meanMoves": 8.298,
+        "meanRejected": 0,
+        "meanMaxQueue": 4.517
+      },
+      "cautious": {
+        "won": 500,
+        "lost": 500,
+        "timeout": 0,
+        "meanTaps": 10,
+        "meanMoves": 10,
+        "meanRejected": 0,
+        "meanMaxQueue": 4
+      }
+    }
+  ],
+  "perPolicy": 1000,
+  "counts": {
+    "countTransitions": 2647,
+    "blockedRejected": 5938,
+    "fullRejected": 993,
+    "events": {
+      "board": 6270,
+      "bonus": 766,
+      "depart": 1576,
+      "arrive": 1576,
+      "wait": 2036
+    },
+    "maxWait": 5,
+    "boatBoards": 6270
+  }
+}

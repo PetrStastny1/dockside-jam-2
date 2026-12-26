@@ -1,0 +1,9 @@
+node_modules/
+dist/
+out/
+delivery/
+*.tmp
+.DS_Store
+# QA-only bundles; never deploy these debug builds.
+evidence/qa/build/
+evidence/qa/*-build/

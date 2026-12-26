@@ -1,0 +1,20 @@
+name: First Harbor validation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: node tests/level-census.mjs --check
+      - run: npm run build
+      - run: npm run build:poki && npm run build:cg-basic && npm run build:cg-full
+      - run: npm run verify:preview

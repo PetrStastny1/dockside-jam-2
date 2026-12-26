@@ -1,0 +1,35 @@
+{
+  "started": "2026-12-26T08:26:39.526Z",
+  "method": "Native touch or mouse input at projected live mesh center; state observer only reads; actual production bundle, no forced transitions; nested local iframe also tested. DPR1 unless otherwise described. Software browser engines, not physical devices.",
+  "runs": [],
+  "errors": [],
+  "chromium": "159.0.8154.112",
+  "controls": {
+    "checks": [
+      "one free extra slot",
+      "extra slot button disabled",
+      "undo restores five slots",
+      "shuffle changes layout (not manifest)",
+      "shuffle once per attempt",
+      "undo exact after shuffle",
+      "blocked tap no move",
+      "first tap reserves entire convoy during animation",
+      "rapid duplicate tap not charged/removed twice",
+      "exactly one pause dialog",
+      "settings replaces pause (not stack)",
+      "CS + separate sound/music settings",
+      "back returns pause",
+      "resume restores game",
+      "document hidden deliberately pauses",
+      "return remains paused until resume",
+      "orientation resize retains reserved state",
+      "in-progress save recovered exactly",
+      "settings survived reload",
+      "undo history rebuilt on load",
+      "no rewarded ad shown in preview"
+    ],
+    "errors": [],
+    "consoleErrors": [],
+    "external": []
+  }
+}

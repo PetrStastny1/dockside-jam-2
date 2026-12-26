@@ -1,0 +1,139 @@
+{
+  "browser": "159.0.8154.112",
+  "methods": "Exact preview under nested /harbor/ local HTTP. Cache disabled, emulated 4 Mbps/80ms. Chromium Linux SwiftShader software-WebGL; 2s steady and first legal convoy input via supported keyboard when no QA observer; level 10 with test-only pre-seeded valid localStorage progression, no runtime/game-script changes; requested DPR and actual canvas DPR separate. Input-to-next rAF is not physical display latency nor completion of animation; no physical phone. Host scheduling and software GPU limit throughput.",
+  "indexSha256": "ba244d72b9fe491723039108cd637f96adcd98d8ef7d9ab7d202f5e1971038b7",
+  "results": [
+    {
+      "w": 390,
+      "h": 844,
+      "startLevel": 1,
+      "requestedDPR": 2,
+      "cpuThrottle": 1,
+      "coldMs": 3840,
+      "actualCanvasDPR": 1.4487179487179487,
+      "canvasPixels": [
+        565,
+        1223
+      ],
+      "transfer": 621389,
+      "id": "first legal via keyboard",
+      "input": {
+        "frames": 3,
+        "avgRafHz": 1.88,
+        "p95GapMs": 933.3000000000002,
+        "maxGapMs": 933.3000000000002,
+        "inputToNextRafMs": [
+          272.30000000004657
+        ]
+      },
+      "idle": {
+        "frames": 11,
+        "avgRafHz": 10.48,
+        "p95GapMs": 733.2999999999993,
+        "maxGapMs": 733.2999999999993,
+        "inputToNextRafMs": []
+      },
+      "errs": [],
+      "externalRequests": []
+    },
+    {
+      "w": 836,
+      "h": 470,
+      "startLevel": 1,
+      "requestedDPR": 1,
+      "cpuThrottle": 1,
+      "coldMs": 2875,
+      "actualCanvasDPR": 1,
+      "canvasPixels": [
+        836,
+        470
+      ],
+      "transfer": 621389,
+      "id": "first legal via keyboard",
+      "input": {
+        "frames": 4,
+        "avgRafHz": 3.64,
+        "p95GapMs": 1033.3999999999996,
+        "maxGapMs": 1033.3999999999996,
+        "inputToNextRafMs": [
+          523.8000000000466
+        ]
+      },
+      "idle": {
+        "frames": 42,
+        "avgRafHz": 25.71,
+        "p95GapMs": 100,
+        "maxGapMs": 499.89999999999964,
+        "inputToNextRafMs": []
+      },
+      "errs": [],
+      "externalRequests": []
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "startLevel": 1,
+      "requestedDPR": 2,
+      "cpuThrottle": 4,
+      "coldMs": 5255,
+      "actualCanvasDPR": 1.4487179487179487,
+      "canvasPixels": [
+        565,
+        1223
+      ],
+      "transfer": 621389,
+      "id": "first legal via keyboard",
+      "input": {
+        "frames": 2,
+        "avgRafHz": 1.26,
+        "p95GapMs": 1533.3000000000002,
+        "maxGapMs": 1533.3000000000002,
+        "inputToNextRafMs": [
+          86.69999999995343
+        ]
+      },
+      "idle": {
+        "frames": 8,
+        "avgRafHz": 4.14,
+        "p95GapMs": 566.5999999999995,
+        "maxGapMs": 566.5999999999995,
+        "inputToNextRafMs": []
+      },
+      "errs": [],
+      "externalRequests": []
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "startLevel": 10,
+      "requestedDPR": 2,
+      "cpuThrottle": 1,
+      "coldMs": 3217,
+      "actualCanvasDPR": 1.4487179487179487,
+      "canvasPixels": [
+        565,
+        1223
+      ],
+      "transfer": 621389,
+      "id": "first legal via keyboard",
+      "input": {
+        "frames": 2,
+        "avgRafHz": 39.92,
+        "p95GapMs": 33.399999999999636,
+        "maxGapMs": 33.399999999999636,
+        "inputToNextRafMs": [
+          2165.8000000000466
+        ]
+      },
+      "idle": {
+        "frames": 25,
+        "avgRafHz": 15.15,
+        "p95GapMs": 450.10000000000036,
+        "maxGapMs": 533.3000000000002,
+        "inputToNextRafMs": []
+      },
+      "errs": [],
+      "externalRequests": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "chromium": "159.0.8154.112",
+  "sourceHash": "2a65aad11faa4171b1fcb5153fb4dadf20fa7acc01653ae9429f5ffce7c44fdb",
+  "method": "Actual locally synthesized Web Audio graph to analyser in headless Chromium; not physical phone or human sound-quality test.",
+  "musicOnly": {
+    "rms": 0.003955076090792613,
+    "peak": 0.017068278044462204
+  },
+  "effectsOnly": {
+    "rms": 0.02110962362700849,
+    "peak": 0.13116496801376343
+  },
+  "blocked": {
+    "rms": 0,
+    "peak": 0
+  },
+  "bothOff": {
+    "rms": 7.765830401677783e-14,
+    "peak": 2.5507645041306093e-13
+  }
+}

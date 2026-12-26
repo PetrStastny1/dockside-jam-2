@@ -1,0 +1,22 @@
+{
+  "edition": "crazygames-full",
+  "files": {
+    "assets/index-Bt1Pi5CI.js": {
+      "bytes": 610930,
+      "sha256": "5b590956f8bb649419873884847429fca89d21163d93af8b60701eb5c2508f23"
+    },
+    "assets/index-CuPQnD-R.css": {
+      "bytes": 12970,
+      "sha256": "3ddc7f4f01c2712f2a40714493e68bf7b0f4d32d37995c496dda461bd89d6099"
+    },
+    "index.html": {
+      "bytes": 1648,
+      "sha256": "95a4783547df000dcaa4d59e59cfda851eac4d4cf91510db39eff765577ef6cb"
+    },
+    "licenses/three-MIT.txt": {
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    }
+  },
+  "totalBytes": 626629
+}

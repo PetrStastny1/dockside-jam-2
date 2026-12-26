@@ -1,0 +1,25 @@
+# Dockside Jam 2 — first harbor artistic implementation
+
+## Scope and model provenance
+
+All interactive boats, vehicles, wheels, tires, windows, cabin, railings, ramps, lamps, bollards, buildings, terracotta roof sections, islands, lighthouse and plants are actual original procedural Three.js meshes. The submitted reference `docs/reference/pristav-uroven.png` informed composition and palette; it is not shown as a rendered asset in the game. Asphalt and paving are seed-based runtime material textures drawn locally. The ocean uses a local procedural shader. The scene uses one orthographic 3D camera, not a series of flat composited vehicle pictures. No external asset purchases or third-party artwork were used.
+
+The first version was genuinely rendered and reviewed in Chromium. It exposed an incorrect hull ceiling that covered deck slots, excessively pale asphalt and specular paint, insufficient foreground paving and small ramp targets. Those issues were corrected in source before later captures: open visible parking bays on a lowered hull, darker asphalt and warm stone, stern-facing cabin windows, less intense gloss and stronger color, larger directional arrows ahead of cars, zoom fit based on the board plus the waiting row, and visible stone foreground. The old and current screenshots represent actual rendered application output, not marketing mock-ups.
+
+## Visual state
+
+A convoy can highlight all members without changing the model state. Path timing comes from the core's actual legal movement cells and board/wait events. Curved ground paths to the actual position of a ferry's parking bay, staggered convoy sequence, suspension bounce at a ramp, load-related dip in hull height, folding ramp, departing wake, and replacement ferry are scheduled independently of input acceptance. A slow rendering frame completes any elapsed vehicle animation before retiring its ferry; reset and undo eliminate previous animation queues. Cars retain their color identity; no unrelated color-mapping symbol is painted on them. Six waiting places are rendered when the optional sixth space is genuinely enabled.
+
+Landmark restoration uses the local star total. Brass, stripe and pearl cosmetic variants change visible fittings without changing the underlying vehicle color. The sound callback emits one-shot effects at actual docking, ramp lift and boat movement, not continuously each frame.
+
+## Performance implementation and limitations
+
+Vehicle and ferry trim share three vertex-colored physical-material surface groups to limit draw calls. Static scenery is merged by material. Cached environment reflections use small baked PMREM and the permanent scene uses a static shadow atlas; moving vehicles use soft contact shadows and boats use local foam. An approximate 24Hz idle redraw rate and device-pixel-ratio cap reduce idle rendering cost while motion can use the browser's frame rate. These are engineering choices, not a declaration of 60fps on real hardware. See the separate platform QA for actual browser timing and the absence of physical device certification.
+
+Reproducible local browser screenshots are in `evidence/art/` and independent QA screenshots in `evidence/qa/`. Late levels can be captured with a locally seeded profile representing prior completions; such captures are not a playthrough claim. The first harbor stage has only ten levels by design and is a checkpoint before author approval of further production.
+
+## Last landscape and capacity correction
+
+The review of the early wide screenshot showed a portrait-shaped dock occupying only the middle of the wide screen. The final implementation turns the same 3D orthographic camera to a −78° azimuth for 16:9 (−60° at intermediate ratios) and computes its view from the projected bounds of the puzzle lot, waiting lane and ferries. The near-side villa façades are omitted in the wide camera to avoid obstructing the interactive boats; the permanent promenade and far-side façades remain 3D. A 6th waiting space, when enabled, is included in projected bounds. Three-row ferry bays were moved forward and slightly reduced in occupied model scale to keep loading distinct from the ramp.
+
+The final observed L5 scene in Chromium has 21 cars (local profile with four prior completed records only). Full app screenshots and readback frames are `evidence/art/level-5-390x844.jpg` and `evidence/art/level-5-1280x720.jpg`, alongside JSON projected centers and engine metadata. In both, all selectable car centers were inside the viewport. There were no browser/page errors in this capture pass. The final wide board is approximately 590×450 screen pixels instead of the prior ~290×225 px. At DPR1 the portrait frame reported 182 draw calls and 169,199 triangles; the wider frame reported 256 draw calls and 178,155 triangles. These counts are from renderer statistics, not an FPS result. Capture command: build with `VITE_QA=1 npm run build` then `node tests/capture-art.cjs dist evidence/art`. It freezes animation only during screenshot readback. The normal renderer and gameplay timing are unchanged. Physical devices remain untested.
