@@ -1,6 +1,6 @@
 # Dockside Jam 2 — First Harbor Review
 
-## Latest: Riviera Postcard Showcase (v0.2.1)
+## Latest: Riviera Postcard Showcase (v0.2.2)
 
 [Play the one-level photographic showcase](https://petrstastny1.github.io/dockside-jam-2/postcard/) · [Gameplay promo](https://petrstastny1.github.io/dockside-jam-2/postcard/media/Dockside-Jam-Promo.mp4) · [Source and validation](postcard/README.md).
 

@@ -36,7 +36,9 @@ const frames=[];
 const frameDir=join(scratch,'frames');
 await fs.mkdir(frameDir);
 try {
-  for(const name of ['index.html','audio.mjs','platform-adapter.mjs','portal.mjs','vite.config.mjs','photo-main.mjs','photo-scene.mjs','rework-core.mjs','rework-levels.mjs','rework-ui.mjs','rework-ui.css','public/photo/background.webp','public/photo/ferry.webp','public/photo/cars.webp','public/photo/landscape.webp']) evidence.sha256[name]=await fileHash(join(root,name));
+  const files=(await fs.readdir(root)).filter(name=>name.endsWith('.mjs')||name.endsWith('.css')||name.endsWith('.html')).sort();
+  const assets=(await fs.readdir(join(root,'public/photo'))).map(name=>'public/photo/'+name).sort();
+  for(const name of [...files,...assets]) evidence.sha256[name]=await fileHash(join(root,name));
   if(!process.env.QA_EXISTING_BUILD) await build({mode:'preview',logLevel:'error',define:{'import.meta.env.VITE_REVIEW_QA':'"1"'},build:{outDir:buildDir,emptyOutDir:false}});
   server=http.createServer(async(req,res)=>{
     try{
@@ -188,9 +190,12 @@ try {
     runFfmpeg(['-framerate','30','-i',join(sampled,'%06d.jpg'),'-filter_threads','1','-vf','scale='+res+':flags=lanczos:in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-an','-c:v','libx264','-threads','2','-preset','medium','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-crf',String(quality),'-maxrate',maxrate,'-bufsize',String(Math.round(parseInt(maxrate)*1.5))+'k','-movflags','+faststart',file]);
   }
   const video=join(output,'Dockside-Jam-gameplay.mp4');
-  render(video,24,'965k','720:1280');
+  // Conservative whole-film rate ceiling. If longer navigation causes a
+  // bigger result, re-encode lower bitrate, never cut or speed up footage.
+  const rate=Math.min(965,Math.floor(21600/clipLength));
+  render(video,24,rate+'k','720:1280');
   let size=(await fs.stat(video)).size;
-  if(size>3000000)render(video,26,'850k','720:1280');
+  if(size>3000000)render(video,26,Math.min(850,Math.floor(19900/clipLength))+'k','720:1280');
   const p=spawnSync('ffprobe',['-v','error','-show_format','-show_streams','-of','json',video],{encoding:'utf8'});
   assert.equal(p.status,0,p.stderr);
   const meta=JSON.parse(p.stdout),stream=meta.streams[0],bytes=await fs.readFile(video);
@@ -201,8 +206,14 @@ try {
   const moov=bytes.indexOf('moov'),mdat=bytes.indexOf('mdat');assert(moov>0&&moov<mdat,'missing fast start');
   evidence.outputs={[video.split('/').at(-1)]:{duration:Number(meta.format.duration),size:bytes.length,codec:stream.codec_name,width:stream.width,height:stream.height,pix_fmt:stream.pix_fmt,color_range:stream.color_range,frame_rate:stream.avg_frame_rate,fastStart:true,hasAudio:false,sha256:await fileHash(video)}};
   runFfmpeg(['-v','error','-xerror','-i',video,'-f','null','-']);evidence.fullDecodePassed=true;
-  for(const [name,time] of [['begin',.5],['middle',clipLength/2],['end',clipLength-.55]])
-    runFfmpeg(['-ss',String(time),'-i',video,'-frames:v','1','-q:v','2',join(output,name+'.jpg')]);
+  const filmFrames=[['begin',.5],['middle',clipLength/2],['end',clipLength-.55]];
+  // Extra decoded motion evidence: three real-time frames around each
+  // departure; do not mistake a still frame for geometric certification.
+  for(const t of [3.7,4.6,5.6,9.1,10.4,11.8,13.2,14.4,15.8,17.2,18.6,19.8,20.8]){
+    if(t<clipLength-.65)filmFrames.push(['motion-'+t.toFixed(1),t]);
+  }
+  for(const [name,time] of filmFrames)runFfmpeg(['-ss',String(time),'-i',video,'-frames:v','1','-q:v','2',join(output,name+'.jpg')]);
+  evidence.decodedEvidence=Object.fromEntries(filmFrames);
   console.log(JSON.stringify({clipLength,sourceFrames:frames.length,sourceFps:evidence.sourceMeanCaptureFps,winPanelAtMs:evidence.winPanelAtMs,outputs:evidence.outputs},null,2));
 }catch(e){
   evidence.failure=String(e.stack||e);console.error(evidence.failure);process.exitCode=1;

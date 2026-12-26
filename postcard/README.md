@@ -28,3 +28,6 @@ node promo/capture.mjs
 
 ## 0.2.1 — Riviera video-reference polish
 The owner preferred the 18-second scene at <https://petrstastny1.github.io/ruffo/dockside-jam/scena.mp4>. This revision uses that visual direction while retaining the real convoy rules: 12 cars on 4×3, four scheduled ships, larger clear lane markings, contextual dotted routes, ramp/wake and shared road movement, and a quieter title/score HUD. New save namespace imports only the older language and settings; the old 16-car level remains in Git history. See [QA-POLISH.md](QA-POLISH.md) for measurements and known limits.
+
+## 0.2.2 — navigation correction
+Visual-only fix requested after the 0.2.1 playtest: cars point in their legal arrow direction, and both ferry approach/departure paths remain in water rather than passing over the rocky island/lighthouse. Same puzzle and save key. See [QA-NAVIGATION.md](QA-NAVIGATION.md) for validation.
