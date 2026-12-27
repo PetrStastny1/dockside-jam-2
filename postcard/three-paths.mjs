@@ -1,3 +1,4 @@
+import atlas from './three-atlas.json' with {type:'json'};
 import precomputed from './three-path-cache.json' with {type:'json'};
 // Cars use the donor's centreline, arc-length speed law and .58 wheelbase.
 // Plan (not render) against reserved, oriented physical footprints. No scale changes.
@@ -44,10 +45,10 @@ function controls(w,points){
  for(const a of points)if(!unique.length||Math.hypot(a.x-unique.at(-1).x,a.z-unique.at(-1).z)>.024)unique.push(simple(w,a));
  return unique;
 }
-function makeTrip(w,raw,start,speed=2.35) {
+function makeTrip(w,raw,start,speed=3.055) {
  const pts=controls(w,raw); if(pts.length<2)return null;
  const curve=new w.THREE.CatmullRomCurve3(pts,false,'centripetal');curve.arcLengthDivisions=600;
- const len=curve.getLength(),ramp=Math.min(.42,len/speed),T=len/speed+ramp;
+ const len=curve.getLength(),ramp=Math.min(.42/1.3,len/speed),T=len/speed+ramp;
  const dir0=v(w,-Math.sin(start.yaw),-Math.cos(start.yaw)),endDir=curve.getTangentAt(1);
  const pt=d=>d<0?pts[0].clone().addScaledVector(dir0,d): d>len?pts.at(-1).clone().addScaledVector(endDir,d-len):curve.getPointAt(clip(d/len));
  const rawPose=d=>{const a=pt(d+.29),b=pt(d-.29),p=a.clone().add(b).multiplyScalar(.5);return {p,x:p.x,z:p.z,yaw:Math.atan2(-(a.x-b.x),-(a.z-b.z)),a,b};};
@@ -80,11 +81,51 @@ function signature(from,end,ob){
 function idFor(str){let a=2166136261,b=7;for(let i=0;i<str.length;i++){a=Math.imul(a^str.charCodeAt(i),16777619);b=(Math.imul(b,31)+str.charCodeAt(i))|0;}return (a>>>0).toString(36)+'.'+(b>>>0).toString(36);}
 function toData(pts){const a=new Uint8Array(pts.length*7),d=new DataView(a.buffer);pts.forEach((p,i)=>{const j=i*7;d.setInt16(j,Math.round(p.x*2000));d.setInt16(j+2,Math.round(p.z*2000));d.setInt16(j+4,Math.round(Math.atan2(Math.sin(p.yaw),Math.cos(p.yaw))*4000));d.setInt8(j+6,p.dir||1);});return btoa(String.fromCharCode(...a));}
 function fromData(str){let a=Uint8Array.from(atob(str),c=>c.charCodeAt(0)),d=new DataView(a.buffer),out=[];for(let j=0;j<a.length;j+=7)out.push({x:d.getInt16(j)/2000,z:d.getInt16(j+2)/2000,yaw:d.getInt16(j+4)/4000,dir:d.getInt8(j+6)});return out;}
-export function planDrive(w,{from,path=[],dest,obstacles=[],speed=2.35,recordRoute}){
+// A release atlas stores swept-footprint certificates, not solver suggestions.
+// Entries are reusable when ANY subset of originally admissible obstacles is present.
+const physicalCatalog=new WeakMap();
+export function atlasGeometry(w){
+ let g=physicalCatalog.get(w);if(g)return g;const list=[],loc=new Map(),add=(p,key)=>{p={...p,key,bit:1n<<BigInt(list.length)};list.push(p);loc.set(cellGeometryKey(p),p)};
+ for(let y=0;y<3;y++)for(let x=0;x<4;x++)for(let ori=0;ori<2;ori++){const p=gridPoint(w,x,y);add({x:p.x,z:p.z,yaw:ori*Math.PI/2,type:'grid'},'g'+x+y+ori);}
+ for(let i=0;i<6;i++){const p=waitPoint(w,i);add({x:p.x,z:p.z,yaw:0,slot:i,type:'wait'},'w'+i);}
+ for(let d=0;d<2;d++)for(let i=0;i<4;i++){const a=d?w.B:w.A,b=w.SLOTS[i];add({x:a.x+b.x,z:a.z+b.z,yaw:0,slot:i,dock:d,type:'boat'},'d'+d+i);}
+ g={list,loc};physicalCatalog.set(w,g);return g;
+}
+function cellGeometryKey(p){return [Math.round(p.x*100),Math.round(p.z*100),Math.abs(Math.sin(p.yaw||0))>.5?1:0].join(':')}
+export function atlasKey(w,from,dest){return [atlasGeometry(w).loc.get(cellGeometryKey(from))?.key,((Math.round((from.yaw||0)/(Math.PI/2))%4)+4)%4,dest.type==='boat'?'d'+dest.dock+dest.slot:'w'+dest.slot].join('/')}
+export function maskFor(w,ob){let b=0n;for(const p of ob){const item=atlasGeometry(w).loc.get(cellGeometryKey(p));if(!item)return null;b|=item.bit;}return b;}
+export function atlasCandidate(w,q,dest,from){
+ // Quantisation and resampling use the same path interpolator as playback.
+ let pts=q.sampled;
+ if(!pts){const N=Math.max(2,Math.ceil(q.len/(w.atlasDense?.028:.080)));pts=Array.from({length:N+1},(_,i)=>({...q.atDistance(i*q.len/N),dir:1}));}
+ if(q.yields?.length||!pts||pts.length<2)return null;
+ const data=toData(pts),ps=fromData(data),dock=dest.type==='boat'?[w.A,w.B][dest.dock]:null;
+ const tr=fromSamples(w,ps,3.055,[],dock,0);if(tr.clearance<.003)return null;
+ if(!startsForward(tr,from))return null;
+ const cat=atlasGeometry(w).list,N=Math.max(3,Math.ceil(tr.len/.016));let m=0n;
+ for(let i=0;i<=N;i++){const p=tr.atDistance(i*tr.len/N);for(const obj of cat){if((m&obj.bit)===0n&&Math.abs(obj.z-p.z)<1.20&&Math.abs(obj.x-p.x)<1.20&&carSeparation(p,obj)<.007)m|=obj.bit;}}
+ return {mask:m.toString(16),data};
+}
+function startsForward(q,from){
+ if(from.type==='wait'||from.kind==='wait')return true;if(!q?.atDistance)return false;
+ const a=q.atDistance(0),b=q.atDistance(Math.min(q.len,.074)),dx=b.x-a.x,dz=b.z-a.z,ya=from.yaw;
+ return Math.hypot(a.x-from.x,a.z-from.z)<.043&&Math.abs(turn(a.yaw,ya))<.095&&(-dx*Math.sin(ya)-dz*Math.cos(ya))>.045&&Math.abs(dx*Math.cos(ya)-dz*Math.sin(ya))<.055;
+}
+export function lookupAtlas(w,from,dest,ob,entries=atlas,speed=3.055){
+ const k=atlasKey(w,from,dest),list=entries[k];if(!list)return null;
+ const mask=maskFor(w,ob);if(mask===null)return null;const item=list.find(e=>(BigInt('0x'+e.mask)&mask)===0n);if(!item)return null;
+ const pts=fromData(item.data),dock=dest.type==='boat'?[w.A,w.B][dest.dock]:null;
+ Object.assign(pts[0],{x:from.x,z:from.z,yaw:from.yaw});
+ const end=dock?{x:dock.x+w.SLOTS[dest.slot].x,z:dock.z+w.SLOTS[dest.slot].z}:waitPoint(w,dest.slot);
+ Object.assign(pts.at(-1),{x:end.x,z:end.z,yaw:0});
+ const q=fromSamples(w,pts,speed,[],dock,0,true);q.verified=true;q.method='release-atlas';return q;
+}
+export function planDrive(w,{from,path=[],dest,obstacles=[],speed=3.055,recordRoute,noAtlas=false,disableYield=false}){
  const dock=dest.type==='boat'?[w.A,w.B][dest.dock]:null, s=dock?w.SLOTS[dest.slot]:null;
  const end=dock?v(w,dock.x+s.x,dock.z+s.z):waitPoint(w,dest.slot),start=simple(w,from);
  const ob=obstacles.filter(o=>Number.isFinite(o.x)&&Number.isFinite(o.z)).map(o=>({...o,yaw:o.yaw??0}));
- const sig=signature(from,end,ob),id=idFor(sig),memKey=sig+'@'+speed;let memo=memorized.get(w);if(!memo){memo=new Map();memorized.set(w,memo);}
+ const sig=signature(from,end,ob),id=idFor(sig),memKey=sig+'@'+speed+':'+(w.atlasSafety||0);let memo=memorized.get(w);if(!memo){memo=new Map();memorized.set(w,memo);}
+ if(!noAtlas){const a=lookupAtlas(w,from,dest,ob,atlas,speed);if(a)return a;}
  if(memo.has(memKey))return memo.get(memKey);
  const keep=q=>{q.verified=true;if(!q.yields?.length){if(memo.size>=192)memo.delete(memo.keys().next().value);memo.set(memKey,q);if(recordRoute&&q.sampled)recordRoute(id,toData(q.sampled));}return q;};
  // Baked routes are candidate geometry, not an exemption from collision checking:
@@ -93,7 +134,7 @@ export function planDrive(w,{from,path=[],dest,obstacles=[],speed=2.35,recordRou
  if(data){let pts=fromData(data),a=pts[0],b=pts.at(-1);
   if(Math.hypot(a.x-from.x,a.z-from.z)<.001&&Math.abs(turn(a.yaw,from.yaw))<.001&&Math.hypot(b.x-end.x,b.z-end.z)<.001){
   Object.assign(a,{x:from.x,z:from.z,yaw:from.yaw});Object.assign(b,{x:end.x,z:end.z,yaw:0});
-  const q=fromSamples(w,pts,speed,ob,dock,0);if(q.clearance>=.0005){q.method='saved-turn';return keep(q);}
+  const q=fromSamples(w,pts,speed,ob,dock,0);if(q.clearance>=(w.atlasSafety||.007)&&startsForward(q,from)){q.method='saved-turn';return keep(q);}
   }
  }
  const approach=dock?v(w,end.x,w.EDGE+.1):v(w,end.x,end.z+.35);
@@ -106,7 +147,7 @@ export function planDrive(w,{from,path=[],dest,obstacles=[],speed=2.35,recordRou
     for(let i=1,n=Math.ceil(q.T*35);i<=n&&m>=.012;i++){const cur=q.pose(i*q.T/n);if(Math.abs(turn(cur.yaw,last.yaw))>.31||cur.a.distanceTo(cur.b)<.37)m=-1;last=cur;}
     if(Math.abs(turn(last.yaw,0))>.085||Math.hypot(last.x-end.x,last.z-end.z)>.029)m=-1;
    }
-   if(m>=.012){q.clearance=m;q.method=method;return q;}
+   if(m>=(w.atlasSafety||.012)&&startsForward(q,from)){q.clearance=m;q.method=method;return q;}
  }
  const prefix=[start,initial,...path.slice(1).filter(p=>p.y>=0).map(p=>gridPoint(w,p.x,p.y))];
  const xc=path.length?gridPoint(w,path.at(-1).x,0).x:from.x;
@@ -126,13 +167,14 @@ export function planDrive(w,{from,path=[],dest,obstacles=[],speed=2.35,recordRou
    if(Math.hypot(a.x-from.x,a.z-from.z)>.006||Math.abs(turn(a.yaw,from.yaw))>.008)continue;
    pts[0]={...a,x:from.x,z:from.z,yaw:from.yaw};pts[pts.length-1]={...b,x:end.x,z:end.z,yaw:0};
    const q=fromSamples(w,pts,speed,ob,dock,0);
-   if(q.clearance>=.006){q.method='shared-lane';return keep(q);}
+   if(q.clearance>=(w.atlasSafety||.007)&&startsForward(q,from)){q.method='shared-lane';return keep(q);}
  }
  const trip=searchTrip(w,from,end,dock,ob,speed);
  if(trip)return keep(trip);
  // Sometimes a bumper entirely masks the turning throat. A queue car may
  // ease back within its marked bay to yield; certify its move AND its return
  // before permitting the manoeuvre. Occupants/colours and logical FIFO stay put.
+ if(disableYield)return null;
  for(const shift of [.18,.29,.36]){
   const yields=[],moved=ob.map(o=>({...o}));
   for(let i=0;i<ob.length;i++){const o=ob[i];if((o.type||o.kind)!=='wait'||!o.id)continue;
@@ -156,7 +198,7 @@ function searchTrip(w,from,end,dock,obs,speed){
  const Y=32, ds=.16,guide=(w.EDGE+waitPoint(w,0).z-.531)/2;
  const minZ=dock?end.z-.55:w.EDGE+.24, xmin=-2.86,xmax=2.86;
  const key=(x,z,a)=>(Math.round((x+3)/.10)*180+Math.round((z+5)/.056))*Y+((Math.round(a*Y/(2*Math.PI))%Y+Y)%Y);
- const lo=.006;
+ const lo=w.atlasSafety||.019;
  const pre=obs.map(o=>({...o,c:Math.cos(o.yaw),s:Math.sin(o.yaw)}));
  const check=(x,z,yaw)=>{
   if(x<xmin||x>xmax||z>4.22||z<minZ)return false;
@@ -188,8 +230,11 @@ function searchTrip(w,from,end,dock,obs,speed){
  for(const [a,b] of steps){let I=i+a,J=j+b;if(I<0||I>=gw||J<0||J>=gh)continue;let q=I+gw*J,n=f+cs*(a&&b?1.414:1);
  if(!block[q]&&n<dist[q]-.0001){dist[q]=n;ghp.push({k:q,f:n});}}}
  const H=p=>{let v=dist[ii(p.x,p.z)];return v<990?v:Math.hypot(p.x-end.x,p.z-end.z)+.9;};
- const root={x:from.x,z:from.z,yaw:from.yaw,dir:1,g:0},hp=new Heap(),seen=new Map();
- root.f=H(root);hp.push(root);seen.set(key(root.x,root.z,root.yaw),0);
+ let root={x:from.x,z:from.z,yaw:from.yaw,dir:1,g:0};const hp=new Heap(),seen=new Map();
+ if(from.type!=='wait'&&from.kind!=='wait'){// mandatory nose-first launch, even when later tight parking uses reverse
+  for(let i=0;i<1;i++){const p={x:root.x-.074*Math.sin(root.yaw),z:root.z-.074*Math.cos(root.yaw),yaw:root.yaw,dir:1,g:root.g+.074,prev:root};if(!check(p.x,p.z,p.yaw))return null;root=p}
+ }
+ root.f=H(root);hp.push(root);seen.set(key(root.x,root.z,root.yaw),root.g);
  let count=0;
  while(hp.a.length&&count++<145000){
   let a=hp.pop();if(a.g>seen.get(key(a.x,a.z,a.yaw))+.00001)continue;
@@ -205,9 +250,9 @@ function searchTrip(w,from,end,dock,obs,speed){
     let yaw=a.yaw+da*(3*t2-2*t3);
     if(!check(x,z,yaw)){ok=false;break;}finish.push({x,z,yaw,dir:sgn});}
    if(ok){const path=[];for(let p=a;p;p=p.prev)path.push(p);path.reverse();
-    const q=fromSamples(w,[...path,...finish],speed,obs,dock,count);if(q.clearance>=.0005)return q;}
+    const q=fromSamples(w,[...path,...finish],speed,obs,dock,count);if(q.clearance>=.007)return q;}
   }
-  for(const stride of (a.g<.61?[.09,ds]:[ds]))for(const dir of [1,-1])for(const steer of ((a.z<-.6&&a.z>-1.6)?[0,1,-1,2,-2,4,-4]:[0,2,-2,4,-4])){
+  for(const stride of (a.g<.61?[.09,ds]:[ds]))for(const dir of (a.g<.20&&from.type!=='wait'&&from.kind!=='wait'?[1]:[1,-1]))for(const steer of ((a.z<-.6&&a.z>-1.6)?[0,1,-1,2,-2,4,-4]:[0,2,-2,4,-4])){
    const dy=steer*Math.PI*2/Y, yaw=a.yaw+dy,mid=a.yaw+dy/2,L=stride*dir;
    const pivot=.40; let nx=a.x-L*Math.sin(mid)+pivot*(Math.sin(a.yaw)-Math.sin(yaw)),nz=a.z-L*Math.cos(mid)+pivot*(Math.cos(a.yaw)-Math.cos(yaw));
    const horizontal=Math.abs(Math.cos(yaw))<.001;
@@ -223,7 +268,7 @@ function searchTrip(w,from,end,dock,obs,speed){
  }
  return null;
 }
-function fromSamples(w,points,speed,obs,dock,count){
+function fromSamples(w,points,speed,obs,dock,count,certified=false){
  // Every change between forward/reverse is a genuine stop. Use the same
  // .42-second accel/brake envelope as the supplied scene on each leg.
  const seg=[];let leg=[];
@@ -231,14 +276,14 @@ function fromSamples(w,points,speed,obs,dock,count){
  if(!leg.length)leg.push({...points[i-1],dir:p.dir});leg.push(p);}if(leg.length>1)seg.push(leg);
  let T=0,len=0;
  const legs=seg.map(run=>{let d=[0];for(let i=1;i<run.length;i++)d.push(d.at(-1)+Math.hypot(run[i].x-run[i-1].x,run[i].z-run[i-1].z));
- const l=d.at(-1),v=run[0].dir<0?Math.min(speed,.95):speed,r=Math.min(.42,l/v),dur=l/v+r,o={run,d,l,v,r,t0:T,d0:len,dur};T+=dur;len+=l;return o;});
+ const l=d.at(-1),v=run[0].dir<0?Math.min(speed,1.235):speed,r=Math.min(.42/1.3,l/v),dur=l/v+r,o={run,d,l,v,r,t0:T,d0:len,dur};T+=dur;len+=l;return o;});
  const at=(g,dis)=>{let {run,d}=g,i=1;while(i<d.length-1&&dis>d[i])i++;
  const a=run[i-1],b=run[i],t=clip((dis-d[i-1])/(d[i]-d[i-1]||1));
  let x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t,yaw=a.yaw+turn(b.yaw,a.yaw)*t;
  return {x,z,yaw,p:v(w,x,z),a:v(w,x-.29*Math.sin(yaw),z-.29*Math.cos(yaw)),b:v(w,x+.29*Math.sin(yaw),z+.29*Math.cos(yaw))};};
  const atTime=t=>{t=clip(t,0,T);const g=legs.find(a=>t<=a.t0+a.dur+1e-8)||legs.at(-1),u=clip(t-g.t0,0,g.dur);return {...at(g,u<g.r?g.v*u*u/(2*g.r):u>g.dur-g.r?g.l-g.v*(g.dur-u)**2/(2*g.r):g.v*(u-g.r/2)),u,g};};
  const atDistance=d=>{d=clip(d,0,len);const g=legs.find(a=>d<=a.d0+a.l)||legs.at(-1);return at(g,d-g.d0)};
- let clearance=1;for(let i=0;i<=Math.ceil(len/.025);i++){let o=atDistance(len*i/Math.ceil(len/.025));clearance=Math.min(clearance,margin(w,o,dock,obs));}
+ let clearance=1;for(let i=0;!certified&&i<=Math.ceil(len/.025);i++){let o=atDistance(len*i/Math.ceil(len/.025));clearance=Math.min(clearance,margin(w,o,dock,obs));}
  return {T,duration:T,len,atDistance,clearance,method:'three-point',searched:count,sampled:points.map(p=>({x:p.x,z:p.z,yaw:p.yaw,dir:p.dir})),
  curve:{getPointAt:u=>atDistance(clip(u)*len).p},pose(t){const o=atTime(t),n=atTime(t+.07);return {...o,turn:turn(n.yaw,o.yaw)/.07,acc:(smooth(o.u/.18)*(1-smooth((o.u-.2)/.5))-smooth((o.u-o.g.dur+.5)/.3)*(1-smooth((o.u-o.g.dur+.15)/.15)))*o.g.run[0].dir};}};
 }

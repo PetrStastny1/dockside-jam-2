@@ -1,0 +1,128 @@
+{
+  "sourceSha256": "2a65aad11faa4171b1fcb5153fb4dadf20fa7acc01653ae9429f5ffce7c44fdb",
+  "browser": "159.0.8154.112",
+  "capture": "Original production mixer, fresh process; lossless real-time AudioWorklet tap off the final speaker node. Game graph is mono duplicated at stereo device. First gesture trusted synthetic touchscreen. No post-gain/normalization. Scripted representative 28-sec events; not a human playtest or physical phone.",
+  "rate": 44100,
+  "samples": 1232896,
+  "sessionType": null,
+  "effects": [
+    {
+      "at": 0.279,
+      "name": "tap"
+    },
+    {
+      "at": 0.311,
+      "name": "drive"
+    },
+    {
+      "at": 1.457,
+      "name": "dock"
+    },
+    {
+      "at": 2.148,
+      "name": "drive"
+    },
+    {
+      "at": 3.5,
+      "name": "dock"
+    },
+    {
+      "at": 3.779,
+      "name": "depart"
+    },
+    {
+      "at": 3.898,
+      "name": "splash"
+    },
+    {
+      "at": 5.23,
+      "name": "drive"
+    },
+    {
+      "at": 6.748,
+      "name": "dock"
+    },
+    {
+      "at": 8.298,
+      "name": "blocked"
+    },
+    {
+      "at": 9.5,
+      "name": "drive"
+    },
+    {
+      "at": 10.249,
+      "name": "drive"
+    },
+    {
+      "at": 11.009,
+      "name": "dock"
+    },
+    {
+      "at": 11.7,
+      "name": "dock"
+    },
+    {
+      "at": 11.889,
+      "name": "depart"
+    },
+    {
+      "at": 12.1,
+      "name": "splash"
+    },
+    {
+      "at": 14.869,
+      "name": "drive"
+    },
+    {
+      "at": 16.199,
+      "name": "dock"
+    },
+    {
+      "at": 16.98,
+      "name": "drive"
+    },
+    {
+      "at": 18.399,
+      "name": "dock"
+    },
+    {
+      "at": 20.3,
+      "name": "drive"
+    },
+    {
+      "at": 21.6,
+      "name": "dock"
+    },
+    {
+      "at": 21.998,
+      "name": "depart"
+    },
+    {
+      "at": 22.23,
+      "name": "splash"
+    },
+    {
+      "at": 24.451,
+      "name": "drive"
+    },
+    {
+      "at": 25.699,
+      "name": "dock"
+    },
+    {
+      "at": 25.821,
+      "name": "success"
+    }
+  ],
+  "mix": {
+    "integratedLufs": -39.25,
+    "truePeakDbtp": -17.68,
+    "lraLu": 6.6
+  },
+  "phoneBandApprox": {
+    "integratedLufs": -41.24,
+    "truePeakDbtp": -20.28,
+    "lraLu": 9.9
+  }
+}

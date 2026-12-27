@@ -1,0 +1,63 @@
+{
+  "browser": "159.0.8154.112",
+  "device": "headless desktop; CDP real touch gesture + real mouse and lossless analyser. No physical speaker or iPhone.",
+  "checks": [
+    {
+      "kind": "touchend",
+      "trusted": true,
+      "nativeSessionType": "API unavailable"
+    },
+    {
+      "kind": "touchend",
+      "explicitSuspendThenResume": "PASS",
+      "hardMute": "PASS"
+    },
+    {
+      "kind": "click",
+      "trusted": true,
+      "nativeSessionType": "API unavailable"
+    },
+    {
+      "kind": "click",
+      "explicitSuspendThenResume": "PASS",
+      "hardMute": "PASS"
+    }
+  ],
+  "isolatedCues": [
+    {
+      "sound": "drive",
+      "strongest300to2500HzBinDb": -31.77,
+      "peakLinear": 0.5234
+    },
+    {
+      "sound": "stock",
+      "strongest300to2500HzBinDb": -30.43,
+      "peakLinear": 0.5907
+    },
+    {
+      "sound": "harbor",
+      "strongest300to2500HzBinDb": -32.2,
+      "peakLinear": 0.6121
+    },
+    {
+      "sound": "steam",
+      "strongest300to2500HzBinDb": -29.93,
+      "peakLinear": 0.5876
+    },
+    {
+      "sound": "reed",
+      "strongest300to2500HzBinDb": -28.55,
+      "peakLinear": 0.5679
+    },
+    {
+      "sound": "brass",
+      "strongest300to2500HzBinDb": -30.56,
+      "peakLinear": 0.5859
+    },
+    {
+      "sound": "echo",
+      "strongest300to2500HzBinDb": -30.84,
+      "peakLinear": 0.59
+    }
+  ]
+}

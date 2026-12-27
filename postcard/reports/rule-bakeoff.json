@@ -1,0 +1,1485 @@
+{
+  "version": 1,
+  "method": "Exact, uniform legal taps; invalid taps cost nothing and do not change eventual win probabilities. Greedy one-ply cautious bot maximizes direct+automatic loads then count of options.",
+  "baseSeed": "0xd0c000",
+  "summary": [
+    {
+      "variant": "Head-of-line",
+      "boards": 48,
+      "solvable": 34,
+      "common": 32,
+      "randomAll": 0.43219075433871507,
+      "cautiousAll": 0.6383101851851852,
+      "randomCommon": 0.6371099162302947,
+      "cautiousCommon": 0.9105902777777779,
+      "mixedChoiceNodesCommon": 18.1875,
+      "states": 7698
+    },
+    {
+      "variant": "Numbered seat",
+      "boards": 48,
+      "solvable": 34,
+      "common": 32,
+      "randomAll": 0.4224703974971065,
+      "cautiousAll": 0.6555748456790123,
+      "randomCommon": 0.6302062472873264,
+      "cautiousCommon": 0.9364872685185185,
+      "mixedChoiceNodesCommon": 10.21875,
+      "states": 5906
+    },
+    {
+      "variant": "Cross-berth relay",
+      "boards": 48,
+      "solvable": 32,
+      "common": 32,
+      "randomAll": 0.382808075997728,
+      "cautiousAll": 0.5653935185185185,
+      "randomCommon": 0.574212113996592,
+      "cautiousCommon": 0.8480902777777777,
+      "mixedChoiceNodesCommon": 9.53125,
+      "states": 4975
+    }
+  ],
+  "details": [
+    {
+      "board": 0,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 48
+    },
+    {
+      "board": 0,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 41
+    },
+    {
+      "board": 0,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 42
+    },
+    {
+      "board": 1,
+      "variant": "Head-of-line",
+      "r": 0.7264953703703703,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 13,
+      "losingChoices": 30,
+      "states": 175
+    },
+    {
+      "board": 1,
+      "variant": "Numbered seat",
+      "r": 0.5803472222222222,
+      "c": 1,
+      "can": true,
+      "decisions": 8,
+      "losingChoices": 20,
+      "states": 126
+    },
+    {
+      "board": 1,
+      "variant": "Cross-berth relay",
+      "r": 0.5538194444444444,
+      "c": 1,
+      "can": true,
+      "decisions": 5,
+      "losingChoices": 11,
+      "states": 110
+    },
+    {
+      "board": 2,
+      "variant": "Head-of-line",
+      "r": 0.8456790123456791,
+      "c": 1,
+      "can": true,
+      "decisions": 18,
+      "losingChoices": 30,
+      "states": 305
+    },
+    {
+      "board": 2,
+      "variant": "Numbered seat",
+      "r": 0.7328831018518518,
+      "c": 1,
+      "can": true,
+      "decisions": 23,
+      "losingChoices": 42,
+      "states": 241
+    },
+    {
+      "board": 2,
+      "variant": "Cross-berth relay",
+      "r": 0.6944444444444444,
+      "c": 1,
+      "can": true,
+      "decisions": 8,
+      "losingChoices": 18,
+      "states": 148
+    },
+    {
+      "board": 3,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 47
+    },
+    {
+      "board": 3,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 40
+    },
+    {
+      "board": 3,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 40
+    },
+    {
+      "board": 4,
+      "variant": "Head-of-line",
+      "r": 0.7222222222222222,
+      "c": 0.75,
+      "can": true,
+      "decisions": 8,
+      "losingChoices": 10,
+      "states": 137
+    },
+    {
+      "board": 4,
+      "variant": "Numbered seat",
+      "r": 0.5538194444444444,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 5,
+      "losingChoices": 11,
+      "states": 99
+    },
+    {
+      "board": 4,
+      "variant": "Cross-berth relay",
+      "r": 0.5925925925925926,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 6,
+      "losingChoices": 10,
+      "states": 105
+    },
+    {
+      "board": 5,
+      "variant": "Head-of-line",
+      "r": 0.7870370370370371,
+      "c": 1,
+      "can": true,
+      "decisions": 12,
+      "losingChoices": 16,
+      "states": 304
+    },
+    {
+      "board": 5,
+      "variant": "Numbered seat",
+      "r": 0.6563946759259259,
+      "c": 0.9444444444444445,
+      "can": true,
+      "decisions": 12,
+      "losingChoices": 25,
+      "states": 247
+    },
+    {
+      "board": 5,
+      "variant": "Cross-berth relay",
+      "r": 0.7298900462962963,
+      "c": 0.9444444444444445,
+      "can": true,
+      "decisions": 14,
+      "losingChoices": 23,
+      "states": 261
+    },
+    {
+      "board": 6,
+      "variant": "Head-of-line",
+      "r": 0.5555555555555555,
+      "c": 1,
+      "can": true,
+      "decisions": 8,
+      "losingChoices": 8,
+      "states": 57
+    },
+    {
+      "board": 6,
+      "variant": "Numbered seat",
+      "r": 0.3125,
+      "c": 0.5,
+      "can": true,
+      "decisions": 2,
+      "losingChoices": 5,
+      "states": 30
+    },
+    {
+      "board": 6,
+      "variant": "Cross-berth relay",
+      "r": 0.3125,
+      "c": 0.5,
+      "can": true,
+      "decisions": 2,
+      "losingChoices": 5,
+      "states": 31
+    },
+    {
+      "board": 7,
+      "variant": "Head-of-line",
+      "r": 0.5921585648148148,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 12,
+      "losingChoices": 24,
+      "states": 141
+    },
+    {
+      "board": 7,
+      "variant": "Numbered seat",
+      "r": 0.06380208333333333,
+      "c": 1,
+      "can": true,
+      "decisions": 10,
+      "losingChoices": 22,
+      "states": 71
+    },
+    {
+      "board": 7,
+      "variant": "Cross-berth relay",
+      "r": 0.004166666666666667,
+      "c": 0.3333333333333333,
+      "can": true,
+      "decisions": 5,
+      "losingChoices": 14,
+      "states": 40
+    },
+    {
+      "board": 8,
+      "variant": "Head-of-line",
+      "r": 0.6875,
+      "c": 0.875,
+      "can": true,
+      "decisions": 19,
+      "losingChoices": 19,
+      "states": 233
+    },
+    {
+      "board": 8,
+      "variant": "Numbered seat",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 193
+    },
+    {
+      "board": 8,
+      "variant": "Cross-berth relay",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 180
+    },
+    {
+      "board": 9,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 61
+    },
+    {
+      "board": 9,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 38
+    },
+    {
+      "board": 9,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 1
+    },
+    {
+      "board": 10,
+      "variant": "Head-of-line",
+      "r": 0.3931568287037037,
+      "c": 1,
+      "can": true,
+      "decisions": 25,
+      "losingChoices": 29,
+      "states": 217
+    },
+    {
+      "board": 10,
+      "variant": "Numbered seat",
+      "r": 0.34375,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 17,
+      "losingChoices": 23,
+      "states": 157
+    },
+    {
+      "board": 10,
+      "variant": "Cross-berth relay",
+      "r": 0.42194733796296297,
+      "c": 1,
+      "can": true,
+      "decisions": 19,
+      "losingChoices": 25,
+      "states": 164
+    },
+    {
+      "board": 11,
+      "variant": "Head-of-line",
+      "r": 0.8446315534979424,
+      "c": 1,
+      "can": true,
+      "decisions": 38,
+      "losingChoices": 56,
+      "states": 406
+    },
+    {
+      "board": 11,
+      "variant": "Numbered seat",
+      "r": 0.9787551440329217,
+      "c": 1,
+      "can": true,
+      "decisions": 4,
+      "losingChoices": 4,
+      "states": 234
+    },
+    {
+      "board": 11,
+      "variant": "Cross-berth relay",
+      "r": 0.9804526748971193,
+      "c": 1,
+      "can": true,
+      "decisions": 4,
+      "losingChoices": 4,
+      "states": 234
+    },
+    {
+      "board": 12,
+      "variant": "Head-of-line",
+      "r": 0.08333333333333334,
+      "c": 0.5,
+      "can": true,
+      "decisions": 11,
+      "losingChoices": 19,
+      "states": 58
+    },
+    {
+      "board": 12,
+      "variant": "Numbered seat",
+      "r": 0.0703125,
+      "c": 0.5,
+      "can": true,
+      "decisions": 5,
+      "losingChoices": 11,
+      "states": 35
+    },
+    {
+      "board": 12,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 5
+    },
+    {
+      "board": 13,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 105
+    },
+    {
+      "board": 13,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 88
+    },
+    {
+      "board": 13,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 82
+    },
+    {
+      "board": 14,
+      "variant": "Head-of-line",
+      "r": 0.5271508487654321,
+      "c": 1,
+      "can": true,
+      "decisions": 28,
+      "losingChoices": 36,
+      "states": 188
+    },
+    {
+      "board": 14,
+      "variant": "Numbered seat",
+      "r": 0.43627604166666667,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 17,
+      "losingChoices": 34,
+      "states": 155
+    },
+    {
+      "board": 14,
+      "variant": "Cross-berth relay",
+      "r": 0.5787037037037036,
+      "c": 1,
+      "can": true,
+      "decisions": 12,
+      "losingChoices": 18,
+      "states": 163
+    },
+    {
+      "board": 15,
+      "variant": "Head-of-line",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 103
+    },
+    {
+      "board": 15,
+      "variant": "Numbered seat",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 95
+    },
+    {
+      "board": 15,
+      "variant": "Cross-berth relay",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 93
+    },
+    {
+      "board": 16,
+      "variant": "Head-of-line",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 259
+    },
+    {
+      "board": 16,
+      "variant": "Numbered seat",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 202
+    },
+    {
+      "board": 16,
+      "variant": "Cross-berth relay",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 192
+    },
+    {
+      "board": 17,
+      "variant": "Head-of-line",
+      "r": 0.33892746913580246,
+      "c": 0.9444444444444445,
+      "can": true,
+      "decisions": 32,
+      "losingChoices": 46,
+      "states": 289
+    },
+    {
+      "board": 17,
+      "variant": "Numbered seat",
+      "r": 0.8287037037037037,
+      "c": 1,
+      "can": true,
+      "decisions": 10,
+      "losingChoices": 16,
+      "states": 216
+    },
+    {
+      "board": 17,
+      "variant": "Cross-berth relay",
+      "r": 0.6445833333333333,
+      "c": 0.9444444444444445,
+      "can": true,
+      "decisions": 11,
+      "losingChoices": 30,
+      "states": 172
+    },
+    {
+      "board": 18,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 10
+    },
+    {
+      "board": 18,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 3
+    },
+    {
+      "board": 18,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 5
+    },
+    {
+      "board": 19,
+      "variant": "Head-of-line",
+      "r": 0.22376543209876545,
+      "c": 1,
+      "can": true,
+      "decisions": 18,
+      "losingChoices": 22,
+      "states": 79
+    },
+    {
+      "board": 19,
+      "variant": "Numbered seat",
+      "r": 0.21965020576131689,
+      "c": 1,
+      "can": true,
+      "decisions": 16,
+      "losingChoices": 20,
+      "states": 75
+    },
+    {
+      "board": 19,
+      "variant": "Cross-berth relay",
+      "r": 0.2290380658436214,
+      "c": 1,
+      "can": true,
+      "decisions": 16,
+      "losingChoices": 20,
+      "states": 76
+    },
+    {
+      "board": 20,
+      "variant": "Head-of-line",
+      "r": 0.9769483024691358,
+      "c": 1,
+      "can": true,
+      "decisions": 8,
+      "losingChoices": 10,
+      "states": 389
+    },
+    {
+      "board": 20,
+      "variant": "Numbered seat",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 295
+    },
+    {
+      "board": 20,
+      "variant": "Cross-berth relay",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 264
+    },
+    {
+      "board": 21,
+      "variant": "Head-of-line",
+      "r": 0.5928149648491083,
+      "c": 1,
+      "can": true,
+      "decisions": 13,
+      "losingChoices": 15,
+      "states": 111
+    },
+    {
+      "board": 21,
+      "variant": "Numbered seat",
+      "r": 0.5546875,
+      "c": 1,
+      "can": true,
+      "decisions": 13,
+      "losingChoices": 15,
+      "states": 98
+    },
+    {
+      "board": 21,
+      "variant": "Cross-berth relay",
+      "r": 0.574805491255144,
+      "c": 1,
+      "can": true,
+      "decisions": 13,
+      "losingChoices": 15,
+      "states": 100
+    },
+    {
+      "board": 22,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 55
+    },
+    {
+      "board": 22,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 35
+    },
+    {
+      "board": 22,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 40
+    },
+    {
+      "board": 23,
+      "variant": "Head-of-line",
+      "r": 0.6663170331790123,
+      "c": 1,
+      "can": true,
+      "decisions": 31,
+      "losingChoices": 35,
+      "states": 205
+    },
+    {
+      "board": 23,
+      "variant": "Numbered seat",
+      "r": 0.8327546296296297,
+      "c": 1,
+      "can": true,
+      "decisions": 10,
+      "losingChoices": 10,
+      "states": 194
+    },
+    {
+      "board": 23,
+      "variant": "Cross-berth relay",
+      "r": 0.558641975308642,
+      "c": 0.9444444444444445,
+      "can": true,
+      "decisions": 18,
+      "losingChoices": 24,
+      "states": 161
+    },
+    {
+      "board": 24,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 35
+    },
+    {
+      "board": 24,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 25
+    },
+    {
+      "board": 24,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 26
+    },
+    {
+      "board": 25,
+      "variant": "Head-of-line",
+      "r": 0.21064814814814817,
+      "c": 0.7916666666666666,
+      "can": true,
+      "decisions": 22,
+      "losingChoices": 34,
+      "states": 128
+    },
+    {
+      "board": 25,
+      "variant": "Numbered seat",
+      "r": 0.3040123456790123,
+      "c": 0.9583333333333334,
+      "can": true,
+      "decisions": 18,
+      "losingChoices": 24,
+      "states": 117
+    },
+    {
+      "board": 25,
+      "variant": "Cross-berth relay",
+      "r": 0.20910493827160495,
+      "c": 0.9444444444444445,
+      "can": true,
+      "decisions": 18,
+      "losingChoices": 26,
+      "states": 111
+    },
+    {
+      "board": 26,
+      "variant": "Head-of-line",
+      "r": 0.2849030671296296,
+      "c": 0.5,
+      "can": true,
+      "decisions": 36,
+      "losingChoices": 43,
+      "states": 231
+    },
+    {
+      "board": 26,
+      "variant": "Numbered seat",
+      "r": 0.6229423868312757,
+      "c": 1,
+      "can": true,
+      "decisions": 16,
+      "losingChoices": 20,
+      "states": 191
+    },
+    {
+      "board": 26,
+      "variant": "Cross-berth relay",
+      "r": 0.16230709876543206,
+      "c": 0.4444444444444444,
+      "can": true,
+      "decisions": 19,
+      "losingChoices": 31,
+      "states": 120
+    },
+    {
+      "board": 27,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 28
+    },
+    {
+      "board": 27,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 15
+    },
+    {
+      "board": 27,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 13
+    },
+    {
+      "board": 28,
+      "variant": "Head-of-line",
+      "r": 0.0078125,
+      "c": 1,
+      "can": true,
+      "decisions": 16,
+      "losingChoices": 34,
+      "states": 105
+    },
+    {
+      "board": 28,
+      "variant": "Numbered seat",
+      "r": 0.00634765625,
+      "c": 1,
+      "can": true,
+      "decisions": 14,
+      "losingChoices": 30,
+      "states": 68
+    },
+    {
+      "board": 28,
+      "variant": "Cross-berth relay",
+      "r": 0.0087890625,
+      "c": 0.16666666666666666,
+      "can": true,
+      "decisions": 12,
+      "losingChoices": 26,
+      "states": 59
+    },
+    {
+      "board": 29,
+      "variant": "Head-of-line",
+      "r": 0.9926374421296297,
+      "c": 1,
+      "can": true,
+      "decisions": 6,
+      "losingChoices": 6,
+      "states": 365
+    },
+    {
+      "board": 29,
+      "variant": "Numbered seat",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 281
+    },
+    {
+      "board": 29,
+      "variant": "Cross-berth relay",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 274
+    },
+    {
+      "board": 30,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 28
+    },
+    {
+      "board": 30,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 13
+    },
+    {
+      "board": 30,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 15
+    },
+    {
+      "board": 31,
+      "variant": "Head-of-line",
+      "r": 0.75,
+      "c": 1,
+      "can": true,
+      "decisions": 8,
+      "losingChoices": 8,
+      "states": 112
+    },
+    {
+      "board": 31,
+      "variant": "Numbered seat",
+      "r": 0.4444444444444445,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 10,
+      "losingChoices": 16,
+      "states": 96
+    },
+    {
+      "board": 31,
+      "variant": "Cross-berth relay",
+      "r": 0.75,
+      "c": 1,
+      "can": true,
+      "decisions": 6,
+      "losingChoices": 6,
+      "states": 92
+    },
+    {
+      "board": 32,
+      "variant": "Head-of-line",
+      "r": 0.8363313400205761,
+      "c": 1,
+      "can": true,
+      "decisions": 30,
+      "losingChoices": 36,
+      "states": 391
+    },
+    {
+      "board": 32,
+      "variant": "Numbered seat",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 299
+    },
+    {
+      "board": 32,
+      "variant": "Cross-berth relay",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 220
+    },
+    {
+      "board": 33,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 7
+    },
+    {
+      "board": 33,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 3
+    },
+    {
+      "board": 33,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 5
+    },
+    {
+      "board": 34,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 32
+    },
+    {
+      "board": 34,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 28
+    },
+    {
+      "board": 34,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 10
+    },
+    {
+      "board": 35,
+      "variant": "Head-of-line",
+      "r": 0.880859375,
+      "c": 1,
+      "can": true,
+      "decisions": 13,
+      "losingChoices": 18,
+      "states": 304
+    },
+    {
+      "board": 35,
+      "variant": "Numbered seat",
+      "r": 0.8634661136831276,
+      "c": 0.8611111111111112,
+      "can": true,
+      "decisions": 14,
+      "losingChoices": 20,
+      "states": 234
+    },
+    {
+      "board": 35,
+      "variant": "Cross-berth relay",
+      "r": 0.1736111111111111,
+      "c": 0.3888888888888889,
+      "can": true,
+      "decisions": 8,
+      "losingChoices": 21,
+      "states": 99
+    },
+    {
+      "board": 36,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 6
+    },
+    {
+      "board": 36,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 4
+    },
+    {
+      "board": 36,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 4
+    },
+    {
+      "board": 37,
+      "variant": "Head-of-line",
+      "r": 0.33179012345679015,
+      "c": 0.5,
+      "can": true,
+      "decisions": 29,
+      "losingChoices": 47,
+      "states": 165
+    },
+    {
+      "board": 37,
+      "variant": "Numbered seat",
+      "r": 0.3988654996141976,
+      "c": 1,
+      "can": true,
+      "decisions": 23,
+      "losingChoices": 29,
+      "states": 134
+    },
+    {
+      "board": 37,
+      "variant": "Cross-berth relay",
+      "r": 0.35518422067901234,
+      "c": 1,
+      "can": true,
+      "decisions": 25,
+      "losingChoices": 32,
+      "states": 136
+    },
+    {
+      "board": 38,
+      "variant": "Head-of-line",
+      "r": 0.4567901234567901,
+      "c": 0.6666666666666666,
+      "can": true,
+      "decisions": 24,
+      "losingChoices": 36,
+      "states": 259
+    },
+    {
+      "board": 38,
+      "variant": "Numbered seat",
+      "r": 0.2962962962962963,
+      "c": 0.611111111111111,
+      "can": true,
+      "decisions": 18,
+      "losingChoices": 30,
+      "states": 186
+    },
+    {
+      "board": 38,
+      "variant": "Cross-berth relay",
+      "r": 0.2515914351851852,
+      "c": 0.611111111111111,
+      "can": true,
+      "decisions": 15,
+      "losingChoices": 33,
+      "states": 144
+    },
+    {
+      "board": 39,
+      "variant": "Head-of-line",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 99
+    },
+    {
+      "board": 39,
+      "variant": "Numbered seat",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 81
+    },
+    {
+      "board": 39,
+      "variant": "Cross-berth relay",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 74
+    },
+    {
+      "board": 40,
+      "variant": "Head-of-line",
+      "r": 0.2743055555555556,
+      "c": 1,
+      "can": true,
+      "decisions": 20,
+      "losingChoices": 28,
+      "states": 108
+    },
+    {
+      "board": 40,
+      "variant": "Numbered seat",
+      "r": 0.04166666666666667,
+      "c": 1,
+      "can": true,
+      "decisions": 12,
+      "losingChoices": 24,
+      "states": 72
+    },
+    {
+      "board": 40,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 22
+    },
+    {
+      "board": 41,
+      "variant": "Head-of-line",
+      "r": 0.6285686728395061,
+      "c": 0.6111111111111112,
+      "can": true,
+      "decisions": 36,
+      "losingChoices": 46,
+      "states": 310
+    },
+    {
+      "board": 41,
+      "variant": "Numbered seat",
+      "r": 0.5549768518518519,
+      "c": 0.7592592592592594,
+      "can": true,
+      "decisions": 26,
+      "losingChoices": 46,
+      "states": 224
+    },
+    {
+      "board": 41,
+      "variant": "Cross-berth relay",
+      "r": 0.6077835648148148,
+      "c": 0.8611111111111112,
+      "can": true,
+      "decisions": 33,
+      "losingChoices": 58,
+      "states": 248
+    },
+    {
+      "board": 42,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 17
+    },
+    {
+      "board": 42,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 10
+    },
+    {
+      "board": 42,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 6
+    },
+    {
+      "board": 43,
+      "variant": "Head-of-line",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 200
+    },
+    {
+      "board": 43,
+      "variant": "Numbered seat",
+      "r": 0.29815546875,
+      "c": 1,
+      "can": true,
+      "decisions": 18,
+      "losingChoices": 44,
+      "states": 147
+    },
+    {
+      "board": 43,
+      "variant": "Cross-berth relay",
+      "r": 0.4583333333333333,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 3,
+      "losingChoices": 8,
+      "states": 64
+    },
+    {
+      "board": 44,
+      "variant": "Head-of-line",
+      "r": 0.8016975308641977,
+      "c": 1,
+      "can": true,
+      "decisions": 18,
+      "losingChoices": 18,
+      "states": 300
+    },
+    {
+      "board": 44,
+      "variant": "Numbered seat",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 270
+    },
+    {
+      "board": 44,
+      "variant": "Cross-berth relay",
+      "r": 0.2592592592592593,
+      "c": 0.5555555555555555,
+      "can": true,
+      "decisions": 10,
+      "losingChoices": 20,
+      "states": 136
+    },
+    {
+      "board": 45,
+      "variant": "Head-of-line",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 18
+    },
+    {
+      "board": 45,
+      "variant": "Numbered seat",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 14
+    },
+    {
+      "board": 45,
+      "variant": "Cross-berth relay",
+      "r": 0,
+      "c": 0,
+      "can": false,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 11
+    },
+    {
+      "board": 46,
+      "variant": "Head-of-line",
+      "r": 0.24303425925925926,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 31,
+      "losingChoices": 54,
+      "states": 161
+    },
+    {
+      "board": 46,
+      "variant": "Numbered seat",
+      "r": 0.2827690972222222,
+      "c": 1,
+      "can": true,
+      "decisions": 23,
+      "losingChoices": 29,
+      "states": 128
+    },
+    {
+      "board": 46,
+      "variant": "Cross-berth relay",
+      "r": 0.2632378472222222,
+      "c": 0.8333333333333334,
+      "can": true,
+      "decisions": 23,
+      "losingChoices": 29,
+      "states": 136
+    },
+    {
+      "board": 47,
+      "variant": "Head-of-line",
+      "r": 0.4820845420203189,
+      "c": 1,
+      "can": true,
+      "decisions": 30,
+      "losingChoices": 45,
+      "states": 307
+    },
+    {
+      "board": 47,
+      "variant": "Numbered seat",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 258
+    },
+    {
+      "board": 47,
+      "variant": "Cross-berth relay",
+      "r": 1,
+      "c": 1,
+      "can": true,
+      "decisions": 0,
+      "losingChoices": 0,
+      "states": 241
+    }
+  ]
+}

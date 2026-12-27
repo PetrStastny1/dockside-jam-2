@@ -167,7 +167,38 @@ const animated = []
     f.foam.material.uniforms.t.value=t+i*5;
   };
   const setCapacity=(f,n)=>{ n=clamp(Math.trunc(n)||4,1,4);f.deck.material=cached("deckPaint"+n,()=>deckPaint(n)) };
+  // Gameplay markings are optional overlays. Never swap, retint or scale the donor meshes.
+  const numeral=(o,number,boat)=>{
+    if(!number){if(o.badge)o.badge.visible=false;return}
+    const mat=cached('pilotMarker'+number,()=>{
+      const a=document.createElement('canvas');a.width=a.height=128;const g=a.getContext('2d');
+      g.beginPath();g.moveTo(12,9);g.lineTo(116,9);g.lineTo(116,92);g.lineTo(64,123);g.lineTo(12,92);g.closePath();g.strokeStyle='#fff9e0';g.lineWidth=7;g.fillStyle='#15394b';g.fill();g.stroke();
+      g.font='900 72px system-ui';g.fillStyle='#fff3c4';g.textAlign='center';g.textBaseline='middle';g.fillText(String(number),64,60);
+      const m=new THREE.CanvasTexture(a);m.colorSpace=THREE.SRGBColorSpace;return new THREE.SpriteMaterial({map:m,transparent:true,depthTest:false,depthWrite:false,toneMapped:false})
+    });
+    if(!o.badge){o.badge=new THREE.Sprite(mat);(boat?o.swim:o.tilt).add(o.badge);o.badge.renderOrder=10}
+    o.badge.visible=true;o.badge.material=mat;o.badge.position.set(boat?-.62:-.20,boat?.52:.46,boat?.07:-.07);o.badge.scale.setScalar(boat?.51:.40);
+  };
+  const accent=(o,id,kind)=>{
+    if(!id){if(o[kind])o[kind].visible=false;return}
+    let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;
+    const c=['#fff2b1','#112e56','#ffc849','#8ee5dd','#f8e9df','#e76e4d','#86c5de'][h%7],
+      mat=cached(kind+id,()=>{const a=document.createElement('canvas');a.width=128;a.height=64;const g=a.getContext('2d');
+      g.fillStyle=c;g.fillRect(0,0,128,64);g.fillStyle='#fff8e4';const n=h%4+1;for(let i=0;i<n;i++)g.fillRect(9+i*26,0,8+(h%8),64);
+      if(id==='check'){for(let x=0;x<8;x++)for(let y=0;y<4;y++)if((x+y)%2){g.fillStyle='#17324a';g.fillRect(x*16,y*16,16,16)}}
+      const m=new THREE.CanvasTexture(a);m.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:m,side:THREE.DoubleSide,roughness:.7,polygonOffset:true,polygonOffsetFactor:-2})});
+    if(!o[kind]){const isCar=kind==='livery',isFlag=kind==='mastflag',geo=sharedGeo(kind,()=>{const g=new THREE.PlaneGeometry(isCar?.10:isFlag?.42:.42,isCar?.28:isFlag?.22:.092);
+      if(!isFlag)g.rotateX(-Math.PI/2);return g});
+      o[kind]=new THREE.Mesh(geo,mat);(isCar?o.tilt:o.swim).add(o[kind]);const g=o[kind];
+      if(isCar){C.g.computeBoundingBox();g.position.set(.03,C.g.boundingBox.max.y+.003,0)}
+      else if(isFlag){g.position.set(.48,.53,-1.03);g.rotation.y=-.14;g.rotation.x=-.26}
+      else {F.g.computeBoundingBox();g.position.set(0,F.g.boundingBox.max.y+.009,-1.10)}
+    }
+    o[kind].visible=true;o[kind].material=mat;
+  };
+  const markCar=(c,n,styles)=>{numeral(c,n,false);accent(c,styles?.car,'livery')};
+  const markBoat=(b,n,styles)=>{numeral(b,n,true);accent(b,styles?.ferry,'cabinBand');accent(b,styles?.flag,'mastflag')};
   const setHeadingArrow=(c,on)=>{c.arrow.visible=!!on};
-  return {setCapacity,setHeadingArrow,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
+  return {setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
     seaMask:sea.image, viewport, resize, render(t){for(const update of animated)update(t);renderer.render(scene,camera)}};
 }

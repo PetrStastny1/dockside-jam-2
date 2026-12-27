@@ -1,7 +1,7 @@
 /** App/renderer contract regression. This is a DOM/renderer test double, not browser or device QA. */
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import vm from 'node:vm';
-import * as core from '../rework-core.mjs';import {levels} from '../rework-levels.mjs';
-const main=(await readFile(new URL('../photo-main.mjs',import.meta.url),'utf8')).replace(/^import .*?;\n/gm,'').replaceAll("import.meta.env.DEV","true").replaceAll("import.meta.env.VITE_REVIEW_QA","'0'").replace(/bootGame\(\);\s*$/,'globalThis.controls={act,onAction}; globalThis.booted=bootGame();');
+import * as core from './fixtures/v0.3.0/rework-core.mjs';import {levels} from './fixtures/v0.3.0/rework-levels.mjs';
+const main=(await readFile(new URL('./fixtures/v0.3.0/photo-main.mjs',import.meta.url),'utf8')).replace(/^import .*?;\n/gm,'').replaceAll("import.meta.env.DEV","true").replaceAll("import.meta.env.VITE_REVIEW_QA","'0'").replace(/bootGame\(\);\s*$/,'globalThis.controls={act,onAction}; globalThis.booted=bootGame();');
 async function boot(saved=null){
  const mk=()=>({setAttribute(){},addEventListener(){},releasePointerCapture(){},getBoundingClientRect(){return {width:390,height:693,left:0,top:75}},hidden:false});
  const canvas=mk(),boot=mk(),hud=mk(),meter=mk(),doc={documentElement:{},hidden:false,querySelector(sel){return {'#harbor':canvas,'#hud':hud,'#boot':boot,'#chain-meter':meter}[sel]},addEventListener(){}};

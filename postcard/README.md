@@ -38,3 +38,6 @@ Visual-only fix requested after the 0.2.1 playtest: cars point in their legal ar
 
 ## 0.2.3 — consistent vehicle and ferry scale
 Visual correction following the owner's mobile screenshot. The ferry must be sized for actual cargo, and boarding a ship must not cause a car to suddenly shrink. The existing Riviera puzzle and saved progress remain unchanged. See [QA-SCALE.md](QA-SCALE.md) for measurements and verification.
+
+## 0.4.0 — first 10 levels
+Active campaign is ten crossings. Single-tap fixed-facing rules, cross-berth relay at level 3, wallet/shop/daily missions, help controls, new actual boarding-based score and star goals. See QA-0.4-FIRST10.md. The complete 100-level expansion follows separately; the earlier 3D assets and historical tests remain.

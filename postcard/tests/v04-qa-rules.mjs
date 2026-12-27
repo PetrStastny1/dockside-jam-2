@@ -1,0 +1,28 @@
+/** Independent graph traversal on the ACTUAL shipping transitions (not the level-generator's bitboard model).
+ * Equal probability for each accepted tap; rejected random screen taps are self loops and do not change
+ * eventual absorption probability with no wall timer. The cautious agent is 90% best visible heuristic +
+ * 10% uniform. True shortest verified by witness length = one car per successful move lower bound.
+ * Invoke from postcard/: node tests/v04-qa-rules.mjs [count] . Saves unrounded results and replayable traps.
+ */
+import fs from 'node:fs'; import assert from 'node:assert/strict'; import {initial,dispatch,preview,legalMoves,destination} from '../rework-core.mjs';import {levels as bundled} from '../rework-levels.mjs';const levels=process.env.QA_LEVELS?JSON.parse(fs.readFileSync(process.env.QA_LEVELS)):bundled;
+const limit=Number(process.argv[2]||levels.length),out=process.env.QA_OUT||'evidence/v04-qa';fs.mkdirSync(out,{recursive:true});
+const D={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]},dirs=Object.values(D),pkey=(x,y)=>x+','+y;
+function geo(s){const oc=new Map(s.cars.map(c=>[pkey(c.x,c.y),c.id]));const ok=new Set();for(const c of s.cars){const [dx,dy]=D[c.dir],X=c.x+dx,Y=c.y+dy;if(Y===-1&&c.y===0&&dy===-1){ok.add(c.id);continue;}let seen=new Set(),stack=[[X,Y]];while(stack.length){let [x,y]=stack.pop(),k=pkey(x,y);if(x<0||y<0||x>=s.width||y>=s.height||oc.has(k)||seen.has(k))continue;seen.add(k);if(y===0){ok.add(c.id);break}for(const [a,b] of dirs)stack.push([x+a,y+b]);}}return ok;}
+const report={method:'Independent graph traversal with immutable actual shipping transitions, BFS by car nose independently; cumulative route occupancy checked; full frontier random and one-step cautious absorption, no sampled seeds; wrong turns are true unwinnable descendants of a solvable state.',levels:[],failures:[]};
+for(const [i,l] of levels.slice(0,limit).entries()){const cache=new Map(),routeCache=new Map();let edges=0,badTap=0,pairs=0,maxBranches=0;
+ const memo=s=>JSON.stringify([s.cars.map(c=>c.id),s.waiting.map(c=>c.id),s.boats.map(b=>b?[b.index,b.loaded]:null),s.relays?.slice().sort()]);
+ const bfs=s=>{let k=s.cars.map(c=>c.id).join('/');if(!routeCache.has(k))routeCache.set(k,geo(s));return routeCache.get(k)};
+ function visit(s){if(s.status==='won')return {win:1,caut:1,len:0,traps:0,path:[],pit:[]};if(s.status==='lost')return {win:0,caut:0,len:Infinity,traps:0,path:[],pit:[]};
+ const k=memo(s);if(cache.has(k))return cache.get(k);assert(cache.size<170000,'Graph ceiling: report as inconclusive');let geom=bfs(s),choices=[];
+ for(const a of s.cars){let pe=preview(s,a.id),really=geom.has(a.id)&&(s.waiting.length<s.waitingCapacity||destination(s,a)>=0);assert.equal(pe.ok,really,'preview '+l.id+' '+a.id);if(!really){badTap++;let r=dispatch(s,a.id);assert(!r.ok&&r.after===s);continue}
+ const [id]=pe.carIds;assert.deepEqual(pe.carIds,[a.id]);const path=pe.paths[id], [dx,dy]=D[a.dir];assert.deepEqual(path[1],{x:a.x+dx,y:a.y+dy});assert.equal(path.at(-1).y,-1);const occ=new Set(s.cars.map(c=>pkey(c.x,c.y)));for(let t=1;t<path.length;t++){assert.equal(Math.abs(path[t].x-path[t-1].x)+Math.abs(path[t].y-path[t-1].y),1);assert(!occ.has(pkey(path[t].x,path[t].y)));}const r=dispatch(s,id);assert(r.ok&&r.after.moves===s.moves+1);assert.equal(r.after.cars.length,s.cars.length-1);assert.equal(r.after.delivered+r.after.waiting.length+r.after.cars.length,s.totalCars);assert.equal(new Set([...r.after.cars,...r.after.waiting].map(c=>c.id)).size,r.after.cars.length+r.after.waiting.length);
+ let sub=visit(r.after);let opened=[...bfs(r.after)].filter(n=>!geom.has(n)).length,d=destination(s,a),boat=s.boats[d],soon=s.boats.some((b,d)=>b&&s.ferries[d][b.index+1]?.color===a.color);
+ let rank=d>=0?6+(boat.loaded+1===boat.capacity?3:0)+(s.tickets.includes(id)?2:0)+Math.min(opened,2):Math.min(opened,2)+Number(soon);
+ choices.push({id,direct:d>=0,soon,opened,rank,...sub});edges++;}
+ const legal=legalMoves(s).map(x=>x[0]).sort();assert.deepEqual(choices.map(c=>c.id).sort(),legal);assert(choices.length);const max=Math.max(...choices.map(c=>c.rank)),best=choices.filter(c=>c.rank===max),won=choices.filter(c=>c.win>0),lost=choices.filter(c=>!c.win&&(c.direct||c.soon||c.opened>0));maxBranches=Math.max(choices.length,maxBranches);let cont=won.sort((a,b)=>a.len-b.len||b.traps-a.traps)[0],trap=Boolean(cont&&lost.length),v={win:choices.reduce((a,b)=>a+b.win/choices.length,0),caut:.9*best.reduce((a,b)=>a+b.caut/best.length,0)+.1*choices.reduce((a,b)=>a+b.caut/choices.length,0),len:cont?cont.len+1:Infinity,traps:cont?cont.traps+Number(trap):0,path:cont?[cont.id,...cont.path]:[],pit:cont?[...(trap?[{offset:0,wrong:lost[0].id,winning:cont.id}]:[]),...cont.pit.map(p=>({...p,offset:p.offset+1}))]:[]};
+ cache.set(k,v);return v;}
+ try{const orig=initial(l),r=visit(orig);assert.equal(r.len,l.cars.length,'complete optimum');assert.equal(r.path.length,r.len);const goal=i<5?r.win>=.9:i%10===9?r.win<=.05+1e-14:i<20?r.win<=.5+1e-14:r.win<=.2+1e-14;let item={level:i+1,id:l.id,random:r.win,cautious:r.caut,shortest:r.len,solution:r.path,traps:r.pit,trapsOK:i<7||r.traps>=2,randomGoal:goal,states:cache.size,acceptedEdges:edges,refusedTapChecks:badTap,maxBranches};report.levels.push(item);console.log(i+1,r.win.toFixed(5),r.caut.toFixed(5),r.traps,cache.size,item.trapsOK&&goal?'PASS':'GOAL MISSED');if(!item.trapsOK||!goal)report.failures.push({level:i+1,reason:'threshold or tempting branches'});}
+ catch(e){report.failures.push({level:i+1,error:String(e.stack)});console.error(l.id,String(e.stack));}
+ fs.writeFileSync(out+'/core-independent.json',JSON.stringify(report,null,2));
+}
+if(report.failures.length)process.exitCode=1;
