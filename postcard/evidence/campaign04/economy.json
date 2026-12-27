@@ -1,0 +1,3404 @@
+{
+  "method": "Actual immutable dispatch over all 100 campaign solver witnesses. Virtual wallets start empty, clean runs, no paid help, buy cheapest eligible items immediately. Three separate calendar cadences, no daily challenge played. Additional purchase gates shown, no player-money transactions.",
+  "variants": [
+    {
+      "levelsPerDay": 100,
+      "earned": 3502,
+      "coinsLeft": 296,
+      "items": 24,
+      "firstPurchase": 2,
+      "lastPurchase": 93,
+      "averageGap": 3.9565217391304346,
+      "levels": [
+        {
+          "level": 1,
+          "coins": 37,
+          "balance": 37,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 0
+        },
+        {
+          "level": 2,
+          "coins": 41,
+          "balance": 36,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 1
+        },
+        {
+          "level": 3,
+          "coins": 24,
+          "balance": 60,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 1
+        },
+        {
+          "level": 4,
+          "coins": 32,
+          "balance": 20,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 10,
+          "stars": 3,
+          "upgrades": 2
+        },
+        {
+          "level": 5,
+          "coins": 44,
+          "balance": 64,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 2
+        },
+        {
+          "level": 6,
+          "coins": 29,
+          "balance": 93,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 2
+        },
+        {
+          "level": 7,
+          "coins": 29,
+          "balance": 22,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 3
+        },
+        {
+          "level": 8,
+          "coins": 29,
+          "balance": 51,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 8,
+          "stars": 2,
+          "upgrades": 3
+        },
+        {
+          "level": 9,
+          "coins": 29,
+          "balance": 80,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 7,
+          "stars": 2,
+          "upgrades": 3
+        },
+        {
+          "level": 10,
+          "coins": 41,
+          "balance": 21,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 4
+        },
+        {
+          "level": 11,
+          "coins": 32,
+          "balance": 53,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 4
+        },
+        {
+          "level": 12,
+          "coins": 25,
+          "balance": 78,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 4
+        },
+        {
+          "level": 13,
+          "coins": 25,
+          "balance": 103,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 4
+        },
+        {
+          "level": 14,
+          "coins": 25,
+          "balance": 18,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 15,
+          "coins": 38,
+          "balance": 56,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 16,
+          "coins": 22,
+          "balance": 78,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 17,
+          "coins": 27,
+          "balance": 105,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 18,
+          "coins": 23,
+          "balance": 20,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 6
+        },
+        {
+          "level": 19,
+          "coins": 30,
+          "balance": 50,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 6
+        },
+        {
+          "level": 20,
+          "coins": 52,
+          "balance": 102,
+          "worldPaint": 1,
+          "clean": 3,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 6
+        },
+        {
+          "level": 21,
+          "coins": 38,
+          "balance": 16,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 7
+        },
+        {
+          "level": 22,
+          "coins": 26,
+          "balance": 42,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 7
+        },
+        {
+          "level": 23,
+          "coins": 34,
+          "balance": 76,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 3,
+          "upgrades": 7
+        },
+        {
+          "level": 24,
+          "coins": 38,
+          "balance": 114,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 7
+        },
+        {
+          "level": 25,
+          "coins": 52,
+          "balance": 44,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 8
+        },
+        {
+          "level": 26,
+          "coins": 35,
+          "balance": 79,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 8
+        },
+        {
+          "level": 27,
+          "coins": 38,
+          "balance": 117,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 8
+        },
+        {
+          "level": 28,
+          "coins": 34,
+          "balance": 23,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 9
+        },
+        {
+          "level": 29,
+          "coins": 29,
+          "balance": 52,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 9
+        },
+        {
+          "level": 30,
+          "coins": 46,
+          "balance": 98,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 3,
+          "upgrades": 9
+        },
+        {
+          "level": 31,
+          "coins": 30,
+          "balance": 128,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 9
+        },
+        {
+          "level": 32,
+          "coins": 38,
+          "balance": 32,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 10
+        },
+        {
+          "level": 33,
+          "coins": 34,
+          "balance": 66,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 9,
+          "stars": 3,
+          "upgrades": 10
+        },
+        {
+          "level": 34,
+          "coins": 25,
+          "balance": 91,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 10
+        },
+        {
+          "level": 35,
+          "coins": 52,
+          "balance": 143,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 3,
+          "upgrades": 10
+        },
+        {
+          "level": 36,
+          "coins": 38,
+          "balance": 45,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 11
+        },
+        {
+          "level": 37,
+          "coins": 25,
+          "balance": 70,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 11
+        },
+        {
+          "level": 38,
+          "coins": 29,
+          "balance": 99,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 11
+        },
+        {
+          "level": 39,
+          "coins": 38,
+          "balance": 137,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 9,
+          "stars": 3,
+          "upgrades": 11
+        },
+        {
+          "level": 40,
+          "coins": 54,
+          "balance": 51,
+          "worldPaint": 2,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 12
+        },
+        {
+          "level": 41,
+          "coins": 34,
+          "balance": 85,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 12
+        },
+        {
+          "level": 42,
+          "coins": 31,
+          "balance": 116,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 12
+        },
+        {
+          "level": 43,
+          "coins": 30,
+          "balance": 146,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 12
+        },
+        {
+          "level": 44,
+          "coins": 30,
+          "balance": 32,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 45,
+          "coins": 42,
+          "balance": 74,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 46,
+          "coins": 35,
+          "balance": 109,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 8,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 47,
+          "coins": 30,
+          "balance": 139,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 48,
+          "coins": 31,
+          "balance": 22,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 14
+        },
+        {
+          "level": 49,
+          "coins": 33,
+          "balance": 55,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 14
+        },
+        {
+          "level": 50,
+          "coins": 54,
+          "balance": 109,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 14
+        },
+        {
+          "level": 51,
+          "coins": 27,
+          "balance": 136,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 14
+        },
+        {
+          "level": 52,
+          "coins": 27,
+          "balance": 13,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 15
+        },
+        {
+          "level": 53,
+          "coins": 29,
+          "balance": 42,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 15
+        },
+        {
+          "level": 54,
+          "coins": 27,
+          "balance": 69,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 15
+        },
+        {
+          "level": 55,
+          "coins": 49,
+          "balance": 118,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 15
+        },
+        {
+          "level": 56,
+          "coins": 38,
+          "balance": 4,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 3,
+          "upgrades": 16
+        },
+        {
+          "level": 57,
+          "coins": 29,
+          "balance": 33,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 58,
+          "coins": 31,
+          "balance": 64,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 59,
+          "coins": 30,
+          "balance": 94,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 60,
+          "coins": 53,
+          "balance": 147,
+          "worldPaint": 3,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 61,
+          "coins": 26,
+          "balance": 19,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 17
+        },
+        {
+          "level": 62,
+          "coins": 38,
+          "balance": 57,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 17
+        },
+        {
+          "level": 63,
+          "coins": 31,
+          "balance": 88,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 17
+        },
+        {
+          "level": 64,
+          "coins": 28,
+          "balance": 116,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 17
+        },
+        {
+          "level": 65,
+          "coins": 49,
+          "balance": 9,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 18
+        },
+        {
+          "level": 66,
+          "coins": 38,
+          "balance": 47,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 18
+        },
+        {
+          "level": 67,
+          "coins": 33,
+          "balance": 80,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 18
+        },
+        {
+          "level": 68,
+          "coins": 24,
+          "balance": 104,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 18
+        },
+        {
+          "level": 69,
+          "coins": 31,
+          "balance": 135,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 18
+        },
+        {
+          "level": 70,
+          "coins": 50,
+          "balance": 27,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 3,
+          "upgrades": 19
+        },
+        {
+          "level": 71,
+          "coins": 31,
+          "balance": 58,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 7,
+          "stars": 2,
+          "upgrades": 19
+        },
+        {
+          "level": 72,
+          "coins": 34,
+          "balance": 92,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 19
+        },
+        {
+          "level": 73,
+          "coins": 25,
+          "balance": 117,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 19
+        },
+        {
+          "level": 74,
+          "coins": 31,
+          "balance": 148,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 19
+        },
+        {
+          "level": 75,
+          "coins": 42,
+          "balance": 30,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 20
+        },
+        {
+          "level": 76,
+          "coins": 38,
+          "balance": 68,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 20
+        },
+        {
+          "level": 77,
+          "coins": 35,
+          "balance": 103,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 20
+        },
+        {
+          "level": 78,
+          "coins": 38,
+          "balance": 141,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 10,
+          "stars": 3,
+          "upgrades": 20
+        },
+        {
+          "level": 79,
+          "coins": 31,
+          "balance": 8,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 21
+        },
+        {
+          "level": 80,
+          "coins": 51,
+          "balance": 59,
+          "worldPaint": 4,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 21
+        },
+        {
+          "level": 81,
+          "coins": 34,
+          "balance": 93,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 21
+        },
+        {
+          "level": 82,
+          "coins": 30,
+          "balance": 123,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 21
+        },
+        {
+          "level": 83,
+          "coins": 34,
+          "balance": 157,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 21
+        },
+        {
+          "level": 84,
+          "coins": 29,
+          "balance": 20,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 85,
+          "coins": 51,
+          "balance": 71,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 86,
+          "coins": 38,
+          "balance": 109,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 22
+        },
+        {
+          "level": 87,
+          "coins": 33,
+          "balance": 142,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 88,
+          "coins": 35,
+          "balance": 9,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 89,
+          "coins": 35,
+          "balance": 44,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 90,
+          "coins": 55,
+          "balance": 99,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 91,
+          "coins": 30,
+          "balance": 129,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 92,
+          "coins": 38,
+          "balance": 167,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 23
+        },
+        {
+          "level": 93,
+          "coins": 38,
+          "balance": 35,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 24
+        },
+        {
+          "level": 94,
+          "coins": 31,
+          "balance": 66,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 95,
+          "coins": 49,
+          "balance": 115,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 96,
+          "coins": 31,
+          "balance": 146,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 97,
+          "coins": 35,
+          "balance": 181,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 98,
+          "coins": 33,
+          "balance": 214,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 99,
+          "coins": 29,
+          "balance": 243,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 100,
+          "coins": 53,
+          "balance": 296,
+          "worldPaint": 5,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 24
+        }
+      ],
+      "purchases": [
+        {
+          "level": 2,
+          "id": "car-stripe",
+          "gap": 2
+        },
+        {
+          "level": 4,
+          "id": "lookout",
+          "gap": 2
+        },
+        {
+          "level": 7,
+          "id": "flag-sun",
+          "gap": 3
+        },
+        {
+          "level": 10,
+          "id": "harbor",
+          "gap": 3
+        },
+        {
+          "level": 14,
+          "id": "ferry-cream",
+          "gap": 4
+        },
+        {
+          "level": 18,
+          "id": "dividend",
+          "gap": 4
+        },
+        {
+          "level": 21,
+          "id": "car-duo",
+          "gap": 3
+        },
+        {
+          "level": 25,
+          "id": "towpass",
+          "gap": 4
+        },
+        {
+          "level": 28,
+          "id": "steam",
+          "gap": 3
+        },
+        {
+          "level": 32,
+          "id": "flag-tide",
+          "gap": 4
+        },
+        {
+          "level": 36,
+          "id": "ferry-navy",
+          "gap": 4
+        },
+        {
+          "level": 40,
+          "id": "car-check",
+          "gap": 4
+        },
+        {
+          "level": 44,
+          "id": "flag-swallow",
+          "gap": 4
+        },
+        {
+          "level": 48,
+          "id": "reed",
+          "gap": 4
+        },
+        {
+          "level": 52,
+          "id": "ferry-gold",
+          "gap": 4
+        },
+        {
+          "level": 56,
+          "id": "car-sun",
+          "gap": 4
+        },
+        {
+          "level": 61,
+          "id": "flag-compass",
+          "gap": 5
+        },
+        {
+          "level": 65,
+          "id": "brass",
+          "gap": 4
+        },
+        {
+          "level": 70,
+          "id": "ferry-wave",
+          "gap": 5
+        },
+        {
+          "level": 75,
+          "id": "car-comet",
+          "gap": 5
+        },
+        {
+          "level": 79,
+          "id": "flag-night",
+          "gap": 4
+        },
+        {
+          "level": 84,
+          "id": "echo",
+          "gap": 5
+        },
+        {
+          "level": 88,
+          "id": "ferry-pearl",
+          "gap": 4
+        },
+        {
+          "level": 93,
+          "id": "car-laurel",
+          "gap": 5
+        }
+      ]
+    },
+    {
+      "levelsPerDay": 5,
+      "earned": 3944,
+      "coinsLeft": 738,
+      "items": 24,
+      "firstPurchase": 2,
+      "lastPurchase": 88,
+      "averageGap": 3.739130434782609,
+      "levels": [
+        {
+          "level": 1,
+          "coins": 37,
+          "balance": 37,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 0
+        },
+        {
+          "level": 2,
+          "coins": 41,
+          "balance": 36,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 1
+        },
+        {
+          "level": 3,
+          "coins": 24,
+          "balance": 60,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 1
+        },
+        {
+          "level": 4,
+          "coins": 32,
+          "balance": 20,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 10,
+          "stars": 3,
+          "upgrades": 2
+        },
+        {
+          "level": 5,
+          "coins": 44,
+          "balance": 64,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 2
+        },
+        {
+          "level": 6,
+          "coins": 42,
+          "balance": 106,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 2
+        },
+        {
+          "level": 7,
+          "coins": 34,
+          "balance": 40,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 3
+        },
+        {
+          "level": 8,
+          "coins": 29,
+          "balance": 69,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 8,
+          "stars": 2,
+          "upgrades": 3
+        },
+        {
+          "level": 9,
+          "coins": 29,
+          "balance": 98,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 7,
+          "stars": 2,
+          "upgrades": 3
+        },
+        {
+          "level": 10,
+          "coins": 41,
+          "balance": 39,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 4
+        },
+        {
+          "level": 11,
+          "coins": 47,
+          "balance": 86,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 4
+        },
+        {
+          "level": 12,
+          "coins": 30,
+          "balance": 116,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 4
+        },
+        {
+          "level": 13,
+          "coins": 25,
+          "balance": 141,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 4
+        },
+        {
+          "level": 14,
+          "coins": 25,
+          "balance": 56,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 15,
+          "coins": 38,
+          "balance": 94,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 16,
+          "coins": 33,
+          "balance": 127,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 17,
+          "coins": 32,
+          "balance": 51,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 6
+        },
+        {
+          "level": 18,
+          "coins": 30,
+          "balance": 81,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 6
+        },
+        {
+          "level": 19,
+          "coins": 30,
+          "balance": 111,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 6
+        },
+        {
+          "level": 20,
+          "coins": 52,
+          "balance": 163,
+          "worldPaint": 1,
+          "clean": 3,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 6
+        },
+        {
+          "level": 21,
+          "coins": 55,
+          "balance": 94,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 7
+        },
+        {
+          "level": 22,
+          "coins": 31,
+          "balance": 125,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 7
+        },
+        {
+          "level": 23,
+          "coins": 34,
+          "balance": 159,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 3,
+          "upgrades": 7
+        },
+        {
+          "level": 24,
+          "coins": 38,
+          "balance": 75,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 8
+        },
+        {
+          "level": 25,
+          "coins": 52,
+          "balance": 127,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 8
+        },
+        {
+          "level": 26,
+          "coins": 59,
+          "balance": 186,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 8
+        },
+        {
+          "level": 27,
+          "coins": 38,
+          "balance": 224,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 8
+        },
+        {
+          "level": 28,
+          "coins": 34,
+          "balance": 130,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 9
+        },
+        {
+          "level": 29,
+          "coins": 29,
+          "balance": 159,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 9
+        },
+        {
+          "level": 30,
+          "coins": 46,
+          "balance": 205,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 3,
+          "upgrades": 9
+        },
+        {
+          "level": 31,
+          "coins": 49,
+          "balance": 254,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 9
+        },
+        {
+          "level": 32,
+          "coins": 43,
+          "balance": 163,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 10
+        },
+        {
+          "level": 33,
+          "coins": 34,
+          "balance": 197,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 9,
+          "stars": 3,
+          "upgrades": 10
+        },
+        {
+          "level": 34,
+          "coins": 25,
+          "balance": 222,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 10
+        },
+        {
+          "level": 35,
+          "coins": 52,
+          "balance": 274,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 3,
+          "upgrades": 10
+        },
+        {
+          "level": 36,
+          "coins": 56,
+          "balance": 194,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 11
+        },
+        {
+          "level": 37,
+          "coins": 30,
+          "balance": 224,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 11
+        },
+        {
+          "level": 38,
+          "coins": 29,
+          "balance": 253,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 11
+        },
+        {
+          "level": 39,
+          "coins": 38,
+          "balance": 291,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 9,
+          "stars": 3,
+          "upgrades": 11
+        },
+        {
+          "level": 40,
+          "coins": 54,
+          "balance": 205,
+          "worldPaint": 2,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 12
+        },
+        {
+          "level": 41,
+          "coins": 53,
+          "balance": 258,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 12
+        },
+        {
+          "level": 42,
+          "coins": 36,
+          "balance": 294,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 12
+        },
+        {
+          "level": 43,
+          "coins": 30,
+          "balance": 324,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 12
+        },
+        {
+          "level": 44,
+          "coins": 30,
+          "balance": 210,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 45,
+          "coins": 42,
+          "balance": 252,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 46,
+          "coins": 49,
+          "balance": 301,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 8,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 47,
+          "coins": 35,
+          "balance": 336,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 48,
+          "coins": 36,
+          "balance": 224,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 14
+        },
+        {
+          "level": 49,
+          "coins": 33,
+          "balance": 257,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 14
+        },
+        {
+          "level": 50,
+          "coins": 54,
+          "balance": 311,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 14
+        },
+        {
+          "level": 51,
+          "coins": 46,
+          "balance": 357,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 14
+        },
+        {
+          "level": 52,
+          "coins": 32,
+          "balance": 239,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 15
+        },
+        {
+          "level": 53,
+          "coins": 29,
+          "balance": 268,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 15
+        },
+        {
+          "level": 54,
+          "coins": 27,
+          "balance": 295,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 15
+        },
+        {
+          "level": 55,
+          "coins": 49,
+          "balance": 344,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 15
+        },
+        {
+          "level": 56,
+          "coins": 63,
+          "balance": 255,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 3,
+          "upgrades": 16
+        },
+        {
+          "level": 57,
+          "coins": 29,
+          "balance": 284,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 58,
+          "coins": 31,
+          "balance": 315,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 59,
+          "coins": 30,
+          "balance": 345,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 60,
+          "coins": 53,
+          "balance": 244,
+          "worldPaint": 3,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 17
+        },
+        {
+          "level": 61,
+          "coins": 45,
+          "balance": 289,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 17
+        },
+        {
+          "level": 62,
+          "coins": 43,
+          "balance": 332,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 17
+        },
+        {
+          "level": 63,
+          "coins": 31,
+          "balance": 363,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 17
+        },
+        {
+          "level": 64,
+          "coins": 28,
+          "balance": 235,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 18
+        },
+        {
+          "level": 65,
+          "coins": 49,
+          "balance": 284,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 18
+        },
+        {
+          "level": 66,
+          "coins": 56,
+          "balance": 340,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 18
+        },
+        {
+          "level": 67,
+          "coins": 38,
+          "balance": 378,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 18
+        },
+        {
+          "level": 68,
+          "coins": 24,
+          "balance": 244,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 19
+        },
+        {
+          "level": 69,
+          "coins": 31,
+          "balance": 275,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 19
+        },
+        {
+          "level": 70,
+          "coins": 50,
+          "balance": 325,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 3,
+          "upgrades": 19
+        },
+        {
+          "level": 71,
+          "coins": 50,
+          "balance": 375,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 7,
+          "stars": 2,
+          "upgrades": 19
+        },
+        {
+          "level": 72,
+          "coins": 39,
+          "balance": 254,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 20
+        },
+        {
+          "level": 73,
+          "coins": 25,
+          "balance": 279,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 20
+        },
+        {
+          "level": 74,
+          "coins": 31,
+          "balance": 310,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 20
+        },
+        {
+          "level": 75,
+          "coins": 42,
+          "balance": 352,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 20
+        },
+        {
+          "level": 76,
+          "coins": 52,
+          "balance": 240,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 21
+        },
+        {
+          "level": 77,
+          "coins": 45,
+          "balance": 285,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 21
+        },
+        {
+          "level": 78,
+          "coins": 38,
+          "balance": 323,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 10,
+          "stars": 3,
+          "upgrades": 21
+        },
+        {
+          "level": 79,
+          "coins": 31,
+          "balance": 354,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 21
+        },
+        {
+          "level": 80,
+          "coins": 51,
+          "balance": 239,
+          "worldPaint": 4,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 81,
+          "coins": 53,
+          "balance": 292,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 82,
+          "coins": 35,
+          "balance": 327,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 83,
+          "coins": 34,
+          "balance": 361,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 84,
+          "coins": 29,
+          "balance": 222,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 85,
+          "coins": 51,
+          "balance": 273,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 86,
+          "coins": 63,
+          "balance": 336,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 23
+        },
+        {
+          "level": 87,
+          "coins": 33,
+          "balance": 369,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 88,
+          "coins": 35,
+          "balance": 234,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 89,
+          "coins": 35,
+          "balance": 269,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 90,
+          "coins": 55,
+          "balance": 324,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 91,
+          "coins": 49,
+          "balance": 373,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 92,
+          "coins": 43,
+          "balance": 416,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 24
+        },
+        {
+          "level": 93,
+          "coins": 38,
+          "balance": 454,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 24
+        },
+        {
+          "level": 94,
+          "coins": 31,
+          "balance": 485,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 95,
+          "coins": 49,
+          "balance": 534,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 96,
+          "coins": 49,
+          "balance": 583,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 97,
+          "coins": 40,
+          "balance": 623,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 98,
+          "coins": 33,
+          "balance": 656,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 99,
+          "coins": 29,
+          "balance": 685,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 100,
+          "coins": 53,
+          "balance": 738,
+          "worldPaint": 5,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 24
+        }
+      ],
+      "purchases": [
+        {
+          "level": 2,
+          "id": "car-stripe",
+          "gap": 2
+        },
+        {
+          "level": 4,
+          "id": "lookout",
+          "gap": 2
+        },
+        {
+          "level": 7,
+          "id": "flag-sun",
+          "gap": 3
+        },
+        {
+          "level": 10,
+          "id": "harbor",
+          "gap": 3
+        },
+        {
+          "level": 14,
+          "id": "ferry-cream",
+          "gap": 4
+        },
+        {
+          "level": 17,
+          "id": "dividend",
+          "gap": 3
+        },
+        {
+          "level": 21,
+          "id": "car-duo",
+          "gap": 4
+        },
+        {
+          "level": 24,
+          "id": "towpass",
+          "gap": 3
+        },
+        {
+          "level": 28,
+          "id": "steam",
+          "gap": 4
+        },
+        {
+          "level": 32,
+          "id": "flag-tide",
+          "gap": 4
+        },
+        {
+          "level": 36,
+          "id": "ferry-navy",
+          "gap": 4
+        },
+        {
+          "level": 40,
+          "id": "car-check",
+          "gap": 4
+        },
+        {
+          "level": 44,
+          "id": "flag-swallow",
+          "gap": 4
+        },
+        {
+          "level": 48,
+          "id": "reed",
+          "gap": 4
+        },
+        {
+          "level": 52,
+          "id": "ferry-gold",
+          "gap": 4
+        },
+        {
+          "level": 56,
+          "id": "car-sun",
+          "gap": 4
+        },
+        {
+          "level": 60,
+          "id": "flag-compass",
+          "gap": 4
+        },
+        {
+          "level": 64,
+          "id": "brass",
+          "gap": 4
+        },
+        {
+          "level": 68,
+          "id": "ferry-wave",
+          "gap": 4
+        },
+        {
+          "level": 72,
+          "id": "car-comet",
+          "gap": 4
+        },
+        {
+          "level": 76,
+          "id": "flag-night",
+          "gap": 4
+        },
+        {
+          "level": 80,
+          "id": "echo",
+          "gap": 4
+        },
+        {
+          "level": 84,
+          "id": "ferry-pearl",
+          "gap": 4
+        },
+        {
+          "level": 88,
+          "id": "car-laurel",
+          "gap": 4
+        }
+      ]
+    },
+    {
+      "levelsPerDay": 1,
+      "earned": 5347,
+      "coinsLeft": 2141,
+      "items": 24,
+      "firstPurchase": 2,
+      "lastPurchase": 88,
+      "averageGap": 3.739130434782609,
+      "levels": [
+        {
+          "level": 1,
+          "coins": 37,
+          "balance": 37,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 0
+        },
+        {
+          "level": 2,
+          "coins": 43,
+          "balance": 38,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 1
+        },
+        {
+          "level": 3,
+          "coins": 39,
+          "balance": 77,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 1
+        },
+        {
+          "level": 4,
+          "coins": 43,
+          "balance": 48,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 10,
+          "stars": 3,
+          "upgrades": 2
+        },
+        {
+          "level": 5,
+          "coins": 61,
+          "balance": 109,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 2
+        },
+        {
+          "level": 6,
+          "coins": 53,
+          "balance": 162,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 2
+        },
+        {
+          "level": 7,
+          "coins": 48,
+          "balance": 110,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 3
+        },
+        {
+          "level": 8,
+          "coins": 47,
+          "balance": 157,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 8,
+          "stars": 2,
+          "upgrades": 3
+        },
+        {
+          "level": 9,
+          "coins": 48,
+          "balance": 205,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 7,
+          "stars": 2,
+          "upgrades": 3
+        },
+        {
+          "level": 10,
+          "coins": 55,
+          "balance": 160,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 4
+        },
+        {
+          "level": 11,
+          "coins": 51,
+          "balance": 211,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 4
+        },
+        {
+          "level": 12,
+          "coins": 50,
+          "balance": 261,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 4
+        },
+        {
+          "level": 13,
+          "coins": 44,
+          "balance": 305,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 4
+        },
+        {
+          "level": 14,
+          "coins": 43,
+          "balance": 238,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 15,
+          "coins": 57,
+          "balance": 295,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 16,
+          "coins": 36,
+          "balance": 331,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 5
+        },
+        {
+          "level": 17,
+          "coins": 46,
+          "balance": 269,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 6
+        },
+        {
+          "level": 18,
+          "coins": 50,
+          "balance": 319,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 6
+        },
+        {
+          "level": 19,
+          "coins": 49,
+          "balance": 368,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 6
+        },
+        {
+          "level": 20,
+          "coins": 70,
+          "balance": 438,
+          "worldPaint": 1,
+          "clean": 3,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 6
+        },
+        {
+          "level": 21,
+          "coins": 57,
+          "balance": 371,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 7
+        },
+        {
+          "level": 22,
+          "coins": 40,
+          "balance": 411,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 7
+        },
+        {
+          "level": 23,
+          "coins": 53,
+          "balance": 464,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 3,
+          "upgrades": 7
+        },
+        {
+          "level": 24,
+          "coins": 63,
+          "balance": 405,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 8
+        },
+        {
+          "level": 25,
+          "coins": 71,
+          "balance": 476,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 8
+        },
+        {
+          "level": 26,
+          "coins": 53,
+          "balance": 529,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 8
+        },
+        {
+          "level": 27,
+          "coins": 57,
+          "balance": 586,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 8
+        },
+        {
+          "level": 28,
+          "coins": 48,
+          "balance": 506,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 9
+        },
+        {
+          "level": 29,
+          "coins": 48,
+          "balance": 554,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 9
+        },
+        {
+          "level": 30,
+          "coins": 71,
+          "balance": 625,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 3,
+          "upgrades": 9
+        },
+        {
+          "level": 31,
+          "coins": 49,
+          "balance": 674,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 9
+        },
+        {
+          "level": 32,
+          "coins": 56,
+          "balance": 596,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 10
+        },
+        {
+          "level": 33,
+          "coins": 53,
+          "balance": 649,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 9,
+          "stars": 3,
+          "upgrades": 10
+        },
+        {
+          "level": 34,
+          "coins": 39,
+          "balance": 688,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 10
+        },
+        {
+          "level": 35,
+          "coins": 71,
+          "balance": 759,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 3,
+          "upgrades": 10
+        },
+        {
+          "level": 36,
+          "coins": 63,
+          "balance": 686,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 11
+        },
+        {
+          "level": 37,
+          "coins": 44,
+          "balance": 730,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 11
+        },
+        {
+          "level": 38,
+          "coins": 47,
+          "balance": 777,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 11
+        },
+        {
+          "level": 39,
+          "coins": 57,
+          "balance": 834,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 9,
+          "stars": 3,
+          "upgrades": 11
+        },
+        {
+          "level": 40,
+          "coins": 68,
+          "balance": 762,
+          "worldPaint": 2,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 12
+        },
+        {
+          "level": 41,
+          "coins": 53,
+          "balance": 815,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 12
+        },
+        {
+          "level": 42,
+          "coins": 56,
+          "balance": 871,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 12
+        },
+        {
+          "level": 43,
+          "coins": 49,
+          "balance": 920,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 12
+        },
+        {
+          "level": 44,
+          "coins": 48,
+          "balance": 824,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 45,
+          "coins": 61,
+          "balance": 885,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 46,
+          "coins": 49,
+          "balance": 934,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 8,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 47,
+          "coins": 49,
+          "balance": 983,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 13
+        },
+        {
+          "level": 48,
+          "coins": 56,
+          "balance": 891,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 14
+        },
+        {
+          "level": 49,
+          "coins": 52,
+          "balance": 943,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 14
+        },
+        {
+          "level": 50,
+          "coins": 72,
+          "balance": 1015,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 14
+        },
+        {
+          "level": 51,
+          "coins": 46,
+          "balance": 1061,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 14
+        },
+        {
+          "level": 52,
+          "coins": 41,
+          "balance": 952,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 15
+        },
+        {
+          "level": 53,
+          "coins": 48,
+          "balance": 1000,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 15
+        },
+        {
+          "level": 54,
+          "coins": 52,
+          "balance": 1052,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 15
+        },
+        {
+          "level": 55,
+          "coins": 68,
+          "balance": 1120,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 15
+        },
+        {
+          "level": 56,
+          "coins": 56,
+          "balance": 1024,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 3,
+          "upgrades": 16
+        },
+        {
+          "level": 57,
+          "coins": 48,
+          "balance": 1072,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 58,
+          "coins": 45,
+          "balance": 1117,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 59,
+          "coins": 49,
+          "balance": 1166,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 16
+        },
+        {
+          "level": 60,
+          "coins": 78,
+          "balance": 1090,
+          "worldPaint": 3,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 17
+        },
+        {
+          "level": 61,
+          "coins": 45,
+          "balance": 1135,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 17
+        },
+        {
+          "level": 62,
+          "coins": 56,
+          "balance": 1191,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 17
+        },
+        {
+          "level": 63,
+          "coins": 50,
+          "balance": 1241,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 17
+        },
+        {
+          "level": 64,
+          "coins": 42,
+          "balance": 1127,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 18
+        },
+        {
+          "level": 65,
+          "coins": 68,
+          "balance": 1195,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 18
+        },
+        {
+          "level": 66,
+          "coins": 63,
+          "balance": 1258,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 18
+        },
+        {
+          "level": 67,
+          "coins": 52,
+          "balance": 1310,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 3,
+          "upgrades": 18
+        },
+        {
+          "level": 68,
+          "coins": 42,
+          "balance": 1194,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 19
+        },
+        {
+          "level": 69,
+          "coins": 50,
+          "balance": 1244,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 19
+        },
+        {
+          "level": 70,
+          "coins": 64,
+          "balance": 1308,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 3,
+          "upgrades": 19
+        },
+        {
+          "level": 71,
+          "coins": 50,
+          "balance": 1358,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 7,
+          "stars": 2,
+          "upgrades": 19
+        },
+        {
+          "level": 72,
+          "coins": 59,
+          "balance": 1257,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 8,
+          "stars": 3,
+          "upgrades": 20
+        },
+        {
+          "level": 73,
+          "coins": 44,
+          "balance": 1301,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 20
+        },
+        {
+          "level": 74,
+          "coins": 49,
+          "balance": 1350,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 20
+        },
+        {
+          "level": 75,
+          "coins": 55,
+          "balance": 1405,
+          "worldPaint": 0,
+          "clean": 1,
+          "streak": 2,
+          "stars": 2,
+          "upgrades": 20
+        },
+        {
+          "level": 76,
+          "coins": 52,
+          "balance": 1293,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 21
+        },
+        {
+          "level": 77,
+          "coins": 54,
+          "balance": 1347,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 21
+        },
+        {
+          "level": 78,
+          "coins": 63,
+          "balance": 1410,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 10,
+          "stars": 3,
+          "upgrades": 21
+        },
+        {
+          "level": 79,
+          "coins": 50,
+          "balance": 1460,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 21
+        },
+        {
+          "level": 80,
+          "coins": 69,
+          "balance": 1363,
+          "worldPaint": 4,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 81,
+          "coins": 53,
+          "balance": 1416,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 82,
+          "coins": 44,
+          "balance": 1460,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 83,
+          "coins": 53,
+          "balance": 1513,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 22
+        },
+        {
+          "level": 84,
+          "coins": 54,
+          "balance": 1399,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 85,
+          "coins": 70,
+          "balance": 1469,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 86,
+          "coins": 56,
+          "balance": 1525,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 7,
+          "stars": 3,
+          "upgrades": 23
+        },
+        {
+          "level": 87,
+          "coins": 52,
+          "balance": 1577,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 23
+        },
+        {
+          "level": 88,
+          "coins": 49,
+          "balance": 1456,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 89,
+          "coins": 54,
+          "balance": 1510,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 90,
+          "coins": 80,
+          "balance": 1590,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 91,
+          "coins": 49,
+          "balance": 1639,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 4,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 92,
+          "coins": 56,
+          "balance": 1695,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 24
+        },
+        {
+          "level": 93,
+          "coins": 57,
+          "balance": 1752,
+          "worldPaint": 0,
+          "clean": 4,
+          "streak": 6,
+          "stars": 3,
+          "upgrades": 24
+        },
+        {
+          "level": 94,
+          "coins": 45,
+          "balance": 1797,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 95,
+          "coins": 68,
+          "balance": 1865,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 96,
+          "coins": 56,
+          "balance": 1921,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 97,
+          "coins": 54,
+          "balance": 1975,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 5,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 98,
+          "coins": 51,
+          "balance": 2026,
+          "worldPaint": 0,
+          "clean": 3,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 99,
+          "coins": 48,
+          "balance": 2074,
+          "worldPaint": 0,
+          "clean": 2,
+          "streak": 3,
+          "stars": 2,
+          "upgrades": 24
+        },
+        {
+          "level": 100,
+          "coins": 67,
+          "balance": 2141,
+          "worldPaint": 5,
+          "clean": 2,
+          "streak": 6,
+          "stars": 2,
+          "upgrades": 24
+        }
+      ],
+      "purchases": [
+        {
+          "level": 2,
+          "id": "car-stripe",
+          "gap": 2
+        },
+        {
+          "level": 4,
+          "id": "lookout",
+          "gap": 2
+        },
+        {
+          "level": 7,
+          "id": "flag-sun",
+          "gap": 3
+        },
+        {
+          "level": 10,
+          "id": "harbor",
+          "gap": 3
+        },
+        {
+          "level": 14,
+          "id": "ferry-cream",
+          "gap": 4
+        },
+        {
+          "level": 17,
+          "id": "dividend",
+          "gap": 3
+        },
+        {
+          "level": 21,
+          "id": "car-duo",
+          "gap": 4
+        },
+        {
+          "level": 24,
+          "id": "towpass",
+          "gap": 3
+        },
+        {
+          "level": 28,
+          "id": "steam",
+          "gap": 4
+        },
+        {
+          "level": 32,
+          "id": "flag-tide",
+          "gap": 4
+        },
+        {
+          "level": 36,
+          "id": "ferry-navy",
+          "gap": 4
+        },
+        {
+          "level": 40,
+          "id": "car-check",
+          "gap": 4
+        },
+        {
+          "level": 44,
+          "id": "flag-swallow",
+          "gap": 4
+        },
+        {
+          "level": 48,
+          "id": "reed",
+          "gap": 4
+        },
+        {
+          "level": 52,
+          "id": "ferry-gold",
+          "gap": 4
+        },
+        {
+          "level": 56,
+          "id": "car-sun",
+          "gap": 4
+        },
+        {
+          "level": 60,
+          "id": "flag-compass",
+          "gap": 4
+        },
+        {
+          "level": 64,
+          "id": "brass",
+          "gap": 4
+        },
+        {
+          "level": 68,
+          "id": "ferry-wave",
+          "gap": 4
+        },
+        {
+          "level": 72,
+          "id": "car-comet",
+          "gap": 4
+        },
+        {
+          "level": 76,
+          "id": "flag-night",
+          "gap": 4
+        },
+        {
+          "level": 80,
+          "id": "echo",
+          "gap": 4
+        },
+        {
+          "level": 84,
+          "id": "ferry-pearl",
+          "gap": 4
+        },
+        {
+          "level": 88,
+          "id": "car-laurel",
+          "gap": 4
+        }
+      ]
+    }
+  ]
+}

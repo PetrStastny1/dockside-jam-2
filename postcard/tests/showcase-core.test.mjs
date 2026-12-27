@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {levels} from '../rework-levels.mjs';
-import {initial,validate,reachable,autoChain,preview,dispatch,extraBay,legalMoves,solve,optimum,key} from '../rework-core.mjs';
+import {levels} from './fixtures/v0.3.0/rework-levels.mjs';
+import {initial,validate,reachable,autoChain,preview,dispatch,extraBay,legalMoves,solve,optimum,key} from './fixtures/v0.3.0/rework-core.mjs';
 
 export const WITNESS=['c0_0','c2_0','c3_0','c3_1','c3_2','c2_1','c0_2'];
 const base=()=>initial(levels[0]);

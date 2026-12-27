@@ -1,0 +1,7 @@
+{
+  "rand": 0.5811458333333334,
+  "careful": 1,
+  "memoStates": 183,
+  "method": "Exact, all legal tap IDs, no drags; one-ply cautious maximizes boarded cars then immediate choices (same as prototype comparison).",
+  "baseCommit": "a35eaa0"
+}

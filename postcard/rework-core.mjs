@@ -1,241 +1,157 @@
-/**
- * MOLO • Deterministic quay puzzles.
- * Cars have no invisible facing lock: if their nose can reach the waterfront
- * through empty grid cells they can lead. Players may draw any same-paint
- * orthogonal trail behind that leader, or tap for the longest fitting trail.
- * Validation, ferry changes and queue transfers are one atomic transaction.
+/** Dockside Jam 0.4 • immutable, deterministic harbour rules. No visual,
+ * wall clock, payment, randomness, or mutable renderer state in a decision.
+ * The two quays have independent schedules. A semaphore at one quay can be
+ * released by the actual boarding (NOT merely dispatch) of a pilot elsewhere.
  */
-const N4 = [[0,-1],[-1,0],[1,0],[0,1]];
-const point = c => ({x:c.x,y:c.y});
-const ctxCache = new WeakMap();
-const pos = (s,x,y)=>y*s.width+x;
-const within = (s,x,y)=>x>=0&&y>=0&&x<s.width&&y<s.height;
-const manhattan = (a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
-const liveBoat=(s,d,k)=>{
- const spec=s.ferries[d][k];
- return spec ? {key:d+':'+k,dock:d,index:k,color:spec.color,capacity:spec.capacity,loaded:0} : null;
-};
-function need(condition,message){if(!condition)throw Error('Invalid quay: '+message);}
-export function validate(level){
- const {width:w,height:h,cars,ferries}=level;
+const D={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]},N4=Object.values(D);
+const cache=new WeakMap(),p=c=>({x:c.x,y:c.y}),index=(s,x,y)=>y*s.width+x;
+const inside=(s,x,y)=>x>=0&&y>=0&&x<s.width&&y<s.height;
+const need=(b,msg)=>{if(!b)throw Error('Invalid quay: '+msg)};
+export function validate(l){
+ const {width:w,height:h,cars,ferries}=l;
  need(Number.isInteger(w)&&w>0&&w<=8&&Number.isInteger(h)&&h>0&&h<=8,'dimensions');
  need(Array.isArray(cars)&&cars.length>0&&Array.isArray(ferries)&&ferries.length===2,'inventory');
- const tile=new Set(),ids=new Set(),net=new Map();
+ const tiles=new Set(),ids=new Map(),net=new Map(),tickets=new Set();
  for(const c of cars){
-  need(typeof c.id==='string'&&c.id.length&&!ids.has(c.id),'car identity');
-  need(typeof c.color==='string'&&c.color&&Number.isInteger(c.x)&&Number.isInteger(c.y)&&within(level,c.x,c.y),'car properties');
-  const k=pos(level,c.x,c.y);need(!tile.has(k),'overlapping cars');tile.add(k);ids.add(c.id);net.set(c.color,(net.get(c.color)||0)+1);
+  need(typeof c.id==='string'&&c.id.length&&!ids.has(c.id),'car id');
+  need(typeof c.color==='string'&&c.color&&Object.hasOwn(D,c.dir??'N')&&Number.isInteger(c.x)&&Number.isInteger(c.y)&&inside(l,c.x,c.y),'car properties');
+  const i=index(l,c.x,c.y);need(!tiles.has(i),'overlapping cars');tiles.add(i);ids.set(c.id,c);net.set(c.color,(net.get(c.color)||0)+1);
  }
+ need(l.waitingPolicy==null||['eligible','fifo'].includes(l.waitingPolicy),'waiting policy');
+ need(Number.isInteger(l.waitingCapacity??5)&&(l.waitingCapacity??5)>=1&&(l.waitingCapacity??5)<=5,'waiting spaces');
  for(const dock of ferries){
   need(Array.isArray(dock)&&dock.length,'empty timetable');
   for(const f of dock){
-   need(typeof f.color==='string'&&Number.isInteger(f.capacity)&&f.capacity>=2&&f.capacity<=5,'invalid ferry');
+   need(typeof f.color==='string'&&Number.isInteger(f.capacity)&&f.capacity>=1&&f.capacity<=4,'ferry capacity');
    net.set(f.color,(net.get(f.color)||0)-f.capacity);
+   if(f.releaseBy!=null)need(ids.has(f.releaseBy),'unknown semaphore pilot');
+   if(f.manifest!=null){
+    need(Array.isArray(f.manifest)&&f.manifest.length<=f.capacity,'reserved berths');
+    for(const id of f.manifest)if(id!=null){need(ids.get(id)?.color===f.color&&!tickets.has(id),'invalid or duplicate berth ticket');tickets.add(id)}
+   }
   }
  }
- need([...net.values()].every(v=>v===0),'vehicle/seat mismatch '+JSON.stringify([...net]));
- return true;
+ need([...net.values()].every(n=>n===0),'car and seat counts');return true;
 }
-export function initial(level){
- validate(level);
- const s={levelId:level.id,width:level.width,height:level.height,cars:level.cars.map(c=>({...c})),ferries:level.ferries.map(d=>d.map(f=>({...f}))),boats:[null,null],waiting:[],waitingCapacity:5,status:'playing',moves:0,bonuses:0,delivered:0,totalCars:level.cars.length,departed:[0,0],extraSlotUsed:false};
- s.boats=s.ferries.map((_,d)=>liveBoat(s,d,0));return s;
+function live(s,d,i){const f=s.ferries[d][i];return f?{...f,key:d+':'+i,dock:d,index:i,loaded:0,clean:true}:null}
+export function initial(l){
+ validate(l);const ferries=l.ferries.map(d=>d.map(f=>({...f,...(f.manifest?{manifest:f.manifest.slice()}:{})})));
+ const s={levelId:l.id,width:l.width,height:l.height,cars:l.cars.map(c=>({...c,dir:c.dir??'N'})),ferries,boats:[],waiting:[],waitingPolicy:l.waitingPolicy??'eligible',waitingCapacity:l.waitingCapacity??5,status:'playing',moves:0,bonuses:0,delivered:0,totalCars:l.cars.length,departed:[0,0],extraSlotUsed:false,relays:[],pilots:[],tickets:[]};
+ for(const d of ferries)for(const f of d){if(f.releaseBy&&!s.pilots.includes(f.releaseBy))s.pilots.push(f.releaseBy);for(const id of f.manifest||[])if(id)s.tickets.push(id)}
+ s.boats=ferries.map((_,d)=>live(s,d,0));s.status=hasMove(s)?'playing':'lost';return s;
 }
-function context(s){
- let cached=ctxCache.get(s);if(cached)return cached;
- const {width:w,height:h}=s,items=new Map(s.cars.map(c=>[c.id,c])),board=Array(w*h).fill(null),prev=Array(w*h).fill(-3),paths=new Map();
- for(const c of s.cars)board[pos(s,c.x,c.y)]=c;
- const todo=[];
- for(let x=0;x<w;x++){
-  if(board[x])paths.set(board[x].id,[point(board[x]),{x,y:-1}]);
-  else {todo.push(x);prev[x]=-1;}
+function ctx(s){
+ let k=cache.get(s);if(k)return k;
+ const {width:w,height:h}=s,items=new Map(),grid=Array(w*h).fill(null),prev=new Int16Array(w*h).fill(-3),todo=[],paths=new Map(),blockers=new Map();
+ for(const c of s.cars){items.set(c.id,c);grid[index(s,c.x,c.y)]=c}
+ for(let x=0;x<w;x++)if(!grid[x]){todo.push(x);prev[x]=-1}
+ for(let j=0;j<todo.length;j++){let i=todo[j],x=i%w,y=i/w|0;
+  for(const [dx,dy] of N4){let a=x+dx,b=y+dy;if(!inside(s,a,b))continue;let v=index(s,a,b);if(!grid[v]&&prev[v]===-3){prev[v]=i;todo.push(v)}}
  }
- // Multi-source flood from every top gate. Fixed column/direction traversal
- // picks one stable shortest physical path; no dependence on animation time.
- for(let t=0;t<todo.length;t++){
-  const i=todo[t],x=i%w,y=Math.floor(i/w);
-  for(const [dx,dy] of N4){
-   const nx=x+dx,ny=y+dy;if(!within(s,nx,ny))continue;
-   const j=pos(s,nx,ny),c=board[j];
-   if(c){if(paths.has(c.id))continue;
-    const run=[point(c)];let p=i;
-    while(p>=0){run.push({x:p%w,y:Math.floor(p/w)});p=prev[p];}
-    run.push({x:run.at(-1).x,y:-1});paths.set(c.id,run);
-   }else if(prev[j]===-3){prev[j]=i;todo.push(j);}
+ for(const c of s.cars){
+  const [dx,dy]=D[c.dir??'N'],x=c.x+dx,y=c.y+dy,path=[p(c)];
+  if(c.y===0&&dy===-1)path.push({x,y:-1});
+  else if(!inside(s,x,y))continue;
+  else {
+   const f=index(s,x,y);if(grid[f]){blockers.set(c.id,grid[f].id);continue}
+   if(prev[f]===-3)continue;
+   for(let j=f;j>=0;j=prev[j])path.push({x:j%w,y:j/w|0});
+   path.push({x:path.at(-1).x,y:-1});
+  }
+  paths.set(c.id,path);
+ }
+ k={items,paths,blockers,legal:null};cache.set(s,k);return k;
+}
+// If the first cell is clear but the car is trapped in a pocket, show the
+// *first real vehicle* along a minimum-obstruction escape; never nominate
+// an unrelated adjacent car. Used only on rejected inputs and cached.
+function obstruction(s,c){
+ const q=ctx(s);if(q.blockers.has(c.id))return q.blockers.get(c.id);
+ const [dx,dy]=D[c.dir],X=c.x+dx,Y=c.y+dy;if(!inside(s,X,Y))return null;
+ const n=s.width*s.height,occ=Array(n).fill(null),dist=new Int32Array(n).fill(1e9),origin=index(s,c.x,c.y),f=index(s,X,Y);
+ for(const a of s.cars)occ[index(s,a.x,a.y)]=a.id;
+ const queue=[{i:f,score:0,first:null}];dist[f]=0;
+ let first=null;
+ while(queue.length){
+  queue.sort((a,b)=>a.score-b.score||a.i-b.i);const p=queue.shift(),x=p.i%s.width,y=p.i/s.width|0;
+  if(p.score!==dist[p.i])continue;if(y===0){first=p.first;break}
+  for(const [a,b] of N4){let u=x+a,v=y+b;if(!inside(s,u,v))continue;let j=index(s,u,v);if(j===origin)continue;
+   const score=p.score+1+(occ[j]?n+1:0);if(score>=dist[j])continue;
+   dist[j]=score;queue.push({i:j,score,first:p.first??occ[j]});
   }
  }
- cached={items,board,paths,chains:new Map(),maxByColor:new Map(),legal:null};ctxCache.set(s,cached);return cached;
+ q.blockers.set(c.id,first);return first;
 }
-export function reachable(s,id){return s.status==='playing'&&context(s).paths.has(id);}
-function longestCapacity(s,color){
- const ctx=context(s);if(ctx.maxByColor.has(color))return ctx.maxByColor.get(color);
- const matching=s.cars.filter(c=>c.color===color),simulation=begin(s);
- let count=0;for(const c of matching){if(!takeCar(simulation,c,null))break;count++;}
- ctx.maxByColor.set(color,count);return count;
+export function destination(s,c){if(typeof c==='string')c=ctx(s).items.get(c)||s.waiting.find(a=>a.id===c);if(!c)return -1;
+ return s.boats.findIndex(b=>{if(!b||b.color!==c.color||(b.releaseBy&&!s.relays?.includes(b.releaseBy)))return false;
+  const named=b.manifest?.[b.loaded];return named?named===c.id:!s.tickets?.includes(c.id);
+ });
 }
-function allChains(s,id){
- const ctx=context(s),lead=ctx.items.get(id);
- if(!lead||!ctx.paths.has(id)||s.status!=='playing')return [];
- if(ctx.chains.has(id))return ctx.chains.get(id);
- const result=[],trail=[id],used=new Set(trail),limit=Math.min(s.cars.length,longestCapacity(s,lead.color));
- const walk=c=>{
-  if(trail.length>limit)return;
-  result.push(trail.slice());
-  if(trail.length===limit)return;
-  for(const [dx,dy] of N4){
-   const x=c.x+dx,y=c.y+dy;if(!within(s,x,y))continue;
-   const n=ctx.board[pos(s,x,y)];
-   if(n&&n.color===lead.color&&!used.has(n.id)){trail.push(n.id);used.add(n.id);walk(n);used.delete(n.id);trail.pop();}
-  }
- };
- if(limit>0)walk(lead);
- result.sort((a,b)=>b.length-a.length);ctx.chains.set(id,result);return result;
-}
-export function autoChain(s,id){return (allChains(s,id)[0]??[]).slice();}
+export function reachable(s,id){return s.status==='playing'&&ctx(s).paths.has(id)}
+function hasMove(s){const c=ctx(s);for(const id of c.paths.keys())if(s.waiting.length<s.waitingCapacity||destination(s,c.items.get(id))>=0)return true;return false}
 export function legalMoves(s){
  if(s.status!=='playing')return [];
- const ctx=context(s);if(!ctx.legal){
-  const found=new Map();for(const id of ctx.paths.keys())for(const trail of allChains(s,id)){
-   const k=[...trail].sort().join('|');if(!found.has(k))found.set(k,trail);
-  }
-  ctx.legal=[...found.values()];
- }
- return ctx.legal.map(trail=>trail.slice());
+ const c=ctx(s);if(!c.legal)c.legal=[...c.paths.keys()].filter(id=>s.waiting.length<s.waitingCapacity||destination(s,c.items.get(id))>=0);
+ return c.legal.map(id=>[id]);
 }
-function validateTrail(s,action){
- if(s.status!=='playing')return {reason:'finished'};
- const ctx=context(s),tap=!Array.isArray(action),trail=tap?autoChain(s,action):[...action],first=tap?action:trail[0],lead=ctx.items.get(first);
- if(!lead)return {reason:'missing'};
- if(!ctx.paths.has(first))return {reason:'blocked'};
- if(!trail.length)return {reason:'full'};
- let previous=null;const seen=new Set();
- for(const id of trail){const c=ctx.items.get(id);
-  if(!c||seen.has(id)||c.color!==lead.color||(previous&&manhattan(previous,c)!==1))return {reason:'chain'};
-  seen.add(id);previous=c;
- }
- if(trail.length>longestCapacity(s,lead.color))return {reason:'full'};
- return {trail,ctx};
+function inspect(s,action,tow=false){
+ if(s.status!=='playing'&&!(tow&&s.status==='lost'))return {reason:'finished'};
+ if(Array.isArray(action)&&action.length!==1)return {reason:'single'};
+ const id=Array.isArray(action)?action[0]:action,c=ctx(s),car=c.items.get(id);
+ if(!car)return {reason:'missing'};
+ if(!tow&&!c.paths.has(id))return {reason:'blocked',blocker:obstruction(s,car)};
+ if(s.waiting.length>=s.waitingCapacity&&destination(s,car)<0)return {reason:'full'};
+ return {id,car,path:c.paths.get(id)||[p(car)]};
 }
-function pathsFor(ctx,trail){
- let front=ctx.paths.get(trail[0]);const paths={};
- for(let i=0;i<trail.length;i++){if(i)front=[point(ctx.items.get(trail[i])),...front];paths[trail[i]]=front.map(p=>({...p}));}
- return paths;
+export function autoChain(s,id){return inspect(s,id).car?[id]:[]}
+export function preview(s,action){const v=inspect(s,action);
+ return v.car?{ok:true,reason:null,carIds:[v.id],paths:{[v.id]:v.path.map(p)}}:{ok:false,reason:v.reason,blockerId:v.blocker??null,blocker:v.blocker??null,carIds:[],paths:{}};
 }
-export function preview(s,action){
- const {trail,ctx,reason}=validateTrail(s,action);
- if(!trail)return {ok:false,reason,carIds:[],paths:{}};
- return {ok:true,reason:null,carIds:trail,paths:pathsFor(ctx,trail)};
-}
-function begin(s){
- return {...s,boats:s.boats.map(b=>b?{...b}:null),waiting:s.waiting.map(c=>({...c})),departed:s.departed.slice()};
-}
-function destination(s,c){return s.boats.findIndex(b=>b?.color===c.color);}
+function begin(s){return {...s,boats:s.boats.map(b=>b&&{...b}),waiting:s.waiting.slice(),relays:(s.relays||[]).slice(),departed:s.departed.slice()}}
 function board(s,d,c,record,source){
- const b=s.boats[d],slot=b.loaded++,dest={type:'boat',dock:d,slot,boatKey:b.key,color:b.color};
- s.delivered++;
- if(record){
-  record.events.push({type:'board',id:c.id,color:c.color,dock:d,boatKey:b.key,slot,source});
-  if(source==='convoy'){record.destinations.push(dest);record.fill.set(b.key,(record.fill.get(b.key)||0)+1);}
-  else record.autoBoards.push({id:c.id,color:c.color,from:source.slot,...dest});
- }
+ const b=s.boats[d],slot=b.loaded++,src=source==='convoy',dest={type:'boat',dock:d,slot,boatKey:b.key,color:b.color};s.delivered++;
+ if(!src)b.clean=false;
+ if(s.pilots?.includes(c.id)&&!s.relays.includes(c.id))s.relays.push(c.id);
+ if(record){record.events.push({type:'board',id:c.id,color:c.color,dock:d,boatKey:b.key,slot,source});if(src)record.destinations.push(dest);else record.autoBoards.push({id:c.id,color:c.color,from:source.slot,...dest})}
  if(b.loaded!==b.capacity)return;
- s.departed[d]++;const next=liveBoat(s,d,b.index+1);s.boats[d]=next;
+ s.departed[d]++;const next=live(s,d,b.index+1);s.boats[d]=next;
+ // A clean full ship is a real property of its entire trip across taps.
+ if(b.clean)s.bonuses++;
  if(record){
   record.departures.push(d);record.events.push({type:'depart',dock:d,boatKey:b.key,boat:{...b}});
-  if((record.fill.get(b.key)||0)===b.capacity){record.bonus++;record.events.push({type:'bonus',dock:d,boatKey:b.key});}
-  if(next){record.arrivals.push({...next});record.events.push({type:'arrive',dock:d,boat:{...next}});}
+  if(b.clean){record.bonus++;record.events.push({type:'bonus',dock:d,boatKey:b.key})}
+  if(next){record.arrivals.push({...next});record.events.push({type:'arrive',dock:d,boat:{...next}})}
  }
 }
-function takeCar(s,c,record){
- const d=destination(s,c);
- if(d<0){
-  if(s.waiting.length>=s.waitingCapacity)return false;
-  const slot=s.waiting.length;s.waiting.push({id:c.id,color:c.color});
-  if(record){record.destinations.push({type:'wait',slot,color:c.color});record.events.push({type:'wait',id:c.id,color:c.color,slot});}
- }else board(s,d,c,record,'convoy');
- // A newly arrived boat admits older eligible tickets before another
- // arriving convoy member. Service order is deterministic between docks.
- for(;;){
-  const slot=s.waiting.findIndex(c=>destination(s,c)>=0);
-  if(slot===-1)break;
-  const [w]=s.waiting.splice(slot,1);board(s,destination(s,w),w,record,{slot});
- }
- return true;
+function evolve(s,v,r){
+ const a=begin(s),c=v.car; a.cars=s.cars.filter(x=>x.id!==c.id);a.moves++;a.status='playing';
+ const d=destination(a,c);
+ if(d>=0)board(a,d,c,r,'convoy');
+ else {const slot=a.waiting.length;a.waiting.push({id:c.id,color:c.color});if(r){r.destinations.push({type:'wait',slot,color:c.color});r.events.push({type:'wait',id:c.id,color:c.color,slot})}}
+ for(;;){const slot=a.waitingPolicy==='fifo'?(a.waiting.length&&destination(a,a.waiting[0])>=0?0:-1):a.waiting.findIndex(c=>destination(a,c)>=0);if(slot<0)break;
+  const [w]=a.waiting.splice(slot,1);board(a,destination(a,w),w,r,{slot});}
+ a.status=(!a.cars.length&&!a.waiting.length&&a.boats.every(b=>!b))?'won':hasMove(a)?'playing':'lost';return a;
 }
-function hasMove(s){const ctx=context(s);for(const id of ctx.paths.keys()){const c=ctx.items.get(id);if(destination(s,c)>=0||s.waiting.length<s.waitingCapacity)return true;}return false;}
-function apply(s,trail,ctx,full=true){
- const after=begin(s),taken=new Set(trail);after.cars=s.cars.filter(c=>!taken.has(c.id));after.moves++;after.status='playing';
- const result={ok:true,reason:null,before:s,after,carIds:trail,destinations:[],departures:[],arrivals:[],autoBoards:[],events:[],bonus:0,paths:full?pathsFor(ctx,trail):{},fill:new Map()};
- for(const id of trail)if(!takeCar(after,ctx.items.get(id),result))throw Error('non-atomic move');
- delete result.fill;after.bonuses+=result.bonus;
- after.status=!after.cars.length&&!after.waiting.length&&after.boats.every(b=>!b)?'won':hasMove(after)?'playing':'lost';
- return result;
+function transact(s,action,tow=false){
+ const v=inspect(s,action,tow);const r={ok:!!v.car,reason:v.reason??null,blockerId:v.blocker??null,blocker:v.blocker??null,before:s,after:s,carIds:v.car?[v.id]:[],destinations:[],departures:[],arrivals:[],autoBoards:[],events:[],paths:v.car?{[v.id]:v.path.map(p)}:{},bonus:0};
+ if(v.car){r.after=evolve(s,v,r);if(tow)r.towed=true}return r;
 }
-export function dispatch(s,action){
- const {trail,ctx,reason}=validateTrail(s,action);
- if(!trail)return {ok:false,reason,before:s,after:s,carIds:[],destinations:[],departures:[],arrivals:[],autoBoards:[],events:[],paths:{},bonus:0};
- return apply(s,trail,ctx);
-}
-/** Extra bay is one reversible accommodation per attempt; no ad required. */
-export function extraBay(s){
- if(s.status==='won'||s.extraSlotUsed)return s;
- const after={...s,waitingCapacity:s.waitingCapacity+1,extraSlotUsed:true,status:'playing'};
- after.status=hasMove(after)?'playing':'lost';return after;
-}
-export function key(s){
- // Numeric visual counters do not affect future legality. Within a colour all
- // tickets are interchangeable, but FIFO across colours can affect cascades.
- return [s.levelId,s.cars.map(c=>c.id).join('/'),s.boats.map(b=>b?b.index+'.'+b.loaded:'_').join('/'),s.waiting.map(c=>c.color).join('/'),s.waitingCapacity].join(':');
-}
-/** Complete deterministic depth-first witness search unless nodeLimit is hit.
- * capped ≠ dead: never report an unresolved search as insoluble.
- */
+export const dispatch=(s,a)=>transact(s,a),tow=(s,a)=>transact(s,a,true);
+export function step(s,a){const v=inspect(s,a);return v.car?evolve(s,v,null):null}
+export function extraBay(s){if(s.status==='won'||s.extraSlotUsed)return s;const a={...s,extraSlotUsed:true,waitingCapacity:s.waitingCapacity+1,status:'playing'};a.status=hasMove(a)?'playing':'lost';return a}
+export function key(s){return JSON.stringify([s.levelId,s.cars.map(c=>c.id),s.boats.map(b=>b?[b.index,b.loaded]:null),s.waiting.map(c=>s.tickets?.includes(c.id)||s.pilots?.includes(c.id)?[c.id]:c.color),s.waitingCapacity])}
 export function solve(s,{nodeLimit=100000}={}){
  const seen=new Set(),path=[];let capped=false;
- const visit=state=>{
-  if(state.status==='won')return true;
-  if(state.status==='lost')return false;
-  const k=key(state);if(seen.has(k))return false;
-  if(seen.size>=nodeLimit){capped=true;return false;}seen.add(k);
-  const ctx=context(state);
-  const choices=legalMoves(state).sort((a,b)=>{
-   const dock=v=>destination(state,ctx.items.get(v[0]))>=0?1:0;
-   return dock(b)-dock(a)||b.length-a.length;
-  });
-  for(const tr of choices){path.push(tr);if(visit(apply(state,tr,ctx,false).after))return true;path.pop();if(capped)return false;}
-  return false;
- };
- const solved=visit(s);return {solved:solved?true:capped?null:false,path:solved?path.slice():[],visited:seen.size,capped};
-}
-/** Shortest-turn certificate by iterative-deepening search. A connected
- * same-paint component cannot merge with another as cars only disappear.
- * Thus the number of such components is an admissible lower bound. Each
- * complete iteration excludes all shorter solutions, not just tap routes.
- * tapOnly:true constrains to one-touch dispatches for discovery tests.
- */
-export function optimum(s,{tapOnly=false,nodeLimit=200000}={}){
- let visited=0,capped=false;const path=[],lowerMemo=new Map();
- function lower(a){
-  const k=a.cars.map(c=>c.id).join('/');if(lowerMemo.has(k))return lowerMemo.get(k);
-  let count=0;const cells=context(a).board,seen=new Set();
-  for(const c of a.cars)if(!seen.has(c.id)){count++;seen.add(c.id);const stack=[c];while(stack.length){const q=stack.pop();for(const [dx,dy] of N4){const x=q.x+dx,y=q.y+dy;if(!within(a,x,y))continue;const n=cells[pos(a,x,y)];if(n?.color===c.color&&!seen.has(n.id)){seen.add(n.id);stack.push(n);}}}}
-  lowerMemo.set(k,count);return count;
+ function visit(a){
+  if(a.status==='won')return true;if(a.status==='lost')return false;
+  const k=key(a);if(seen.has(k))return false;if(seen.size>=nodeLimit){capped=true;return false}seen.add(k);
+  const c=ctx(a);const m=legalMoves(a).sort((u,v)=>Number(destination(a,c.items.get(v[0]))>=0)-Number(destination(a,c.items.get(u[0]))>=0));
+  for(const t of m){path.push(t);if(visit(step(a,t)))return true;path.pop();if(capped)return false}return false;
  }
- for(let budget=lower(s);budget<=s.cars.length;budget++){
-  const best=new Map();
-  function visit(a,left){
-   if(a.status==='won')return true;
-   if(a.status==='lost'||!left||lower(a)>left)return false;
-   const k=key(a);if((best.get(k)??-1)>=left)return false;
-   if(visited++>=nodeLimit){capped=true;return false;}best.set(k,left);
-   const ctx=context(a),trails=tapOnly?[...ctx.paths.keys()].map(id=>autoChain(a,id)).filter(t=>t.length):legalMoves(a);
-   trails.sort((p,q)=>q.length-p.length||(destination(a,ctx.items.get(q[0]))>=0)-(destination(a,ctx.items.get(p[0]))>=0));
-   for(const trail of trails){
-    path.push(trail);if(visit(apply(a,trail,ctx,false).after,left-1))return true;path.pop();if(capped)return false;
-   }return false;
-  }
-  if(visit(s,budget))return {solved:true,moves:path.length,path:path.slice(),visited,capped:false};
-  if(capped)return {solved:null,moves:null,path:[],visited,capped};
- }
- return {solved:false,moves:null,path:[],visited,capped:false};
+ const win=visit(s);return {solved:win?true:capped?null:false,path:win?path.slice():[],visited:seen.size,capped};
 }
+/** Every winning action removes exactly one parked car and all must leave.
+ * Thus any complete witness exactly matches the structural lower bound. */
+export function optimum(s,opts){const r=solve(s,opts);return {...r,moves:r.solved?r.path.length:null}}
+
+export const extraSeat=extraBay;

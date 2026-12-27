@@ -1,0 +1,67 @@
+{
+  "levels": 10,
+  "checkedStates": 1225,
+  "checkedEdges": 3416,
+  "report": [
+    {
+      "level": 1,
+      "states": 26,
+      "edges": 54,
+      "randomPercent": 100
+    },
+    {
+      "level": 2,
+      "states": 97,
+      "edges": 307,
+      "randomPercent": 100
+    },
+    {
+      "level": 3,
+      "states": 281,
+      "edges": 895,
+      "randomPercent": 100
+    },
+    {
+      "level": 4,
+      "states": 93,
+      "edges": 222,
+      "randomPercent": 100
+    },
+    {
+      "level": 5,
+      "states": 90,
+      "edges": 243,
+      "randomPercent": 100
+    },
+    {
+      "level": 6,
+      "states": 72,
+      "edges": 168,
+      "randomPercent": 37.5
+    },
+    {
+      "level": 7,
+      "states": 193,
+      "edges": 583,
+      "randomPercent": 50
+    },
+    {
+      "level": 8,
+      "states": 110,
+      "edges": 280,
+      "randomPercent": 16.993795010288068
+    },
+    {
+      "level": 9,
+      "states": 178,
+      "edges": 478,
+      "randomPercent": 33.33333333333333
+    },
+    {
+      "level": 10,
+      "states": 85,
+      "edges": 186,
+      "randomPercent": 2.552726337448559
+    }
+  ]
+}

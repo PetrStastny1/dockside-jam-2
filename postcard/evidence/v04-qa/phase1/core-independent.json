@@ -1,0 +1,397 @@
+{
+  "method": "Independent graph traversal with immutable actual shipping transitions, BFS by car nose independently; cumulative route occupancy checked; full frontier random and one-step cautious absorption, no sampled seeds; wrong turns are true unwinnable descendants of a solvable state.",
+  "levels": [
+    {
+      "level": 1,
+      "id": "harbor04-001",
+      "random": 1,
+      "cautious": 1,
+      "shortest": 6,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c1_1",
+        "c2_1"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 26,
+      "acceptedEdges": 54,
+      "refusedTapChecks": 27,
+      "maxBranches": 3
+    },
+    {
+      "level": 2,
+      "id": "harbor04-002",
+      "random": 1,
+      "cautious": 0.9999999999999999,
+      "shortest": 8,
+      "solution": [
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c3_1",
+        "c1_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 97,
+      "acceptedEdges": 307,
+      "refusedTapChecks": 44,
+      "maxBranches": 6
+    },
+    {
+      "level": 3,
+      "id": "harbor04-003",
+      "random": 0.9999999999999999,
+      "cautious": 1,
+      "shortest": 9,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c0_2",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 443,
+      "acceptedEdges": 1256,
+      "refusedTapChecks": 442,
+      "maxBranches": 6
+    },
+    {
+      "level": 4,
+      "id": "harbor04-004",
+      "random": 1,
+      "cautious": 1,
+      "shortest": 10,
+      "solution": [
+        "c0_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c2_1",
+        "c1_1",
+        "c0_2",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 106,
+      "acceptedEdges": 243,
+      "refusedTapChecks": 272,
+      "maxBranches": 4
+    },
+    {
+      "level": 5,
+      "id": "harbor04-005",
+      "random": 1,
+      "cautious": 1,
+      "shortest": 8,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c3_1",
+        "c0_2",
+        "c1_2"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 104,
+      "acceptedEdges": 270,
+      "refusedTapChecks": 131,
+      "maxBranches": 5
+    },
+    {
+      "level": 6,
+      "id": "harbor04-006",
+      "random": 0.375,
+      "cautious": 0.9381734791666669,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c3_0",
+        "c0_0",
+        "c0_1",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c1_2",
+        "c0_2",
+        "c3_2",
+        "c2_0"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 98,
+      "acceptedEdges": 217,
+      "refusedTapChecks": 327,
+      "maxBranches": 4
+    },
+    {
+      "level": 7,
+      "id": "harbor04-007",
+      "random": 0.5,
+      "cautious": 0.9713750000000001,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c1_1",
+        "c3_0",
+        "c0_1",
+        "c2_1",
+        "c0_0",
+        "c3_1",
+        "c1_2",
+        "c2_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 193,
+      "acceptedEdges": 583,
+      "refusedTapChecks": 472,
+      "maxBranches": 6
+    },
+    {
+      "level": 8,
+      "id": "harbor04-008",
+      "random": 0.16993795010288065,
+      "cautious": 0.8394566593023538,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c2_1",
+        "c1_0",
+        "c1_1",
+        "c3_2",
+        "c2_2",
+        "c1_2",
+        "c2_0",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 5,
+          "wrong": "c0_2",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c2_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c2_0",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 138,
+      "acceptedEdges": 326,
+      "refusedTapChecks": 426,
+      "maxBranches": 5
+    },
+    {
+      "level": 9,
+      "id": "harbor04-009",
+      "random": 0.3333333333333333,
+      "cautious": 0.9416055286331164,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c1_2",
+        "c3_2",
+        "c0_0",
+        "c0_1",
+        "c1_1",
+        "c0_2",
+        "c3_0"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_0",
+          "winning": "c0_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 237,
+      "acceptedEdges": 591,
+      "refusedTapChecks": 811,
+      "maxBranches": 6
+    },
+    {
+      "level": 10,
+      "id": "harbor04-010",
+      "random": 0.025527263374485597,
+      "cautious": 0.6661458166244567,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c3_0",
+        "c1_1",
+        "c3_1",
+        "c2_1",
+        "c2_2",
+        "c0_0",
+        "c0_1",
+        "c1_2",
+        "c0_2",
+        "c2_0",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 7,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 8,
+          "wrong": "c2_0",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 85,
+      "acceptedEdges": 186,
+      "refusedTapChecks": 310,
+      "maxBranches": 6
+    }
+  ],
+  "failures": []
+}

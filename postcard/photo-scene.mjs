@@ -4,7 +4,7 @@
  * never an object's current/displayed position. */
 import {createWorld} from './three-world.mjs';
 import {gridPoint,waitPoint,planDrive} from './three-paths.mjs';
-import {preview} from './rework-core.mjs';
+
 
 const clamp=(a,b=0,c=1)=>Math.max(b,Math.min(c,a));
 const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -35,7 +35,7 @@ export class HarborScene {
  constructor(canvas){
   this.canvas=canvas;this.clock=0;this.last=null;this.yieldJobs=[];this.jobs=[];this.boatJobs=[];this.arrivals=new Map();
   this.cars=new Map();this.ferries=new Map();this.plan=new Map();this.boatPlan=[null,null];
-  this.events=[];this.tail=this.roadTail=this.seaTail=0;this.berthReady=new Map();this.lastUse=new Map();this.visualDelivered=0;this.visualBonuses=0;this.reduced=false;this.reach=[];this.select=[];
+  this.events=[];this.roadBarrier=0;this.tail=this.roadTail=this.seaTail=0;this.berthReady=new Map();this.lastUse=new Map();this.visualDelivered=0;this.visualBonuses=0;this.reduced=false;this.reach=[];this.select=[];
   this.ready=createWorld(canvas).then(world=>{
    this.world=world;const T=world.THREE;this.ray=new T.Raycaster();this.pointer=new T.Vector2();
    this.createGuides();this.resize();if(import.meta.env.VITE_REVIEW_QA==='1')window.__harborScene=this;
@@ -68,30 +68,50 @@ export class HarborScene {
   for(const a of this.dots){a.count=n;a.instanceMatrix.needsUpdate=true}
   if(u>=-.18&&u<.22){const k=(u+.18)/.4;ring.visible=true;ring.position.set(j.c.position.x,.39,j.c.position.z);ring.scale.setScalar(.18+.5*k);ring.material.opacity=.8*(1-k);}
  }
+ setCapacity(n){
+  if(!this.world||!Number.isInteger(n))return;
+  const w=this.world,T=w.THREE;if(!this.closedBays){this.closedBays=[];const m=new T.MeshBasicMaterial({color:0xfbdeaa,transparent:true,opacity:.82,depthWrite:false,toneMapped:false}),g=new T.PlaneGeometry(.062,.50).rotateX(-Math.PI/2);
+   for(let i=0;i<5;i++){const o=new T.Group();for(const a of [-.7,.7]){const r=new T.Mesh(g,m);r.rotation.y=a;r.renderOrder=4;o.add(r)}const p=waitPoint(w,i);o.position.set(p.x,.014,p.z);w.scene.add(o);this.closedBays.push(o);}
+  }
+  for(const [i,o] of this.closedBays.entries())o.visible=i>=n;
+ }
  setReducedMotion(on){this.reduced=!!on}
  setReachable(ids){
-  if(this._arrowsFor===this.state)return;this._arrowsFor=this.state;this.reach=ids||[];
-  const valid=new Set(this.reach);for(const [id,c] of this.cars){const a=this.state?.cars.find(a=>a.id===id);
-   let aligned=false;if(valid.has(id)&&a){const q=preview(this.state,[id]).paths?.[id];if(q?.length>1)aligned=Math.abs(wrap(c.rotation.y-Math.atan2(q[0].x-q[1].x,q[0].y-q[1].y)))<.02;}
-   this.world.setHeadingArrow?.(c,aligned);
+  this.reach=ids||[];
+  // Paint belongs to the parked car, not to the result of a path search.
+  for(const [id,c] of this.cars)this.world.setHeadingArrow?.(c,c.userData.status==='parked'&&!!this.state?.cars.some(a=>a.id===id));
+ }
+ blocked(id,blockerId){
+  const c=this.cars.get(id);if(!c||c.userData.status!=='parked')return;
+  this.bump={c,blocker:this.cars.get(blockerId),until:this.clock+.62};this.emit('blocked');
+ }
+ setCosmetics(value={}){this.cosmetics={...value};if(this.world)this.refreshMarks()}
+ refreshMarks(){
+  const s=this.state;if(!s)return;for(const [id,c] of this.cars){
+   const n=this.markIds?.indexOf(id)??-1;this.world.markCar?.(c,n<0?0:n+1,this.cosmetics);
   }
+  for(const f of this.ferries.values())this.markBoat(f);
+ }
+ markBoat(f){
+  const b=f.userData.spec;if(!b)return;const release=b.releaseBy&&!this.visualRelays.has(b.releaseBy)?b.releaseBy:null;
+  const named=release||b.manifest?.[f.userData.load];this.world.markBoat?.(f,named?1+this.markIds.indexOf(named):0,this.cosmetics);
  }
  highlight(ids){this.select=Array.isArray(ids)?ids:ids==null?[]:[ids];for(const [id,c] of this.cars)c.glow.visible=this.select.includes(id)&&c.userData.status==='parked';}
  car(id,color){
-  let c=this.cars.get(id);if(!c){c=this.world.car(color);c.userData.id=id;this.cars.set(id,c)}
-  this.world.scene.add(c);c.userData.status='parked';c.userData.boatKey=null;c.position.set(0,0,0);c.rotation.set(0,0,0);c.tilt.rotation.set(0,0,0);c.glow.visible=false;c.visible=true;this.world.setHeadingArrow?.(c,false);return c;
+  let c=this.cars.get(id);if(!c||c.color!==color){if(c)this.world.scene.remove(c);c=this.world.car(color);c.userData.id=id;this.cars.set(id,c)}
+  this.world.scene.add(c);c.userData.status='parked';c.userData.boatKey=null;c.position.set(0,0,0);c.rotation.set(0,0,0);c.tilt.rotation.set(0,0,0);c.glow.visible=false;c.tilt.position.z=0;c.visible=true;this.world.setHeadingArrow?.(c,false);return c;
  }
  ferry(b){
   if(b.capacity>4)throw Error('The physical deck has only four berths.');
-  let f=this.ferries.get(b.key);if(!f){f=this.world.ferry(b.color);this.ferries.set(b.key,f)}
+  let f=this.ferries.get(b.key);if(!f||f.color!==b.color){if(f)this.world.scene.remove(f);f=this.world.ferry(b.color);this.ferries.set(b.key,f)}
   f.position.copy(b.dock?this.world.B:this.world.A);f.rotation.set(0,0,0);
-  this.world.setCapacity?.(f,b.capacity);Object.assign(f.userData,{id:b.key,dock:b.dock,capacity:b.capacity,fold:0,status:'moored',load:0,depth:0});f.visible=true;
-  f.swim.position.y=0;f.swim.rotation.set(0,0,0);f.foam.material.uniforms.wake.value=0;f.foam.material.uniforms.lag.value=0;this.world.lift(f,0);return f;
+  f.userData.spec=b;this.world.setCapacity?.(f,b.capacity);Object.assign(f.userData,{id:b.key,dock:b.dock,capacity:b.capacity,fold:0,status:'moored',load:0,depth:0});f.visible=true;
+  f.swim.position.y=0;f.swim.rotation.set(0,0,0);f.foam.material.uniforms.wake.value=0;f.foam.material.uniforms.lag.value=0;this.world.lift(f,0);this.markBoat(f);return f;
  }
  board(c,f,slot){f.swim.add(c);c.position.copy(this.world.SLOTS[slot]);c.rotation.set(0,0,0);c.tilt.rotation.set(0,0,0);c.glow.visible=false;c.userData.status='aboard';c.userData.boatKey=f.userData.id}
  seat(dock,slot){const a=dock?this.world.B:this.world.A,s=this.world.SLOTS[slot];return {x:a.x+s.x,z:a.z+s.z,yaw:0}}
  setState(s){
-  const w=this.world;this.yieldJobs=[];this.jobs=[];this.boatJobs=[];this.events=[];this.arrivals=new Map();this.tail=this.roadTail=this.seaTail=this.clock;this.berthReady.clear();this.lastUse.clear();this.plan.clear();this.select=[];this.reach=[];this.state=s;
+  const w=this.world;this.yieldJobs=[];this.jobs=[];this.boatJobs=[];this.events=[];this.arrivals=new Map();this.roadBarrier=this.clock;this.tail=this.roadTail=this.seaTail=this.clock;this.berthReady.clear();this.lastUse.clear();this.plan.clear();this.select=[];this.reach=[];this.state=s;this.bump=null;this.markIds=[...new Set([...(s.pilots||[]),...(s.tickets||[])])];this.visualRelays=new Set(s.relays||[]);this.introAt=this.clock;this.headId=s.waitingPolicy==='fifo'?s.waiting[0]?.id:null;
   for(const c of this.cars.values()){w.scene.add(c);c.visible=false;c.glow.visible=false;c.userData.status='inactive'}
   for(const f of this.ferries.values()){f.visible=false;f.userData.status='inactive'}
   this.boatPlan=s.boats.map(b=>b?.key??null);
@@ -99,12 +119,11 @@ export class HarborScene {
    for(let slot=0;slot<b.loaded;slot++){const id=mono('restored-'+b.key,slot),c=this.car(id,b.color);this.board(c,f,slot);
     this.plan.set(id,{...this.seat(b.dock,slot),type:'boat',boatKey:b.key,slot,dock:b.dock})}}
   for(const a of s.cars){
-   const c=this.car(a.id,a.color),p=gridPoint(w,a.x,a.y),q=preview(s,[a.id]).paths?.[a.id];
-   let yaw=DIR[a.dir]??0;if(q?.length>1)yaw=Math.atan2(q[0].x-q[1].x,q[0].y-q[1].y);
-   c.position.copy(p);c.rotation.y=yaw;this.world.setHeadingArrow?.(c,!!q?.length);this.plan.set(a.id,{type:'grid',x:p.x,z:p.z,yaw});
+   const c=this.car(a.id,a.color),p=gridPoint(w,a.x,a.y),yaw=DIR[a.dir]??0;
+   c.position.copy(p);c.rotation.y=yaw;this.world.setHeadingArrow?.(c,true);this.plan.set(a.id,{type:'grid',x:p.x,z:p.z,yaw});
   }
   for(const [slot,a] of s.waiting.entries()){const c=this.car(a.id,a.color),p=waitPoint(w,slot);c.position.copy(p);c.userData.status='waiting';this.plan.set(a.id,{type:'wait',slot,x:p.x,z:p.z,yaw:0})}
-  this.visualDelivered=s.delivered;this.visualBonuses=s.bonuses;this.progress();this.advance(0,true);
+  this.visualDelivered=s.delivered;this.visualBonuses=s.bonuses;this.refreshMarks();this.setCapacity(s.waitingCapacity);this.progress();this.advance(0,true);
  }
  setBoard(s){this.setState(s)}
  pointForCar(id){const c=this.cars.get(id);if(!c?.visible||!this.state?.cars.some(a=>a.id===id))return null;
@@ -123,7 +142,7 @@ export class HarborScene {
  }
  schedule(at,fn){this.events.push({at,fn})}
  voyage(key,dock,out,cursor,shunt=false){
-  const w=this.world,f=this.ferries.get(key),route=w.OUT[dock],trip=route[1],fold=.66;
+  const w=this.world,f=this.ferries.get(key),route=w.OUT[dock],trip=route[1]/1.3,fold=.66/1.3;
   // One shared water channel; every sailing reservation also respects the
   // final physical landing at THIS ship. The quay itself remains drivable.
   const start=Math.max(cursor,this.seaTail,this.lastUse.get(key)||0,this.berthReady.get(key)||0),end=start+trip+fold+.12,j={key,b:f,kind:out?'depart':'arrive',start,end,route,dock,fold,trip,shunt};this.boatJobs.push(j);
@@ -138,7 +157,7 @@ export class HarborScene {
   // No logical click is consumed if a physical trajectory could not be
   // reserved. Leave every already moving car, vessel, and pending award alone.
   const snapshot={plan:new Map(this.plan),boatPlan:[...this.boatPlan],arrivals:new Map(this.arrivals),
-   berthReady:new Map(this.berthReady),lastUse:new Map(this.lastUse),roadTail:this.roadTail,seaTail:this.seaTail,tail:this.tail};
+   berthReady:new Map(this.berthReady),lastUse:new Map(this.lastUse),roadBarrier:this.roadBarrier,roadTail:this.roadTail,seaTail:this.seaTail,tail:this.tail};
   const lengths=[this.events,this.jobs,this.boatJobs,this.yieldJobs].map(a=>a.length);
   try{this.scheduleMove(r);return true}catch(error){
    Object.assign(this,snapshot);[this.events,this.jobs,this.boatJobs,this.yieldJobs].forEach((a,i)=>a.length=lengths[i]);
@@ -167,20 +186,17 @@ export class HarborScene {
    restore();
    const c=this.cars.get(e.id),from=this.plan.get(e.id);if(!c||!from)throw Error('Missing physical ticket for '+e.id);
    const aboard=e.type==='board';let slot=e.slot;
-   if(!aboard){const occupied=new Set([...this.plan.values()].filter(q=>q.type==='wait').map(q=>q.slot));if(occupied.has(slot))slot=Array.from({length:5},(_,i)=>i).find(i=>!occupied.has(i));}
+   if(!aboard){const occupied=new Set([...this.plan.values()].filter(q=>q.type==='wait').map(q=>q.slot));if(occupied.has(slot))slot=Array.from({length:r.after.waitingCapacity},(_,i)=>i).find(i=>!occupied.has(i));}
    let dest=aboard?{type:'boat',slot,dock:e.dock}:{type:'wait',slot};
    const obstacles=[...this.plan].filter(([id,q])=>id!==e.id&&(q.type!=='boat'||(aboard&&q.boatKey===e.boatKey))).map(([id,q])=>({...q,id}));
    const path=from.type==='grid'?r.paths[e.id]:[];
-   let drive,error;
-   try{drive=planDrive(w,{from,path,dest,obstacles})}catch(e){error=e}
-   if(!aboard&&(!drive||drive.verified===false)){
-    // Tickets preserve order, not a particular painted bay. Prefer an equally
-    // valid empty bay over an uncertified squeeze.
-    for(let i=0;i<5;i++){if(i===slot||obstacles.some(o=>o.type==='wait'&&o.slot===i))continue;
-     let trial;try{trial=planDrive(w,{from,path,dest:{type:'wait',slot:i},obstacles})}catch(e){error=e;continue}
-     if(trial&&trial.verified!==false){drive=trial;dest={type:'wait',slot:i};slot=i;break;}
-    }
-   }
+   let drive,error;const crane=!!r.towed&&e.id===r.carIds[0]&&from.type==='grid';
+   if(crane){
+    const target=aboard?this.seat(e.dock,slot):waitPoint(w,slot),T=2.45;
+    drive={duration:T,tow:true,verified:true,pose(u){const h=smooth(u/.48)*(1-smooth((u-T+.5)/.5)),p=smooth((u-.48)/(T-.99)),
+     x=from.x+(target.x-from.x)*p,z=from.z+(target.z-from.z)*p,point=new w.THREE.Vector3(x,0,z);
+     return {x,z,p:point,a:point,b:point,yaw:from.yaw*(1-p),lift:h*1.35,turn:0,acc:0};}};
+   }else try{drive=planDrive(w,{from,path,dest,obstacles})}catch(e){error=e}
    if(!drive||drive.verified===false)throw error||Error('No certified quay lane for '+e.id);
    const duration=drive.duration??drive.T;
    if(!Number.isFinite(duration)||duration<=0)throw Error('No physical route for '+e.id);
@@ -188,18 +204,19 @@ export class HarborScene {
    const ready=aboard?(this.berthReady.get(e.boatKey)||0):0;t=Math.max(t,ready);
    const yields=drive.yields||[],yieldTime=.63;
    if(yields.length){convoy=[];for(const y of yields)this.reserveYield(y,t,yieldTime,false);t+=yieldTime+.06;}
-   const f=aboard?this.ferries.get(e.boatKey):null,start=from.type==='grid'?convoyStart(convoy,drive,t,ready):t,end=start+duration,j={start,end,drive,c,f,slot,id:e.id,dest:e.type,from:from.type};
-   this.jobs.push(j);if(from.type==='grid')convoy.push(j);this.schedule(start,()=>{c.userData.status='driving';this.world.setHeadingArrow?.(c,false);c.glow.visible=false;if(from.type==='wait')this.emit('car')});
+   const f=aboard?this.ferries.get(e.boatKey):null,canPipe=from.type==='grid'&&!crane&&!yields.length,
+    start=canPipe?convoyStart(this.jobs,drive,t,Math.max(ready,this.roadBarrier,this.clock+.025)):t,end=start+duration,j={start,end,drive,c,f,slot,id:e.id,dest:e.type,from:from.type};
+   if(!canPipe)this.roadBarrier=end+.09;this.jobs.push(j);if(from.type==='grid')convoy.push(j);this.schedule(start,()=>{c.userData.status='driving';this.world.setHeadingArrow?.(c,false);c.tilt.position.z=0;c.glow.visible=false;if(from.type==='wait')this.emit('car')});
    this.schedule(end,()=>{
-    if(aboard){this.board(c,f,slot);f.userData.load++;this.visualDelivered++;this.emit('latch');this.progress(e.id)}
+    if(aboard){this.board(c,f,slot);f.userData.load++;this.visualRelays.add(e.id);for(const other of this.ferries.values())this.markBoat(other);this.visualDelivered++;this.emit('latch');this.progress(e.id)}
     else {const p=drive.pose(duration);c.position.set(p.x??p.p.x,0,p.z??p.p.z);c.rotation.y=p.yaw;c.tilt.rotation.set(0,0,0);c.userData.status='waiting';this.emit('dock')}
    });
    if(aboard){lastBoardAt=end;this.lastUse.set(e.boatKey,end+.12);this.plan.set(e.id,{...this.seat(e.dock,slot),type:'boat',boatKey:e.boatKey,dock:e.dock,slot})}
    else{const p=drive.pose(duration);this.plan.set(e.id,{type:'wait',slot,x:p.x??p.p.x,z:p.z??p.p.z,yaw:p.yaw})}
    t=end+.08;
-   if(yields.length){for(const y of yields)this.reserveYield(y,t,yieldTime,true);t+=yieldTime+.06;convoy=[];}
+   if(yields.length){for(const y of yields)this.reserveYield(y,t,yieldTime,true);t+=yieldTime+.06;this.roadBarrier=t;convoy=[];}
   }
-  restore();this.roadTail=t;this.tail=Math.max(t,this.seaTail);this.state=r.after;this.events.sort((a,b)=>a.at-b.at);this.select=[];
+  restore();this.roadTail=t;this.tail=Math.max(t,this.seaTail);this.state=r.after;this.headId=this.state.waitingPolicy==='fifo'?this.state.waiting[0]?.id:null;this.events.sort((a,b)=>a.at-b.at);this.select=[];
  }
  reserveYield(y,start,dur,reverse){
   const c=this.cars.get(y.id);if(!c)throw Error('Missing waiting bay '+y.id);
@@ -219,23 +236,39 @@ export class HarborScene {
   for(const j of this.boatJobs){
    if(t<j.start||t>=j.end)continue;const f=j.b,d=t-j.start,out=j.kind==='depart';
    const fraction=out?clamp((d-j.fold)/j.trip):clamp(1-d/j.trip);
-   w.sail(f,j.route,0,fraction*j.trip);const fold=out?smooth(d/j.fold):1-smooth((d-j.trip)/j.fold);w.lift(f,fold);f.userData.fold=fold;f.visible=true;
+   w.sail(f,j.route,0,fraction*j.route[1]);const fold=out?smooth(d/j.fold):1-smooth((d-j.trip)/j.fold);w.lift(f,fold);f.userData.fold=fold;f.visible=true;
    if(!out){f.foam.material.uniforms.wake.value=.5*fraction;f.foam.material.uniforms.lag.value=0}
   }
   for(const j of this.yieldJobs){if(t<j.start||t>=j.end)continue;const k=smooth((t-j.start)/(j.end-j.start));
    j.c.position.set(j.a.x+(j.b.x-j.a.x)*k,0,j.a.z+(j.b.z-j.a.z)*k);j.c.rotation.y=j.a.yaw+wrap(j.b.yaw-j.a.yaw)*k;
   }this.yieldJobs=this.yieldJobs.filter(j=>j.end>t);
+  if(this.towCable)this.towCable.visible=false;
   for(const j of this.jobs){
    if(t<j.start||t>=j.end)continue;const c=j.c,u=t-j.start,dur=j.end-j.start,o=j.drive.pose(u),f=j.f;
-   const a=o.a??o.p,b=o.b??o.p,ya=f?w.height(a.z,f):0,yb=f?w.height(b.z,f):0;c.position.set(o.x??o.p.x,(ya+yb)/2,o.z??o.p.z);c.rotation.set(0,o.yaw,0);
+   const a=o.a??o.p,b=o.b??o.p,ya=f?w.height(a.z,f):0,yb=f?w.height(b.z,f):0;c.position.set(o.x??o.p.x,(ya+yb)/2+(o.lift||0),o.z??o.p.z);c.rotation.set(0,o.yaw,0);
+   if(j.drive.tow){
+     if(!this.towCable){const T=w.THREE;this.towCable=new T.Mesh(new T.CylinderGeometry(.012,.012,2.4,6),new T.MeshStandardMaterial({color:0x544e41}));w.scene.add(this.towCable)}
+     this.towCable.visible=true;this.towCable.position.set(c.position.x,c.position.y+1.52,c.position.z);
+   }
    const acc=o.acc??(smooth(u/.18)*(1-smooth((u-.2)/.5))-smooth((u-dur+.5)/.3)*(1-smooth((u-dur+.15)/.15)));
    const turn=o.turn??(wrap(j.drive.pose(Math.min(dur,u+.08)).yaw-o.yaw)/.08);
    c.tilt.rotation.set(Math.asin(clamp((ya-yb)/.58,-.4,.4))+(this.reduced?0:acc*.045),0,this.reduced?0:clamp(turn*.028,-.07,.07));
   }
   this.jobs=this.jobs.filter(j=>j.end>t);this.boatJobs=this.boatJobs.filter(j=>j.end>t);for(const [k,j] of this.arrivals)if(j.end<=t)this.arrivals.delete(k);
-  if(render){this.updateGuides(t);w.render(t)}else w.scene.updateMatrixWorld(true);
+  if(this.bump){const b=this.bump,u=clamp((b.until-t)/.62),park=b.c.userData.status==='parked';
+   if(park)b.c.tilt.position.z=this.reduced?0:-.048*Math.sin(Math.PI*(1-u)*3)*u;
+   if(b.blocker&&b.blocker.userData.status==='parked')b.blocker.glow.visible=(u>0&&Math.sin(u*11)>.05)||this.select.includes(b.blocker.userData.id);
+   if(u===0){b.c.tilt.position.z=0;this.bump=null;}
+  }
+  if(render){
+   for(const [id,c] of this.cars)if(c.badge?.visible)c.badge.scale.setScalar(!this.reduced&&t-this.introAt<4&&this.markIds.includes(id)?.40*(1+.18*Math.sin(t*7)**2):.4);
+   for(const f of this.ferries.values())if(f.badge?.visible)f.badge.scale.setScalar(this.reduced?.51:.51*(1+.14*Math.sin(t*7)**2));
+   for(const [id,c] of this.cars)if(c.userData.status==='waiting')c.glow.visible=(id===this.headId);
+   this.updateGuides(t);w.render(t)}else w.scene.updateMatrixWorld(true);
  }
- frame(ms){const dt=this.last===null?0:clamp((ms-this.last)*.001,0,.12);this.last=ms;this.advance(dt,true)}
+ frame(ms){let dt=this.last===null?0:clamp((ms-this.last)*.001,0,.5);this.last=ms;
+  // A slow GPU must not stretch a three-second manoeuvre to twelve seconds.
+  while(dt>.12){this.advance(.1,false);dt-=.1}this.advance(dt,true)}
  audit(){
   const w=this.world,T=w.THREE;if(import.meta.env.VITE_REVIEW_QA!=='1')return undefined;
   w.scene.updateMatrixWorld(true);const pose=(o,id)=>{let v=o;while(v){if(!v.visible)return null;v=v.parent}
