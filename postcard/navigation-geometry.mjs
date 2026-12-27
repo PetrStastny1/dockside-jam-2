@@ -11,7 +11,7 @@ export function sampleSailing(L,d,progress) {
   let s,angle,cx,cy;
   if(d===0){
     // Off the end of the pier, straighten in the deep-water lane.
-    const dest=(wide?.695:.395)*W, shift=1-Math.pow(1-u,2.1);
+    const dest=(wide?.691:.431)*W, shift=1-Math.pow(1-u,2.1);
     cx=cx0+(dest-cx0)*shift;
     s=1-.35*u;
     const destY=-q.h*.65*.5-H*.035;
@@ -24,7 +24,11 @@ export function sampleSailing(L,d,progress) {
     const bend=smooth(u/.70);
     angle=bend*1.50;
     s=1-.28*(1-Math.pow(1-u,2));
-    const low=(wide?.185:.150)*H;
+    // While docked the mast sits beside the island. Start at its real
+    // moored height and blend to the cross-channel clearance; no size jump
+    // when the first nonzero sailing frame begins.
+    const lane=(wide?.185:.150)*H;
+    const low=Math.min(lane,q.y)+(lane-Math.min(lane,q.y))*smooth(u/.41);
     // Raised mooring bollards extend above the quay at the right screen edge.
     const high0=q.y+q.h, high1=(wide?.493:.367)*H;
     const high=high0+(high1-high0)*smooth(u/.37);

@@ -1,0 +1,94 @@
+[
+  {
+    "viewport": [
+      393,
+      664
+    ],
+    "before": {
+      "deck": {
+        "height": 19,
+        "width": 12,
+        "greenPixels": 200
+      },
+      "road": [
+        {
+          "height": 63,
+          "width": 41,
+          "greenPixels": 2040
+        },
+        {
+          "height": 63,
+          "width": 41,
+          "greenPixels": 2036
+        }
+      ],
+      "visiblePaintHeightRatio": 0.302
+    },
+    "after": {
+      "deck": {
+        "height": 49,
+        "width": 33,
+        "greenPixels": 1295
+      },
+      "road": [
+        {
+          "height": 63,
+          "width": 41,
+          "greenPixels": 2040
+        },
+        {
+          "height": 63,
+          "width": 41,
+          "greenPixels": 2036
+        }
+      ],
+      "visiblePaintHeightRatio": 0.778
+    }
+  },
+  {
+    "viewport": [
+      1280,
+      720
+    ],
+    "before": {
+      "deck": {
+        "height": 28,
+        "width": 19,
+        "greenPixels": 444
+      },
+      "road": [
+        {
+          "height": 121,
+          "width": 78,
+          "greenPixels": 6829
+        },
+        {
+          "height": 121,
+          "width": 78,
+          "greenPixels": 6833
+        }
+      ],
+      "visiblePaintHeightRatio": 0.231
+    },
+    "after": {
+      "deck": {
+        "height": 80,
+        "width": 50,
+        "greenPixels": 3049
+      },
+      "road": [
+        {
+          "height": 121,
+          "width": 78,
+          "greenPixels": 6829
+        },
+        {
+          "height": 121,
+          "width": 78,
+          "greenPixels": 6833
+        }
+      ],
+      "visiblePaintHeightRatio": 0.661
+    }
+  }
+]

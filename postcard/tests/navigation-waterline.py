@@ -53,9 +53,22 @@ alpha=im.getchannel('A'); raw=alpha.point(lambda x:255 if x>12 else 0).getbbox()
 # Match renderer extract() threshold and surrounding pad (inclusive max coordinate).
 l,t,r,b=raw; x=max(0,l-2);y=max(0,t-2);r=min(im.width,r+max(0,2-l));b=min(im.height,b+max(0,2-t));l,t=x,y
 cut=alpha.crop((l,t,r,b)).resize((100,160),Image.Resampling.BOX)
+# Independently model the vehicle-ferry refit of the photographed plate;
+# old (negative-control) launches deliberately use their original aspect and deck.
+legacy='--regress-old' in sys.argv
+sections=[(0,.047),(.20,.134),(.406,.235),(.768,.867),(1,1)] if not legacy else [(0,0),(1,1)]
+def hull_y(y):
+    for (a,b),(c,d) in zip(sections,sections[1:]):
+        if y<=c:return b+(y-a)/(c-a)*(d-b)
+    return 1.
+if not legacy:
+    photo=cut;cut=Image.new('L',photo.size)
+    for (a,b),(c,d) in zip(sections,sections[1:]):
+        aa,bb,cc,dd=[round(z*photo.height) for z in [a,b,c,d]]
+        cut.paste(photo.crop((0,aa,photo.width,cc)).resize((photo.width,dd-bb),Image.Resampling.BOX),(0,bb))
 ys,xs=np.where(np.asarray(cut)>12);fx=(xs+.5)/cut.width-.5;fy=(ys+.5)/cut.height-.5
-flap=Image.new('1',cut.size); ImageDraw.Draw(flap).polygon([(round(x*cut.width),round(y*cut.height)) for x,y in [( .246,.767),(.753,.767),(.789,.856),(.858,.899),(.87,1),(.125,1),(.14,.899),(.209,.858)]],1)
-body=(~np.asarray(flap)[ys,xs])&(fy<.414)
+flap=Image.new('1',cut.size); ImageDraw.Draw(flap).polygon([(round(x*cut.width),round(hull_y(y)*cut.height)) for x,y in [( .246,.767),(.753,.767),(.789,.856),(.858,.899),(.87,1),(.125,1),(.14,.899),(.209,.858)]],1)
+body=(~np.asarray(flap)[ys,xs])&(fy<hull_y(.914)-.5)
 masks={}
 for key,(dims,prims) in coast.items():
     by=[]
@@ -91,3 +104,28 @@ if violations:
     raise SystemExit(1)
 if '--regress-old' in sys.argv:raise SystemExit('Negative control failed to detect archived defect.')
 print('No sampled ferry/rock, tower or hull/quay overlaps. Arrival retraces the same geometry.')
+
+# Also check the second vessel rather than treating her berth as empty. This
+# is a conservative full-ramp silhouette, rasterized at 400 vertical pixels.
+if '--sibling' in sys.argv and not legacy:
+    from PIL import ImageChops
+    compared=0
+    for i in range(0,len(poses),2):
+        W,H,_,_,west=poses[i]
+        east=poses[i+1][-1]
+        scale=400/H
+        frame=(max(200,round(400*W/H)),400)
+        def hull(f):
+            x,y,w,h,ang=(f[k] for k in ('x','y','w','h','angle'))
+            m=cut.resize((max(2,round(w*scale)),max(2,round(h*scale))),Image.Resampling.BOX)
+            m=m.rotate(-math.degrees(ang),resample=Image.Resampling.BILINEAR,expand=True).point(lambda v:255 if v>16 else 0)
+            canvas=Image.new('L',frame)
+            canvas.paste(m,(round((x+w/2)*scale-m.width/2),round((y+h/2)*scale-m.height/2)))
+            return canvas
+        for direction,moving,moored in [(0,west,east),(1,east,west)]:
+            stationary=hull(moored[0])
+            for f in moving:
+                contact=ImageChops.multiply(hull(f),stationary).getbbox()
+                if contact: raise SystemExit(f'Sibling collision at {W}×{H}, dock {direction}, u={f["u"]}, region={contact}')
+                compared+=1
+    print(f'{compared} moving vs moored sister-vessel poses: no sampled overlap.')

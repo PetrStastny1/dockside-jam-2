@@ -31,3 +31,6 @@ The owner preferred the 18-second scene at <https://petrstastny1.github.io/ruffo
 
 ## 0.2.2 — navigation correction
 Visual-only fix requested after the 0.2.1 playtest: cars point in their legal arrow direction, and both ferry approach/departure paths remain in water rather than passing over the rocky island/lighthouse. Same puzzle and save key. See [QA-NAVIGATION.md](QA-NAVIGATION.md) for validation.
+
+## 0.2.3 — consistent vehicle and ferry scale
+Visual correction following the owner's mobile screenshot. The ferry must be sized for actual cargo, and boarding a ship must not cause a car to suddenly shrink. The existing Riviera puzzle and saved progress remain unchanged. See [QA-SCALE.md](QA-SCALE.md) for measurements and verification.
