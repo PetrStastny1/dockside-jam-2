@@ -1,0 +1,106 @@
+{
+  "browser": "159.0.8154.112",
+  "viewport": "390x844",
+  "errors": [],
+  "checks": [
+    {
+      "what": "locked ferry raised at rest",
+      "pass": true
+    },
+    {
+      "what": "different silhouette, same enamel",
+      "pass": true
+    },
+    {
+      "what": "all empty closed parking bays hatched",
+      "pass": true
+    },
+    {
+      "what": "correct per-quay forecast 0",
+      "pass": true
+    },
+    {
+      "what": "correct per-quay forecast 1",
+      "pass": true
+    },
+    {
+      "what": "closed-ship hit highlights key without taking a turn",
+      "pass": true
+    },
+    {
+      "what": "rapid legal tap c1_0",
+      "pass": true
+    },
+    {
+      "what": "rapid legal tap c0_0",
+      "pass": true
+    },
+    {
+      "what": "rapid legal tap c3_0",
+      "pass": true
+    },
+    {
+      "what": "rapid legal tap c0_1",
+      "pass": true
+    },
+    {
+      "what": "rapid legal tap c3_1",
+      "pass": true
+    },
+    {
+      "what": "rapid legal tap c1_2",
+      "pass": true
+    },
+    {
+      "what": "rapid legal tap c3_2",
+      "pass": true
+    },
+    {
+      "what": "rapid legal tap c0_2",
+      "pass": true
+    },
+    {
+      "what": "rapid legal tap c2_2",
+      "pass": true
+    },
+    {
+      "what": "all boarding reservations wait for full ramp lowering",
+      "pass": true
+    },
+    {
+      "what": "one unlock bell at physical boarding",
+      "pass": true
+    },
+    {
+      "what": "moored ramp visibly interpolates",
+      "pass": true
+    },
+    {
+      "what": "separate reserved-ticket mark on car",
+      "pass": true
+    },
+    {
+      "what": "separate reserved-ticket mark at deck berth",
+      "pass": true
+    }
+  ],
+  "unlocks": [
+    {
+      "pilot": "c1_0",
+      "timeFromStart": 2.04613762921156,
+      "sounds": [
+        [
+          "unlockBell",
+          3.1155555555555483,
+          "aboard"
+        ]
+      ]
+    }
+  ],
+  "previewCounts": [
+    [],
+    [
+      "green"
+    ]
+  ]
+}

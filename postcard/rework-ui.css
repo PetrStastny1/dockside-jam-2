@@ -226,3 +226,16 @@
  #game .dj4-shortcuts .dj4-chip::before,#game .dj4-shortcuts .dj4-chip>.dj2-icon{translate:var(--glyph-offset) 0}
  #game .dj4-shortcuts .muted::after{left:calc(50% + var(--glyph-offset))}
 }
+/* 0.4.1: leave the quays and landmark completely clear. Sighted players see
+   the next-ferry miniatures inside the diorama; assistive tech hears the names. */
+#game .dj4-ship-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+#game .dj41-item{border-bottom:1px dashed #b49b73;position:relative;padding:2px 0}
+#game .dj41-item:last-child{border-bottom:0}
+#game .dj41-item .dj4-stock{grid-template-columns:clamp(58px,19cqw,100px) minmax(0,1fr) 16px;min-height:60px;border-bottom:0;color:#194959;gap:8px;padding:4px 2px}
+#game .dj41-item .dj4-stock:disabled{opacity:1;color:#405758}
+#game .dj41-item[data-locked=true] .dj4-stock small{color:#775b35}
+#game .dj41-item .swatch{justify-self:center}
+#game .dj41-item .dj41-product{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #c8b991;background:#dccba8;}
+#game .dj41-listen{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:0 6px 6px 0;padding:4px 12px;border:1px solid #b69b6b;border-radius:20px;background:#fff2cf;color:#214f62;font:700 13px/1.1 Georgia,serif;}
+#game .dj41-listen svg{width:17px;height:17px;}
+#game .dj41-sample{position:relative;}#game .dj41-sample>i{position:absolute;right:1px;bottom:1px;width:21px;height:21px;display:grid;place-items:center;background:#28617a;color:#fff4d8;border:1px solid #f4dfab;border-radius:50%}#game .dj41-sample>i svg{width:13px;height:13px}

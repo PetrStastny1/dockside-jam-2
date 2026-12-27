@@ -107,6 +107,7 @@ export function atlasCandidate(w,q,dest,from){
  for(let i=0;i<=N;i++){const p=tr.atDistance(i*tr.len/N);for(const obj of cat){if((m&obj.bit)===0n&&Math.abs(obj.z-p.z)<1.20&&Math.abs(obj.x-p.x)<1.20&&carSeparation(p,obj)<.007)m|=obj.bit;}}
  return {mask:m.toString(16),data,...(q.yields?.length?{yield:q.yields.map(y=>[y.from.slot,Math.round((y.to.z-y.from.z)*1000)/1000])}:{})};
 }
+const forwardOnLot=(w,q)=>!w.strictLot||!q.sampled?.some((p,i,a)=>i&&p.dir<0&&Math.max(a[i-1].z,p.z)>.36);
 function startsForward(q,from){
  if(from.type==='wait'||from.kind==='wait')return true;if(!q?.atDistance)return false;
  const a=q.atDistance(0),b=q.atDistance(Math.min(q.len,.074)),dx=b.x-a.x,dz=b.z-a.z,ya=from.yaw;
@@ -114,7 +115,7 @@ function startsForward(q,from){
 }
 export function lookupAtlas(w,from,dest,ob,entries=atlas,speed=3.055){
  const k=atlasKey(w,from,dest),list=entries[k];if(!list)return null;
- const mask=maskFor(w,ob);if(mask===null)return null;const item=list.find(e=>(BigInt('0x'+e.mask)&mask)===0n);if(!item)return null;
+ const mask=maskFor(w,ob);if(mask===null)return null;const compatible=e=>(BigInt('0x'+e.mask)&mask)===0n;const item=(w.chapter041&&from.type==='grid'?list.find(e=>!e.parkingTurn&&compatible(e)):null)||list.find(compatible);if(!item)return null;
  const pts=fromData(item.data),dock=dest.type==='boat'?[w.A,w.B][dest.dock]:null;
  Object.assign(pts[0],{x:from.x,z:from.z,yaw:from.yaw});
  const end=dock?{x:dock.x+w.SLOTS[dest.slot].x,z:dock.z+w.SLOTS[dest.slot].z}:waitPoint(w,dest.slot);
@@ -127,7 +128,7 @@ export function planDrive(w,{from,path=[],dest,obstacles=[],speed=3.055,recordRo
  const dock=dest.type==='boat'?[w.A,w.B][dest.dock]:null, s=dock?w.SLOTS[dest.slot]:null;
  const end=dock?v(w,dock.x+s.x,dock.z+s.z):waitPoint(w,dest.slot),start=simple(w,from);
  const ob=obstacles.filter(o=>Number.isFinite(o.x)&&Number.isFinite(o.z)).map(o=>({...o,yaw:o.yaw??0}));
- const sig=signature(from,end,ob),id=idFor(sig),memKey=sig+'@'+speed+':'+(w.atlasSafety||0)+':'+(w.forceYield?1:0);let memo=memorized.get(w);if(!memo){memo=new Map();memorized.set(w,memo);}
+ const sig=signature(from,end,ob),id=idFor(sig),memKey=sig+'@'+speed+':'+(w.atlasSafety||0)+':'+(w.forceYield?1:0)+':'+(w.strictLot?1:0)+':'+(w.yieldMode||'');let memo=memorized.get(w);if(!memo){memo=new Map();memorized.set(w,memo);}
  if(!noAtlas){const a=lookupAtlas(w,from,dest,ob,atlas,speed);if(a)return a;}
  if(memo.has(memKey))return memo.get(memKey);
  const keep=q=>{q.verified=true;if(!q.yields?.length){if(memo.size>=192)memo.delete(memo.keys().next().value);memo.set(memKey,q);if(recordRoute&&q.sampled)recordRoute(id,toData(q.sampled));}return q;};
@@ -137,7 +138,7 @@ export function planDrive(w,{from,path=[],dest,obstacles=[],speed=3.055,recordRo
  if(data&&!w.forceYield){let pts=fromData(data),a=pts[0],b=pts.at(-1);
   if(Math.hypot(a.x-from.x,a.z-from.z)<.001&&Math.abs(turn(a.yaw,from.yaw))<.001&&Math.hypot(b.x-end.x,b.z-end.z)<.001){
   Object.assign(a,{x:from.x,z:from.z,yaw:from.yaw});Object.assign(b,{x:end.x,z:end.z,yaw:0});
-  const q=fromSamples(w,pts,speed,ob,dock,0);if(q.clearance>=(w.atlasSafety||.007)&&startsForward(q,from)){q.method='saved-turn';return keep(q);}
+  const q=fromSamples(w,pts,speed,ob,dock,0);if(q.clearance>=(w.atlasSafety||.007)&&startsForward(q,from)&&forwardOnLot(w,q)){q.method='saved-turn';return keep(q);}
   }
  }
  const approach=dock?v(w,end.x,w.EDGE+.1):v(w,end.x,end.z+.35);
@@ -170,7 +171,7 @@ export function planDrive(w,{from,path=[],dest,obstacles=[],speed=3.055,recordRo
    if(Math.hypot(a.x-from.x,a.z-from.z)>.006||Math.abs(turn(a.yaw,from.yaw))>.008)continue;
    pts[0]={...a,x:from.x,z:from.z,yaw:from.yaw};pts[pts.length-1]={...b,x:end.x,z:end.z,yaw:0};
    const q=fromSamples(w,pts,speed,ob,dock,0);
-   if(q.clearance>=(w.atlasSafety||.007)&&startsForward(q,from)){q.method='shared-lane';return keep(q);}
+   if(q.clearance>=(w.atlasSafety||.007)&&startsForward(q,from)&&forwardOnLot(w,q)){q.method='shared-lane';return keep(q);}
  }
  const trip=w.forceYield?null:searchTrip(w,from,end,dock,ob,speed);
  if(trip)return keep(trip);

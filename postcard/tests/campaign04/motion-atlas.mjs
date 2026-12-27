@@ -14,7 +14,7 @@ const w={THREE,P,STERN,EDGE,A:berth(334),B:berth(668),SLOTS:[[-.35,-.14],[.35,-.
 const DIR={N:0,W:Math.PI/2,S:Math.PI,E:-Math.PI/2},cat=atlasGeometry(w).list;
 const args=process.argv.slice(2),limit=Number(args[0]||10),start=Number(args[1]||1),chunk=args[2],groups=new Map(),rows=[];
 const root=fileURLToPath(new URL('../..',import.meta.url));
-const file=process.env.MOTION_FILE||path.join(root,'three-atlas.json'),evidence=path.join(root,'evidence/campaign04');fs.mkdirSync(evidence,{recursive:true});
+const file=process.env.MOTION_FILE||path.join(root,'three-atlas.json'),evidence=process.env.MOTION_EVIDENCE||path.join(root,'evidence/campaign04');fs.mkdirSync(evidence,{recursive:true});
 const copyP=(type,p,props)=>({type,x:p.x,z:p.z,...props}),g=(c)=>copyP('grid',gridPoint(w,c.x,c.y),{yaw:DIR[c.dir]}),wait=(i)=>copyP('wait',waitPoint(w,i),{yaw:0,slot:i}),deck=(d,i)=>copyP('boat',[w.A,w.B][d].clone().add(w.SLOTS[i]),{yaw:0,slot:i,dock:d});
 const traceQuery=process.env.MOTION_TRACE||'';let activeTrace=null;
 function note(from,dest,obstacles,path,lvl){

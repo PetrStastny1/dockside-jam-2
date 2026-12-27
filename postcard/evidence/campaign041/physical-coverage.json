@@ -1,0 +1,319 @@
+{
+  "description": "All stored physical trajectories continuously rechecked between pose samples (conservative OBB + pivot/ramp coverage). Logical sweeps are exhaustive, not player-skill estimates.",
+  "tracks": 2662,
+  "unsafe": 0,
+  "unmarked": 0,
+  "normal": {
+    "tested": 7622,
+    "new": 0,
+    "clear": 7622,
+    "chosenGridInLotReverse": 0,
+    "chosenYield": 2,
+    "geometryGroups": 268,
+    "states": 4686,
+    "legalTransitions": 10119,
+    "driveReservations": 15089,
+    "rows": [
+      {
+        "level": 1,
+        "states": 27,
+        "taps": 54,
+        "drives": 54,
+        "maxWait": 0
+      },
+      {
+        "level": 2,
+        "states": 98,
+        "taps": 307,
+        "drives": 307,
+        "maxWait": 0
+      },
+      {
+        "level": 3,
+        "states": 578,
+        "taps": 1517,
+        "drives": 2365,
+        "maxWait": 4
+      },
+      {
+        "level": 4,
+        "states": 94,
+        "taps": 208,
+        "drives": 243,
+        "maxWait": 4
+      },
+      {
+        "level": 5,
+        "states": 191,
+        "taps": 474,
+        "drives": 727,
+        "maxWait": 4
+      },
+      {
+        "level": 6,
+        "states": 185,
+        "taps": 352,
+        "drives": 609,
+        "maxWait": 4
+      },
+      {
+        "level": 7,
+        "states": 90,
+        "taps": 174,
+        "drives": 270,
+        "maxWait": 3
+      },
+      {
+        "level": 8,
+        "states": 284,
+        "taps": 704,
+        "drives": 915,
+        "maxWait": 3
+      },
+      {
+        "level": 9,
+        "states": 393,
+        "taps": 952,
+        "drives": 1795,
+        "maxWait": 3
+      },
+      {
+        "level": 10,
+        "states": 419,
+        "taps": 1089,
+        "drives": 1512,
+        "maxWait": 3
+      },
+      {
+        "level": 11,
+        "states": 133,
+        "taps": 225,
+        "drives": 328,
+        "maxWait": 3
+      },
+      {
+        "level": 12,
+        "states": 684,
+        "taps": 1103,
+        "drives": 1720,
+        "maxWait": 3
+      },
+      {
+        "level": 13,
+        "states": 183,
+        "taps": 318,
+        "drives": 583,
+        "maxWait": 3
+      },
+      {
+        "level": 14,
+        "states": 187,
+        "taps": 388,
+        "drives": 616,
+        "maxWait": 3
+      },
+      {
+        "level": 15,
+        "states": 467,
+        "taps": 951,
+        "drives": 1266,
+        "maxWait": 3
+      },
+      {
+        "level": 16,
+        "states": 60,
+        "taps": 114,
+        "drives": 130,
+        "maxWait": 2
+      },
+      {
+        "level": 17,
+        "states": 122,
+        "taps": 266,
+        "drives": 323,
+        "maxWait": 2
+      },
+      {
+        "level": 18,
+        "states": 83,
+        "taps": 156,
+        "drives": 208,
+        "maxWait": 2
+      },
+      {
+        "level": 19,
+        "states": 214,
+        "taps": 428,
+        "drives": 632,
+        "maxWait": 2
+      },
+      {
+        "level": 20,
+        "states": 194,
+        "taps": 339,
+        "drives": 486,
+        "maxWait": 2
+      }
+    ]
+  },
+  "extraBay": {
+    "tested": 9972,
+    "new": 0,
+    "clear": 9972,
+    "chosenGridInLotReverse": 45,
+    "chosenYield": 6,
+    "geometryGroups": 297,
+    "states": 7879,
+    "legalTransitions": 16404,
+    "driveReservations": 28361,
+    "rows": [
+      {
+        "level": 1,
+        "states": 27,
+        "taps": 54,
+        "drives": 54,
+        "maxWait": 0
+      },
+      {
+        "level": 2,
+        "states": 98,
+        "taps": 307,
+        "drives": 307,
+        "maxWait": 0
+      },
+      {
+        "level": 3,
+        "states": 698,
+        "taps": 1817,
+        "drives": 3265,
+        "maxWait": 5
+      },
+      {
+        "level": 4,
+        "states": 94,
+        "taps": 208,
+        "drives": 243,
+        "maxWait": 4
+      },
+      {
+        "level": 5,
+        "states": 191,
+        "taps": 474,
+        "drives": 727,
+        "maxWait": 4
+      },
+      {
+        "level": 6,
+        "states": 233,
+        "taps": 440,
+        "drives": 801,
+        "maxWait": 5
+      },
+      {
+        "level": 7,
+        "states": 123,
+        "taps": 237,
+        "drives": 426,
+        "maxWait": 4
+      },
+      {
+        "level": 8,
+        "states": 298,
+        "taps": 728,
+        "drives": 979,
+        "maxWait": 4
+      },
+      {
+        "level": 9,
+        "states": 637,
+        "taps": 1553,
+        "drives": 3404,
+        "maxWait": 4
+      },
+      {
+        "level": 10,
+        "states": 543,
+        "taps": 1399,
+        "drives": 2086,
+        "maxWait": 4
+      },
+      {
+        "level": 11,
+        "states": 317,
+        "taps": 541,
+        "drives": 968,
+        "maxWait": 4
+      },
+      {
+        "level": 12,
+        "states": 1278,
+        "taps": 2114,
+        "drives": 4387,
+        "maxWait": 4
+      },
+      {
+        "level": 13,
+        "states": 365,
+        "taps": 657,
+        "drives": 1256,
+        "maxWait": 4
+      },
+      {
+        "level": 14,
+        "states": 476,
+        "taps": 1104,
+        "drives": 1951,
+        "maxWait": 4
+      },
+      {
+        "level": 15,
+        "states": 632,
+        "taps": 1116,
+        "drives": 1431,
+        "maxWait": 4
+      },
+      {
+        "level": 16,
+        "states": 97,
+        "taps": 195,
+        "drives": 251,
+        "maxWait": 3
+      },
+      {
+        "level": 17,
+        "states": 265,
+        "taps": 599,
+        "drives": 755,
+        "maxWait": 3
+      },
+      {
+        "level": 18,
+        "states": 199,
+        "taps": 386,
+        "drives": 630,
+        "maxWait": 3
+      },
+      {
+        "level": 19,
+        "states": 604,
+        "taps": 1311,
+        "drives": 2330,
+        "maxWait": 3
+      },
+      {
+        "level": 20,
+        "states": 704,
+        "taps": 1164,
+        "drives": 2110,
+        "maxWait": 3
+      }
+    ]
+  },
+  "rescue": {
+    "targets": 23853,
+    "actuallyUnavailable": 785,
+    "invalidPermits": 0,
+    "statesBefore": 7879,
+    "statesAfter": 44178
+  }
+}

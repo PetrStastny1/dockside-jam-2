@@ -1,0 +1,1113 @@
+{
+  "method": "Absorption by exhaustive DAG over unmodified dispatch, independent of generator. Uniform legal tap or uniformly choose direct-to-ship if any else uniform. Direction, single-car transitions, no-cost refusals, delivered and queue conservation checked at every reachable state. No human subjects.",
+  "base": "4e6e3d30908ec02ab711ed5bf451e5cdc7df00a1",
+  "checks": [
+    {
+      "msg": "all 100 old stable IDs unchanged",
+      "ok": true
+    },
+    {
+      "msg": "L21–100 serialized level records byte-identical",
+      "ok": true,
+      "ctx": {
+        "before": "84f3dcb14206600e752240bfa4d221a40723b1108bff82dde8b7b70d5f541fe9",
+        "after": "84f3dcb14206600e752240bfa4d221a40723b1108bff82dde8b7b70d5f541fe9"
+      }
+    },
+    {
+      "msg": "every previously shipped public art/model/sound file is byte-identical",
+      "ok": true,
+      "ctx": {
+        "n": 10,
+        "changed": []
+      }
+    },
+    {
+      "msg": "L1 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L1 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 1,
+        "low": 0,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L1 no possible losing branch",
+      "ok": true
+    },
+    {
+      "msg": "L1 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L2 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L2 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 1,
+        "low": 0,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L2 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L2 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L2 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L3 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L3 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 1,
+        "low": 0,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L3 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L3 no possible losing branch",
+      "ok": true
+    },
+    {
+      "msg": "L3 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L3 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L4 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L4 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 1,
+        "low": 0,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L4 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L4 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L4 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L5 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L5 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 1,
+        "low": 0,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L5 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L5 no possible losing branch",
+      "ok": true
+    },
+    {
+      "msg": "L5 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L5 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L6 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L6 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.861111111111111,
+        "low": 0.7,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L6 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L6 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L6 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L7 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L7 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.7870370370370371,
+        "low": 0.7,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L7 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L7 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L7 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L8 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L8 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.8333333333333334,
+        "low": 0.7,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L8 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L8 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L8 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L9 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L9 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.8703703703703702,
+        "low": 0.7,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L9 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L9 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L9 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L10 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L10 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.5,
+        "low": 0.4,
+        "high": 1
+      }
+    },
+    {
+      "msg": "L10 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L10 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L11 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L11 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.6416666666666667,
+        "low": 0.5,
+        "high": 0.75
+      }
+    },
+    {
+      "msg": "L11 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.3422222222222222
+    },
+    {
+      "msg": "L11 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L11 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L11 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L12 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L12 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.5817258230452675,
+        "low": 0.5,
+        "high": 0.75
+      }
+    },
+    {
+      "msg": "L12 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.4317928497942387
+    },
+    {
+      "msg": "L12 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L12 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L12 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L13 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L13 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.6805555555555557,
+        "low": 0.5,
+        "high": 0.75
+      }
+    },
+    {
+      "msg": "L13 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.3899016203703704
+    },
+    {
+      "msg": "L13 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L13 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L13 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L14 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L14 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.5,
+        "low": 0.5,
+        "high": 0.75
+      }
+    },
+    {
+      "msg": "L14 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.5
+    },
+    {
+      "msg": "L14 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L14 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L14 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L15 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L15 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.5,
+        "low": 0.5,
+        "high": 0.75
+      }
+    },
+    {
+      "msg": "L15 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.3860918209876543
+    },
+    {
+      "msg": "L15 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L15 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L15 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L16 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L16 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.611111111111111,
+        "low": 0.5,
+        "high": 0.75
+      }
+    },
+    {
+      "msg": "L16 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.16203703703703703
+    },
+    {
+      "msg": "L16 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L16 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L16 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L17 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L17 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.611111111111111,
+        "low": 0.5,
+        "high": 0.75
+      }
+    },
+    {
+      "msg": "L17 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.32407407407407407
+    },
+    {
+      "msg": "L17 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L17 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L17 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L18 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L18 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.6666666666666666,
+        "low": 0.5,
+        "high": 0.75
+      }
+    },
+    {
+      "msg": "L18 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.43055555555555547
+    },
+    {
+      "msg": "L18 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L18 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L18 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L19 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L19 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.5555555555555555,
+        "low": 0.5,
+        "high": 0.75
+      }
+    },
+    {
+      "msg": "L19 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.25925925925925924
+    },
+    {
+      "msg": "L19 adjacent drop ≤25pp",
+      "ok": true
+    },
+    {
+      "msg": "L19 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L19 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "L20 car/palette/slot range",
+      "ok": true
+    },
+    {
+      "msg": "L20 direct-first range",
+      "ok": true,
+      "ctx": {
+        "actual": 0.2711226851851852,
+        "low": 0.15,
+        "high": 0.3
+      }
+    },
+    {
+      "msg": "L20 uniform random ≤50%",
+      "ok": true,
+      "ctx": 0.08806689814814814
+    },
+    {
+      "msg": "L20 waiting non-increasing",
+      "ok": true
+    },
+    {
+      "msg": "L20 at most two special rule families",
+      "ok": true
+    },
+    {
+      "msg": "visible footprint variety",
+      "ok": true
+    },
+    {
+      "msg": "two safe textless introductions and next-level tests authored",
+      "ok": true
+    },
+    {
+      "msg": "level 3 starts with closed physical ferry, directly sendable key on opposite dock",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "rows": [
+    {
+      "id": "harbor04-001",
+      "level": 1,
+      "wait": 4,
+      "cars": 6,
+      "colors": 2,
+      "shortest": 6,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c1_1",
+        "c2_1"
+      ],
+      "random": 1,
+      "directFirst": 1,
+      "states": 26,
+      "edges": 54,
+      "refusals": 27,
+      "deadEndEdges": 0,
+      "winEdges": 3
+    },
+    {
+      "id": "harbor04-002",
+      "level": 2,
+      "wait": 4,
+      "cars": 8,
+      "colors": 2,
+      "shortest": 8,
+      "witness": [
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c3_1",
+        "c1_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "random": 1,
+      "directFirst": 1,
+      "states": 97,
+      "edges": 307,
+      "refusals": 44,
+      "deadEndEdges": 0,
+      "winEdges": 6
+    },
+    {
+      "id": "harbor04-003",
+      "level": 3,
+      "wait": 4,
+      "cars": 9,
+      "colors": 3,
+      "shortest": 9,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c0_2",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "random": 1,
+      "directFirst": 1,
+      "states": 443,
+      "edges": 1256,
+      "refusals": 442,
+      "deadEndEdges": 0,
+      "winEdges": 7
+    },
+    {
+      "id": "harbor04-004",
+      "level": 4,
+      "wait": 4,
+      "cars": 9,
+      "colors": 3,
+      "shortest": 9,
+      "witness": [
+        "c1_0",
+        "c0_0",
+        "c2_0",
+        "c0_1",
+        "c2_1",
+        "c1_1",
+        "c3_1",
+        "c1_2",
+        "c2_2"
+      ],
+      "random": 0.7152777777777777,
+      "directFirst": 1,
+      "states": 92,
+      "edges": 208,
+      "refusals": 139,
+      "deadEndEdges": 2,
+      "winEdges": 7
+    },
+    {
+      "id": "harbor04-005",
+      "level": 5,
+      "wait": 4,
+      "cars": 8,
+      "colors": 3,
+      "shortest": 8,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c1_1",
+        "c0_1",
+        "c3_1",
+        "c2_2",
+        "c3_2"
+      ],
+      "random": 1,
+      "directFirst": 1,
+      "states": 144,
+      "edges": 401,
+      "refusals": 135,
+      "deadEndEdges": 0,
+      "winEdges": 7
+    },
+    {
+      "id": "harbor04-006",
+      "level": 6,
+      "wait": 4,
+      "cars": 9,
+      "colors": 3,
+      "shortest": 9,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c2_1",
+        "c1_1",
+        "c3_1",
+        "c1_2",
+        "c2_2"
+      ],
+      "random": 0.9614197530864198,
+      "directFirst": 0.861111111111111,
+      "states": 150,
+      "edges": 306,
+      "refusals": 284,
+      "deadEndEdges": 8,
+      "winEdges": 9
+    },
+    {
+      "id": "harbor04-007",
+      "level": 7,
+      "wait": 3,
+      "cars": 10,
+      "colors": 4,
+      "shortest": 10,
+      "witness": [
+        "c0_0",
+        "c3_0",
+        "c2_0",
+        "c1_0",
+        "c3_1",
+        "c2_1",
+        "c0_1",
+        "c1_1",
+        "c2_2",
+        "c1_2"
+      ],
+      "random": 0.7962962962962963,
+      "directFirst": 0.7870370370370371,
+      "states": 71,
+      "edges": 146,
+      "refusals": 200,
+      "deadEndEdges": 5,
+      "winEdges": 3
+    },
+    {
+      "id": "harbor04-008",
+      "level": 8,
+      "wait": 3,
+      "cars": 11,
+      "colors": 4,
+      "shortest": 11,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c0_2",
+        "c1_2",
+        "c3_2"
+      ],
+      "random": 0.7743055555555557,
+      "directFirst": 0.8333333333333334,
+      "states": 211,
+      "edges": 566,
+      "refusals": 496,
+      "deadEndEdges": 6,
+      "winEdges": 9
+    },
+    {
+      "id": "harbor04-009",
+      "level": 9,
+      "wait": 3,
+      "cars": 10,
+      "colors": 3,
+      "shortest": 10,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c2_1",
+        "c1_1",
+        "c3_1",
+        "c0_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "random": 0.8703703703703702,
+      "directFirst": 0.8703703703703702,
+      "states": 343,
+      "edges": 836,
+      "refusals": 659,
+      "deadEndEdges": 6,
+      "winEdges": 16
+    },
+    {
+      "id": "harbor04-010",
+      "level": 10,
+      "wait": 3,
+      "cars": 12,
+      "colors": 4,
+      "shortest": 12,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c2_1",
+        "c1_1",
+        "c3_1",
+        "c2_2",
+        "c1_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "random": 0.5,
+      "directFirst": 0.5,
+      "states": 408,
+      "edges": 1070,
+      "refusals": 693,
+      "deadEndEdges": 2,
+      "winEdges": 4
+    },
+    {
+      "id": "harbor04-011",
+      "level": 11,
+      "wait": 3,
+      "cars": 8,
+      "colors": 3,
+      "shortest": 8,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c1_2",
+        "c3_1",
+        "c2_1",
+        "c2_2"
+      ],
+      "random": 0.3422222222222222,
+      "directFirst": 0.6416666666666667,
+      "states": 112,
+      "edges": 225,
+      "refusals": 226,
+      "deadEndEdges": 40,
+      "winEdges": 12
+    },
+    {
+      "id": "harbor04-012",
+      "level": 12,
+      "wait": 3,
+      "cars": 10,
+      "colors": 4,
+      "shortest": 10,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c1_1",
+        "c0_1",
+        "c1_2",
+        "c2_2",
+        "c3_2",
+        "c3_1",
+        "c0_2"
+      ],
+      "random": 0.4317928497942387,
+      "directFirst": 0.5817258230452675,
+      "states": 371,
+      "edges": 835,
+      "refusals": 702,
+      "deadEndEdges": 111,
+      "winEdges": 4
+    },
+    {
+      "id": "harbor04-013",
+      "level": 13,
+      "wait": 3,
+      "cars": 9,
+      "colors": 3,
+      "shortest": 9,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c2_1",
+        "c1_2",
+        "c3_0",
+        "c1_1",
+        "c3_2"
+      ],
+      "random": 0.3899016203703704,
+      "directFirst": 0.6805555555555557,
+      "states": 106,
+      "edges": 204,
+      "refusals": 264,
+      "deadEndEdges": 26,
+      "winEdges": 13
+    },
+    {
+      "id": "harbor04-014",
+      "level": 14,
+      "wait": 3,
+      "cars": 10,
+      "colors": 4,
+      "shortest": 10,
+      "witness": [
+        "c0_0",
+        "c2_0",
+        "c1_0",
+        "c3_0",
+        "c0_1",
+        "c1_2",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c3_2"
+      ],
+      "random": 0.5,
+      "directFirst": 0.5,
+      "states": 86,
+      "edges": 187,
+      "refusals": 259,
+      "deadEndEdges": 8,
+      "winEdges": 4
+    },
+    {
+      "id": "harbor04-015",
+      "level": 15,
+      "wait": 3,
+      "cars": 10,
+      "colors": 2,
+      "shortest": 10,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c2_0",
+        "c2_1",
+        "c1_1",
+        "c0_1",
+        "c0_2",
+        "c1_2",
+        "c2_2"
+      ],
+      "random": 0.3860918209876543,
+      "directFirst": 0.5,
+      "states": 288,
+      "edges": 715,
+      "refusals": 322,
+      "deadEndEdges": 52,
+      "winEdges": 41
+    },
+    {
+      "id": "harbor04-016",
+      "level": 16,
+      "wait": 2,
+      "cars": 8,
+      "colors": 3,
+      "shortest": 8,
+      "witness": [
+        "c0_0",
+        "c2_0",
+        "c1_0",
+        "c2_1",
+        "c2_2",
+        "c1_2",
+        "c0_1",
+        "c3_1"
+      ],
+      "random": 0.16203703703703703,
+      "directFirst": 0.611111111111111,
+      "states": 48,
+      "edges": 100,
+      "refusals": 104,
+      "deadEndEdges": 9,
+      "winEdges": 3
+    },
+    {
+      "id": "harbor04-017",
+      "level": 17,
+      "wait": 2,
+      "cars": 10,
+      "colors": 4,
+      "shortest": 10,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c0_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "random": 0.32407407407407407,
+      "directFirst": 0.611111111111111,
+      "states": 106,
+      "edges": 242,
+      "refusals": 287,
+      "deadEndEdges": 9,
+      "winEdges": 6
+    },
+    {
+      "id": "harbor04-018",
+      "level": 18,
+      "wait": 2,
+      "cars": 7,
+      "colors": 3,
+      "shortest": 7,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c2_1",
+        "c2_2",
+        "c3_1"
+      ],
+      "random": 0.43055555555555547,
+      "directFirst": 0.6666666666666666,
+      "states": 57,
+      "edges": 118,
+      "refusals": 84,
+      "deadEndEdges": 6,
+      "winEdges": 3
+    },
+    {
+      "id": "harbor04-019",
+      "level": 19,
+      "wait": 2,
+      "cars": 11,
+      "colors": 4,
+      "shortest": 11,
+      "witness": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c2_1",
+        "c1_2",
+        "c3_0",
+        "c1_1",
+        "c0_1",
+        "c3_1",
+        "c0_2",
+        "c3_2"
+      ],
+      "random": 0.25925925925925924,
+      "directFirst": 0.5555555555555555,
+      "states": 171,
+      "edges": 351,
+      "refusals": 388,
+      "deadEndEdges": 12,
+      "winEdges": 24
+    },
+    {
+      "id": "harbor04-020",
+      "level": 20,
+      "wait": 2,
+      "cars": 11,
+      "colors": 4,
+      "shortest": 11,
+      "witness": [
+        "c0_0",
+        "c3_0",
+        "c3_1",
+        "c2_1",
+        "c1_1",
+        "c1_0",
+        "c1_2",
+        "c0_2",
+        "c2_0",
+        "c3_2",
+        "c0_1"
+      ],
+      "random": 0.08806689814814814,
+      "directFirst": 0.2711226851851852,
+      "states": 107,
+      "edges": 225,
+      "refusals": 298,
+      "deadEndEdges": 32,
+      "winEdges": 3
+    }
+  ]
+}

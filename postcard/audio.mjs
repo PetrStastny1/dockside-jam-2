@@ -76,11 +76,23 @@ export function createAudio(){
    update();if(ac&&!blocked&&visible()&&(ac.state==='suspended'||ac.state==='interrupted'))unlock();
  }
  // A boat whistle with a voiced core + two upper partials: presence at 350–1050 Hz survives phone speakers.
- function shipHorn(t){
-   const [f,third,bite,shape]=({stock:[178,1.50,.036,'triangle'],harbor:[213,1.25,.04,'triangle'],steam:[205,1.34,.04,'sine'],reed:[235,1.50,.04,'triangle'],brass:[157,1.25,.04,'triangle'],echo:[190,1.50,.031,'sine']})[horn];
+ function shipHorn(t,style=horn){
+   const [f,third,bite,shape]=({stock:[178,1.50,.036,'triangle'],harbor:[213,1.25,.04,'triangle'],steam:[205,1.34,.04,'sine'],reed:[235,1.50,.04,'triangle'],brass:[157,1.25,.04,'triangle'],echo:[190,1.50,.031,'sine']})[style];
    tone(fxBus,t,f,.59,.12,shape,f*.972);tone(fxBus,t+.012,f*third,.54,.080,'sine',f*third*.977);
    tone(fxBus,t+.018,f*2,.52,.082,'triangle',f*1.95);tone(fxBus,t+.022,f*4,.43,bite,'sine',f*3.93);
-   if(horn==='steam')noise(fxBus,t,1150,480,.30,.037);if(horn==='echo')tone(fxBus,t+.32,f*2,.32,.034,'triangle',f*1.94);
+   if(style==='steam')noise(fxBus,t,1150,480,.30,.037);if(style==='echo')tone(fxBus,t+.32,f*2,.32,.034,'triangle',f*1.94);
+ }
+ // Audition from a trusted shop tap without equipping the item or touching the save.
+ // A delayed resume never plays a previously queued preview after hiding the page.
+ let audition=0;
+ function previewHorn(request){
+   if(!enabled||blocked||!visible()||destroyed)return false;
+   const style=String(request||'').replace(/^horn-/,'');
+   if(!['stock','harbor','steam','reed','brass','echo'].includes(style))return false;
+   const ticket=++audition;unlock();if(!ac)return false;
+   const play=()=>{if(!destroyed&&ticket===audition&&enabled&&!blocked&&visible()&&ac?.state==='running')shipHorn(ac.currentTime+.006,style)};
+   if(ac.state==='running')play();else ac.resume().then(play,()=>{});
+   return true;
  }
  function effect(name){
    if(!ac||ac.state!=='running'||!enabled||blocked)return;
@@ -92,6 +104,13 @@ export function createAudio(){
     case 'dock':case 'latch':noise(fxBus,t,3900,980,.12,.19);tone(fxBus,t,394,.14,.12,'triangle',198);tone(fxBus,t+.045,202,.13,.06,'sine',116);break;
     case 'boat':case 'depart':case 'horn':shipHorn(t);break;
     case 'water':case 'splash':noise(fxBus,t,1300,280,.66,.15,'lowpass');noise(fxBus,t+.09,530,150,.36,.06);break;
+    // Two short, inharmonic brass strikes; deliberately different from a horn,
+    // a cash reward, or the single boarding bell. Called by physical boarding.
+    case 'unlock':case 'unlockBell':
+      for(const [delay,f] of [[0,739],[.17,987]]){
+        tone(fxBus,t+delay,f,.42,.106,'sine');tone(fxBus,t+delay,f*2.39,.18,.036,'sine');
+        tone(fxBus,t+delay,f*3.13,.09,.013,'triangle');
+      }break;
     case 'bell':tone(fxBus,t,804,.56,.14);tone(fxBus,t,1284,.38,.032,'sine');tone(fxBus,t,2011,.22,.02);break;
     case 'success':case 'win':
       [62,69,76,81].forEach((n,i)=>{tone(fxBus,t+i*.085,hz(n),.7,.09,'triangle');tone(fxBus,t+i*.085,hz(n)*2.002,.3,.03)});break;
@@ -110,7 +129,7 @@ export function createAudio(){
    listen(document,'visibilitychange',restore);listen(globalThis.window,'pageshow',restore);
  }
  return {
-  unlock,set,effect,active(v){active=!!v;update()},
+  unlock,set,effect,previewHorn,active(v){active=!!v;update()},
   destroy(){destroyed=true;listeners.splice(0).forEach(off=>off());if(timer){clearInterval(timer);timer=0}ac?.close?.().catch?.(()=>{});ac=null}
  }
 }

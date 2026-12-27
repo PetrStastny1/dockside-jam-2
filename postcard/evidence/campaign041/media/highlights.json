@@ -1,0 +1,130 @@
+{
+  "method": "Real production frames and native game sound. Edited only by chronological hard cuts, preserving speed, with no audio level changes. CFR frame holds do not constitute newly rendered game frames. Native software renderer, not a physical iPhone.",
+  "productionTreeSha256": "d33b206ecc29be89962303d9dae2e8be50b91a5d1420e69eab44f98656f7c801",
+  "source": {
+    "audio.mjs": "266dcf0e3bdfd10683972b453883a1aa15eedfa599411ab1c600b9f99fb58710",
+    "rework-core.mjs": "46a5881604786489e812da120edbb445661def7ff6c216283d5ab179d46053fd",
+    "rework-levels.mjs": "6e78f817b61f9fc63e3fd3d4e799caaa459a4d494007157acc21ca5861cf9b37",
+    "photo-main.mjs": "55f31f87528c06d6d771d420ebab50f53192be3c8845455114dbe179a12f2cf9",
+    "photo-scene.mjs": "02c414a28aeda3c1a03fa45e30b11c168ac8bed14b2f57fdd39f45ed48a105e3",
+    "three-world.mjs": "7921da68718c51669af1526d53da98b1fdc8b676432a8292aa6fefe1a729c752",
+    "three-paths.mjs": "d013a2873fe7aa4f83a26eea90e1627d533cf6d49fc50eb9520edc84bac1fa20",
+    "three-atlas.json": "577b96b3447f267ef1def1338162646e5825892ed8d726fc9690401647abe511",
+    "three-path-cache.json": "59f222aab3a17c572aef26424732ec820c3ffaeab5e309389eba321e93b7c824",
+    "three-tow-policy.json": "7ed344b839589b4a1ddfee3836cc4588884cbcc5bb134f0ea63e9d3fc50ea237",
+    "campaign-economy.mjs": "055b0212846543ae32160f5901893cfc30d2009b9000a36ac297cbb0db53607c",
+    "rework-ui.mjs": "25584ddb1f39e10ffc1bc7b7442575589554fca9139cf268c7acf20ae7f49855",
+    "rework-ui.css": "777358080b5b44a4b7ca86e45610603b94a3a582ae8bedcb7871d46681d233bb",
+    "package-lock.json": "2af623ca76275e2b6fd48fa821f0308bab260b4bd704ab7c686bc1813f04952a",
+    "promo/campaign041-capture.mjs": "b20a49ec0d87b7a44b44b5a522684d5c9c874f892d3863e36cc4c34796ecb4ca",
+    "promo/campaign041-highlights.py": "d9eb3cb318010f76d7ca735bace14d7cbef5c5417bfd26a646dd4188a6a32c00"
+  },
+  "fullTakes": [
+    {
+      "level": 3,
+      "sha256": "1fef124997c34ce90447933fa7048040d6a36ae802bfb01ea63f059dd0e7bae4",
+      "sourceFramesPerSecond": 1.2689122145664211,
+      "maxGapMs": 7759.22509765625,
+      "physicalBellCount": 1
+    },
+    {
+      "level": 6,
+      "sha256": "9ec39ef632f5ad45b1b291bb3f8371e7fa46bdb79412678c487cf103b1493a31",
+      "sourceFramesPerSecond": 1.921522746729197,
+      "maxGapMs": 3154.406982421875,
+      "physicalBellCount": 0
+    },
+    {
+      "level": 10,
+      "sha256": "b63184fb57b93dd091de6d6649312736e236220b995cb1d1e1bc84519fa5cc97",
+      "sourceFramesPerSecond": 1.9713263079376642,
+      "maxGapMs": 2513.069091796875,
+      "physicalBellCount": 1
+    }
+  ],
+  "segments": [
+    {
+      "level": 3,
+      "start": 1.3166779785156248,
+      "end": 11.674677978515625,
+      "part": "part-00.mp4",
+      "containsBellAtSourceSeconds": [
+        8.474677978515626
+      ]
+    },
+    {
+      "level": 3,
+      "start": 47.2,
+      "end": 51.2,
+      "part": "part-01.mp4",
+      "containsBellAtSourceSeconds": []
+    },
+    {
+      "level": 6,
+      "start": 0.470653076171875,
+      "end": 3.920653076171875,
+      "part": "part-02.mp4",
+      "containsBellAtSourceSeconds": []
+    },
+    {
+      "level": 6,
+      "start": 5.214653076171875,
+      "end": 9.114653076171876,
+      "part": "part-03.mp4",
+      "containsBellAtSourceSeconds": []
+    },
+    {
+      "level": 6,
+      "start": 42.833333333333336,
+      "end": 46.833333333333336,
+      "part": "part-04.mp4",
+      "containsBellAtSourceSeconds": []
+    },
+    {
+      "level": 10,
+      "start": 1.0564392089843748,
+      "end": 4.506439208984375,
+      "part": "part-05.mp4",
+      "containsBellAtSourceSeconds": []
+    },
+    {
+      "level": 10,
+      "start": 5.318439208984375,
+      "end": 10.518439208984375,
+      "part": "part-06.mp4",
+      "containsBellAtSourceSeconds": [
+        8.118439208984375
+      ]
+    },
+    {
+      "level": 10,
+      "start": 79.5,
+      "end": 84.7,
+      "part": "part-07.mp4",
+      "containsBellAtSourceSeconds": []
+    }
+  ],
+  "file": "Dockside-Jam-041-levels-3-6-10.mp4",
+  "sha256": "c69af95f9f1c6c4528539a33d6ac7a1db5aea44b3eefa57724cb159f0c5fe2f6",
+  "seconds": 39.621,
+  "bytes": 1965735,
+  "size": [
+    360,
+    640
+  ],
+  "audio": "aac",
+  "channels": 2,
+  "hz": "48000",
+  "loudness": {
+    "input_i": "-16.41",
+    "input_tp": "-3.72",
+    "input_lra": "7.70",
+    "input_thresh": "-26.89",
+    "output_i": "-23.22",
+    "output_tp": "-9.18",
+    "output_lra": "5.60",
+    "output_thresh": "-33.67",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.78"
+  }
+}

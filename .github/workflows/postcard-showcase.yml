@@ -26,4 +26,4 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run build
-      - run: diff -r dist/assets ../docs/postcard/assets && diff -r dist/scene3d ../docs/postcard/scene3d && cmp dist/index.html ../docs/postcard/index.html && cmp dist/favicon.svg ../docs/postcard/favicon.svg
+      - run: diff -r dist/assets ../docs/postcard/assets && diff -r dist/scene3d ../docs/postcard/scene3d && diff -r dist/shop041 ../docs/postcard/shop041 && cmp dist/index.html ../docs/postcard/index.html && cmp dist/favicon.svg ../docs/postcard/favicon.svg

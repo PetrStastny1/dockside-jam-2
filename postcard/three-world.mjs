@@ -168,37 +168,118 @@ const animated = []
   };
   const setCapacity=(f,n)=>{ n=clamp(Math.trunc(n)||4,1,4);f.deck.material=cached("deckPaint"+n,()=>deckPaint(n)) };
   // Gameplay markings are optional overlays. Never swap, retint or scale the donor meshes.
-  const numeral=(o,number,boat)=>{
-    if(!number){if(o.badge)o.badge.visible=false;return}
-    const mat=cached('pilotMarker'+number,()=>{
-      const a=document.createElement('canvas');a.width=a.height=128;const g=a.getContext('2d');
-      g.beginPath();g.moveTo(12,9);g.lineTo(116,9);g.lineTo(116,92);g.lineTo(64,123);g.lineTo(12,92);g.closePath();g.strokeStyle='#fff9e0';g.lineWidth=7;g.fillStyle='#15394b';g.fill();g.stroke();
-      g.font='900 72px system-ui';g.fillStyle='#fff3c4';g.textAlign='center';g.textBaseline='middle';g.fillText(String(number),64,60);
-      const m=new THREE.CanvasTexture(a);m.colorSpace=THREE.SRGBColorSpace;return new THREE.SpriteMaterial({map:m,transparent:true,depthTest:false,depthWrite:false,toneMapped:false})
-    });
-    if(!o.badge){o.badge=new THREE.Sprite(mat);(boat?o.swim:o.tilt).add(o.badge);o.badge.renderOrder=10}
-    o.badge.visible=true;o.badge.material=mat;o.badge.position.set(boat?-.62:-.20,boat?.52:.46,boat?.07:-.07);o.badge.scale.setScalar(boat?.51:.40);
-  };
-  const accent=(o,id,kind)=>{
-    if(!id){if(o[kind])o[kind].visible=false;return}
-    let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;
-    const c=['#fff2b1','#112e56','#ffc849','#8ee5dd','#f8e9df','#e76e4d','#86c5de'][h%7],
-      mat=cached(kind+id,()=>{const a=document.createElement('canvas');a.width=128;a.height=64;const g=a.getContext('2d');
-      g.fillStyle=c;g.fillRect(0,0,128,64);g.fillStyle='#fff8e4';const n=h%4+1;for(let i=0;i<n;i++)g.fillRect(9+i*26,0,8+(h%8),64);
-      if(id==='check'){for(let x=0;x<8;x++)for(let y=0;y<4;y++)if((x+y)%2){g.fillStyle='#17324a';g.fillRect(x*16,y*16,16,16)}}
-      const m=new THREE.CanvasTexture(a);m.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:m,side:THREE.DoubleSide,roughness:.7,polygonOffset:true,polygonOffsetFactor:-2})});
-    if(!o[kind]){const isCar=kind==='livery',isFlag=kind==='mastflag',geo=sharedGeo(kind,()=>{const g=new THREE.PlaneGeometry(isCar?.10:isFlag?.42:.42,isCar?.28:isFlag?.22:.092);
-      if(!isFlag)g.rotateX(-Math.PI/2);return g});
-      o[kind]=new THREE.Mesh(geo,mat);(isCar?o.tilt:o.swim).add(o[kind]);const g=o[kind];
-      if(isCar){C.g.computeBoundingBox();g.position.set(.03,C.g.boundingBox.max.y+.003,0)}
-      else if(isFlag){g.position.set(.48,.53,-1.03);g.rotation.y=-.14;g.rotation.x=-.26}
-      else {F.g.computeBoundingBox();g.position.set(0,F.g.boundingBox.max.y+.009,-1.10)}
+  // The key and its lock share an enamel color, but different silhouettes.
+  // The notched boarding pass is never used for a pilot. These sprites are
+  // signage on the original donor meshes, not replacement vehicles.
+  const enamel={blue:'#2870ad',red:'#bd4146',green:'#477e55',yellow:'#a56b13',violet:'#82588f',turquoise:'#228680'};
+  const symbolMaterial=(kind,color)=>cached('quay041/'+kind+'/'+color,()=>{
+    const a=document.createElement('canvas');a.width=a.height=160;const g=a.getContext('2d');const fill=enamel[color]||enamel.blue;
+    g.lineJoin=g.lineCap='round';g.shadowColor='rgba(12,30,40,.44)';g.shadowBlur=5;g.shadowOffsetY=3;
+    g.fillStyle=fill;g.strokeStyle='#fff5ce';g.lineWidth=7;
+    if(kind==='ticket'){
+      g.beginPath();g.moveTo(20,36);g.lineTo(140,36);g.lineTo(140,65);g.bezierCurveTo(119,65,119,95,140,95);g.lineTo(140,123);g.lineTo(20,123);g.lineTo(20,95);g.bezierCurveTo(41,95,41,65,20,65);g.closePath();g.fill();g.stroke();
+      g.shadowBlur=g.shadowOffsetY=0;g.strokeStyle='#fff9de';g.lineWidth=4;g.setLineDash([6,7]);g.beginPath();g.moveTo(104,45);g.lineTo(104,113);g.stroke();g.setLineDash([]);
+      g.lineWidth=8;g.beginPath();g.moveTo(50,81);g.lineTo(62,93);g.lineTo(84,67);g.stroke();
+    }else{
+      g.beginPath();g.arc(80,76,61,0,Math.PI*2);g.fill();g.stroke();g.shadowBlur=g.shadowOffsetY=0;
+      g.strokeStyle=g.fillStyle='#fffae5';g.lineWidth=11;
+      if(kind==='key'){
+        g.save();g.translate(78,75);g.rotate(-.64);g.beginPath();g.arc(-20,0,17,0,Math.PI*2);g.stroke();
+        g.beginPath();g.moveTo(-2,0);g.lineTo(36,0);g.lineTo(36,15);g.moveTo(20,1);g.lineTo(20,12);g.stroke();g.restore();
+      }else if(kind==='lock'||kind==='open'){
+        g.beginPath();g.moveTo(62,70);g.lineTo(62,58);g.arc(80,58,18,Math.PI,0);g.lineTo(98,kind==='open'?55:70);g.stroke();
+        g.beginPath();g.roundRect(51,67,58,43,9);g.fill();g.fillStyle=fill;g.beginPath();g.arc(80,82,6,0,Math.PI*2);g.fill();g.fillRect(77,82,6,13);
+      }
     }
-    o[kind].visible=true;o[kind].material=mat;
+    const m=new THREE.CanvasTexture(a);m.colorSpace=THREE.SRGBColorSpace;
+    return new THREE.SpriteMaterial({map:m,transparent:true,depthTest:false,depthWrite:false,toneMapped:false})
+  });
+  const symbol=(o,mark,boat)=>{
+    if(!mark||!mark.kind){if(o.badge)o.badge.visible=false;return}
+    const mat=symbolMaterial(mark.kind,mark.color);
+    if(!o.badge){o.badge=new THREE.Sprite(mat);(boat?o.swim:o.tilt).add(o.badge);o.badge.renderOrder=10}
+    o.badge.name='harbor-sign-'+mark.kind;o.badge.userData.markerKind=mark.kind;o.badge.userData.markerColor=mark.color;
+    o.badge.visible=true;o.badge.material=mat;
+    if(boat&&mark.kind==='ticket')o.badge.position.copy(SLOTS[Math.max(0,Math.min(3,mark.slot||0))]).add(new THREE.Vector3(0,.15,0));
+    else if(boat)o.badge.position.set(0,DECK+.99,STERN+.02);
+    else o.badge.position.set(-.12,.52,-.04);
+    o.badge.scale.setScalar(boat?.61:.51);
   };
-  const markCar=(c,n,styles)=>{numeral(c,n,false);accent(c,styles?.car,'livery')};
-  const markBoat=(b,n,styles)=>{numeral(b,n,true);accent(b,styles?.ferry,'cabinBand');accent(b,styles?.flag,'mastflag')};
+  // Ferry forecast pennants: no HUD laid across a real hull or the lighthouse.
+  // The hull is a miniature painted side view on a mooring sign.
+  const forecastMat=color=>cached('forecast041/'+color,()=>{
+    const a=document.createElement('canvas');a.width=160;a.height=112;const g=a.getContext('2d');g.lineJoin=g.lineCap='round';
+    g.fillStyle='rgba(16,54,70,.85)';g.strokeStyle='#e3d8b8';g.lineWidth=3;g.beginPath();g.roundRect(5,19,149,82,27);g.fill();g.stroke();
+    g.fillStyle='#fff1c8';g.beginPath();g.moveTo(20,37);g.lineTo(32,44);g.lineTo(20,51);g.closePath();g.fill();
+    g.strokeStyle='#173f4c';g.lineWidth=9;g.fillStyle='#fff4d8';
+    g.beginPath();g.moveTo(45,69);g.lineTo(58,36);g.lineTo(94,36);g.lineTo(98,58);g.lineTo(119,58);g.lineTo(121,73);g.closePath();g.fill();g.stroke();
+    g.fillStyle='#48859b';g.fillRect(65,44,12,11);g.fillRect(80,44,8,11);
+    g.strokeStyle='#fff5da';g.lineWidth=9;g.fillStyle=HEX[color]||'#48859b';g.beginPath();g.moveTo(17,68);g.lineTo(144,65);g.lineTo(127,90);g.lineTo(38,90);g.closePath();g.fill();g.stroke();g.strokeStyle='#1d4554';g.lineWidth=3;g.stroke();
+    const tex=new THREE.CanvasTexture(a);tex.colorSpace=THREE.SRGBColorSpace;return new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false,toneMapped:false});
+  });
+  const previews=[0,1].map(d=>[0,1].map(i=>{const o=new THREE.Sprite();o.name='next-ferry-'+d+'-'+i;const p=P(d?840:148,559-i*58);o.position.copy(p);o.position.y=.08;o.scale.set(i?.56:.70,i?.39:.49,1);o.renderOrder=9;o.visible=false;scene.add(o);return o}));
+  const forecast=(d,colors)=>{for(const [i,o] of previews[d].entries()){o.visible=!!colors[i];if(o.visible){o.material=forecastMat(colors[i]);o.userData.color=colors[i]}}};
+  // Crossed parking P + diagonal no-parking strokes. Cars may traverse but
+  // never start here: these are painted empty circulation aisles, not walls.
+  const hatch=document.createElement('canvas');hatch.width=hatch.height=192;const h=hatch.getContext('2d');
+  h.strokeStyle='rgba(255,244,215,.48)';h.lineWidth=5;h.beginPath();for(let x=-160;x<344;x+=32){h.moveTo(x,178);h.lineTo(x+95,15)}h.stroke();
+  h.fillStyle='rgba(90,64,43,.76)';h.beginPath();h.arc(96,96,44,0,Math.PI*2);h.fill();h.strokeStyle='#f8eed5';h.lineWidth=5;h.stroke();
+  h.font='bold 64px system-ui';h.textBaseline='middle';h.textAlign='center';h.fillStyle='#f8eed5';h.fillText('P',96,102);
+  h.lineWidth=8;h.beginPath();h.moveTo(66,126);h.lineTo(127,65);h.stroke();
+  const hatchTex=new THREE.CanvasTexture(hatch);hatchTex.colorSpace=THREE.SRGBColorSpace;hatchTex.anisotropy=8;
+  const hatchMat=new THREE.MeshBasicMaterial({map:hatchTex,transparent:true,depthWrite:false,toneMapped:false});
+  const hatches=Array.from({length:12},(_,i)=>{const a=flat(1.05,1.08,hatchMat,-1.8+1.2*(i%4),.010,1+1.24*(i>>2),3);a.visible=false;return a});
+  const setClosedCells=cells=>{const used=new Set(cells||[]);for(let i=0;i<hatches.length;i++)hatches[i].visible=used.has(i)};
+  // Optional purchases only. Model geometry/paint is untouched when unowned.
+  const accent=(o,id,kind)=>{
+    if(!id){if(o[kind])o[kind].visible=false;if(kind==='mastflag'&&o.flagPole)o.flagPole.visible=false;return}
+    const car=kind==='livery',flag=kind==='mastflag';
+    const mat=cached(kind+id,()=>{
+      const a=document.createElement('canvas');a.width=192;a.height=112;const g=a.getContext('2d');
+      const fill=(c,x=0,y=0,w=192,h=112)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+      const oval=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()};
+      const line=(c,n,p)=>{g.strokeStyle=c;g.lineWidth=n;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
+      const sun=(x,y,r)=>{oval(x,y,r,'#ffd267');for(let i=0;i<8;i++){const u=Math.cos(i*Math.PI/4),v=Math.sin(i*Math.PI/4);line('#ffe396',4,[[x+u*(r+4),y+v*(r+4)],[x+u*(r+12),y+v*(r+12)]])}};
+      const star=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();for(let j=0;j<10;j++){const t=j*Math.PI/5-Math.PI/2,d=j%2?r*.41:r;g[j?'lineTo':'moveTo'](x+Math.cos(t)*d,y+Math.sin(t)*d)}g.closePath();g.fill()};
+      if(car){
+        if(id==='stripe'){fill('#fff4d2',71,0,50,112);fill('#dfad58',65,0,3,112);fill('#dfad58',124,0,3,112);}
+        else if(id==='duo'){fill('#faf1d9',36,0,44,112);fill('#faf1d9',112,0,44,112);}
+        else if(id==='check'){for(let x=0;x<6;x++)for(let y=0;y<6;y++)fill((x+y)%2?'#17324a':'#ffe6ad',x*32,y*19,32,19);}
+        else if(id==='sun'){oval(96,56,48,'#115666');sun(96,56,26);}
+        else if(id==='comet'){line('#70d8dc',12,[[31,100],[85,65],[141,28]]);line('#ffe6a1',6,[[56,104],[115,65],[150,39]]);star(126,40,28,'#ffc252');}
+        else {oval(96,56,45,'#233c55');for(let n=0;n<5;n++){oval(57+n*5,35+n*9,6,'#ebc668');oval(135-n*5,35+n*9,6,'#ebc668');}star(96,52,21,'#ffd76c');}
+      }else if(flag){
+        const schemes={sun:'#ad442e',tide:'#167b80',swallow:'#bb5035',compass:'#f0c67b',night:'#253954'};fill(schemes[id]||'#227384');
+        if(id==='sun')sun(91,54,24);
+        else if(id==='tide'){for(let k=0;k<3;k++)line(k===1?'#98ccb6':'#fff4d6',7,Array.from({length:25},(_,j)=>[j*8,30+k*24+Math.sin(j*.55)*7]));}
+        else if(id==='swallow'){fill('#fff1ce',0,39,192,29);g.globalCompositeOperation='destination-out';g.beginPath();g.moveTo(192,2);g.lineTo(146,56);g.lineTo(192,111);g.closePath();g.fill();g.globalCompositeOperation='source-over';}
+        else if(id==='compass'){for(let j=0;j<8;j++){const t=j*Math.PI/4;g.beginPath();g.moveTo(91,55);g.lineTo(91+Math.cos(t)*(j%2?25:44),55+Math.sin(t)*(j%2?25:44));g.lineTo(91+Math.cos(t+.43)*11,55+Math.sin(t+.43)*11);g.fillStyle=j%2?'#b8623d':'#234c61';g.fill();}oval(91,55,7,'#fff2cb');}
+        else {star(84,58,32,'#fff0c8');star(138,35,10,'#ffc663');star(40,23,7,'#c0d7d9');}
+        fill('#f5e1b4',0,0,7,112);
+      }else{
+        const c=({cream:'#f1d8a1',navy:'#193b59',gold:'#c78d36',wave:'#378c9a',pearl:'#eadfe0','chapter-1':'#dfa035','chapter-2':'#b76446','chapter-3':'#ab6a4b','chapter-4':'#7e99b1','chapter-5':'#4c9797'})[id]||'#d99742';fill(c);fill('#f8dfac',0,4,192,7);fill('#4d5650',0,100,192,5);
+        if(id==='wave')line('#ffe2a9',8,Array.from({length:25},(_,j)=>[j*8,55+Math.sin(j*.65)*16]));
+        else for(const x of [18,58,98,138,178]){oval(x,54,6,'#7c735c');oval(x-1,52,4,'#ffe9b6');}
+      }
+      const map=new THREE.CanvasTexture(a);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
+      return new THREE.MeshStandardMaterial({map,side:THREE.DoubleSide,roughness:.72,transparent:car||flag,alphaTest:.12,polygonOffset:true,polygonOffsetFactor:-2});
+    });
+    if(!o[kind]){
+      const geo=sharedGeo(kind,()=>{const g=new THREE.PlaneGeometry(car?.27:flag?.45:.54,car?.32:flag?.25:.12);if(!flag)g.rotateX(-Math.PI/2);return g});
+      o[kind]=new THREE.Mesh(geo,mat);(car?o.tilt:o.swim).add(o[kind]);const g=o[kind];
+      if(car){C.g.computeBoundingBox();g.position.set(0,C.g.boundingBox.max.y+.004,0)}
+      else {F.g.computeBoundingBox();const roof=F.g.boundingBox.max.y;
+        if(flag){g.position.set(.175,roof+.20,-1.02);g.rotation.y=-.12;g.rotation.x=-.14;
+          o.flagPole=new THREE.Mesh(sharedGeo('flagstaff',()=>new THREE.CylinderGeometry(.012,.014,.37,8)),cached('flagBrass',()=>new THREE.MeshStandardMaterial({color:0xc2a16a,roughness:.45})));
+          o.flagPole.position.set(-.05,roof+.14,-1.04);o.swim.add(o.flagPole);
+        }else g.position.set(0,roof+.009,-1.10);
+      }
+    }
+    o[kind].visible=true;o[kind].material=mat;if(flag&&o.flagPole)o.flagPole.visible=true;
+  };
+  const markCar=(c,n,styles)=>{symbol(c,n,false);accent(c,styles?.car,'livery')};
+  const markBoat=(b,n,styles)=>{symbol(b,n,true);accent(b,styles?.ferry,'cabinBand');accent(b,styles?.flag,'mastflag')};
   const setHeadingArrow=(c,on)=>{c.arrow.visible=!!on};
-  return {setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
+  return {symbolMaterial,forecast,setClosedCells,previews,hatches,setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
     seaMask:sea.image, viewport, resize, render(t){for(const update of animated)update(t);renderer.render(scene,camera)}};
 }

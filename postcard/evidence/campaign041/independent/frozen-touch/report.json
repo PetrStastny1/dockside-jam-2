@@ -1,0 +1,2202 @@
+{
+  "method": "Chromium native touch, 30 Hz fixed Three.js advancement for geometry, periodic renders; no physical phone or real-time FPS claim",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "checks": [
+    {
+      "what": "clean boot enters level 1",
+      "pass": true
+    },
+    {
+      "what": "blocked touch identifies obstacle and costs nothing",
+      "pass": true,
+      "detail": {
+        "id": "c0_1",
+        "block": "c0_0"
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L1",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.08865138369353553
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L2",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.08980882501184251
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L3",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.08980882501856513
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L4",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.06690121592511766
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L5",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.0898088251542597
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L6",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.024718622422937098
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L7",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.019814255663388958
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L8",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.08980882506478771
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L9",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.06797439936414729
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L10",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.01560092270053226
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L11",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.024718622422937098
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L12",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.024718622422937098
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L13",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.022377363112132898
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L14",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.023144324376519698
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L15",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.054607499999999726
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L16",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.023857701034881884
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L17",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.01981485744975031
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L18",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.024718622422937098
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L19",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.024718622422937098
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L20",
+      "pass": true,
+      "detail": {
+        "stars": 2,
+        "firstFailure": null,
+        "minGap": 0.02144822677396674
+      }
+    },
+    {
+      "what": "only local requests and no page errors",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "external": []
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "levels": [
+    {
+      "n": 1,
+      "frames": 337,
+      "comparisons": 3696,
+      "minGap": 0.08865138369353553,
+      "minRamp": 0.026936966998196477,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c1_1",
+        "c0_0",
+        "driving",
+        "aboard",
+        5.266666666666658
+      ],
+      "closestRamp": [
+        "c1_1",
+        4.633333333333327
+      ],
+      "stars": 3,
+      "coins": 32,
+      "secondsScene": 11.899999999999968,
+      "overall": true
+    },
+    {
+      "n": 2,
+      "frames": 395,
+      "comparisons": 8562,
+      "minGap": 0.08980882501184251,
+      "minRamp": 0.040195842836715956,
+      "moves": [
+        {
+          "id": "c2_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c3_0",
+        "c1_1",
+        "aboard",
+        "aboard",
+        19.200000000000113
+      ],
+      "closestRamp": [
+        "c2_0",
+        12.866666666666632
+      ],
+      "stars": 3,
+      "coins": 62,
+      "secondsScene": 25.06666666666707,
+      "overall": true
+    },
+    {
+      "n": 3,
+      "frames": 787,
+      "comparisons": 13623,
+      "minGap": 0.08980882501856513,
+      "minRamp": 0.034428982940903574,
+      "moves": [
+        {
+          "id": "c1_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c0_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c3_2",
+        "c0_0",
+        "aboard",
+        "aboard",
+        36.366666666667165
+      ],
+      "closestRamp": [
+        "c0_0",
+        29.233333333333945
+      ],
+      "stars": 3,
+      "coins": 94,
+      "secondsScene": 51.29999999999965,
+      "overall": true
+    },
+    {
+      "n": 4,
+      "frames": 1073,
+      "comparisons": 19184,
+      "minGap": 0.06690121592511766,
+      "minRamp": 0.04112830570457471,
+      "moves": [
+        {
+          "id": "c2_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c0_0",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c1_2",
+        "c1_1",
+        "driving",
+        "aboard",
+        82.89999999999786
+      ],
+      "closestRamp": [
+        "c1_0",
+        56.03333333333271
+      ],
+      "stars": 3,
+      "coins": 126,
+      "secondsScene": 87.06666666666429,
+      "overall": true
+    },
+    {
+      "n": 5,
+      "frames": 1200,
+      "comparisons": 13922,
+      "minGap": 0.0898088251542597,
+      "minRamp": 0.05736492044403163,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c1_1",
+        "c1_0",
+        "aboard",
+        "aboard",
+        95.69999999999713
+      ],
+      "closestRamp": [
+        "c1_0",
+        88.7666666666642
+      ],
+      "stars": 3,
+      "coins": 181,
+      "secondsScene": 127.06666666666202,
+      "overall": true
+    },
+    {
+      "n": 6,
+      "frames": 1174,
+      "comparisons": 26302,
+      "minGap": 0.024718622422937098,
+      "minRamp": 0.029449412592925994,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c0_1",
+        "c0_0",
+        "driving",
+        "waiting",
+        130.69999999999516
+      ],
+      "closestRamp": [
+        "c0_0",
+        136.83333333332814
+      ],
+      "stars": 3,
+      "coins": 216,
+      "secondsScene": 166.19999999999314,
+      "overall": true
+    },
+    {
+      "n": 7,
+      "frames": 1283,
+      "comparisons": 32319,
+      "minGap": 0.019814255663388958,
+      "minRamp": 0.026945237731597516,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c3_1",
+        "c1_0",
+        "waiting",
+        "driving",
+        185.33333333332538
+      ],
+      "closestRamp": [
+        "c1_1",
+        199.8666666666579
+      ],
+      "stars": 2,
+      "coins": 241,
+      "secondsScene": 208.96666666665737,
+      "overall": true
+    },
+    {
+      "n": 8,
+      "frames": 2065,
+      "comparisons": 48472,
+      "minGap": 0.08980882506478771,
+      "minRamp": 0.027192581788302972,
+      "moves": [
+        {
+          "id": "c1_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 11,
+          "now": 10,
+          "fault": null
+        },
+        {
+          "id": "c0_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 11,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c3_2",
+        "c3_0",
+        "aboard",
+        "aboard",
+        262.9666666666602
+      ],
+      "closestRamp": [
+        "c3_0",
+        254.23333333332147
+      ],
+      "stars": 3,
+      "coins": 273,
+      "secondsScene": 277.80000000000535,
+      "overall": true
+    },
+    {
+      "n": 9,
+      "frames": 2311,
+      "comparisons": 48316,
+      "minGap": 0.06797439936414729,
+      "minRamp": 0.01394719811354772,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c0_1",
+        "c2_0",
+        "driving",
+        "aboard",
+        309.0000000000302
+      ],
+      "closestRamp": [
+        "c3_1",
+        349.4333333333957
+      ],
+      "stars": 3,
+      "coins": 305,
+      "secondsScene": 354.8333333334,
+      "overall": true
+    },
+    {
+      "n": 10,
+      "frames": 2195,
+      "comparisons": 78280,
+      "minGap": 0.01560092270053226,
+      "minRamp": 0.016805944228708403,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 12,
+          "now": 11,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 11,
+          "now": 10,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 11,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 12,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c1_0",
+        "c0_0",
+        "driving",
+        "waiting",
+        373.0000000000811
+      ],
+      "closestRamp": [
+        "c0_1",
+        401.86666666677075
+      ],
+      "stars": 2,
+      "coins": 346,
+      "secondsScene": 428.0000000001249,
+      "overall": true
+    },
+    {
+      "n": 11,
+      "frames": 1806,
+      "comparisons": 26745,
+      "minGap": 0.024718622422937098,
+      "minRamp": 0.03455829214469097,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c1_2",
+        "c1_0",
+        "driving",
+        "waiting",
+        434.93333333346374
+      ],
+      "closestRamp": [
+        "c0_0",
+        429.43333333345936
+      ],
+      "stars": 2,
+      "coins": 372,
+      "secondsScene": 488.2000000001728,
+      "overall": true
+    },
+    {
+      "n": 12,
+      "frames": 1500,
+      "comparisons": 28284,
+      "minGap": 0.024718622422937098,
+      "minRamp": 0.046756770572853434,
+      "moves": [
+        {
+          "id": "c1_1",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c0_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c1_2",
+        "c3_0",
+        "waiting",
+        "driving",
+        515.2666666668554
+      ],
+      "closestRamp": [
+        "c0_1",
+        501.36666666684994
+      ],
+      "stars": 2,
+      "coins": 400,
+      "secondsScene": 538.2000000001678,
+      "overall": true
+    },
+    {
+      "n": 13,
+      "frames": 1154,
+      "comparisons": 20770,
+      "minGap": 0.022377363112132898,
+      "minRamp": 0.026905346045104528,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c1_2",
+        "c2_0",
+        "driving",
+        "waiting",
+        546.7000000001601
+      ],
+      "closestRamp": [
+        "c1_1",
+        571.333333333471
+      ],
+      "stars": 2,
+      "coins": 424,
+      "secondsScene": 576.6666666667995,
+      "overall": true
+    },
+    {
+      "n": 14,
+      "frames": 1332,
+      "comparisons": 25714,
+      "minGap": 0.023144324376519698,
+      "minRamp": 0.026900950433563442,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c1_2",
+        "c2_0",
+        "driving",
+        "waiting",
+        582.9333333334605
+      ],
+      "closestRamp": [
+        "c3_1",
+        616.0333333334304
+      ],
+      "stars": 3,
+      "coins": 451,
+      "secondsScene": 621.0666666667591,
+      "overall": true
+    },
+    {
+      "n": 15,
+      "frames": 1889,
+      "comparisons": 46683,
+      "minGap": 0.054607499999999726,
+      "minRamp": 0.018911423062208166,
+      "moves": [
+        {
+          "id": "c1_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c0_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c2_2",
+        "c2_0",
+        "driving",
+        "parked",
+        667.5666666667169
+      ],
+      "closestRamp": [
+        "c0_1",
+        650.6666666667322
+      ],
+      "stars": 2,
+      "coins": 492,
+      "secondsScene": 684.0333333333685,
+      "overall": true
+    },
+    {
+      "n": 16,
+      "frames": 910,
+      "comparisons": 10528,
+      "minGap": 0.023857701034881884,
+      "minRamp": 0.03509541504815428,
+      "moves": [
+        {
+          "id": "c2_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c0_0",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c2_2",
+        "c1_2",
+        "waiting",
+        "driving",
+        690.133333333363
+      ],
+      "closestRamp": [
+        "c3_1",
+        700.1000000000206
+      ],
+      "stars": 2,
+      "coins": 515,
+      "secondsScene": 714.3666666666743,
+      "overall": true
+    },
+    {
+      "n": 17,
+      "frames": 1958,
+      "comparisons": 42702,
+      "minGap": 0.01981485744975031,
+      "minRamp": 0.04563604651004227,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c0_2",
+        "c1_0",
+        "driving",
+        "aboard",
+        741.6666666666495
+      ],
+      "closestRamp": [
+        "c3_1",
+        717.2666666666717
+      ],
+      "stars": 2,
+      "coins": 540,
+      "secondsScene": 779.6333333332816,
+      "overall": true
+    },
+    {
+      "n": 18,
+      "frames": 870,
+      "comparisons": 6914,
+      "minGap": 0.024718622422937098,
+      "minRamp": 0.017279739732157906,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c2_1",
+        "c2_0",
+        "waiting",
+        "driving",
+        796.3333333332664
+      ],
+      "closestRamp": [
+        "c0_1",
+        782.6333333332789
+      ],
+      "stars": 2,
+      "coins": 565,
+      "secondsScene": 808.6333333332552,
+      "overall": true
+    },
+    {
+      "n": 19,
+      "frames": 1678,
+      "comparisons": 45273,
+      "minGap": 0.024718622422937098,
+      "minRamp": 0.015476966958031468,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 11,
+          "now": 10,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 11,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c2_1",
+        "c1_0",
+        "waiting",
+        "driving",
+        827.9999999999043
+      ],
+      "closestRamp": [
+        "c3_1",
+        855.3999999998794
+      ],
+      "stars": 2,
+      "coins": 594,
+      "secondsScene": 864.5666666665377,
+      "overall": true
+    },
+    {
+      "n": 20,
+      "frames": 1615,
+      "comparisons": 37782,
+      "minGap": 0.02144822677396674,
+      "minRamp": 0.01892447774180006,
+      "moves": [
+        {
+          "id": "c3_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 11,
+          "now": 10,
+          "fault": null
+        },
+        {
+          "id": "c0_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 11,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c3_1",
+        "c1_1",
+        "waiting",
+        "driving",
+        872.9999999998633
+      ],
+      "closestRamp": [
+        "c0_1",
+        913.8333333331595
+      ],
+      "stars": 2,
+      "coins": 634,
+      "secondsScene": 918.3999999998221,
+      "overall": true
+    }
+  ],
+  "failures": [],
+  "entryHash": "ac7ead453c9ce1836007e8055d2f6163244c67a22a6d36029000cf0902319037",
+  "assets": {
+    "index-B9Ubl59E.css": "bfd16224923ecc5c8e652d5de5833e788d3015509b53de11d6b6a9c9b40b8223",
+    "index-BteYaQYs.js": "1958c01ea46453397840b07b08ef020fccf6ae53dd12f298b93f891d8814ecd7"
+  },
+  "browser": "159.0.8154.112",
+  "layout": {
+    "w": 390,
+    "h": 844,
+    "rect": {
+      "x": 0,
+      "y": 75.328125,
+      "width": 390,
+      "height": 693.328125,
+      "top": 75.328125,
+      "right": 390,
+      "bottom": 768.65625,
+      "left": 0
+    }
+  }
+}

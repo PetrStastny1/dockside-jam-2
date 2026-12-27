@@ -1,6 +1,7 @@
 import {starGoals} from './star-goals.mjs';
 // Port ledger: virtual coins only. All dates in UTC. All inputs to rewards are
 // logical boarding events (not animation timing, real time or device speed).
+export const BACKUP_040='dockside.jam.campaign.v4.pre041';
 export const SAVE_KEY='dockside.jam.campaign.v4',OLD_KEY='dockside.jam.sunny.v1',ANCIENT_KEY='dockside.jam.showcase.v1';
 export const integer=(n,max=1e7)=>Number.isFinite(n)?Math.min(max,Math.max(0,Math.floor(n))):0;
 export const chapterNames=[
@@ -12,7 +13,9 @@ function item(id,type,en,cs,price,gate=0,style=id){items.push({id,type,en,cs,pri
 item('car-stripe','car','Racing stripe','Závodní pruh',42,2,'stripe');
 item('lookout','upgrade','Lookout: see two ferries ahead','Vyhlídka: uvidíš dvě další lodě',72,4);
 item('flag-sun','flag','Sun pennant','Sluneční vlajka',100,7,'sun');
+item('quay-permit','upgrade','Quay permit: extra bay costs 4 instead of 6','Povolenka: čekací místo za 4 místo 6 mincí',58,8);
 item('harbor','horn','Harbour bell','Přístavní zvon',100,10,'harbor');
+item('chest-seal','upgrade','Brass seal: +4 coins in each unassisted chest','Mosazná pečeť: +4 mince v každé truhle bez pomoci',82,13);
 item('ferry-cream','ferry','Ivory cabin trim','Slonovinový lem kajuty',110,14,'cream');
 item('dividend','upgrade','Perfect cargo: +2 coins per clean ferry','Čistý náklad: +2 mince za čistou loď',108,17);
 item('car-duo','car','Twin stripes','Dvojitý pruh',124,21,'duo');
@@ -34,14 +37,36 @@ item('echo','horn','Echo whistle','Píšťala s ozvěnou',166,80,'echo');
 item('ferry-pearl','ferry','Pearl rail','Perleťové zábradlí',168,84,'pearl');
 item('car-laurel','car','Captain’s laurel','Kapitánský vavřín',170,88,'laurel');
 export const catalogue=Object.freeze(items.map(Object.freeze));
+// Keep attained stock visible. Only the three nearest future unlocks across BOTH tabs are teased.
+export function shopStock(p,tab){
+ const done=p.recordCount??cleared(p),seen=new Set(catalogue.filter(i=>i.gate>done&&!p.owned.includes(i.id)).sort((a,b)=>a.gate-b.gate||a.price-b.price).slice(0,3).map(i=>i.id));
+ return catalogue.filter(i=>((i.type==='upgrade')===(tab==='upgrade'))&&(i.gate<=done||p.owned.includes(i.id)||seen.has(i.id)));
+}
+export function currency(n,lang='en',labelOnly=false){
+ n=integer(n);const label=lang==='cs'?(n>=1&&n<=4?'mince':'mincí'):n===1?'coin':'coins';
+ return labelOnly?label:n+' '+label;
+}
+export function browserLocale(platform,nav=globalThis.navigator){
+ const choices=[platform,nav?.languages?.[0],nav?.language].filter(v=>typeof v==='string'&&v.trim());
+ return /^cs(?:[-_]|$)/i.test(choices[0]||'en')?'cs':'en';
+}
+// Only inputs that affect a dispatch. No-parking markings prohibit parking,
+ // not driving through an empty lane; demos, names and paint are presentation.
+export const boardStamp=l=>JSON.stringify([l.width,l.height,l.cars.map(c=>[c.id,c.x,c.y,c.dir,c.color]),l.ferries,l.waitingPolicy||'eligible',l.waitingCapacity]);
+const stamp040='yefheb,1lsgjpb,1qbzzsc,167ymf1,2m394y,1uwpz9a,1pp3icc,pfk0no,6ecoof,bejyv5,e3pe4o,jfnfsq,1xohu2d,sjexwm,1984082,v3vvu,uub4t,1fqitdh,5h4xp8,c8qs09'.split(',');
+function shortStamp(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(36)}
+export function compatibleAttempt(l,a){
+ if(!a||l.id!==a.id)return false;
+ const board=boardStamp(l);return a.board?a.board===board:l.number>20||stamp040[l.number-1]===shortStamp(board);
+}
 export const dayUTC=(date=new Date())=>date.toISOString().slice(0,10);
 export const epochDay=d=>Math.floor(Date.parse(d+'T00:00:00Z')/864e5);
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(epochDay(d));
 function plain(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
-export function fresh(){return {version:4,lang:'en',settings:{music:true,sfx:true,reducedMotion:false},coins:0,records:{},owned:[],equipped:{},attempts:{},lastLevel:1,tutorialSeen:false,chests:[],paints:[],daily:{},streak:{days:0,last:''},legacy:null}}
+export function fresh(){return {version:4,lang:'en',settings:{music:true,sfx:true,reducedMotion:false},coins:0,records:{},owned:[],equipped:{},attempts:{},lastLevel:1,tutorialSeen:false,chests:[],paints:[],daily:{},streak:{days:0,last:''},legacy:null,edition:'0.4.1'}}
 export function restoreProfile(raw,old,fallback=null,reduced=false,locale='en'){
  const p=fresh(),v=plain(raw?.version===4?raw:null),o=plain(old||fallback),src=Object.keys(v).length?v:o;
- p.lang=src.lang==='cs'?'cs':src.lang==='en'?'en':String(locale).split('-')[0]==='cs'?'cs':'en';
+ p.lang=src.lang==='cs'?'cs':src.lang==='en'?'en':browserLocale(locale,null);
  p.settings.reducedMotion=!!reduced;for(const k of Object.keys(p.settings))if(typeof src.settings?.[k]==='boolean')p.settings[k]=src.settings[k];
  if(v.version===4){
   p.coins=integer(v.coins);p.lastLevel=Math.max(1,integer(v.lastLevel,100));p.tutorialSeen=!!v.tutorialSeen;p.legacy=v.legacy?{stars:integer(v.legacy.stars,3),score:integer(v.legacy.score),moves:integer(v.legacy.moves),unfinished:!!v.legacy.unfinished}:null;
@@ -51,7 +76,7 @@ export function restoreProfile(raw,old,fallback=null,reduced=false,locale='en'){
   for(const type of ['car','ferry','horn','flag']){const id=v.equipped?.[type];if(p.owned.includes(id)&&catalogue.find(i=>i.id===id)?.type===type||type==='ferry'&&p.paints.some(c=>id==='chapter-'+c))p.equipped[type]=id}
   p.attempts=Object.fromEntries(Object.entries(plain(v.attempts)).filter(([k,a])=>(/^c:[1-9]\d{0,2}$/.test(k)||/^d:\d{4}-\d\d-\d\d$/.test(k))&&Array.isArray(a?.commands)&&a.commands.length<=128));
   // Keep the most recent 14 calendar visits; daily record cannot balloon indefinitely.
-  for(const d of Object.keys(plain(v.daily)).filter(validDay).sort().slice(-14)){const a=plain(v.daily[d]);p.daily[d]={wins:integer(a.wins),clean:integer(a.clean),boats:integer(a.boats),cars:integer(a.cars),stars:integer(a.stars),chain:integer(a.chain),claims:Array.isArray(a.claims)?a.claims.filter(c=>typeof c==='string'):[],challenge:integer(a.challenge),challengeLevel:integer(a.challengeLevel,100),best:integer(a.best)}}
+  for(const d of Object.keys(plain(v.daily)).filter(validDay).sort().slice(-14)){const a=plain(v.daily[d]);p.daily[d]={wins:integer(a.wins),clean:integer(a.clean),boats:integer(a.boats),cars:integer(a.cars),stars:integer(a.stars),chain:integer(a.chain),flow:integer(a.flow??a.chain),claims:Array.isArray(a.claims)?a.claims.filter(c=>typeof c==='string'):[],challenge:integer(a.challenge),challengeLevel:integer(a.challengeLevel,100),best:integer(a.best)}}
   if(validDay(v.streak?.last))p.streak={last:v.streak.last,days:integer(v.streak.days)};
  }else if(src===o&&Object.keys(o).length){
   const r=plain(o.records?.[1]);p.legacy={stars:integer(r.stars,3),score:integer(r.score),moves:integer(r.moves),unfinished:!!o.attempt?.moves?.length&&!o.attempt?.committed};
@@ -63,7 +88,7 @@ export function restoreProfile(raw,old,fallback=null,reduced=false,locale='en'){
 }
 export function cleared(p){let n=0;while(p.records[n+1])n++;return n}
 export function unlocked(p,total){return Math.min(total,cleared(p)+1)}
-export const assistCost=(p,kind,used=0)=>kind==='tow'?(p.owned.includes('towpass')&&used===0?0:8):kind==='bay'?6:0;
+export const assistCost=(p,kind,used=0)=>kind==='tow'?(p.owned.includes('towpass')&&used===0?0:8):kind==='bay'?(p.owned.includes('quay-permit')?4:6):0;
 export function cosmetics(p){return Object.fromEntries(['car','ferry','flag','horn'].map(k=>[k,catalogue.find(i=>i.id===p.equipped[k])?.style||p.equipped[k]||null]))}
 export function buy(p,id){
  const i=catalogue.find(i=>i.id===id);if(!i){if(/^chapter-[1-5]$/.test(id)&&p.paints.includes(+id.slice(8))){p.equipped.ferry=id;return true}return false}
@@ -72,9 +97,11 @@ export function buy(p,id){
 }
 export function dailyLevel(d,count,pinned=0){if(Number.isInteger(pinned)&&pinned>=1&&pinned<=count)return pinned;const pool=d<'2027-01-01'?Math.min(10,count):count;return ((Math.imul(epochDay(d),31)+17)>>>0)%Math.max(1,pool)+1}
 export function pinDaily(p,d,level){const a=daily(p,d);if(!a.challengeLevel)a.challengeLevel=level;return a.challengeLevel}
-const missionPool=[['cars',8,6],['boats',2,5],['clean',1,5],['stars',5,5],['wins',2,5],['chain',3,6]];
+// About one short, five-crossing shift. 'flow' is the sum of each crossing’s
+// longest direct boarding chain; a peak from a single easy crossing no longer pays.
+export const missionPool=[['cars',40,6],['boats',15,5],['clean',5,5],['stars',13,5],['wins',5,5],['flow',32,6]];
 export function missions(d){const a=Math.abs(epochDay(d))%missionPool.length;return [a,(a+1)%6,(a+3)%6].map(i=>{const [key,goal,reward]=missionPool[i];return {key,goal,reward}})}
-function daily(p,d){return p.daily[d]??={cars:0,boats:0,clean:0,stars:0,wins:0,chain:0,claims:[],challenge:0,best:0}}
+function daily(p,d){return p.daily[d]??={cars:0,boats:0,clean:0,stars:0,wins:0,chain:0,flow:0,claims:[],challenge:0,best:0}}
 export function observation(state,commands,assists,undos){
  const cars=state.totalCars,boats=state.departed?.reduce((a,b)=>a+b,0)||0;
  const streak=integer(commands.reduce((acc,r)=>{acc.n=r.direct?acc.n+1:0;acc.max=Math.max(acc.max,acc.n);return acc},{n:0,max:0}).max);
@@ -93,11 +120,11 @@ export function award(p,{number,mode='campaign',day=dayUTC(),stats}){
   if(first||!prev?.paid){base=12;star=stars*3;loads=Math.min(3,integer(s.perfect))*(p.owned.includes('dividend')?4:2);flow=Math.min(5,integer(s.streak))}
   else bonus=improvement;
   p.records[number]={stars:Math.max(prev?.stars||0,stars),score:Math.max(prev?.score||0,s.score),moves:Math.min(prev?.moves||Infinity,s.moves),paid:Math.max(prev?.paid||0,clearFare)};
-  const c=cleared(p);if(number%5===0&&number<=c&&!p.chests.includes(number)){p.chests.push(number);chest=12+Math.floor(number/20)*2}
+  const c=cleared(p);if(number%5===0&&number<=c&&!p.chests.includes(number)){p.chests.push(number);chest=12+Math.floor(number/20)*2+(!s.assists&&p.owned.includes('chest-seal')?4:0)}
   if(number%20===0&&number<=c&&!p.paints.includes(number/20)){paint=number/20;p.paints.push(paint)}
  }else{if(first){dailyReward=12;a.challenge=1}a.best=Math.max(s.score,a.best||0)}
- a.wins++;a.cars+=integer(s.cars);a.clean+=s.assists?0:1;a.stars+=stars;a.boats+=integer(s.boats);a.chain=Math.max(a.chain,integer(s.streak));
- const missionCoins=[];for(const m of missions(day))if(a[m.key]>=m.goal&&!a.claims.includes(m.key)){a.claims.push(m.key);missionCoins.push(m.reward)}
+ a.wins++;a.cars+=integer(s.cars);a.clean+=s.assists?0:1;a.stars+=stars;a.boats+=integer(s.boats);a.chain=Math.max(a.chain,integer(s.streak));a.flow=(a.flow||0)+integer(s.streak);
+ const missionCoins=[];for(const m of missions(day))if(a[m.key]>=m.goal&&!a.claims.includes(m.key)&&!(m.key==='flow'&&a.claims.includes('chain'))){a.claims.push(m.key);missionCoins.push(m.reward)}
  let streak=0;if(p.streak.last!==day){const gap=epochDay(day)-epochDay(p.streak.last);if(!p.streak.last||gap>0){p.streak.days=gap<=2&&gap>=1?p.streak.days+1:1;p.streak.last=day;streak=Math.min(7,p.streak.days)+1}}
  const coins=base+star+loads+flow+chest+bonus+dailyReward+streak+missionCoins.reduce((x,y)=>x+y,0);p.coins+=coins;
  return {coins,base,star,loads,flow,chest,bonus,dailyReward,missions:missionCoins.length,streak,paint,waits:integer(s.waits),waitGoal:integer(s.waitGoal),newBest:now?s.score>(prev?.score||0):first,stars,score:s.score};

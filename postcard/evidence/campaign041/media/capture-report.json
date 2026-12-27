@@ -1,0 +1,639 @@
+{
+  "version": "0.4.1",
+  "date": "2026-12-27T19:02:27.707Z",
+  "method": "Shipped production files at their recorded SHA-256, native touch, normal wall clock and actual CDP presented frames; repeated frame holds are not rendered FPS. Independent Node solver only selects a winning sequence. Previously unlocked levels pre-seeded before opening each level. The actual final WebAudio signal is mirrored, then encoded as AAC with no level processing. Not a physical phone.",
+  "source": {
+    "audio.mjs": "266dcf0e3bdfd10683972b453883a1aa15eedfa599411ab1c600b9f99fb58710",
+    "rework-core.mjs": "46a5881604786489e812da120edbb445661def7ff6c216283d5ab179d46053fd",
+    "rework-levels.mjs": "6e78f817b61f9fc63e3fd3d4e799caaa459a4d494007157acc21ca5861cf9b37",
+    "photo-main.mjs": "55f31f87528c06d6d771d420ebab50f53192be3c8845455114dbe179a12f2cf9",
+    "photo-scene.mjs": "02c414a28aeda3c1a03fa45e30b11c168ac8bed14b2f57fdd39f45ed48a105e3",
+    "three-world.mjs": "7921da68718c51669af1526d53da98b1fdc8b676432a8292aa6fefe1a729c752",
+    "three-paths.mjs": "d013a2873fe7aa4f83a26eea90e1627d533cf6d49fc50eb9520edc84bac1fa20",
+    "three-atlas.json": "577b96b3447f267ef1def1338162646e5825892ed8d726fc9690401647abe511",
+    "three-path-cache.json": "59f222aab3a17c572aef26424732ec820c3ffaeab5e309389eba321e93b7c824",
+    "three-tow-policy.json": "7ed344b839589b4a1ddfee3836cc4588884cbcc5bb134f0ea63e9d3fc50ea237",
+    "campaign-economy.mjs": "055b0212846543ae32160f5901893cfc30d2009b9000a36ac297cbb0db53607c",
+    "rework-ui.mjs": "25584ddb1f39e10ffc1bc7b7442575589554fca9139cf268c7acf20ae7f49855",
+    "rework-ui.css": "777358080b5b44a4b7ca86e45610603b94a3a582ae8bedcb7871d46681d233bb",
+    "package-lock.json": "2af623ca76275e2b6fd48fa821f0308bab260b4bd704ab7c686bc1813f04952a",
+    "promo/campaign041-capture.mjs": "b20a49ec0d87b7a44b44b5a522684d5c9c874f892d3863e36cc4c34796ecb4ca",
+    "promo/campaign041-highlights.py": "d9eb3cb318010f76d7ca735bace14d7cbef5c5417bfd26a646dd4188a6a32c00"
+  },
+  "build": {
+    "digest": "d33b206ecc29be89962303d9dae2e8be50b91a5d1420e69eab44f98656f7c801",
+    "entries": [
+      [
+        "assets/index-B9Ubl59E.css",
+        "bfd16224923ecc5c8e652d5de5833e788d3015509b53de11d6b6a9c9b40b8223"
+      ],
+      [
+        "assets/index-Bsekbq1C.js",
+        "593dc3a788a9022cdc20ed5503d95430cf57f280676f3273dff43231aa305be7"
+      ],
+      [
+        "favicon.svg",
+        "a3d4805f5115bbe2d5a554626776446a19805f1eb0856487f901b60a9ee5d0a2"
+      ],
+      [
+        "index.html",
+        "e50c0bfe132f1e66218b7cfbbc24607ad09414d7dd1d249dc5dd1529afef8f1e"
+      ],
+      [
+        "scene3d/car.glb",
+        "5c32c7f3dac8f13b8e05be41c41284f061920af63dc36a79d4b04478ecf39e6a"
+      ],
+      [
+        "scene3d/coin.webp",
+        "fbd01d66bbf3e2dccb1916cf2396c78cc8e222370db3fb15db8468adb5af0938"
+      ],
+      [
+        "scene3d/ferry.glb",
+        "48aa6ca41ddf629e5ba27db1e0e60160e7dcc8bf941238c1343c6108f8092882"
+      ],
+      [
+        "scene3d/lines.png",
+        "6eb35a17ff930025164af6feb0f17b0831c507a7642dc447a7ccdd38f081cfa2"
+      ],
+      [
+        "scene3d/plate.webp",
+        "5911d8b386ab8f5d9047929404ab096048d031a00c34cfa9d543161006c544be"
+      ],
+      [
+        "scene3d/sea.png",
+        "3990b2966e52be18960ff665ecaca46ab76124782061ac729d885c38f4fee653"
+      ],
+      [
+        "scene3d/shuffle.webp",
+        "b31acbc44448ba70fd461b2e94a166ba3288a43b93572169e46edbe1962dbb2e"
+      ],
+      [
+        "scene3d/sign.webp",
+        "df1fe1ab85e053f9fcc3b59d318cf7e6f2b882f0f4bd2cdf7132cdd517e18b48"
+      ],
+      [
+        "scene3d/undo.webp",
+        "4dbacd73a3c4258138b852b4144e05eaefab72a3dbf067f181d093a9b3e44776"
+      ],
+      [
+        "shop041/car-check.webp",
+        "e51aa85c5a9d3a3814b54e57c834a1fb254f7fe1845ea604503297dcf2d8a2c1"
+      ],
+      [
+        "shop041/car-comet.webp",
+        "5c2ee544c9e4962a941e1fa6f75877a8fc411085db517e6dc91f4fb7d8fffabe"
+      ],
+      [
+        "shop041/car-duo.webp",
+        "52ae25bee7c5f2b5ed919fb465d005032586e8c325a76140d7461ab7d51e6b0c"
+      ],
+      [
+        "shop041/car-laurel.webp",
+        "8e3711e6a95c43cdaa9b6d796fbafbc03b1a45a4533dfdde945f193478cf32f8"
+      ],
+      [
+        "shop041/car-stripe.webp",
+        "150a617feba2cb1662ac5f31a3836e14ae3179ebf92b03b2de253eece19ebadd"
+      ],
+      [
+        "shop041/car-sun.webp",
+        "2fa1beaab03565c97ea587f603014d33c8742f4cc87c132033d10ca63bc38732"
+      ],
+      [
+        "shop041/chapter-1.webp",
+        "9df6830967e67f38db7572875675baf73a7dfa187c9b095f9fcf3cd02a39ece9"
+      ],
+      [
+        "shop041/chapter-2.webp",
+        "58fd39b95e1c0e90d764446ace599262ec739ebbff9fb8e61b696022632e6ced"
+      ],
+      [
+        "shop041/chapter-3.webp",
+        "2f4c57c787a80cd88c850c5dbafd30053723d2a97ef08f1ca82774212f1c7929"
+      ],
+      [
+        "shop041/chapter-4.webp",
+        "a75b67da19a0e08b6aece1f6b81e6c7ed95259f4b80060f777a8d7d8f2a21481"
+      ],
+      [
+        "shop041/chapter-5.webp",
+        "46133b4b944d36298b449b4edc4bde093f324007521ebf67e924ed0c6033b09c"
+      ],
+      [
+        "shop041/ferry-cream.webp",
+        "4afad5bba6b82a93ecd9bbd9eeaf7d7a9290ac389acf519406efb555247ee6ed"
+      ],
+      [
+        "shop041/ferry-gold.webp",
+        "52ac99014e85dfe3c3a3a52cf40f7dd49e3a6600133eca79e15e41c42870861e"
+      ],
+      [
+        "shop041/ferry-navy.webp",
+        "6465af70e73f79a12297734b1fdc39ed3ac6cb63fad36621c95c68a05e66b394"
+      ],
+      [
+        "shop041/ferry-pearl.webp",
+        "e09e1f2455e661d7ff6fa46cad91a05a571dc889cd9787255ee3710ba11401b1"
+      ],
+      [
+        "shop041/ferry-wave.webp",
+        "936b4fd2cff1d4180cce8156519ace87ff89d321f636b08bccd8ac5970c5ed19"
+      ],
+      [
+        "shop041/flag-compass.webp",
+        "ee18aed5a773211861eadfa06170611daad97e47c2ce608ca3cd6134a44d7a2c"
+      ],
+      [
+        "shop041/flag-night.webp",
+        "4b4275d21671cef05272651ab1ad4fc16dfbd546be7cec1da6b26e841e602636"
+      ],
+      [
+        "shop041/flag-sun.webp",
+        "399f4883a24da41c45ba61740f2b5215821a37c0890a9bcc31aa6f6bfb1565e6"
+      ],
+      [
+        "shop041/flag-swallow.webp",
+        "77147db9a267142b67c2f2677d0737c44d966c760e16f3f723827c56d50eff84"
+      ],
+      [
+        "shop041/flag-tide.webp",
+        "69e5102e1490cfda310e38777718f809f20a6e160e003e84430a60223d69652d"
+      ],
+      [
+        "shop041/stock-ferry.webp",
+        "886ce4916eab4738c34a5118ac896caab37f2126374203f6aba46f99f4c9e77d"
+      ]
+    ]
+  },
+  "viewport": [
+    360,
+    640
+  ],
+  "dpr": 1,
+  "locale": "cs",
+  "clips": [
+    {
+      "n": 3,
+      "id": "harbor04-003",
+      "actions": [
+        {
+          "id": "c1_0",
+          "cell": [
+            1,
+            0
+          ],
+          "x": 140.5760296594901,
+          "y": 365.875353196191,
+          "t": 1666.677978515625
+        },
+        {
+          "id": "c0_0",
+          "cell": [
+            0,
+            0
+          ],
+          "x": 61.72808897847031,
+          "y": 365.875353196191,
+          "t": 4562.677978515625
+        },
+        {
+          "id": "c3_0",
+          "cell": [
+            3,
+            0
+          ],
+          "x": 298.27191102152966,
+          "y": 365.875353196191,
+          "t": 6692.677978515625
+        },
+        {
+          "id": "c0_1",
+          "cell": [
+            0,
+            1
+          ],
+          "x": 56.926240159066346,
+          "y": 434.7279742273246,
+          "t": 9058.677978515625
+        },
+        {
+          "id": "c3_1",
+          "cell": [
+            3,
+            1
+          ],
+          "x": 303.07375984093363,
+          "y": 434.7279742273246,
+          "t": 11362.677978515625
+        },
+        {
+          "id": "c1_2",
+          "cell": [
+            1,
+            2
+          ],
+          "x": 137.23932671314682,
+          "y": 509.40803327329377,
+          "t": 14100.677978515625
+        },
+        {
+          "id": "c3_2",
+          "cell": [
+            3,
+            2
+          ],
+          "x": 308.2820198605595,
+          "y": 509.40803327329377,
+          "t": 16303.677978515625
+        },
+        {
+          "id": "c0_2",
+          "cell": [
+            0,
+            2
+          ],
+          "x": 51.71798013944045,
+          "y": 509.40803327329377,
+          "t": 18169.677978515625
+        },
+        {
+          "id": "c2_2",
+          "cell": [
+            2,
+            2
+          ],
+          "x": 222.76067328685318,
+          "y": 509.40803327329377,
+          "t": 21283.677978515625
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "title": "Úroveň 3",
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "record": {
+        "stars": 3,
+        "score": 1275,
+        "moves": 9,
+        "paid": 32
+      },
+      "bell": [
+        {
+          "v": 739,
+          "contextTime": 5.006997732426304,
+          "wallMs": 8474.677978515625
+        },
+        {
+          "v": 987,
+          "contextTime": 5.176997732426304,
+          "wallMs": 8474.677978515625
+        }
+      ],
+      "finalScreenshotMs": 49740.8779296875,
+      "finalScreenshotSha256": "e0bda76e9213905f012c2574477ee485760fad30f19f09e9ff3d309608cac273",
+      "destination": "take-3.mp4",
+      "seconds": 51.2,
+      "nativeFrames": 65,
+      "presentedFramesPerSecond": 1.2689122145664211,
+      "loudness": {
+        "input_i": "-17.01",
+        "input_tp": "-3.71",
+        "input_lra": "3.40",
+        "input_thresh": "-27.70",
+        "output_i": "-22.97",
+        "output_tp": "-4.49",
+        "output_lra": "6.00",
+        "output_thresh": "-33.67",
+        "normalization_type": "dynamic",
+        "target_offset": "-1.03"
+      },
+      "audioOffsetMs": 3178,
+      "sha256": "1fef124997c34ce90447933fa7048040d6a36ae802bfb01ea63f059dd0e7bae4",
+      "p95GapMs": 1549.93798828125,
+      "longestGapMs": 7759.22509765625
+    },
+    {
+      "n": 6,
+      "id": "harbor04-006",
+      "actions": [
+        {
+          "id": "c0_0",
+          "cell": [
+            0,
+            0
+          ],
+          "x": 61.72808897847031,
+          "y": 365.875353196191,
+          "t": 820.653076171875
+        },
+        {
+          "id": "c0_1",
+          "cell": [
+            0,
+            1
+          ],
+          "x": 56.926240159066346,
+          "y": 434.7279742273246,
+          "t": 3271.653076171875
+        },
+        {
+          "id": "c1_2",
+          "cell": [
+            1,
+            2
+          ],
+          "x": 137.23932671314682,
+          "y": 509.40803327329377,
+          "t": 4687.653076171875
+        },
+        {
+          "id": "c1_0",
+          "cell": [
+            1,
+            0
+          ],
+          "x": 140.5760296594901,
+          "y": 365.875353196191,
+          "t": 5914.653076171875
+        },
+        {
+          "id": "c2_0",
+          "cell": [
+            2,
+            0
+          ],
+          "x": 219.4239703405099,
+          "y": 365.875353196191,
+          "t": 7880.653076171875
+        },
+        {
+          "id": "c2_1",
+          "cell": [
+            2,
+            1
+          ],
+          "x": 221.02458661364454,
+          "y": 434.7279742273246,
+          "t": 9250.653076171875
+        },
+        {
+          "id": "c1_1",
+          "cell": [
+            1,
+            1
+          ],
+          "x": 138.97541338635546,
+          "y": 434.7279742273246,
+          "t": 11173.653076171875
+        },
+        {
+          "id": "c3_1",
+          "cell": [
+            3,
+            1
+          ],
+          "x": 303.07375984093363,
+          "y": 434.7279742273246,
+          "t": 12346.653076171875
+        },
+        {
+          "id": "c2_2",
+          "cell": [
+            2,
+            2
+          ],
+          "x": 222.76067328685318,
+          "y": 509.40803327329377,
+          "t": 13754.653076171875
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "title": "Úroveň 6",
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "record": {
+        "stars": 3,
+        "score": 1180,
+        "moves": 9,
+        "paid": 30
+      },
+      "bell": [],
+      "finalScreenshotMs": 45336.052978515625,
+      "finalScreenshotSha256": "993fadbd2e3a5550532ec7fa8e1604e6b1426b18202bb2bc796b8f899948166e",
+      "destination": "take-6.mp4",
+      "seconds": 46.833333333333336,
+      "nativeFrames": 90,
+      "presentedFramesPerSecond": 1.921522746729197,
+      "loudness": {
+        "input_i": "-17.11",
+        "input_tp": "-2.93",
+        "input_lra": "4.00",
+        "input_thresh": "-27.84",
+        "output_i": "-24.16",
+        "output_tp": "-9.12",
+        "output_lra": "2.60",
+        "output_thresh": "-34.86",
+        "normalization_type": "dynamic",
+        "target_offset": "0.16"
+      },
+      "audioOffsetMs": 1980,
+      "sha256": "9ec39ef632f5ad45b1b291bb3f8371e7fa46bdb79412678c487cf103b1493a31",
+      "p95GapMs": 999.960205078125,
+      "longestGapMs": 3154.406982421875
+    },
+    {
+      "n": 10,
+      "id": "harbor04-010",
+      "actions": [
+        {
+          "id": "c0_0",
+          "cell": [
+            0,
+            0
+          ],
+          "x": 61.72808897847031,
+          "y": 365.875353196191,
+          "t": 1406.439208984375
+        },
+        {
+          "id": "c1_0",
+          "cell": [
+            1,
+            0
+          ],
+          "x": 140.5760296594901,
+          "y": 365.875353196191,
+          "t": 3463.439208984375
+        },
+        {
+          "id": "c2_0",
+          "cell": [
+            2,
+            0
+          ],
+          "x": 219.4239703405099,
+          "y": 365.875353196191,
+          "t": 4698.439208984375
+        },
+        {
+          "id": "c2_1",
+          "cell": [
+            2,
+            1
+          ],
+          "x": 221.02458661364454,
+          "y": 434.7279742273246,
+          "t": 5821.439208984375
+        },
+        {
+          "id": "c3_0",
+          "cell": [
+            3,
+            0
+          ],
+          "x": 298.27191102152966,
+          "y": 365.875353196191,
+          "t": 6906.439208984375
+        },
+        {
+          "id": "c1_1",
+          "cell": [
+            1,
+            1
+          ],
+          "x": 138.97541338635546,
+          "y": 434.7279742273246,
+          "t": 8058.439208984375
+        },
+        {
+          "id": "c0_1",
+          "cell": [
+            0,
+            1
+          ],
+          "x": 56.926240159066346,
+          "y": 434.7279742273246,
+          "t": 9212.439208984375
+        },
+        {
+          "id": "c3_1",
+          "cell": [
+            3,
+            1
+          ],
+          "x": 303.07375984093363,
+          "y": 434.7279742273246,
+          "t": 10295.439208984375
+        },
+        {
+          "id": "c2_2",
+          "cell": [
+            2,
+            2
+          ],
+          "x": 222.76067328685318,
+          "y": 509.40803327329377,
+          "t": 11344.439208984375
+        },
+        {
+          "id": "c1_2",
+          "cell": [
+            1,
+            2
+          ],
+          "x": 137.23932671314682,
+          "y": 509.40803327329377,
+          "t": 12365.439208984375
+        },
+        {
+          "id": "c0_2",
+          "cell": [
+            0,
+            2
+          ],
+          "x": 51.71798013944045,
+          "y": 509.40803327329377,
+          "t": 13281.439208984375
+        },
+        {
+          "id": "c3_2",
+          "cell": [
+            3,
+            2
+          ],
+          "x": 308.2820198605595,
+          "y": 509.40803327329377,
+          "t": 14344.439208984375
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "title": "Úroveň 10",
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "record": {
+        "stars": 2,
+        "score": 1670,
+        "moves": 12,
+        "paid": 29
+      },
+      "bell": [
+        {
+          "v": 739,
+          "contextTime": 5.848721088435374,
+          "wallMs": 8118.439208984375
+        },
+        {
+          "v": 987,
+          "contextTime": 6.018721088435374,
+          "wallMs": 8118.439208984375
+        }
+      ],
+      "finalScreenshotMs": 83259.83935546875,
+      "finalScreenshotSha256": "7d3846c49cee3b67b5287570e46615a0bca5ff18ff4ef74c904f12b9a6a251ad",
+      "destination": "take-10.mp4",
+      "seconds": 84.7,
+      "nativeFrames": 167,
+      "presentedFramesPerSecond": 1.9713263079376642,
+      "loudness": {
+        "input_i": "-17.30",
+        "input_tp": "-3.73",
+        "input_lra": "4.20",
+        "input_thresh": "-27.99",
+        "output_i": "-24.32",
+        "output_tp": "-9.45",
+        "output_lra": "3.10",
+        "output_thresh": "-35.00",
+        "normalization_type": "dynamic",
+        "target_offset": "0.32"
+      },
+      "audioOffsetMs": 2148,
+      "sha256": "b63184fb57b93dd091de6d6649312736e236220b995cb1d1e1bc84519fa5cc97",
+      "p95GapMs": 733.30419921875,
+      "longestGapMs": 2513.069091796875
+    }
+  ],
+  "browser": "159.0.8154.112",
+  "final": {
+    "file": "Dockside-Jam-041-full.mp4",
+    "seconds": 182.754667,
+    "size": 11254030,
+    "width": 360,
+    "height": 640,
+    "audio": "aac",
+    "hz": "48000",
+    "channels": 2,
+    "sha256": "89d900e2cf109047386c0fad8cd3936de409c40a9bca75d05a335400f249acbe",
+    "loudness": {
+      "input_i": "-17.20",
+      "input_tp": "-2.95",
+      "input_lra": "4.30",
+      "input_thresh": "-27.88",
+      "output_i": "-23.81",
+      "output_tp": "-4.48",
+      "output_lra": "3.90",
+      "output_thresh": "-34.50",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.19"
+    }
+  }
+}
