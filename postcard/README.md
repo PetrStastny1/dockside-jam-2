@@ -50,3 +50,6 @@ Only levels 1–20 have new calibrated direct-first difficulty, no-parking notch
 
 ## 0.4.2 – independent sailings
 Owner-provided relocated island background and water mask; ferries have separate straight lanes and no unnecessary west-berth detour. The same berth is exclusive through a replacement; the opposite berth can sail simultaneously. Pause moved alongside wallet, empty parking cells subtly hatched, Czech quay permit label clarified. All 100 level definitions and game rules are unchanged. Further chapter redesign awaits human playtesting. See QA-0.4.2.md.
+
+## 0.4.3 — forward-only traffic
+First 20 levels only: timetable-aware side bays, exact saved slot replay, certified forward-only car paths and sequential road reservations with immediate input. Side-capacity edits maintain prior difficulty bands. Levels 21–100 and independent ferry navigation are preserved. See QA-0.4.3.md and evidence/campaign043. Further chapter redesign awaits human playtesting.

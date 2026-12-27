@@ -1,4 +1,6 @@
 import atlas from './three-atlas.json' with {type:'json'};
+import forwardAtlas from './three-forward-atlas.json' with {type:'json'};
+import extra043 from './three-extra-043.json' with {type:'json'};
 import precomputed from './three-path-cache.json' with {type:'json'};
 // Cars use the donor's centreline, arc-length speed law and .58 wheelbase.
 // Plan (not render) against reserved, oriented physical footprints. No scale changes.
@@ -115,16 +117,22 @@ function startsForward(q,from){
 }
 export function lookupAtlas(w,from,dest,ob,entries=atlas,speed=3.055){
  const k=atlasKey(w,from,dest),list=entries[k];if(!list)return null;
- const mask=maskFor(w,ob);if(mask===null)return null;const compatible=e=>(BigInt('0x'+e.mask)&mask)===0n;const item=(w.chapter041&&from.type==='grid'?list.find(e=>!e.parkingTurn&&compatible(e)):null)||list.find(compatible);if(!item)return null;
+ const mask=maskFor(w,ob);if(mask===null)return null;const compatible=e=>(BigInt('0x'+e.mask)&mask)===0n;const record=(entries===atlas&&w.chapter041&&from.type==='grid'?list.find(e=>!e.parkingTurn&&compatible(e)):null)||list.find(compatible);if(!record)return null;
+ // A compact reference reuses immutable, individually re-certified path bytes; its mask belongs to the forward bank.
+ const item=record.ref==null?record:atlas[k][record.ref];
  const pts=fromData(item.data),dock=dest.type==='boat'?[w.A,w.B][dest.dock]:null;
  Object.assign(pts[0],{x:from.x,z:from.z,yaw:from.yaw});
  const end=dock?{x:dock.x+w.SLOTS[dest.slot].x,z:dock.z+w.SLOTS[dest.slot].z}:waitPoint(w,dest.slot);
  Object.assign(pts.at(-1),{x:end.x,z:end.z,yaw:0});
  const q=fromSamples(w,pts,speed,[],dock,0,true);
  if(item.yield){q.yields=item.yield.flatMap(([slot,dz])=>{const car=ob.find(o=>(o.type||o.kind)==='wait'&&o.slot===slot);return car?[{id:car.id,from:{...car},to:{...car,z:car.z+dz}}]:[]});}
- q.verified=true;q.method='release-atlas';return q;
+ q.verified=true;q.method=entries===forwardAtlas?'forward-atlas':'release-atlas';return q;
 }
-export function planDrive(w,{from,path=[],dest,obstacles=[],speed=3.055,recordRoute,noAtlas=false,disableYield=false}){
+export function lookupForwardAtlas(w,from,dest,ob,speed=3.055){return lookupAtlas(w,from,dest,ob,forwardAtlas,speed);}
+export function lookupOverflowAtlas(w,from,dest,ob,speed=3.055){return lookupForwardAtlas(w,from,dest,ob,speed)||lookupAtlas(w,from,dest,ob,extra043,speed);}
+export function planDrive(w,{from,path=[],dest,obstacles=[],speed=3.055,recordRoute,noAtlas=false,disableYield=false,forwardOnly=w.forward043}){
+ if(forwardOnly)return lookupForwardAtlas(w,from,dest,obstacles,speed); // Never fall back to a shunt or to a reversing cached path.
+ if(w.chapter041&&!noAtlas)return lookupOverflowAtlas(w,from,dest,obstacles,speed); // Only pre-certified optional manoeuvres with a bought overflow bay.
  const dock=dest.type==='boat'?[w.A,w.B][dest.dock]:null, s=dock?w.SLOTS[dest.slot]:null;
  const end=dock?v(w,dock.x+s.x,dock.z+s.z):waitPoint(w,dest.slot),start=simple(w,from);
  const ob=obstacles.filter(o=>Number.isFinite(o.x)&&Number.isFinite(o.z)).map(o=>({...o,yaw:o.yaw??0}));

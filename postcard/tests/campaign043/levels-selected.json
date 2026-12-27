@@ -1,0 +1,589 @@
+{
+  "1": {
+    "open": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "oneStepPct": 100,
+    "randomPct": 100
+  },
+  "2": {
+    "open": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "oneStepPct": 100,
+    "randomPct": 100
+  },
+  "3": {
+    "paint": {
+      "c0_1": "blue",
+      "c3_1": "green",
+      "c0_2": "yellow",
+      "c2_2": "yellow",
+      "c3_2": "green"
+    },
+    "timetable": [
+      [
+        {
+          "color": "blue",
+          "capacity": 2,
+          "releaseBy": "c1_0"
+        }
+      ],
+      [
+        {
+          "color": "yellow",
+          "capacity": 3
+        },
+        {
+          "color": "green",
+          "capacity": 2
+        },
+        {
+          "color": "yellow",
+          "capacity": 2
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "oneStepPct": 100,
+    "randomPct": 100
+  },
+  "4": {
+    "paint": {
+      "c2_1": "blue",
+      "c2_2": "blue"
+    },
+    "timetable": [
+      [
+        {
+          "color": "red",
+          "capacity": 1,
+          "releaseBy": "c2_1"
+        },
+        {
+          "color": "red",
+          "capacity": 2
+        }
+      ],
+      [
+        {
+          "color": "blue",
+          "capacity": 4
+        },
+        {
+          "color": "green",
+          "capacity": 2
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "oneStepPct": 89.351852,
+    "randomPct": 89.351852
+  },
+  "5": {
+    "open": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "oneStepPct": 100,
+    "randomPct": 100
+  },
+  "6": {
+    "paint": {
+      "c0_0": "yellow",
+      "c0_1": "yellow"
+    },
+    "timetable": [
+      [
+        {
+          "color": "yellow",
+          "capacity": 4,
+          "manifest": [
+            "c0_1",
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      [
+        {
+          "color": "blue",
+          "capacity": 3
+        },
+        {
+          "color": "red",
+          "capacity": 2
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "oneStepPct": 91.666667,
+    "randomPct": 95.833333
+  },
+  "7": {
+    "timetable": [
+      [
+        {
+          "color": "red",
+          "capacity": 3
+        },
+        {
+          "color": "green",
+          "capacity": 1,
+          "releaseBy": "c2_1"
+        }
+      ],
+      [
+        {
+          "color": "blue",
+          "capacity": 3
+        },
+        {
+          "color": "yellow",
+          "capacity": 3
+        }
+      ]
+    ],
+    "open": [
+      0,
+      3,
+      4
+    ],
+    "oneStepPct": 100,
+    "randomPct": 100
+  },
+  "8": {
+    "paint": {
+      "c0_1": "yellow"
+    },
+    "timetable": [
+      [
+        {
+          "color": "blue",
+          "capacity": 2,
+          "releaseBy": "c1_0"
+        },
+        {
+          "color": "green",
+          "capacity": 2
+        }
+      ],
+      [
+        {
+          "color": "yellow",
+          "capacity": 2
+        },
+        {
+          "color": "yellow",
+          "capacity": 1
+        },
+        {
+          "color": "red",
+          "capacity": 1
+        },
+        {
+          "color": "yellow",
+          "capacity": 3
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1,
+      3
+    ],
+    "oneStepPct": 100,
+    "randomPct": 87.355324
+  },
+  "9": {
+    "paint": {
+      "c0_0": "yellow",
+      "c1_0": "yellow",
+      "c2_0": "red",
+      "c0_2": "yellow"
+    },
+    "timetable": [
+      [
+        {
+          "color": "yellow",
+          "capacity": 4,
+          "releaseBy": "c0_1"
+        },
+        {
+          "color": "yellow",
+          "capacity": 1
+        }
+      ],
+      [
+        {
+          "color": "green",
+          "capacity": 4
+        },
+        {
+          "color": "red",
+          "capacity": 1
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1,
+      3
+    ],
+    "oneStepPct": 78.703704,
+    "randomPct": 78.703704
+  },
+  "10": {
+    "timetable": [
+      [
+        {
+          "color": "yellow",
+          "capacity": 2,
+          "releaseBy": "c2_0"
+        },
+        {
+          "color": "green",
+          "capacity": 3
+        }
+      ],
+      [
+        {
+          "color": "red",
+          "capacity": 1
+        },
+        {
+          "color": "blue",
+          "capacity": 4
+        },
+        {
+          "color": "red",
+          "capacity": 1
+        },
+        {
+          "color": "blue",
+          "capacity": 1
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1,
+      3
+    ],
+    "oneStepPct": 50,
+    "randomPct": 50
+  },
+  "11": {
+    "paint": {
+      "c2_0": "red"
+    },
+    "timetable": [
+      [
+        {
+          "color": "red",
+          "capacity": 3
+        },
+        {
+          "color": "yellow",
+          "capacity": 1
+        }
+      ],
+      [
+        {
+          "color": "green",
+          "capacity": 2,
+          "releaseBy": "c1_2"
+        },
+        {
+          "color": "green",
+          "capacity": 2
+        }
+      ]
+    ],
+    "open": [
+      0,
+      3,
+      4
+    ],
+    "oneStepPct": 72.222222,
+    "randomPct": 43.981481
+  },
+  "12": {
+    "paint": {
+      "c0_0": "green",
+      "c3_0": "yellow",
+      "c1_1": "green",
+      "c3_1": "red",
+      "c0_2": "red",
+      "c2_2": "yellow",
+      "c3_2": "red"
+    },
+    "timetable": [
+      [
+        {
+          "color": "yellow",
+          "capacity": 1
+        },
+        {
+          "color": "red",
+          "capacity": 2
+        },
+        {
+          "color": "blue",
+          "capacity": 3
+        },
+        {
+          "color": "green",
+          "capacity": 1
+        }
+      ],
+      [
+        {
+          "color": "yellow",
+          "capacity": 1
+        },
+        {
+          "color": "red",
+          "capacity": 1
+        },
+        {
+          "color": "green",
+          "capacity": 1,
+          "manifest": [
+            "c1_1"
+          ]
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1,
+      3
+    ],
+    "oneStepPct": 50,
+    "randomPct": 50
+  },
+  "13": {
+    "paint": {
+      "c3_0": "yellow"
+    },
+    "timetable": [
+      [
+        {
+          "color": "green",
+          "capacity": 3,
+          "releaseBy": "c1_2"
+        },
+        {
+          "color": "green",
+          "capacity": 1
+        }
+      ],
+      [
+        {
+          "color": "yellow",
+          "capacity": 4
+        },
+        {
+          "color": "red",
+          "capacity": 1
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1,
+      3
+    ],
+    "oneStepPct": 72.222222,
+    "randomPct": 49.884259
+  },
+  "14": {
+    "paint": {
+      "c1_2": "green",
+      "c3_2": "blue"
+    },
+    "timetable": [
+      [
+        {
+          "color": "blue",
+          "capacity": 3
+        },
+        {
+          "color": "yellow",
+          "capacity": 1
+        }
+      ],
+      [
+        {
+          "color": "green",
+          "capacity": 4,
+          "releaseBy": "c0_1"
+        },
+        {
+          "color": "red",
+          "capacity": 2
+        }
+      ]
+    ],
+    "open": [
+      0,
+      3,
+      4
+    ],
+    "oneStepPct": 50,
+    "randomPct": 50
+  },
+  "15": {
+    "timetable": [
+      [
+        {
+          "color": "blue",
+          "capacity": 2,
+          "releaseBy": "c0_0"
+        }
+      ],
+      [
+        {
+          "color": "blue",
+          "capacity": 1
+        },
+        {
+          "color": "red",
+          "capacity": 4
+        },
+        {
+          "color": "red",
+          "capacity": 3
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1,
+      3
+    ],
+    "oneStepPct": 50,
+    "randomPct": 50
+  },
+  "16": {
+    "open": [
+      3,
+      4
+    ],
+    "oneStepPct": 61.111111,
+    "randomPct": 16.203704
+  },
+  "17": {
+    "open": [
+      3,
+      4
+    ],
+    "oneStepPct": 61.111111,
+    "randomPct": 32.407407
+  },
+  "18": {
+    "paint": {
+      "c1_0": "blue",
+      "c0_1": "red"
+    },
+    "open": [
+      3,
+      4
+    ],
+    "oneStepPct": 66.666667,
+    "randomPct": 43.055556
+  },
+  "19": {
+    "timetable": [
+      [
+        {
+          "color": "blue",
+          "capacity": 1,
+          "releaseBy": "c1_2"
+        },
+        {
+          "color": "green",
+          "capacity": 4
+        },
+        {
+          "color": "red",
+          "capacity": 3
+        }
+      ],
+      [
+        {
+          "color": "yellow",
+          "capacity": 3
+        }
+      ]
+    ],
+    "open": [
+      0,
+      1
+    ],
+    "oneStepPct": 55.555556,
+    "randomPct": 25.925926
+  },
+  "20": {
+    "paint": {
+      "c1_0": "green",
+      "c1_1": "red",
+      "c3_1": "red",
+      "c1_2": "red"
+    },
+    "timetable": [
+      [
+        {
+          "color": "blue",
+          "capacity": 3
+        }
+      ],
+      [
+        {
+          "color": "red",
+          "capacity": 4,
+          "releaseBy": "c0_1"
+        },
+        {
+          "color": "green",
+          "capacity": 3
+        },
+        {
+          "color": "yellow",
+          "capacity": 1
+        }
+      ]
+    ],
+    "open": [
+      3,
+      4
+    ],
+    "oneStepPct": 16.666667,
+    "randomPct": 8.333333
+  }
+}

@@ -5,6 +5,7 @@
 import {canLift} from './three-tow-policy.mjs';
 import {createWorld} from './three-world.mjs';
 import {gridPoint,waitPoint,planDrive} from './three-paths.mjs';
+import {usesForwardBays,openWaitingSlots,chooseWaitingSlot,restoreWaitingSlots} from './waiting-slots.mjs';
 
 
 const clamp=(a,b=0,c=1)=>Math.max(b,Math.min(c,a));
@@ -76,7 +77,8 @@ export class HarborScene {
   const w=this.world,T=w.THREE;if(!this.closedBays){this.closedBays=[];const m=new T.MeshBasicMaterial({color:0xfbdeaa,transparent:true,opacity:.82,depthWrite:false,toneMapped:false}),g=new T.PlaneGeometry(.062,.50).rotateX(-Math.PI/2);
    for(let i=0;i<5;i++){const o=new T.Group();for(const a of [-.7,.7]){const r=new T.Mesh(g,m);r.rotation.y=a;r.renderOrder=4;o.add(r)}const p=waitPoint(w,i);o.position.set(p.x,.014,p.z);w.scene.add(o);this.closedBays.push(o);}
   }
-  for(const [i,o] of this.closedBays.entries())o.visible=i>=n;
+  const open=new Set(usesForwardBays(this.state)?openWaitingSlots({...this.state,waitingCapacity:n}):Array.from({length:n},(_,i)=>i));
+  for(const [i,o] of this.closedBays.entries())o.visible=!open.has(i);
  }
  canTow(s,id){return canLift(s,id)}
  setReducedMotion(on){this.reduced=!!on}
@@ -87,6 +89,7 @@ export class HarborScene {
  }
  blocked(id,blockerId){
   const c=this.cars.get(id);if(!c||c.userData.status!=='parked')return;
+  if(usesForwardBays(this.state)&&this.bump?.c)this.bump.c.tilt.position.z=0;
   this.bump={c,blocker:this.cars.get(blockerId),until:this.clock+.62};this.emit('blocked');
  }
  setCosmetics(value={}){this.cosmetics={...value};if(this.world)this.refreshMarks()}
@@ -135,9 +138,9 @@ export class HarborScene {
  }
  board(c,f,slot){f.swim.add(c);c.position.copy(this.world.SLOTS[slot]);c.rotation.set(0,0,0);c.tilt.rotation.set(0,0,0);c.glow.visible=false;c.userData.status='aboard';c.userData.boatKey=f.userData.id}
  seat(dock,slot){const a=dock?this.world.B:this.world.A,s=this.world.SLOTS[slot];return {x:a.x+s.x,z:a.z+s.z,yaw:0}}
- setState(s,level=null){
+ setState(s,level=null,physicalSlots=null){
   const w=this.world;this.yieldJobs=[];this.jobs=[];this.boatJobs=[];this.events=[];this.arrivals=new Map();this.roadBarrier=this.clock;this.tail=this.roadTail=this.seaTail=this.clock;this.lanes=[this.clock,this.clock];this.berthReady.clear();this.lastUse.clear();this.plan.clear();this.select=[];this.reach=[];this.state=s;this.bump=null;this.markIds=[...new Set([...(s.pilots||[]),...(s.tickets||[])])];this.visualRelays=new Set(s.relays||[]);this.introAt=this.clock;this.headId=s.waitingPolicy==='fifo'?s.waiting[0]?.id:null;
-  w.chapter041=(level?.number??Number(String(s.levelId).slice(-3)))<=20;this.unlockAt=new Map();this.pilotBoardAt=new Map();this.focusPilot=null;
+  w.chapter041=(level?.number??Number(String(s.levelId).slice(-3)))<=20;w.forward043=usesForwardBays(s)&&!s.extraSlotUsed;this.unlockAt=new Map();this.pilotBoardAt=new Map();this.focusPilot=null;
   this.visualIndex=s.boats.map(b=>b?.index??null);this.signs=new Map();const colors=['blue','red','green','yellow','violet','turquoise'],used=new Set();
   for(const id of this.markIds){let color=(level?.cars||s.cars).find(c=>c.id===id)?.color||s.waiting.find(c=>c.id===id)?.color;
    if(!color||used.has(color))color=colors.find(c=>!used.has(c))||'blue';used.add(color);
@@ -155,7 +158,8 @@ export class HarborScene {
    const c=this.car(a.id,a.color),p=gridPoint(w,a.x,a.y),yaw=DIR[a.dir]??0;
    c.position.copy(p);c.rotation.y=yaw;this.world.setHeadingArrow?.(c,true);this.plan.set(a.id,{type:'grid',x:p.x,z:p.z,yaw});
   }
-  for(const [slot,a] of s.waiting.entries()){const c=this.car(a.id,a.color),p=waitPoint(w,slot);c.position.copy(p);c.userData.status='waiting';this.plan.set(a.id,{type:'wait',slot,x:p.x,z:p.z,yaw:0})}
+  const restored=physicalSlots??restoreWaitingSlots(s);
+  for(const a of s.waiting){const slot=restored.get(a.id);if(!Number.isInteger(slot)||slot<0)throw Error('Missing restored waiting bay for '+a.id);const c=this.car(a.id,a.color),p=waitPoint(w,slot);c.position.copy(p);c.userData.status='waiting';this.plan.set(a.id,{type:'wait',slot,x:p.x,z:p.z,yaw:0})}
   this.visualDelivered=s.delivered;this.visualBonuses=s.bonuses;this.refreshMarks();this.setCapacity(s.waitingCapacity);this.progress();this.advance(0,true);
  }
  setBoard(s){this.setState(s)}
@@ -199,7 +203,7 @@ export class HarborScene {
   }
  }
  scheduleMove(r){
-  const w=this.world;let t=Math.max(this.clock+.025,this.roadTail),lastBoardAt=t,convoy=[];
+  const w=this.world;const forwardOnly=usesForwardBays(r.before)&&!r.before.extraSlotUsed;w.forward043=forwardOnly;let t=Math.max(this.clock+.025,this.roadTail),lastBoardAt=t,convoy=[];
   for(const e of r.events){
    if(e.type==='bonus'){this.schedule(lastBoardAt,()=>{this.visualBonuses++;this.progress()});continue}
    if(e.type==='depart'){
@@ -216,7 +220,7 @@ export class HarborScene {
    if(e.type!=='board'&&e.type!=='wait')continue;
    const c=this.cars.get(e.id),from=this.plan.get(e.id);if(!c||!from)throw Error('Missing physical ticket for '+e.id);
    const aboard=e.type==='board';let slot=e.slot;
-   if(!aboard){const occupied=new Set([...this.plan.values()].filter(q=>q.type==='wait').map(q=>q.slot));if(occupied.has(slot))slot=Array.from({length:r.after.waitingCapacity},(_,i)=>i).find(i=>!occupied.has(i));}
+   if(!aboard){const occupied=new Map([...this.plan].filter(([,q])=>q.type==='wait').map(([id,q])=>[id,q.slot]));if(usesForwardBays(r.before)){slot=chooseWaitingSlot(r.before,{id:e.id,color:e.color},occupied);if(slot<0)throw Error('No safe waiting bay for '+e.id);}else if([...occupied.values()].includes(slot))slot=Array.from({length:r.after.waitingCapacity},(_,i)=>i).find(i=>![...occupied.values()].includes(i));}
    let dest=aboard?{type:'boat',slot,dock:e.dock}:{type:'wait',slot};
    const obstacles=[...this.plan].filter(([id,q])=>id!==e.id&&(q.type!=='boat'||(aboard&&q.boatKey===e.boatKey))).map(([id,q])=>({...q,id}));
    const path=from.type==='grid'?r.paths[e.id]:[];
@@ -226,7 +230,7 @@ export class HarborScene {
     drive={duration:T,tow:true,verified:true,pose(u){const h=smooth(u/.48)*(1-smooth((u-T+.5)/.5)),p=smooth((u-.48)/(T-.99)),
      x=from.x+(target.x-from.x)*p,z=from.z+(target.z-from.z)*p,point=new w.THREE.Vector3(x,0,z);
      return {x,z,p:point,a:point,b:point,yaw:from.yaw*(1-p),lift:h*1.35,turn:0,acc:0};}};
-   }else try{drive=planDrive(w,{from,path,dest,obstacles})}catch(e){error=e}
+   }else try{drive=planDrive(w,{from,path,dest,obstacles,forwardOnly})}catch(e){error=e}
    if(!drive||drive.verified===false)throw error||Error('No certified quay lane for '+e.id);
    const duration=drive.duration??drive.T;
    if(!Number.isFinite(duration)||duration<=0)throw Error('No physical route for '+e.id);
@@ -234,9 +238,9 @@ export class HarborScene {
    const boat=aboard?this.ferries.get(e.boatKey):null,pilot=boat?.userData.spec?.releaseBy;
    const opens=pilot?this.pilotBoardAt.get(pilot):null;
    const ready=aboard?Math.max(this.berthReady.get(e.boatKey)||0,opens!=null?opens+RAMP_OPEN:0):0;t=Math.max(t,ready);
-   const yields=drive.yields||[],yieldTime=.63;
+   const yields=drive.yields||[],yieldTime=.63;if(forwardOnly&&yields.length)throw Error('Waiting cars must stay stationary');
    if(yields.length){convoy=[];for(const y of yields)this.reserveYield(y,t,yieldTime,false);t+=yieldTime+.06;}
-   const f=aboard?this.ferries.get(e.boatKey):null,canPipe=from.type==='grid'&&!crane&&!yields.length,
+   const f=aboard?this.ferries.get(e.boatKey):null,canPipe=!usesForwardBays(r.before)&&from.type==='grid'&&!crane&&!yields.length,
     start=canPipe?convoyStart(this.jobs,drive,t,Math.max(ready,this.roadBarrier,this.clock+.025)):t,end=start+duration,j={start,end,drive,c,f,slot,id:e.id,dest:e.type,from:from.type};
    if(!canPipe)this.roadBarrier=end+.09;this.jobs.push(j);if(from.type==='grid')convoy.push(j);this.schedule(start,()=>{c.userData.status='driving';this.world.setHeadingArrow?.(c,false);c.tilt.position.z=0;c.glow.visible=false;if(from.type==='wait')this.emit('car')});
    const awaitingPilot=aboard&&this.boatPlan.some(key=>this.ferries.get(key)?.userData.spec?.releaseBy===e.id);
@@ -291,11 +295,16 @@ export class HarborScene {
    }
    const acc=o.acc??(smooth(u/.18)*(1-smooth((u-.2)/.5))-smooth((u-dur+.5)/.3)*(1-smooth((u-dur+.15)/.15)));
    const turn=o.turn??(wrap(j.drive.pose(Math.min(dur,u+.08)).yaw-o.yaw)/.08);
-   c.tilt.rotation.set(Math.asin(clamp((ya-yb)/.58,-.4,.4))+(this.reduced?0:acc*.045),0,this.reduced?0:clamp(turn*.028,-.07,.07));
+   // Keep the real rendered body inside the certified ground footprint at the
+   // quay throat. A near-edge diagonal approach has no cosmetic banking; the
+   // physical height profile and straight-on ramp pitch are retained.
+   const edgeFactor=usesForwardBays(this.state)?1-smooth((w.EDGE+.95-(o.z??o.p.z))/.45):1;
+   const oblique=smooth((Math.abs(Math.sin(o.yaw))-.15)/.35),pitchFactor=1-(1-edgeFactor)*oblique;
+   c.tilt.rotation.set(Math.asin(clamp((ya-yb)/.58,-.4,.4))*pitchFactor+(this.reduced?0:acc*.045*edgeFactor),0,this.reduced?0:clamp(turn*.028,-.07,.07)*edgeFactor);
   }
   this.jobs=this.jobs.filter(j=>j.end>t);this.boatJobs=this.boatJobs.filter(j=>j.end>t);for(const [k,j] of this.arrivals)if(j.end<=t)this.arrivals.delete(k);
   if(this.bump){const b=this.bump,u=clamp((b.until-t)/.62),park=b.c.userData.status==='parked';
-   if(park)b.c.tilt.position.z=this.reduced?0:-.048*Math.sin(Math.PI*(1-u)*3)*u;
+   if(park)b.c.tilt.position.z=this.reduced?0:-(usesForwardBays(this.state) ? .014 : .048)*Math.sin(Math.PI*(1-u)*3)*u;
    if(b.blocker&&b.blocker.userData.status==='parked')b.blocker.glow.visible=(u>0&&Math.sin(u*11)>.05)||this.select.includes(b.blocker.userData.id);
    if(u===0){b.c.tilt.position.z=0;this.bump=null;}
   }

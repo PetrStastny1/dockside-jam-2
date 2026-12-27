@@ -1,0 +1,356 @@
+{
+  "method": "Native touch events, initial empty campaign, 390x844 Chromium. Solver route, immediate taps without waiting, fixed 30Hz scene progression to last physical boarding and then all ferries settled. Not human duration or physical mobile FPS.",
+  "baseline": false,
+  "levels": [
+    {
+      "n": 1,
+      "sol": true,
+      "moves": 6,
+      "delivered": 6,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 14.066666666666627,
+      "allSettledSeconds": 17.70000000000004,
+      "bothSailingFrames": 0,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 531
+    },
+    {
+      "n": 2,
+      "sol": true,
+      "moves": 8,
+      "delivered": 8,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 22.73333333333356,
+      "allSettledSeconds": 26.36666666666669,
+      "bothSailingFrames": 0,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 791
+    },
+    {
+      "n": 3,
+      "sol": true,
+      "moves": 9,
+      "delivered": 9,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 38.73333333333114,
+      "allSettledSeconds": 42.366666666664266,
+      "bothSailingFrames": 16,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 1271
+    },
+    {
+      "n": 4,
+      "sol": true,
+      "moves": 9,
+      "delivered": 9,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 44.66666666666414,
+      "allSettledSeconds": 48.29999999999727,
+      "bothSailingFrames": 0,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 1449
+    },
+    {
+      "n": 5,
+      "sol": true,
+      "moves": 8,
+      "delivered": 8,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 25.399999999998556,
+      "allSettledSeconds": 29.033333333331683,
+      "bothSailingFrames": 4,
+      "partialWestMooredSamples": 305,
+      "maxMooredDrift": 0,
+      "frames": 871
+    },
+    {
+      "n": 6,
+      "sol": true,
+      "moves": 9,
+      "delivered": 9,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 30.399999999998272,
+      "allSettledSeconds": 34.0333333333314,
+      "bothSailingFrames": 0,
+      "partialWestMooredSamples": 313,
+      "maxMooredDrift": 0,
+      "frames": 1021
+    },
+    {
+      "n": 7,
+      "sol": true,
+      "moves": 10,
+      "delivered": 10,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 41.833333333330955,
+      "allSettledSeconds": 45.46666666666408,
+      "bothSailingFrames": 17,
+      "partialWestMooredSamples": 208,
+      "maxMooredDrift": 0,
+      "frames": 1364
+    },
+    {
+      "n": 8,
+      "sol": true,
+      "moves": 11,
+      "delivered": 11,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 48.40000000002763,
+      "allSettledSeconds": 52.0000000000305,
+      "bothSailingFrames": 152,
+      "partialWestMooredSamples": 279,
+      "maxMooredDrift": 0,
+      "frames": 1560
+    },
+    {
+      "n": 9,
+      "sol": true,
+      "moves": 10,
+      "delivered": 10,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 33.76666666669354,
+      "allSettledSeconds": 37.3666666666964,
+      "bothSailingFrames": 136,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 1121
+    },
+    {
+      "n": 10,
+      "sol": true,
+      "moves": 12,
+      "delivered": 12,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 55.26666666671065,
+      "allSettledSeconds": 58.86666666671351,
+      "bothSailingFrames": 63,
+      "partialWestMooredSamples": 78,
+      "maxMooredDrift": 0,
+      "frames": 1766
+    },
+    {
+      "n": 11,
+      "sol": true,
+      "moves": 8,
+      "delivered": 8,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 27.400000000021805,
+      "allSettledSeconds": 31.00000000002467,
+      "bothSailingFrames": 119,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 930
+    },
+    {
+      "n": 12,
+      "sol": true,
+      "moves": 10,
+      "delivered": 10,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 64.00000000005093,
+      "allSettledSeconds": 67.63333333338716,
+      "bothSailingFrames": 10,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 2029
+    },
+    {
+      "n": 13,
+      "sol": true,
+      "moves": 9,
+      "delivered": 9,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 38.366666666669005,
+      "allSettledSeconds": 41.999999999999034,
+      "bothSailingFrames": 0,
+      "partialWestMooredSamples": 56,
+      "maxMooredDrift": 0,
+      "frames": 1260
+    },
+    {
+      "n": 14,
+      "sol": true,
+      "moves": 10,
+      "delivered": 10,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 40.96666666662941,
+      "allSettledSeconds": 44.59999999995944,
+      "bothSailingFrames": 19,
+      "partialWestMooredSamples": 289,
+      "maxMooredDrift": 0,
+      "frames": 1338
+    },
+    {
+      "n": 15,
+      "sol": true,
+      "moves": 10,
+      "delivered": 10,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 41.29999999996244,
+      "allSettledSeconds": 44.93333333329247,
+      "bothSailingFrames": 14,
+      "partialWestMooredSamples": 294,
+      "maxMooredDrift": 0,
+      "frames": 1348
+    },
+    {
+      "n": 16,
+      "sol": true,
+      "moves": 8,
+      "delivered": 8,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 29.566666666639776,
+      "allSettledSeconds": 33.1666666666365,
+      "bothSailingFrames": 0,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 995
+    },
+    {
+      "n": 17,
+      "sol": true,
+      "moves": 10,
+      "delivered": 10,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 44.133333333293194,
+      "allSettledSeconds": 47.73333333328992,
+      "bothSailingFrames": 19,
+      "partialWestMooredSamples": 499,
+      "maxMooredDrift": 0,
+      "frames": 1432
+    },
+    {
+      "n": 18,
+      "sol": true,
+      "moves": 7,
+      "delivered": 7,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 25.166666666643778,
+      "allSettledSeconds": 28.766666666640504,
+      "bothSailingFrames": 0,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 863
+    },
+    {
+      "n": 19,
+      "sol": true,
+      "moves": 11,
+      "delivered": 11,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 44.699999999959346,
+      "allSettledSeconds": 48.333333333289374,
+      "bothSailingFrames": 8,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 1450
+    },
+    {
+      "n": 20,
+      "sol": true,
+      "moves": 11,
+      "delivered": 11,
+      "errors": 0,
+      "shunts": 0,
+      "lastDeliverySeconds": 44.033333333293285,
+      "allSettledSeconds": 47.63333333329001,
+      "bothSailingFrames": 0,
+      "partialWestMooredSamples": 0,
+      "maxMooredDrift": 0,
+      "frames": 1429
+    }
+  ],
+  "interruptions": [
+    {
+      "action": "undo",
+      "level": 8,
+      "movesBefore": 5,
+      "before": [
+        {
+          "dock": 0,
+          "status": "departing"
+        },
+        {
+          "dock": 1,
+          "status": "arriving"
+        }
+      ],
+      "restoredMoves": 4,
+      "staleCallbacks": 0,
+      "queues": [
+        0,
+        0,
+        0
+      ],
+      "resumed": true
+    },
+    {
+      "action": "restart",
+      "level": 8,
+      "movesBefore": 5,
+      "before": [
+        {
+          "dock": 0,
+          "status": "departing"
+        },
+        {
+          "dock": 1,
+          "status": "arriving"
+        }
+      ],
+      "restoredMoves": 0,
+      "staleCallbacks": 0,
+      "queues": [
+        0,
+        0,
+        0
+      ],
+      "resumed": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "hashes": {
+    "rework-core.mjs": "46a5881604786489e812da120edbb445661def7ff6c216283d5ab179d46053fd",
+    "rework-levels.mjs": "85da5bb64db38df99abe75b3891c534a6fb31d3335d159f8328ba4853cebc426",
+    "photo-scene.mjs": "291e1fc05e917f1d2dd13ae6b7f3fff8c5f431005e1d3234d5548db7b3638b3f",
+    "three-world.mjs": "8a60262c87618c9c12ca8d6b3456006896f7f6adf5da9b3c8409b474b7751e31",
+    "public/scene3d/sea.png": "5d238c6bcbb8c167c347709ef1bbe5d6e134b84018aaa43cfb4413e19a8d9927",
+    "public/scene3d/plate.webp": "5f1b57275f351898cbbf3ee363d0ff03a5936b9a2e773d1c96e502f4935d5b71"
+  },
+  "browser": "151.0.7922.34",
+  "summary": {
+    "levels": 20,
+    "nativeCarTaps": 186,
+    "meanLastDeliverySeconds": 37.7449999999959,
+    "meanAllSettledSeconds": 41.36499999999525,
+    "bothSailingFrames": 577,
+    "shunts": 0,
+    "partialWestMooredSamples": 2321,
+    "maxMooredDrift": 0
+  },
+  "pass": true
+}

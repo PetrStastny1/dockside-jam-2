@@ -1,0 +1,170 @@
+{
+  "method": "Exact DP of complete sequences of distinct legal car taps through win or loss, first twenty levels, no aids/reloads, excluding blocked taps, arbitrary wall-clock spacing and restarts. Not a claim that every full history was independently rendered in a browser.",
+  "levels": [
+    {
+      "level": 1,
+      "won": "90",
+      "lost": "0",
+      "total": "90",
+      "states": 26,
+      "edges": 54
+    },
+    {
+      "level": 2,
+      "won": "2880",
+      "lost": "0",
+      "total": "2880",
+      "states": 97,
+      "edges": 307
+    },
+    {
+      "level": 3,
+      "won": "30240",
+      "lost": "0",
+      "total": "30240",
+      "states": 538,
+      "edges": 1455
+    },
+    {
+      "level": 4,
+      "won": "1452",
+      "lost": "4",
+      "total": "1456",
+      "states": 87,
+      "edges": 189
+    },
+    {
+      "level": 5,
+      "won": "3360",
+      "lost": "0",
+      "total": "3360",
+      "states": 144,
+      "edges": 401
+    },
+    {
+      "level": 6,
+      "won": "900",
+      "lost": "12",
+      "total": "912",
+      "states": 71,
+      "edges": 155
+    },
+    {
+      "level": 7,
+      "won": "1540",
+      "lost": "0",
+      "total": "1540",
+      "states": 78,
+      "edges": 167
+    },
+    {
+      "level": 8,
+      "won": "36736",
+      "lost": "32",
+      "total": "36768",
+      "states": 179,
+      "edges": 513
+    },
+    {
+      "level": 9,
+      "won": "13680",
+      "lost": "90",
+      "total": "13770",
+      "states": 163,
+      "edges": 409
+    },
+    {
+      "level": 10,
+      "won": "30240",
+      "lost": "3",
+      "total": "30243",
+      "states": 168,
+      "edges": 486
+    },
+    {
+      "level": 11,
+      "won": "640",
+      "lost": "160",
+      "total": "800",
+      "states": 105,
+      "edges": 241
+    },
+    {
+      "level": 12,
+      "won": "2944",
+      "lost": "60",
+      "total": "3004",
+      "states": 187,
+      "edges": 386
+    },
+    {
+      "level": 13,
+      "won": "1040",
+      "lost": "186",
+      "total": "1226",
+      "states": 108,
+      "edges": 236
+    },
+    {
+      "level": 14,
+      "won": "1800",
+      "lost": "20",
+      "total": "1820",
+      "states": 107,
+      "edges": 255
+    },
+    {
+      "level": 15,
+      "won": "4200",
+      "lost": "8400",
+      "total": "12600",
+      "states": 237,
+      "edges": 662
+    },
+    {
+      "level": 16,
+      "won": "102",
+      "lost": "60",
+      "total": "162",
+      "states": 48,
+      "edges": 100
+    },
+    {
+      "level": 17,
+      "won": "2040",
+      "lost": "120",
+      "total": "2160",
+      "states": 106,
+      "edges": 242
+    },
+    {
+      "level": 18,
+      "won": "192",
+      "lost": "60",
+      "total": "252",
+      "states": 64,
+      "edges": 141
+    },
+    {
+      "level": 19,
+      "won": "4092",
+      "lost": "48",
+      "total": "4140",
+      "states": 95,
+      "edges": 234
+    },
+    {
+      "level": 20,
+      "won": "132",
+      "lost": "144",
+      "total": "276",
+      "states": 52,
+      "edges": 106
+    }
+  ],
+  "total": {
+    "won": "138300",
+    "lost": "9399",
+    "total": "147699"
+  }
+}

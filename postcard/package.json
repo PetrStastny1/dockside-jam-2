@@ -1,12 +1,13 @@
 {
   "name": "dockside-jam-postcard-showcase",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "type": "module",
   "private": true,
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "test": "node --test tests/showcase-core.test.mjs tests/three-boarding-score.test.mjs tests/rules-v04.test.mjs && node tests/campaign041/verify.mjs && node --test tests/campaign042/lanes.test.mjs"
+    "test": "node --test tests/showcase-core.test.mjs tests/three-boarding-score.test.mjs tests/rules-v04.test.mjs && node tests/campaign041/verify.mjs && node --test tests/campaign042/lanes.test.mjs && node tests/campaign041/verify.mjs --v043 && node tests/campaign043/slots-audit.mjs && node tests/campaign043/balance-scope.mjs && node tests/campaign043/slots-replay.mjs && node tests/campaign043/slots-migration.mjs && node tests/campaign043/geometry-regressions.mjs && node tests/campaign043/slots-replay.mjs --permitted",
+    "test:forward": "node tests/campaign043/geometry-masks.mjs /tmp/dockside043-masks.json && VERIFY=1 node tests/campaign043/geometry-build.mjs /tmp/dockside043-masks.json three-forward-atlas.json"
   },
   "devDependencies": {
     "vite": "7.1.12"

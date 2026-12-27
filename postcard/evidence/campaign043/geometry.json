@@ -1,0 +1,156 @@
+{
+  "description": "All attainable geometry masks, adaptive continuous swept OBB + ramp-margin checks on exact runtime endpoint poses and all quantised playback segments, covering the pier, clipped ramp, full-width deck and cabin limit. Signed displacement is positive along both endpoint headings and the intermediate shortest arc of yaw; hence no backwards motion even between sampled frames.",
+  "stats": {
+    "masks": 5863,
+    "cached": 5863,
+    "old": 0,
+    "made": 0,
+    "gaps": 0
+  },
+  "keys": 439,
+  "totalFramePoints": 141390,
+  "minForward": 0.022106572141649312,
+  "levels": [
+    {
+      "level": 1,
+      "states": 27,
+      "moves": 54,
+      "drives": 54,
+      "invalid": 0
+    },
+    {
+      "level": 2,
+      "states": 98,
+      "moves": 307,
+      "drives": 307,
+      "invalid": 0
+    },
+    {
+      "level": 3,
+      "states": 539,
+      "moves": 1455,
+      "drives": 2441,
+      "invalid": 0
+    },
+    {
+      "level": 4,
+      "states": 92,
+      "moves": 189,
+      "drives": 263,
+      "invalid": 0
+    },
+    {
+      "level": 5,
+      "states": 145,
+      "moves": 401,
+      "drives": 578,
+      "invalid": 0
+    },
+    {
+      "level": 6,
+      "states": 74,
+      "moves": 155,
+      "drives": 219,
+      "invalid": 0
+    },
+    {
+      "level": 7,
+      "states": 79,
+      "moves": 167,
+      "drives": 218,
+      "invalid": 0
+    },
+    {
+      "level": 8,
+      "states": 187,
+      "moves": 522,
+      "drives": 633,
+      "invalid": 0
+    },
+    {
+      "level": 9,
+      "states": 168,
+      "moves": 409,
+      "drives": 521,
+      "invalid": 0
+    },
+    {
+      "level": 10,
+      "states": 176,
+      "moves": 495,
+      "drives": 545,
+      "invalid": 0
+    },
+    {
+      "level": 11,
+      "states": 114,
+      "moves": 241,
+      "drives": 325,
+      "invalid": 0
+    },
+    {
+      "level": 12,
+      "states": 202,
+      "moves": 399,
+      "drives": 515,
+      "invalid": 0
+    },
+    {
+      "level": 13,
+      "states": 117,
+      "moves": 236,
+      "drives": 305,
+      "invalid": 0
+    },
+    {
+      "level": 14,
+      "states": 141,
+      "moves": 332,
+      "drives": 436,
+      "invalid": 0
+    },
+    {
+      "level": 15,
+      "states": 240,
+      "moves": 662,
+      "drives": 664,
+      "invalid": 0
+    },
+    {
+      "level": 16,
+      "states": 60,
+      "moves": 114,
+      "drives": 130,
+      "invalid": 0
+    },
+    {
+      "level": 17,
+      "states": 122,
+      "moves": 266,
+      "drives": 323,
+      "invalid": 0
+    },
+    {
+      "level": 18,
+      "states": 67,
+      "moves": 141,
+      "drives": 177,
+      "invalid": 0
+    },
+    {
+      "level": 19,
+      "states": 144,
+      "moves": 358,
+      "drives": 410,
+      "invalid": 0
+    },
+    {
+      "level": 20,
+      "states": 56,
+      "moves": 106,
+      "drives": 114,
+      "invalid": 0
+    }
+  ],
+  "fail": []
+}

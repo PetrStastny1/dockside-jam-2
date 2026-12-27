@@ -1,0 +1,947 @@
+{
+  "buildInputs": {
+    "rework-levels.mjs": "85da5bb64db38df99abe75b3891c534a6fb31d3335d159f8328ba4853cebc426",
+    "waiting-slots.mjs": "e613f1bc292ce8a057588c37aeec74e4ed92e4f5fb8cb668aae7b5f848883d46"
+  },
+  "scope": "Every unaided physically distinct state including loss; save command replay compared to an independent incremental bay tracker.",
+  "sums": {
+    "standard": {
+      "states": 2848,
+      "commands": 7009,
+      "saveReplay": 2848,
+      "restoredWithGaps": 112,
+      "failedAllocations": 0,
+      "crossDockBoardings": 0,
+      "boughtBayBoardings": 0
+    },
+    "towOnly": {
+      "states": 0,
+      "commands": 0,
+      "saveReplay": 0,
+      "restoredWithGaps": 0,
+      "failedAllocations": 0,
+      "crossDockBoardings": 0,
+      "boughtBayBoardings": 0
+    },
+    "bayOnly": {
+      "states": 0,
+      "commands": 0,
+      "saveReplay": 0,
+      "restoredWithGaps": 0,
+      "failedAllocations": 0,
+      "crossDockBoardings": 0,
+      "boughtBayBoardings": 0
+    },
+    "towAndBay": {
+      "states": 0,
+      "commands": 0,
+      "saveReplay": 0,
+      "restoredWithGaps": 0,
+      "failedAllocations": 0,
+      "crossDockBoardings": 0,
+      "boughtBayBoardings": 0
+    }
+  },
+  "rows": [
+    {
+      "level": 1,
+      "byKind": {
+        "standard": {
+          "states": 27,
+          "commands": 54,
+          "saveReplay": 27,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 2,
+      "byKind": {
+        "standard": {
+          "states": 98,
+          "commands": 307,
+          "saveReplay": 98,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 3,
+      "byKind": {
+        "standard": {
+          "states": 539,
+          "commands": 1455,
+          "saveReplay": 539,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 4,
+      "byKind": {
+        "standard": {
+          "states": 92,
+          "commands": 189,
+          "saveReplay": 92,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 5,
+      "byKind": {
+        "standard": {
+          "states": 145,
+          "commands": 401,
+          "saveReplay": 145,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 6,
+      "byKind": {
+        "standard": {
+          "states": 74,
+          "commands": 155,
+          "saveReplay": 74,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 7,
+      "byKind": {
+        "standard": {
+          "states": 79,
+          "commands": 167,
+          "saveReplay": 79,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 8,
+      "byKind": {
+        "standard": {
+          "states": 187,
+          "commands": 522,
+          "saveReplay": 187,
+          "restoredWithGaps": 5,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 9,
+      "byKind": {
+        "standard": {
+          "states": 168,
+          "commands": 409,
+          "saveReplay": 168,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 10,
+      "byKind": {
+        "standard": {
+          "states": 176,
+          "commands": 495,
+          "saveReplay": 176,
+          "restoredWithGaps": 5,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 11,
+      "byKind": {
+        "standard": {
+          "states": 114,
+          "commands": 241,
+          "saveReplay": 114,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 12,
+      "byKind": {
+        "standard": {
+          "states": 202,
+          "commands": 399,
+          "saveReplay": 202,
+          "restoredWithGaps": 8,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 13,
+      "byKind": {
+        "standard": {
+          "states": 117,
+          "commands": 236,
+          "saveReplay": 117,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 14,
+      "byKind": {
+        "standard": {
+          "states": 141,
+          "commands": 332,
+          "saveReplay": 141,
+          "restoredWithGaps": 30,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 15,
+      "byKind": {
+        "standard": {
+          "states": 240,
+          "commands": 662,
+          "saveReplay": 240,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 16,
+      "byKind": {
+        "standard": {
+          "states": 60,
+          "commands": 114,
+          "saveReplay": 60,
+          "restoredWithGaps": 8,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 17,
+      "byKind": {
+        "standard": {
+          "states": 122,
+          "commands": 266,
+          "saveReplay": 122,
+          "restoredWithGaps": 12,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 18,
+      "byKind": {
+        "standard": {
+          "states": 67,
+          "commands": 141,
+          "saveReplay": 67,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 19,
+      "byKind": {
+        "standard": {
+          "states": 144,
+          "commands": 358,
+          "saveReplay": 144,
+          "restoredWithGaps": 44,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    },
+    {
+      "level": 20,
+      "byKind": {
+        "standard": {
+          "states": 56,
+          "commands": 106,
+          "saveReplay": 56,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "bayOnly": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        },
+        "towAndBay": {
+          "states": 0,
+          "commands": 0,
+          "saveReplay": 0,
+          "restoredWithGaps": 0,
+          "failedAllocations": 0,
+          "crossDockBoardings": 0,
+          "boughtBayBoardings": 0,
+          "exampleFailures": []
+        }
+      }
+    }
+  ]
+}
