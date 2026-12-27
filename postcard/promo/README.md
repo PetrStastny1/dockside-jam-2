@@ -19,3 +19,5 @@ node promo/check-video.mjs
 This re-decodes the entire MP4, checks its checksum and container/stream constraints, and fails for unexpected black intervals or a capture that did not win. The browser trace in `capture-report.json` includes the source file hashes, each committed native input, seats delivered, the peak waiting count, final ferry totals and verified local results.
 
 Navigation revision: the capture also emits thirteen additional real frames at fixed wall-time intervals, covering ferry departure/arrival and the final board. These are inspection evidence alongside the renderer's geometry-specific tests.
+
+Scale revision: the default seven-move recording reaches the reported 8/12 state through six gestures (one green car on the five-place ferry, the four other greens still on the lot). The interaction pauses, without pausing the game clock, so the cars can finish boarding and their scale can be compared on screen. The final four-car convoy finishes the same puzzle. `scale-comparison.jpg` is a frame decoded from the resulting MP4 shortly before the final tap.

@@ -20,9 +20,17 @@ function extract(img,sx=0,sy=0,sw=img.width,sh=img.height){
 }
 function rgbHue(r,g,b,max,min){let d=max-min;if(d<.00001)return 0;return ((max===r?(g-b)/d:max===g?(b-r)/d+2:(r-g)/d+4)/6+1)%1}
 function rgbOut(h,s,l){let k=(n)=>(n+h*12)%12,a=s*Math.min(l,1-l),f=(n)=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0)*255,f(8)*255,f(4)*255]}
-function splitRamp(src){let body=surface(src.width,src.height),cut=.768,sh=Math.ceil(src.height*(1-cut)),ramp=surface(src.width,sh),c=body.getContext('2d'),r=ramp.getContext('2d');
- c.drawImage(src,0,0);function path(ctx){let w=src.width,h=src.height;ctx.beginPath();ctx.moveTo(w*.246,h*.767);ctx.lineTo(w*.753,h*.767);ctx.lineTo(w*.789,h*.856);ctx.lineTo(w*.858,h*.899);ctx.lineTo(w*.87,h);ctx.lineTo(w*.125,h);ctx.lineTo(w*.14,h*.899);ctx.lineTo(w*.209,h*.858);ctx.closePath()}
- r.save();r.translate(0,-src.height*cut);path(r);r.clip();r.drawImage(src,0,0);r.restore();c.save();c.globalCompositeOperation='destination-out';path(c);c.fill();c.fillRect(0,src.height*.914,src.width,src.height*.09);c.restore();return {body,ramp}
+// The original plate depicts a narrow crossing launch. This sister ship is a
+// broad-beam vehicle ferry: refit the unobstructed steel-and-rail section, not
+// the cargo sprites. Build the new plate just once, before recolouring it.
+const HULL_SECTIONS=[[0,.047],[.20,.134],[.406,.235],[.768,.867],[1,1]];
+const shipY=y=>{let i=1;while(i<HULL_SECTIONS.length-1&&y>HULL_SECTIONS[i][0])i++;let [a,b]=HULL_SECTIONS[i-1],[c,d]=HULL_SECTIONS[i];return b+(y-a)/(c-a)*(d-b)};
+const HINGE=shipY(.768);
+function vehicleFerry(src){let o=surface(src.width,src.height),c=o.getContext('2d');c.imageSmoothingQuality='high';
+ for(let i=1;i<HULL_SECTIONS.length;i++){let [a,b]=HULL_SECTIONS[i-1],[e,f]=HULL_SECTIONS[i];let y=Math.round(b*o.height),end=Math.round(f*o.height);c.drawImage(src,0,a*src.height,src.width,(e-a)*src.height,0,y,o.width,end-y)}return o}
+function splitRamp(src){let body=surface(src.width,src.height),cut=HINGE,sh=Math.ceil(src.height*(1-cut)),ramp=surface(src.width,sh),c=body.getContext('2d'),r=ramp.getContext('2d');
+ c.drawImage(src,0,0);function path(ctx){let w=src.width,h=src.height;ctx.beginPath();[[.246,.767],[.753,.767],[.789,.856],[.858,.899],[.87,1],[.125,1],[.14,.899],[.209,.858]].forEach(([x,y],i)=>i?ctx.lineTo(w*x,h*shipY(y)):ctx.moveTo(w*x,h*shipY(y)));ctx.closePath()}
+ r.save();r.translate(0,-src.height*cut);path(r);r.clip();r.drawImage(src,0,0);r.restore();c.save();c.globalCompositeOperation='destination-out';path(c);c.fill();c.fillRect(0,src.height*shipY(.914),src.width,src.height*(1-shipY(.914)));c.restore();return {body,ramp}
 }
 // Contact shadow is derived from the exact photographed car alpha. Keeps
 // sun direction consistent across all independently moving cutouts.
@@ -58,15 +66,15 @@ function pathCurve(points){let seq=points.filter((p,i)=>!i||Math.hypot(p.x-point
 }
 // Normalized coordinates of real hand-authored photograph plates. Ship deck
 // interior and ramp location use the cutout's own geometry, not game state.
-const SOURCE={parking:[.045,.528,.92,.35],waiting:[.106,.421,.788,.092],shore:.398,boat:[.171,.145,.282,.252],deckTop:.406,deckBottom:.771,ramp:.925};
+const SOURCE={parking:[.045,.528,.92,.35],waiting:[.106,.421,.788,.092],shore:.398,boat:[.171,.145,.282,.252],deckTop:shipY(.415),deckBottom:shipY(.761),ramp:shipY(.925)};
 function makeLayout(w,h,s){
  const landscape=w/h>1.18,compact=h<500,cols=s?.width||4,rows=s?.height||4,cnt=s?.waitingCapacity||5;
  let park,wait,ships,base=1,shipPart,parkingPart,ground,landLeftTop,landLeftBottom,rightGrid,routeLaneY;
  if(!landscape){
    let pad=w*.036;const shore=h*.397,waitY=h*.419,waitH=h*.087,parkY=h*.530,parkH=h*.344;
    park=box(pad,parkY,w-2*pad,parkH);wait=box(w*.130,waitY,w*.740,waitH);
-   let sw=Math.min(w*.350,h*.124),shipH=Math.min(h*.248,sw*2.00),bottom=shore+h*.004;
-   ships=[box(w*.325-sw*.5,bottom-shipH,sw,shipH),box(w*.725-sw*.5,bottom-shipH,sw,shipH)];
+   let sw=Math.min(w*.398,h*.218),shipH=Math.min(h*.269,sw*1.64),bottom=shore-h*.005;
+   ships=[box(w*.355-sw*.5,bottom-shipH,sw,shipH),box(w*.757-sw*.5,bottom-shipH,sw,shipH)];
    base=w/390;ground=shore;
  }else{
    // A continuous marina viewed from above; road on left, moorings right.
@@ -76,8 +84,10 @@ function makeLayout(w,h,s){
    landLeftTop=w*(.112-.083*clamp((pTop/h-.14)/.67,0,1));landLeftBottom=w*(.035);rightGrid=w*.490;
    park=box(landLeftBottom,pTop,rightGrid-landLeftBottom,pBot-pTop);
    routeLaneY=Math.max(h*.161,pTop-(pBot-pTop)/Math.max(rows,1)*.47);
-   let right=w-split,sw=Math.min(w*.180,h*.193),shipH=Math.min(h*.350,sw*1.83),bottom=h*.550;
-   ships=[box(w*.671-sw*.5,bottom-shipH,sw,shipH),box(w*.875-sw*.5,bottom-shipH,sw,shipH)];
+   let right=w-split,sw=Math.min(w*.177,h*.356),shipH=Math.min(h*.401,sw*1.49),bottom=h*.541;
+   // Moor the wide starboard hull inboard of the raised end bollard,
+   // including its full five-car load and landing bounce.
+   ships=[box(w*.666-sw*.5,bottom-shipH,sw,shipH),box(w*.853-sw*.5,bottom-shipH,sw,shipH)];
    wait=box(w*.579,h*.625,w*.367,h*.146);
    base=Math.min(h/680,w/1000);ground=bottom-h*.007;
    shipPart=box(split,0,right,h);parkingPart=box(0,0,split,h)
@@ -88,9 +98,13 @@ function makeLayout(w,h,s){
  return {w,h,landscape,park,wait,ships,cw,ch,ww,wh,cols,rows,ground,base,shipPart,parkingPart,
   edge,routeLaneY,xy(x,y){return edge(x+.5,y+.5)},
   waitAt(i){return {...P(wait.x+(i+.5)*ww,wait.y+wh*.49),w:ww*.83,h:wh*.83}},
-  berth(d,k,b){let q=ships[d],cap=b?.capacity||4,odd=cap%2&&k===cap-1,rows=Math.ceil(cap/2),top=SOURCE.deckTop,bot=SOURCE.deckBottom,row=Math.floor(k/2),p=odd?.49:k%2?.672:.316;let cellH=(bot-top)*q.h/rows;
-   return {x:q.x+q.w*p,y:q.y+q.h*top+(row+.5)*cellH,w:q.w*.263,h:cellH*.99}},
-  ramp(d){let q=ships[d];return P(q.x+.50*q.w,q.y+.957*q.h)},
+  // Every car, including the first car of a five-car sailing, is the same
+  // model at the same quay depth. Capacity selects marked berths, not scale.
+  berth(d,k,b){let q=ships[d],cap=b?.capacity||4,front=Math.min(3,cap),row=k<front?0:1,n=row?cap-front:front,
+   col=row?k-front:k,step=.240,cx=.5+(col-(n-1)/2)*step,
+   top=SOURCE.deckTop,span=SOURCE.deckBottom-top,cy=top+span*(row?.749:.249);
+   return {x:q.x+q.w*cx,y:q.y+q.h*cy,w:q.w*.225,h:q.h*span*.485}},
+  ramp(d){let q=ships[d];return P(q.x+.50*q.w,q.y+shipY(.957)*q.h)},
   carBox(dir,row=null){let horiz=dir==='E'||dir==='W',r=row==null?rows*.5:row+.5,w=edge(1,r).x-edge(0,r).x;return {w:w*(horiz?.91:.84),h:ch*(horiz?.88:.872)}},
  };
 }
@@ -98,7 +112,7 @@ export class HarborScene{
  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});if(!this.ctx)throw Error('Could not create the harbour canvas');this.state=null;this.clock=0;this.last=null;this.jobs=[];this.boatJobs=[];this.arrivals=new Map();this.select=[];this.lanePreview=null;this.reach=[];this.reduced=false;this.imgs=null;this.width=0;this.height=0;this.dpr=1;this._dirty=true;this.colors=new Map();this.staticLayer=null;this.shadows=new Map();this.jolts=new Map();this.rings=[];this.fullBadge=[];
  this._lost=false;this.onContextLoss=()=>{this._lost=true;this._dirty=true};this.onContextRestore=()=>{this.ctx=canvas.getContext('2d',{alpha:false});this._lost=false;this._dirty=true;this.resize(true);this.render()};canvas.addEventListener('contextlost',this.onContextLoss);canvas.addEventListener('contextrestored',this.onContextRestore);this.ready=this.load().then(()=>{this.resize(true);this.render()});this.resize();
  }
- async load(){let root='./photo/';const [bg,ship,atlas,landscape]=await Promise.all([image(root+'background.webp'),image(root+'ferry.webp'),image(root+'cars.webp'),image(root+'landscape.webp')]);this.imgs={bg,landscape,ship:scaleImage(extract(ship),1250),cars:{}};
+ async load(){let root='./photo/';const [bg,ship,atlas,landscape]=await Promise.all([image(root+'background.webp'),image(root+'ferry.webp'),image(root+'cars.webp'),image(root+'landscape.webp')]);this.imgs={bg,landscape,ship:vehicleFerry(scaleImage(extract(ship),1250)),cars:{}};
  const crops={N:[0,0,500,630],W:[510,0,744,630],S:[0,640,500,614],E:[510,640,744,614]};for(let [dir,[x,y,w,h]] of Object.entries(crops)){this.imgs.cars[dir]=extract(atlas,x*atlas.width/1254,y*atlas.height/1254,w*atlas.width/1254,h*atlas.height/1254)}
  this.glints=glintSet(bg);this.wideGlints=glintSet(landscape,.54,.56);this.foam=foamCutout(bg);this.assetLoaded=true;
  }
@@ -265,8 +279,8 @@ export class HarborScene{
   if(i<b.loaded&&!pending.some(j=>j.dest.slot===i)){
    let glow=this.rings.find(j=>j.key===b.key&&j.slot===i),age=glow?this.clock-glow.t:2;
    if(age>=0&&age<.55&&!this.reduced){c.save();c.globalAlpha=(1-age/.55)*.76;c.strokeStyle='#fff7c0';c.shadowColor='#ffcf6a';c.shadowBlur=6;c.lineWidth=Math.max(1.2,q.w*.009);rounded(c,x-w*(.55+age*.25),y-h*(.44+age*.14),w*(1.1+age*.5),h*(.88+age*.28),Math.max(1,q.w*.035));c.stroke();c.restore()}
-   this.drawCar(b.color,'N',P(x,y),{w:w*1.15,h:h*.97},1)}}
- if(q.fold>=.01){let m=sprite.ramp,cut=.768,f=q.fold,top=q.y+cut*q.h;
+   this.drawCar(b.color,'N',P(x,y),{w,h},1)}}
+ if(q.fold>=.01){let m=sprite.ramp,cut=HINGE,f=q.fold,top=q.y+cut*q.h;
   // Pivot around the actual hinge. The outside of the loading gate rotates
   // back into view after passing edge-on, rather than sliding up the deck.
   const projected=Math.cos(f*Math.PI*.85),rh=q.h*(1-cut),thick=Math.max(1.2,q.w*.022)*Math.sin(f*Math.PI*.85);
@@ -275,7 +289,7 @@ export class HarborScene{
    c.beginPath();c.moveTo(q.x+q.w*.151,top+projected*rh*.95);c.lineTo(q.x+q.w*.847,top+projected*rh*.95);c.stroke();c.restore()}
  }
  // A small enamel sign matches the original visual language and leaves livery visible.
- let next=this.state?.ferries?.[d]?.[b.index+1]?.color,txt=visibleLoaded+'/'+b.capacity,ww=q.w*.42,hh=Math.max(13,q.w*.12),x=q.x+(q.w-ww)/2,y=q.y+q.h*.325-hh*.48;
+ let next=this.state?.ferries?.[d]?.[b.index+1]?.color,txt=visibleLoaded+'/'+b.capacity,ww=q.w*.42,hh=Math.max(13,q.w*.12),x=q.x+(q.w-ww)/2,y=q.y+q.h*shipY(.302)-hh*.48;
  c.save();rounded(c,x,y,ww,hh,hh*.42);c.fillStyle=visibleLoaded===b.capacity?'rgba(152,101,28,.96)':'rgba(13,42,59,.90)';c.fill();c.strokeStyle=visibleLoaded===b.capacity?'#ffde82':'rgba(240,223,181,.86)';c.lineWidth=.9;c.stroke();c.fillStyle='#ffefd2';c.font='800 '+(hh*.72)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x+ww*(next?.37:.5),y+hh*.53);if(next){c.fillStyle='#ead9ad';c.beginPath();c.moveTo(x+ww*.64,y+hh*.34);c.lineTo(x+ww*.71,y+hh*.50);c.lineTo(x+ww*.64,y+hh*.66);c.fill();c.fillStyle=KEYCOL[next]||'#fff';c.beginPath();c.arc(x+ww*.83,y+hh*.5,hh*.28,0,TAU);c.fill();c.strokeStyle='#ffebbb';c.stroke()}c.restore();c.restore()
  }
  pointForCar(id){let c=this.state?.cars.find(a=>a.id===id);if(!c)return null;let p=this.layout.xy(c.x,c.y),r=this.canvas.getBoundingClientRect();return {x:r.left+p.x,y:r.top+p.y}}
@@ -293,7 +307,10 @@ export class HarborScene{
   let ramp=L.ramp(dest.dock);
   if(!fromWait){if(L.landscape){let lane=L.w*.522;pts.push(P(pts.at(-1).x,L.routeLaneY),P(lane,L.routeLaneY),P(lane,L.h*.605),P(ramp.x,L.h*.605))}
    else {let q=L.wait,needed=Math.max(this.state?.waiting?.length||0,0),choices=[L.w*.087,L.w*.913];for(let z=needed;z<(this.state?.waitingCapacity||5);z++)choices.push(L.waitAt(z).x);let prev=pts.at(-1),bx=needed>=(this.state?.waitingCapacity||5)?(dest.dock===0?L.w*.087:L.w*.913):choices.sort((a,b)=>Math.abs(a-prev.x)+Math.abs(a-ramp.x)*1.5-Math.abs(b-prev.x)-Math.abs(b-ramp.x)*1.5)[0];pts.push(P(bx,q.y+q.h*1.12),P(bx,q.y-q.h*.10),P(ramp.x,q.y-q.h*.10))}}
-  pts.push(ramp,P(ramp.x,L.ships[dest.dock].y+L.ships[dest.dock].h*.835));
+  pts.push(ramp,P(ramp.x,L.ships[dest.dock].y+L.ships[dest.dock].h*shipY(.835)));
+  // Align with the marked lane before stopping: the moving car and its
+  // parked sprite share heading and footprint at the handoff.
+  pts.push(P(end.x,end.y+end.h*.47));
  }pts.push(end);return pathCurve(pts)
  }
  animate(r){if(!r?.ok||!r.after)return;let now=this.clock,before=r.before,known=new Map((before.boats||[]).filter(Boolean).map(b=>[b.key,b]));for(let b of r.arrivals||[])known.set(b.key,b);
@@ -334,8 +351,18 @@ export class HarborScene{
  // pivot, animate the shortest angular turn instead of snapping at start.
  const turn=ease(clamp(u/.16,0,1));
  if(u<.16){const delta=Math.atan2(Math.sin(angle-startAngle),Math.cos(angle-startAngle));angle=startAngle+delta*turn}
- const dir=t<j.start?heading:DIRA[((Math.round(angle/(Math.PI/2))%4)+4)%4],base=L.carBox(dir,j.c.y),dest=j.dest.type==='wait'?L.waitAt(j.dest.slot):L.berth(j.dest.dock,j.dest.slot,j.boat),blend=ease(clamp((u-.48)/.52,0,1));let dims={w:base.w+(dest.w-base.w)*blend,h:base.h+(dest.h-base.h)*blend};
- if(t<j.start){let b=j.path[0];if(b){let p=L.xy(b.x,b.y);this.drawCar(j.c.color,dir,p,base)}continue}if(!this.reduced){p.y-=.85*Math.sin(u*Math.PI);if(j.dest.type==='boat'&&u>.65&&u<.91)p.y-=Math.sin((u-.65)/.26*Math.PI)*Math.max(1.0,L.base*1.8)}let theta=angle-Math.round(angle/(Math.PI/2))*Math.PI/2;if(L.landscape&&p.x>L.w*.491&&p.x<L.w*.552&&p.y<L.h*.61||!L.landscape&&(p.x<L.w*.125||p.x>L.w*.875)&&p.y<L.park.y&&p.y>L.ground)dims={w:dims.w*.76,h:dims.h*.76};this.drawCar(j.c.color,dir,p,dims,1,theta)}
+ const dir=t<j.start?heading:DIRA[((Math.round(angle/(Math.PI/2))%4)+4)%4],base=L.carBox(dir,j.c.y),dest=j.dest.type==='wait'?L.waitAt(j.dest.slot):L.berth(j.dest.dock,j.dest.slot,j.boat);
+ // Interpolate the *same bitmap scale* that will actually be painted at each
+ // endpoint. Side and end views have different trim sizes in the photo atlas:
+ // interpolating rectangles instead made a car change size with steering.
+ const unit=(dims,d)=>{let b=this.imgs.cars[d];return Math.min(dims.w/b.width,dims.h/b.height)};
+ let K=(j.from!=null?unit(L.waitAt(j.from),'N')*.90:unit(L.carBox(heading,j.c.y),heading)),endK=unit(dest,'N')*(j.dest.type==='wait'?.90:1);
+ // Atlas side/end photos use different pixel scales. Normalize to the actual
+ // road view for each heading, and complete the perspective change by the ramp.
+ const roadK=unit(base,dir),roadStartK=unit(L.carBox(heading,j.c.y),heading),roadNorthK=unit(L.carBox('N',j.c.y),'N');
+ const blend=ease(clamp((u-.12)/.77,0,1));let s=roadK*((K/roadStartK)*(1-blend)+endK/roadNorthK*blend);
+ let bit=this.imgs.cars[dir],dims={w:bit.width*s,h:bit.height*s};
+ if(t<j.start){let b=j.path[0];if(b){let p=L.xy(b.x,b.y);this.drawCar(j.c.color,dir,p,base)}continue}if(!this.reduced){p.y-=.85*Math.sin(u*Math.PI);if(j.dest.type==='boat'&&u>.65&&u<.91)p.y-=Math.sin((u-.65)/.26*Math.PI)*Math.max(1.0,L.base*1.8)}let theta=angle-Math.round(angle/(Math.PI/2))*Math.PI/2;this.drawCar(j.c.color,dir,p,dims,1,theta)}
  }
  emitSound(name){try{this.onSound?.(name)}catch{}}
  frame(ms){let dt=this.last===null?0:clamp((ms-this.last)*.001,0,.30);this.last=ms;this.clock+=dt;if(!this.imgs||!this.state)return;

@@ -64,7 +64,11 @@ try {
   // standalone rules before playing; never write a move into the browser.
   const optimum=C.optimum(first);assert(optimum.solved&&optimum.path.length);
   const boardSignature=first.cars.map(c=>c.color[0]).join('');
-  const postcardWitness=boardSignature==='bggybgrgrgry'?'c0_0,c2_0,c3_0,c3_1,c3_2,c2_1,c0_2':'';
+  // The scale-regression witness deliberately settles at the owner's exact
+  // 8/12 board: one green on the final ferry and four identical greens on land.
+  // The final four-car convoy then finishes the actual seven-move puzzle.
+  const scaleStory=boardSignature==='bggybgrgrgry'&&!process.env.PROMO_LEADERS;
+  const postcardWitness=scaleStory?'c0_0,c3_0,c3_1,c2_1,c0_2,c3_2,c2_0':'';
   const witness=(process.env.PROMO_LEADERS||postcardWitness).split(',').filter(Boolean);
   let plannedState=first;
   const tutorialCar=levels.find(level=>level.id===first.levelId)?.tutorialCar;
@@ -127,11 +131,17 @@ try {
   // Allow the full opening to read before the first touch. Distribute native
   // gestures over the actual clock and let final traffic finish on its own.
   const startMs=950,lastMs=+process.env.PROMO_FINAL_TOUCH_MS||11950;
-  const schedule=plan.map((_,i)=>startMs+(lastMs-startMs)*i/Math.max(1,plan.length-1));
+  const schedule=scaleStory?[950,2850,4000,5150,6400,7800,Number(process.env.PROMO_FINAL_TOUCH_MS)||21300]:
+    plan.map((_,i)=>startMs+(lastMs-startMs)*i/Math.max(1,plan.length-1));
   let state=first;
   for(let j=0;j<plan.length;j++){
     await wait(schedule[j]-(stamp()-begin));
     const trail=plan[j];
+    if(scaleStory&&j===plan.length-1){
+      assert.equal(state.delivered,8);assert.equal(state.boats[1]?.loaded,1);assert.equal(state.boats[1]?.capacity,5);
+      assert.equal(state.waiting.length,0);assert.deepEqual(state.cars.map(c=>c.id),['c1_0','c2_0','c1_1','c1_2']);
+      evidence.greenDeckComparison={delivered:8,capacity:5,loaded:1,parked:4,atMs:Math.round(stamp()-begin)};
+    }
     state=await gesture(state,trail,j===0&&trail.length>1);
   }
   assert.equal(state.status,'won','recording never won');
@@ -144,7 +154,7 @@ try {
   evidence.finalCarsDelivered=state.delivered;
   evidence.peakWaiting=Math.max(...evidence.actions.map(a=>a.waiting));
   evidence.ferriesDeparted=state.departed.reduce((a,b)=>a+b,0);
-  if(postcardWitness){assert.equal(evidence.peakWaiting,5,'missed full queue');assert.equal(evidence.ferriesDeparted,4,'missed sailing');}
+  if(scaleStory){assert.equal(evidence.peakWaiting,4,'missed red/green queue build-up');assert.equal(evidence.ferriesDeparted,4,'missed sailing');}
   await wait(Math.max(1500,21300-(stamp()-begin)));
   stopArrival=stamp();recording=false;
   await session.send('Page.stopScreencast');
@@ -212,6 +222,7 @@ try {
   for(const t of [3.7,4.6,5.6,9.1,10.4,11.8,13.2,14.4,15.8,17.2,18.6,19.8,20.8]){
     if(t<clipLength-.65)filmFrames.push(['motion-'+t.toFixed(1),t]);
   }
+  if(evidence.greenDeckComparison)filmFrames.push(['scale-comparison',evidence.greenDeckComparison.atMs/1000-.4]);
   for(const [name,time] of filmFrames)runFfmpeg(['-ss',String(time),'-i',video,'-frames:v','1','-q:v','2',join(output,name+'.jpg')]);
   evidence.decodedEvidence=Object.fromEntries(filmFrames);
   console.log(JSON.stringify({clipLength,sourceFrames:frames.length,sourceFps:evidence.sourceMeanCaptureFps,winPanelAtMs:evidence.winPanelAtMs,outputs:evidence.outputs},null,2));

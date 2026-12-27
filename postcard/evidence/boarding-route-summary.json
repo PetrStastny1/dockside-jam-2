@@ -1,0 +1,59 @@
+{
+  "poses": 4904,
+  "onscreenAlphaSamples": 71152411,
+  "overlappingSamples": 0,
+  "rows": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "uniqueRenderedPoses": 1301,
+      "intersections": {
+        "island": 0,
+        "left coast": 0,
+        "quay": 0
+      },
+      "first": {}
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "uniqueRenderedPoses": 1137,
+      "intersections": {
+        "island": 0,
+        "left coast": 0,
+        "quay": 0
+      },
+      "first": {}
+    },
+    {
+      "viewport": [
+        393,
+        664
+      ],
+      "uniqueRenderedPoses": 1126,
+      "intersections": {
+        "island": 0,
+        "left coast": 0,
+        "quay": 0
+      },
+      "first": {}
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "uniqueRenderedPoses": 1340,
+      "intersections": {
+        "island": 0,
+        "left coast": 0,
+        "quay": 0
+      },
+      "first": {}
+    }
+  ]
+}
