@@ -10,6 +10,8 @@ const canvas=document.querySelector('#harbor'), hud=document.querySelector('#hud
 const KEY='dockside.jam.sunny.v1', LEGACY_KEY='dockside.jam.showcase.v1';
 const audio=createAudio(), portal=createPortal({onBlocked:()=>lifecycle(),onMute:()=>lifecycle(),onAccount:()=>{load();if(scene)open(0,true)}});
 const defaults=()=>({lang:'en',records:{},tutorialSeen:false,settings:{music:true,sfx:true,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches},attempt:null});
+let physical={delivered:0,bonuses:0,charged:0},syncing=false;
+const moveLeaders=new Set(),paidLeaders=new Set();
 let profile=defaults(),scene,level,state,idx=0,commands=[],history=[],screen='play',returnScreen='play',press=null,started=false,committed=false,earned=0,finishToken=0,finishAt=0,guideKey='',tutorialSeen=false,pausedByVisibility=false,undoCount=0,keyboardId=null,earnedStars=0,newBest=false;
 const t=(en,cs)=>profile.lang==='cs'?cs:en;
 const safeNumber=(n,max=999999)=>Number.isFinite(n)?Math.min(max,Math.max(0,Math.floor(n))):0;
@@ -31,19 +33,33 @@ function load(){
   }
 }
 // Score rewards real boarding and whole-convoy perfect loads; efficient routing and clean play count.
-function scoreOf(s){return Math.max(0,100*s.delivered+250*s.bonuses-25*s.moves-50*undoCount)}
+function scoreOf(s,counts=s){return Math.max(0,100*counts.delivered+250*counts.bonuses-25*(counts.charged??s.moves)-50*undoCount)}
+// Rules reserve seats at dispatch. The score and manifest follow the cars rather than the reservation.
+function onBoarding({delivered,bonuses,carId}){if(!state||syncing)return;const prev=physical;
+ // A move's fare is collected on its leader's real landing. Rapidly reserving seven
+ // routes never charges seven fares against a first car that is still on the ramp.
+ if(carId&&moveLeaders.has(carId))paidLeaders.add(carId);
+ physical={delivered,bonuses,charged:paidLeaders.size};
+ if(bonuses>prev.bonuses)showToast(t('Perfect load!','Plná loď!')+' +'+(bonuses-prev.bonuses)*250);
+ else if(delivered===state.totalCars&&prev.delivered<delivered)showToast(t('All aboard!','Všichni na palubě!'));
+ update();}
+function syncScene(){syncing=true;try{
+ const ashore=new Set([...state.waiting,...state.cars].map(c=>c.id));moveLeaders.clear();paidLeaders.clear();
+ for(const ids of commands){const id=ids[0];moveLeaders.add(id);if(!ashore.has(id))paidLeaders.add(id);}
+ physical={delivered:state.delivered,bonuses:state.bonuses,charged:paidLeaders.size};scene.setState(state);
+ }finally{syncing=false;}}
 function starsOf(){const par=level.par??Math.ceil(state.totalCars/2),raw=state.moves<=par?3:state.moves<=par+3?2:1;return Math.min(undoCount?2:3,raw)}
 function save(){if(!state)return;try{profile.attempt={index:0,moves:commands,committed,undoCount};portal.setItem(KEY,JSON.stringify(profile))}catch{}}
 function lifecycle(){
-  const blocked=document.hidden||screen!=='play'||state?.status!=='playing';
+  const blocked=document.hidden||screen!=='play'||pausedByVisibility;
   audio.set({sfx:profile.settings.sfx,music:profile.settings.music,muted:document.hidden||portal.muted()||pausedByVisibility});
-  audio.active(!blocked&&started);portal.playing(!blocked&&started&&!pausedByVisibility);
+  audio.active(!blocked&&started&&(state?.status==='playing'||!!scene?.busy));portal.playing(!blocked&&started&&state?.status==='playing');
 }
 const ui=createUI(hud,{onAction});
 function update(){
   if(!state)return;
   scene?.setReachable?.(state.cars.filter(c=>preview(state,c.id).ok).map(c=>c.id));
-  ui.update({lang:profile.lang,level:1,total:1,score:scoreOf(state),delivered:state.delivered,totalCars:state.totalCars,stars:screen==='won'?earnedStars:0,moves:state.moves,canUndo:history.length>0&&!committed,settings:profile.settings,screen,best:profile.records[1]?.score??0,bonuses:state.bonuses,newBest,tutorial:!tutorialSeen&&state.moves===0});
+  ui.update({lang:profile.lang,level:1,total:1,score:scoreOf(state,physical),delivered:physical.delivered,totalCars:state.totalCars,stars:screen==='won'?earnedStars:0,moves:state.moves,canUndo:history.length>0&&!committed,settings:profile.settings,screen,best:profile.records[1]?.score??0,bonuses:physical.bonuses,newBest,tutorial:!tutorialSeen&&state.moves===0});
   document.documentElement.lang=profile.lang;canvas.setAttribute('aria-label',t('Interactive harbour. Tap a car or draw a convoy. Arrow keys select; Enter dispatches.','Přístav. Klepni na auto, nebo táhni kolonu. Šipky vybírají, Enter odešle.')); lifecycle();
 }
 function clearPress(){const active=press;press=null;if(active){try{canvas.releasePointerCapture(active.pointer)}catch{}}meter.hidden=true;scene?.highlight([],'active');}
@@ -54,7 +70,7 @@ function open(i,restore=false){
     for(const ids of attempt.moves){const r=dispatch(state,ids);if(!r.ok)break;history.push(state);commands.push([...r.carIds]);state=r.after}
     committed=!!attempt.committed&&state.status==='won';undoCount=attempt.undoCount??0;
   }
-  scene.setState(state);scene.setReducedMotion?.(profile.settings.reducedMotion);
+  syncScene();scene.setReducedMotion?.(profile.settings.reducedMotion);
   if(state.status!=='playing')settle(true);else{save();update();guide()}
 }
 function changeScreen(s){finishToken++;clearPress();screen=s;guideKey='';ui.guide(null);update();if(s==='play'&&state.status!=='playing')settle(false);else if(s==='play')guide()}
@@ -80,16 +96,10 @@ function settle(immediate=false){
     finishAt=0;update();
   };
   if(immediate){finish();return}
-  // Let every final car and ship reach its visual destination before results.
-  // The animation clock freezes with pause/visibility. Bound only a genuinely
-  // stuck renderer, never interrupt a normally pending arrival or departure.
-  const activeUntil=()=>Math.max(scene?.clock??0,...(scene?.jobs??[]).map(j=>j.end),...(scene?.boatJobs??[]).map(j=>j.end),...[...(scene?.arrivals?.values?.()??[])].map(j=>j.end));
-  const waitLimit=Math.max(12000,Math.min(30000,(activeUntil()-(scene?.clock??0))*1000+2200));
-  let last=performance.now(),elapsed=0;finishAt=last+1000;
-  const check=()=>{if(token!==finishToken)return;const now=performance.now(),delta=Math.max(0,Math.min(250,now-last));last=now;
-    if(screen!=='play'||document.hidden||pausedByVisibility){setTimeout(check,100);return}
-    elapsed+=delta;const busy=activeUntil()>(scene?.clock??0)+.002;
-    if(elapsed>=1000&&(!busy||elapsed>=waitLimit))finish();else setTimeout(check,80);
+  // The animation clock freezes while paused or backgrounded. Do not use a wall-clock
+  // deadline: the last action can legitimately dispatch three successive east ferries.
+  const check=()=>{if(token!==finishToken)return;
+    if(screen==='play'&&!document.hidden&&!pausedByVisibility&&!scene.busy)finish();else setTimeout(check,80);
   };setTimeout(check,80);
 }
 function start(){if(!started){started=true;lifecycle()}audio.unlock()}
@@ -97,10 +107,12 @@ function act(ids){
   if(screen!=='play'||state.status!=='playing')return;
   start();const r=dispatch(state,ids);
   if(!r.ok){audio.effect('blocked');showToast(r.reason==='capacity'||r.reason==='full'?t('Not enough room. Try a shorter convoy.','Není dost místa. Zkus kratší kolonu.'):t('Choose a car with a free route.','Vyber auto s volnou cestou.'));return false}
-  history.push(state);state=r.after;commands.push([...r.carIds]);
-  tutorialSeen=true;profile.tutorialSeen=true;guideKey='';ui.guide(null);scene.animate(r);audio.effect('drive');
-  if(r.bonus)showToast(t('Perfect load!','Plná loď!')+' +'+(r.bonus*250));else if(r.before.waiting.length===0&&r.after.waiting.length>0)showToast(t('Waiting cars board automatically.','Čekající auta najedou sama.'));
-  if(state.status==='won'&&!r.bonus)showToast(t('All aboard!','Všichni na palubě!'));
+  // A road plan must be accepted as a unit. If geometry cannot certify a
+  // route, the game never half-commits or charges for the failed request.
+  if(scene.animate(r)===false){audio.effect('blocked');showToast(t('No safe route on the quay. Try another convoy or undo.','U mola není bezpečný průjezd. Zkus jinou kolonu nebo krok zpět.'));return false;}
+  history.push(state);state=r.after;commands.push([...r.carIds]);moveLeaders.add(r.carIds[0]);
+  tutorialSeen=true;profile.tutorialSeen=true;guideKey='';ui.guide(null);audio.effect('drive');
+  if(r.before.waiting.length===0&&r.after.waiting.length>0)showToast(t('Waiting cars board automatically.','Čekající auta najedou sama.'));
   save();update();if(state.status!=='playing')settle();return true
 }
 function onAction(action,value){
@@ -110,7 +122,7 @@ function onAction(action,value){
     case 'resume':changeScreen('play');break;
     case 'settings':returnScreen=screen;changeScreen('settings');break;
     case 'back':changeScreen('pause');break;
-    case 'undo':if(history.length&&!committed){finishToken++;state=history.pop();commands.pop();undoCount++;scene.setState(state);screen='play';finishAt=0;save();update();}break;
+    case 'undo':if(history.length&&!committed){finishToken++;state=history.pop();commands.pop();undoCount++;syncScene();screen='play';finishAt=0;save();update();}break;
     case 'restart':open(idx);break;
     case 'setLanguage':profile.lang=value==='cs'?'cs':'en';save();update();break;
     case 'toggleMusic':profile.settings.music=!profile.settings.music;save();update();break;
@@ -120,7 +132,7 @@ function onAction(action,value){
 }
 function selectPreview(ids,p){
   const r=preview(state,ids);scene.highlight(r.ok?r.carIds:typeof ids==='string'?[ids]:ids);
-  const c=r.ok?r.carIds.length:0;if(c>1){meter.hidden=false;meter.textContent=c+' '+t('cars','auta');meter.style.left=Math.max(50,Math.min(innerWidth-50,p.clientX))+'px';meter.style.top=Math.max(60,p.clientY-14)+'px'}else meter.hidden=true;
+  const c=r.ok?r.carIds.length:0;if(c>1){const b=canvas.getBoundingClientRect();meter.hidden=false;meter.textContent=c+' '+t('cars','auta');meter.style.left=Math.max(50,Math.min(b.width-50,p.clientX-b.left))+'px';meter.style.top=Math.max(60,p.clientY-b.top-14)+'px'}else meter.hidden=true;
 }
 canvas.addEventListener('pointerdown',e=>{
   if(screen!=='play'||state?.status!=='playing'||document.hidden||press||e.button>0)return;
@@ -152,10 +164,10 @@ function raf(now){requestAnimationFrame(raf);if(!document.hidden){if(scene){if(s
 async function bootGame(){
   try{
     await portal.init();load();
-    scene=new HarborScene(canvas);scene.onSound=name=>{if(screen==='play'&&!document.hidden&&!pausedByVisibility)audio.effect(name)};await scene.ready;open(0,true);
+    scene=new HarborScene(canvas);scene.onProgress=onBoarding;scene.onSound=name=>{if(screen==='play'&&!document.hidden&&!pausedByVisibility)audio.effect(name)};await scene.ready;open(0,true);
     const resize=()=>{scene.resize();guideKey='';guide()};window.addEventListener('resize',resize);new ResizeObserver(resize).observe(canvas);
     resize();boot.hidden=true;portal.loaded();requestAnimationFrame(raf);
-    if(import.meta.env.DEV||import.meta.env.VITE_REVIEW_QA==='1')window.__dockReview=Object.freeze({getState:()=>structuredClone(state),getProfile:()=>structuredClone(profile),pointForCar:id=>scene.pointForCar(id),solve:()=>solve(state),legalMoves:()=>legalMoves(state),level:()=>idx+1,viewport:()=>({width:scene.width,height:scene.height,canvasWidth:canvas.width,canvasHeight:canvas.height})});
-  }catch(e){boot.innerHTML='Dockside Jam<br><small style="font:16px system-ui">The harbor could not load. Try Safari / Chrome and reload.</small>';console.error(e)}
+    if(import.meta.env.DEV||import.meta.env.VITE_REVIEW_QA==='1')window.__dockReview=Object.freeze({getState:()=>structuredClone(state),getProfile:()=>structuredClone(profile),pointForCar:id=>scene.pointForCar(id),solve:()=>solve(state),legalMoves:()=>legalMoves(state),level:()=>idx+1,visual:()=>({...physical,score:scoreOf(state,physical),busy:!!scene.busy,screen}),audit:()=>scene.audit?.(),viewport:()=>({width:scene.width,height:scene.height,canvasWidth:canvas.width,canvasHeight:canvas.height})});
+  }catch(e){boot.innerHTML='<div>Dockside Jam<small>'+t('The 3D harbour could not load. Turn on WebGL and reload.','3D přístav se nenačetl. Povol WebGL a obnov stránku.')+'</small></div>';console.error(e)}
 }
 bootGame();

@@ -1,0 +1,628 @@
+{
+  "browser": "159.0.8154.112",
+  "method": "native touchscreen on 390×844, DPR1. Fixed-step browser scene at 30Hz, every 120th transform step rendered. No physical device/FPS claim.",
+  "checks": [
+    {
+      "label": "7-move optimum and 4x3, deck capacity <=4",
+      "pass": true,
+      "details": {
+        "solved": true,
+        "moves": 7,
+        "path": [
+          [
+            "c2_0",
+            "c1_0",
+            "c1_1",
+            "c1_2"
+          ],
+          [
+            "c0_0",
+            "c0_1"
+          ],
+          [
+            "c3_0"
+          ],
+          [
+            "c3_1"
+          ],
+          [
+            "c3_2"
+          ],
+          [
+            "c2_1",
+            "c2_2"
+          ],
+          [
+            "c0_2"
+          ]
+        ],
+        "visited": 7,
+        "capped": false
+      }
+    },
+    {
+      "label": "Clean seven native touches win 3 stars",
+      "pass": true
+    },
+    {
+      "label": "Pose-based delivery and score gates; all 12 witnessed",
+      "pass": true,
+      "details": [
+        {
+          "t": 0.03334333333333355,
+          "delivered": 0,
+          "score": 0,
+          "ids": []
+        },
+        {
+          "t": 2.733343333333334,
+          "delivered": 1,
+          "score": 75,
+          "ids": [
+            "c0_0"
+          ]
+        },
+        {
+          "t": 4.133343333333329,
+          "delivered": 2,
+          "score": 425,
+          "ids": [
+            "c0_0",
+            "c0_1"
+          ]
+        },
+        {
+          "t": 6.8666766666666526,
+          "delivered": 3,
+          "score": 500,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0"
+          ]
+        },
+        {
+          "t": 21.366676666666887,
+          "delivered": 4,
+          "score": 575,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0",
+            "c3_2"
+          ]
+        },
+        {
+          "t": 39.03334333333368,
+          "delivered": 5,
+          "score": 650,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0",
+            "c3_2",
+            "c2_1"
+          ]
+        },
+        {
+          "t": 45.16667666666667,
+          "delivered": 6,
+          "score": 750,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0",
+            "c3_2",
+            "c2_1",
+            "c2_2"
+          ]
+        },
+        {
+          "t": 46.80000999999991,
+          "delivered": 7,
+          "score": 825,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0",
+            "c3_2",
+            "c2_1",
+            "c2_2",
+            "c0_2"
+          ]
+        },
+        {
+          "t": 59.733343333332506,
+          "delivered": 8,
+          "score": 900,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0",
+            "c3_2",
+            "c2_1",
+            "c2_2",
+            "c0_2",
+            "c3_1"
+          ]
+        },
+        {
+          "t": 62.933343333332324,
+          "delivered": 9,
+          "score": 975,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0",
+            "c3_2",
+            "c2_1",
+            "c2_2",
+            "c0_2",
+            "c3_1",
+            "c2_0"
+          ]
+        },
+        {
+          "t": 76.06667666666492,
+          "delivered": 10,
+          "score": 1075,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0",
+            "c3_2",
+            "c2_1",
+            "c2_2",
+            "c0_2",
+            "c3_1",
+            "c2_0",
+            "c1_0"
+          ]
+        },
+        {
+          "t": 76.86667666666487,
+          "delivered": 11,
+          "score": 1175,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0",
+            "c3_2",
+            "c2_1",
+            "c2_2",
+            "c0_2",
+            "c3_1",
+            "c2_0",
+            "c1_0",
+            "c1_1"
+          ]
+        },
+        {
+          "t": 77.80000999999815,
+          "delivered": 12,
+          "score": 1525,
+          "ids": [
+            "c0_0",
+            "c0_1",
+            "c3_0",
+            "c3_2",
+            "c2_1",
+            "c2_2",
+            "c0_2",
+            "c3_1",
+            "c2_0",
+            "c1_0",
+            "c1_1",
+            "c1_2"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Every tested pair separated",
+      "pass": true,
+      "details": {
+        "t": 15.500009999999955,
+        "gap": 0.05529390595415018,
+        "ids": [
+          "c1_2",
+          "c0_2"
+        ],
+        "status": [
+          "parked",
+          "driving"
+        ],
+        "poses": [
+          [
+            -0.6000000000000001,
+            3.48,
+            1.5707963267948963
+          ],
+          [
+            -0.12734017945926862,
+            2.9184038973953,
+            -1.4584830472935
+          ]
+        ]
+      }
+    },
+    {
+      "label": "No overhang from any driving car onto unsupported water",
+      "pass": true,
+      "details": {
+        "t": 75.43334333333162,
+        "id": "c1_1",
+        "gap": 0.0404370821852732
+      }
+    },
+    {
+      "label": "Unity car scale, all ferries <=4",
+      "pass": true
+    },
+    {
+      "label": "Unmoored hull never overlaps dark land",
+      "pass": true,
+      "details": {
+        "method": "GLB waterline triangle plane intersection in real transform, conservative convex envelope, every in-image pixel from the original mask; dark <128 of 255; separation uses world XZ SAT",
+        "frames": 2491,
+        "unmooredSamples": 969,
+        "sailingInFrameSamples": 884,
+        "entirelyOffscreenSamples": 85,
+        "pixelsTested": 59436016,
+        "lowestSeaPixel": 247,
+        "maxDarkPixels": 0,
+        "land": [],
+        "minimumShipGap": {
+          "t": 1.9666766666666697,
+          "gap": 0.9068347480990362,
+          "boats": [
+            "1:0",
+            "0:0"
+          ]
+        },
+        "shipContact": []
+      }
+    },
+    {
+      "label": "No ship/ship hull contact",
+      "pass": true,
+      "details": {
+        "t": 1.9666766666666697,
+        "gap": 0.9068347480990362,
+        "boats": [
+          "1:0",
+          "0:0"
+        ]
+      }
+    },
+    {
+      "label": "No page/console errors",
+      "pass": true,
+      "details": []
+    },
+    {
+      "label": "No external network",
+      "pass": true
+    }
+  ],
+  "trace": [
+    {
+      "id": "c0_0",
+      "pt": {
+        "x": 66.87209639334283,
+        "y": 471.69011346129355
+      },
+      "moves": 1,
+      "group": [
+        "c0_0",
+        "c0_1"
+      ],
+      "inputHandlerMs": 28
+    },
+    {
+      "id": "c3_0",
+      "pt": {
+        "x": 323.1279036066571,
+        "y": 471.69011346129355
+      },
+      "moves": 2,
+      "group": [
+        "c3_0"
+      ],
+      "inputHandlerMs": 6.300000000046566
+    },
+    {
+      "id": "c3_1",
+      "pt": {
+        "x": 328.32990649434475,
+        "y": 546.2798925876239
+      },
+      "moves": 3,
+      "group": [
+        "c3_1"
+      ],
+      "inputHandlerMs": 4.900000000023283
+    },
+    {
+      "id": "c2_1",
+      "pt": {
+        "x": 239.44330216478158,
+        "y": 546.2798925876239
+      },
+      "moves": 4,
+      "group": [
+        "c2_1",
+        "c2_2"
+      ],
+      "inputHandlerMs": 12.29999999993015
+    },
+    {
+      "id": "c0_2",
+      "pt": {
+        "x": 56.027811817727155,
+        "y": 627.1826821395475
+      },
+      "moves": 5,
+      "group": [
+        "c0_2"
+      ],
+      "inputHandlerMs": 2.700000000069849
+    },
+    {
+      "id": "c3_2",
+      "pt": {
+        "x": 333.9721881822728,
+        "y": 627.1826821395475
+      },
+      "moves": 6,
+      "group": [
+        "c3_2"
+      ],
+      "inputHandlerMs": 26.099999999976717
+    },
+    {
+      "id": "c2_0",
+      "pt": {
+        "x": 237.70930120221905,
+        "y": 471.69011346129355
+      },
+      "moves": 7,
+      "group": [
+        "c2_0",
+        "c1_0",
+        "c1_1",
+        "c1_2"
+      ],
+      "inputHandlerMs": 107.20000000006985
+    }
+  ],
+  "carPairs": 68438,
+  "rampSamples": 335,
+  "frames": 2491,
+  "closest": {
+    "t": 15.500009999999955,
+    "gap": 0.05529390595415018,
+    "ids": [
+      "c1_2",
+      "c0_2"
+    ],
+    "status": [
+      "parked",
+      "driving"
+    ],
+    "poses": [
+      [
+        -0.6000000000000001,
+        3.48,
+        1.5707963267948963
+      ],
+      [
+        -0.12734017945926862,
+        2.9184038973953,
+        -1.4584830472935
+      ]
+    ]
+  },
+  "rampMin": {
+    "t": 75.43334333333162,
+    "id": "c1_1",
+    "gap": 0.0404370821852732
+  },
+  "meshClosest": {
+    "t": 32.66667666666738,
+    "gap": 0.008252057931246615,
+    "ids": [
+      "c3_1",
+      "c2_1"
+    ],
+    "status": [
+      "waiting",
+      "driving"
+    ]
+  },
+  "meshRamp": {
+    "t": 2.466676666666668,
+    "id": "c0_1",
+    "gap": 0.01421742865678044
+  },
+  "highestYaw": {
+    "t": 73.00000999999843,
+    "change": 0.295323027516632,
+    "id": "c1_0",
+    "distance": 0.034817389545634694,
+    "before": -0.8041783542531299,
+    "after": -1.0995013817697619
+  },
+  "firstBad": {},
+  "score": [
+    {
+      "t": 0.03334333333333355,
+      "delivered": 0,
+      "score": 0,
+      "ids": []
+    },
+    {
+      "t": 2.733343333333334,
+      "delivered": 1,
+      "score": 75,
+      "ids": [
+        "c0_0"
+      ]
+    },
+    {
+      "t": 4.133343333333329,
+      "delivered": 2,
+      "score": 425,
+      "ids": [
+        "c0_0",
+        "c0_1"
+      ]
+    },
+    {
+      "t": 6.8666766666666526,
+      "delivered": 3,
+      "score": 500,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0"
+      ]
+    },
+    {
+      "t": 21.366676666666887,
+      "delivered": 4,
+      "score": 575,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_2"
+      ]
+    },
+    {
+      "t": 39.03334333333368,
+      "delivered": 5,
+      "score": 650,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_2",
+        "c2_1"
+      ]
+    },
+    {
+      "t": 45.16667666666667,
+      "delivered": 6,
+      "score": 750,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_2",
+        "c2_1",
+        "c2_2"
+      ]
+    },
+    {
+      "t": 46.80000999999991,
+      "delivered": 7,
+      "score": 825,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_2",
+        "c2_1",
+        "c2_2",
+        "c0_2"
+      ]
+    },
+    {
+      "t": 59.733343333332506,
+      "delivered": 8,
+      "score": 900,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_2",
+        "c2_1",
+        "c2_2",
+        "c0_2",
+        "c3_1"
+      ]
+    },
+    {
+      "t": 62.933343333332324,
+      "delivered": 9,
+      "score": 975,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_2",
+        "c2_1",
+        "c2_2",
+        "c0_2",
+        "c3_1",
+        "c2_0"
+      ]
+    },
+    {
+      "t": 76.06667666666492,
+      "delivered": 10,
+      "score": 1075,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_2",
+        "c2_1",
+        "c2_2",
+        "c0_2",
+        "c3_1",
+        "c2_0",
+        "c1_0"
+      ]
+    },
+    {
+      "t": 76.86667666666487,
+      "delivered": 11,
+      "score": 1175,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_2",
+        "c2_1",
+        "c2_2",
+        "c0_2",
+        "c3_1",
+        "c2_0",
+        "c1_0",
+        "c1_1"
+      ]
+    },
+    {
+      "t": 77.80000999999815,
+      "delivered": 12,
+      "score": 1525,
+      "ids": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_2",
+        "c2_1",
+        "c2_2",
+        "c0_2",
+        "c3_1",
+        "c2_0",
+        "c1_0",
+        "c1_1",
+        "c1_2"
+      ]
+    }
+  ],
+  "errors": []
+}

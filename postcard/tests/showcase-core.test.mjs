@@ -28,7 +28,7 @@ test('one authored postcard; inventory and exact optimal solution (7 moves)',()=
  assert.equal(optimum(base(),{nodeLimit:0}).solved,null,'capped search cannot label board lost');
 });
 
-test('native tap witness: first convoy, five-bay queue, all four actual ferry sailings',()=>{
+test('native tap witness: first convoy, five-bay queue, all five actual ferry sailings',()=>{
  let s=base(),ships=[],wait=[],delivery=0;
  for(let i=0;i<WITNESS.length;i++){
   const r=accepted(s,WITNESS[i]);s=r.after;
@@ -41,13 +41,13 @@ test('native tap witness: first convoy, five-bay queue, all four actual ferry sa
   }else if(i===3){
    assert.ok(s.waiting.every(c=>c.color==='green'));assert.equal(s.waiting.length,5);
   }else if(i===6){
-   assert.deepEqual(r.departures,[1,1],'two sequential east-dock departures');
+   assert.deepEqual(r.departures,[1,1,1],'three sequential east-dock departures');
    assert.equal(r.autoBoards.length,5);assert.equal(s.waiting.length,0);
-   assert.deepEqual(r.events.filter(e=>e.type==='arrive').map(e=>[e.boat.color,e.boat.capacity]),[['green',5]]);
-   assert.deepEqual(r.autoBoards.map(c=>c.slot),[0,1,2,3,4]);
+   assert.deepEqual(r.events.filter(e=>e.type==='arrive').map(e=>[e.boat.color,e.boat.capacity]),[['green',2],['green',3]]);
+   assert.deepEqual(r.autoBoards.map(c=>c.slot),[0,1,0,1,2]);
   }
  }
- assert.deepEqual(ships,[[0,'blue',2,2],[1,'yellow',2,2],[1,'red',3,3],[1,'green',5,5]]);
+ assert.deepEqual(ships,[[0,'blue',2,2],[1,'yellow',2,2],[1,'red',3,3],[1,'green',2,2],[1,'green',3,3]]);
  assert.deepEqual(wait,[0,4,4,5,5,5,0]);assert.equal(delivery,12);
  assert.equal(s.status,'won');assert.equal(s.moves,7);assert.equal(s.bonuses,1);
  assert.equal(s.waiting.length,0);assert.equal(s.delivered,12);assert.equal(s.cars.length,0);assert.ok(s.boats.every(f=>!f));
@@ -137,4 +137,20 @@ test('9000 reproducible matched-seed simulated legal native-tap attempts',()=>{
   console.log('Simulated taps only:',JSON.stringify({policy,n,wins,meanMoves:moves/wins,meanBonus:bonuses/wins,stars,deadEarly}));
   assert.deepEqual([wins,stars[3],stars[2]],expected[policy]);assert.equal(deadEarly,0);
  }
+});
+
+test('saved v0.2.3 command histories replay under new manifests, at every move prefix',()=>{
+ // Persisted data is a list of car-ID selections, not a mutable vessel snapshot.
+ // Compare all equivalent command branches, including manual selection and losing paths.
+ const oldLevel=structuredClone(levels[0]);
+ oldLevel.ferries[1].splice(2,2,{color:'green',capacity:5});
+ const checked=new Set();
+ const walk=(oldState,newState)=>{
+  const k=key(oldState)+'|'+key(newState);if(checked.has(k))return;checked.add(k);
+  assert.deepEqual(oldState.cars,newState.cars);assert.deepEqual(oldState.waiting,newState.waiting);
+  assert.equal(oldState.status,newState.status);assert.equal(oldState.delivered,newState.delivered);
+  const a=legalMoves(oldState);assert.deepEqual(a,legalMoves(newState));
+  for(const trail of a){const r=dispatch(oldState,trail),q=dispatch(newState,trail);assert.ok(r.ok&&q.ok);walk(r.after,q.after);}
+ };
+ walk(initial(oldLevel),base());assert.equal(checked.size,2315);
 });

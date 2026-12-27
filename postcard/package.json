@@ -1,14 +1,17 @@
 {
   "name": "dockside-jam-postcard-showcase",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "type": "module",
   "private": true,
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "test": "node --test tests/showcase-core.test.mjs"
+    "test": "node --test tests/showcase-core.test.mjs tests/three-boarding-score.test.mjs"
   },
   "devDependencies": {
     "vite": "7.1.12"
+  },
+  "dependencies": {
+    "three": "0.188.0"
   }
 }

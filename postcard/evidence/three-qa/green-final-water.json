@@ -1,0 +1,20 @@
+{
+  "method": "GLB waterline triangle plane intersection in real transform, conservative convex envelope, every in-image pixel from the original mask; dark <128 of 255; separation uses world XZ SAT",
+  "frames": 2851,
+  "unmooredSamples": 967,
+  "sailingInFrameSamples": 885,
+  "entirelyOffscreenSamples": 82,
+  "pixelsTested": 59377271,
+  "lowestSeaPixel": 249,
+  "maxDarkPixels": 0,
+  "land": [],
+  "minimumShipGap": {
+    "t": 7.68331866666665,
+    "gap": 0.9067983096805116,
+    "boats": [
+      "1:0",
+      "0:0"
+    ]
+  },
+  "shipContact": []
+}
