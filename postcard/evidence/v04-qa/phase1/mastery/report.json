@@ -1,0 +1,236 @@
+{
+  "method": "Real native Chromium mouse input, levels in order from genuinely empty campaign; no fixtures, no hint, no replay state injection. Real ThreeJS positions to locate car centers. Local scene time advanced in 1/30s increments without all GPU draws. Not human duration or physical mobile FPS. Stage1 collision trace is separate.",
+  "levels": [
+    {
+      "n": 1,
+      "id": "harbor04-001",
+      "native": 6,
+      "path": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c1_1",
+        "c2_1"
+      ],
+      "physicalBoarded": 6,
+      "sceneSeconds": 11.233333333333304,
+      "stars": 3,
+      "wallet": 37,
+      "renderFailures": 0
+    },
+    {
+      "n": 2,
+      "id": "harbor04-002",
+      "native": 8,
+      "path": [
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c3_1",
+        "c1_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "physicalBoarded": 8,
+      "sceneSeconds": 13.266666666667074,
+      "stars": 3,
+      "wallet": 78,
+      "renderFailures": 0
+    },
+    {
+      "n": 3,
+      "id": "harbor04-003",
+      "native": 9,
+      "path": [
+        "c1_0",
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c1_2",
+        "c3_2",
+        "c0_2",
+        "c2_2"
+      ],
+      "physicalBoarded": 9,
+      "sceneSeconds": 24.36666666666608,
+      "stars": 3,
+      "wallet": 110,
+      "renderFailures": 0
+    },
+    {
+      "n": 4,
+      "id": "harbor04-004",
+      "native": 10,
+      "path": [
+        "c0_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c2_1",
+        "c1_1",
+        "c0_2",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "physicalBoarded": 10,
+      "sceneSeconds": 29.133333333331684,
+      "stars": 3,
+      "wallet": 142,
+      "renderFailures": 0
+    },
+    {
+      "n": 5,
+      "id": "harbor04-005",
+      "native": 8,
+      "path": [
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c3_1",
+        "c0_2",
+        "c1_2"
+      ],
+      "physicalBoarded": 8,
+      "sceneSeconds": 32.533333333331484,
+      "stars": 3,
+      "wallet": 186,
+      "renderFailures": 0
+    },
+    {
+      "n": 6,
+      "id": "harbor04-006",
+      "native": 12,
+      "path": [
+        "c1_0",
+        "c0_0",
+        "c1_1",
+        "c2_1",
+        "c0_1",
+        "c3_1",
+        "c2_2",
+        "c1_2",
+        "c0_2",
+        "c3_2",
+        "c3_0",
+        "c2_0"
+      ],
+      "physicalBoarded": 12,
+      "sceneSeconds": 62.1333333333298,
+      "stars": 3,
+      "wallet": 218,
+      "renderFailures": 0
+    },
+    {
+      "n": 7,
+      "id": "harbor04-007",
+      "native": 12,
+      "path": [
+        "c1_0",
+        "c1_1",
+        "c3_0",
+        "c0_1",
+        "c2_1",
+        "c2_0",
+        "c3_1",
+        "c1_2",
+        "c2_2",
+        "c0_0",
+        "c0_2",
+        "c3_2"
+      ],
+      "physicalBoarded": 12,
+      "sceneSeconds": 66.13333333332957,
+      "stars": 3,
+      "wallet": 250,
+      "renderFailures": 0
+    },
+    {
+      "n": 8,
+      "id": "harbor04-008",
+      "native": 12,
+      "path": [
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c1_0",
+        "c3_2",
+        "c2_2",
+        "c1_1",
+        "c1_2",
+        "c2_0",
+        "c2_1",
+        "c0_2"
+      ],
+      "physicalBoarded": 12,
+      "sceneSeconds": 59.56666666669943,
+      "stars": 3,
+      "wallet": 282,
+      "renderFailures": 0
+    },
+    {
+      "n": 9,
+      "id": "harbor04-009",
+      "native": 12,
+      "path": [
+        "c0_0",
+        "c2_0",
+        "c0_1",
+        "c2_1",
+        "c3_1",
+        "c0_2",
+        "c1_0",
+        "c3_0",
+        "c2_2",
+        "c1_2",
+        "c1_1",
+        "c3_2"
+      ],
+      "physicalBoarded": 12,
+      "sceneSeconds": 42.83333333336742,
+      "stars": 3,
+      "wallet": 314,
+      "renderFailures": 0
+    },
+    {
+      "n": 10,
+      "id": "harbor04-010",
+      "native": 12,
+      "path": [
+        "c1_0",
+        "c3_0",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c0_0",
+        "c0_1",
+        "c1_2",
+        "c0_2",
+        "c2_0",
+        "c3_2"
+      ],
+      "physicalBoarded": 12,
+      "sceneSeconds": 52.03333333337474,
+      "stars": 3,
+      "wallet": 355,
+      "renderFailures": 0
+    }
+  ],
+  "fail": [],
+  "errors": [],
+  "hashes": {
+    "index.html": "50249e6676001e93532a07a1386a33f8ffd88d38fbce3fe45b063e349942437f",
+    "assets/index-BuwThR-b.js": "bbb3a8f2051b26baea5c1e8a7bd7e7d8cbaa5461362da38cda8f75defb22ebe9",
+    "assets/index-fLh9PN7m.css": "bcbbde08e5d596c31ecc32c4a7d3cdc8394d1bf30e56dfd4b4cf3b906ca4a376"
+  },
+  "browser": "159.0.8154.112",
+  "levelCount": 10,
+  "pass": true
+}

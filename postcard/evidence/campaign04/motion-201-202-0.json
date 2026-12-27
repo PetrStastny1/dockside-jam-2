@@ -1,0 +1,1 @@
+{"kind":"static oriented swept-footprint proof by reachable geometry masks","start":201,"limit":202,"part":0,"parts":1,"rows":[{"level":16,"states":227,"taps":504,"drives":706,"maxWait":2},{"level":16,"states":968,"taps":2268,"drives":3736,"maxWait":3}],"geometryGroups":56,"stats":{"tested":1312,"new":5,"clear":1312},"failures":[]}

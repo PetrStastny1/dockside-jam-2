@@ -1,0 +1,15 @@
+{
+  "audio.mjs": "5db9e3b4157e12ef7a0302a3603d9c541d0592f51130b912f22d9c620849c3ab",
+  "photo-main.mjs": "c2a665b82ea34478705383736d6673c77203dc23ff54f11ce410ec3959bf9572",
+  "photo-scene.mjs": "08d9bd4da17d8431f53cf0848b0161e89e0bb59ba850d0599ed9aa8d7f304a05",
+  "rework-core.mjs": "b2d32febaeea15f52146379683e0959e2e6847d0e6120c0f8eb0f28806319f67",
+  "rework-levels.mjs": "7ad3071c1785e1acbb272d46eb2c85844d752530f9baf0fcf9e0cea8d38d284c",
+  "rework-ui.css": "6003717f2bed48ff0951e39f1c696d1adb071a87153b69e69960d46e3fc56a1e",
+  "rework-ui.mjs": "849974d7a56260f7dfff3ce9aeb130f96a350d03f6bf66dce3e7a3c639ffdf59",
+  "three-paths.mjs": "4fd8d8e3005338bba0519840e8787d92f6185642fa8e5d1f711a96450461bba8",
+  "three-world.mjs": "16f5bcce7cb0d5a8c3b6aad4d6101aeb4cdbc5dc55dc59503e6e63c2e03d1a83",
+  "campaign-economy.mjs": "54fe4e86a43a8f8d8188f88758472b602fcce669a48596dc8b3881c9a804d315",
+  "index.html": "c3669a5516c90742fff77ca0da89d19eec980f1d4f10cf0d51bae8d2c8c2cec7",
+  "package-lock.json": "405b87f0446c25324447ebf6105edb7a4ced48f3f31f4516d1b49a2c1ac03151",
+  "package.json": "534eac27ad2ec4bf2ff08330339f7ab972a34731356b8b7b99eb84649e8118aa"
+}

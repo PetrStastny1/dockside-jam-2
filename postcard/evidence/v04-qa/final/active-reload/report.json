@@ -1,0 +1,50 @@
+{
+  "method": "Unmodified production web build. Chromium159 software WebGL. Native touch, keyboard and mouse; normal rAF; simulated viewport, no physical iPhone.",
+  "name": "dj-qa-final100fixed",
+  "layouts": [],
+  "checks": [
+    {
+      "what": "production diagnostic globals absent",
+      "pass": true
+    },
+    {
+      "what": "nose-blocked tap costs nothing/no progress",
+      "pass": true
+    },
+    {
+      "what": "two immediate native touches saved without waiting for arrivals",
+      "pass": true
+    },
+    {
+      "what": "continuous play: two immediate taps survive full active reload",
+      "pass": true,
+      "details": {
+        "ms": 4543
+      }
+    },
+    {
+      "what": "restored board actively accepts an undo",
+      "pass": true
+    },
+    {
+      "what": "seeded v0.3 migration in actual release: old key untouched, 3★/1140/7 saved as trophy, L2 available, no invalid convoy replay, Czech+sound preserved",
+      "pass": true
+    },
+    {
+      "what": "second migration/restore idempotent",
+      "pass": true
+    },
+    {
+      "what": "no runtime errors or extra origins",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "hashes": {
+    "index.html": "33d3a4e58761df4101cc1489993e34fee33f94b985cd96c10904c947942b5232",
+    "assets/index-BKTB8fMc.css": "ea5f8e371c7029bbbdfeae23e83ced3c402c0d3f27cc33397346f183ba1908d8",
+    "assets/index-b6guGejp.js": "c32ae8d16fe25fb6bebdf3694ca39b366d2db80e2126aa177e8260a2ba964ee1"
+  },
+  "browser": "159.0.8154.112"
+}

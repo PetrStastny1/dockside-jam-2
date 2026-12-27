@@ -34,6 +34,7 @@ for(let k=start;k<=last;k++){let chosen,best=-1e9,trials=0;const exam=k%10===0,b
  // Individual QA correction: the south row's second car originally faced the
  // channel whose exit conflicted with an occupied third waiting bay on #88.
  // A forward east exit and two standard bays passed the swept-volume audit.
+ if(k===67)l.cars.find(c=>c.id==='c2_0').dir='N'; // direct northern exit removes reversing for a tight western nose.
  if(k===16)l.cars.find(c=>c.id==='c1_0').dir='E'; // keep waiting bay 2's exit clear even on a purchased third bay.
  if(k===88){l.waitingCapacity=2;l.cars.find(c=>c.id==='c1_2').dir='E';}
  const v=evaluate(l,{trace:true});usedGrid.add(structural(l));const rel=l.ferries.flatMap((f,d)=>f.map((b,i)=>b.releaseBy?`${b.releaseBy}→${d?'E':'W'}${i+1}`:null).filter(Boolean)).join('; ');

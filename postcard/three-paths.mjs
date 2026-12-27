@@ -15,15 +15,15 @@ export function carSeparation(a,b){
   Math.abs(dx*bx+dz*bz)-.247-.247*c-.531*s,
   Math.abs(-dx*bz+dz*bx)-.531-.247*s-.531*c);
 }
-export function carCorners(p){
+export function carCorners(p,grow=0){
  const c=Math.cos(p.yaw),s=Math.sin(p.yaw);
- return [[-.247,-.531],[.247,-.531],[.247,.531],[-.247,.531]].map(([x,z])=>({x:p.x+x*c+z*s,z:p.z-x*s+z*c}));
+ return [[-.247-grow,-.531-grow],[.247+grow,-.531-grow],[.247+grow,.531+grow],[-.247-grow,.531+grow]].map(([x,z])=>({x:p.x+x*c+z*s,z:p.z-x*s+z*c}));
 }
-function rampMargin(w,p,dock) {
+function rampMargin(w,p,dock,grow=0) {
  // Clip the oriented car to the transverse ramp interval; even the leading
  // corner crossing the quay must be supported. Deck and asphalt are separate.
- if(p.z-.587>w.EDGE||(dock&&p.z+.587<dock.z+w.STERN))return 1;
- let pts=carCorners(p);
+ if(p.z-.587-2*grow>w.EDGE||(dock&&p.z+.587+2*grow<dock.z+w.STERN))return 1;
+ let pts=carCorners(p,grow);
  if(!dock)return w.EDGE<=Math.min(...pts.map(c=>c.z))?.05:-.1;
  for(const [z,sign] of [[w.EDGE,-1],[dock.z+w.STERN,1]]) {
    const cut=[];
@@ -98,13 +98,14 @@ export function atlasCandidate(w,q,dest,from){
  // Quantisation and resampling use the same path interpolator as playback.
  let pts=q.sampled;
  if(!pts){const N=Math.max(2,Math.ceil(q.len/(w.atlasDense?.028:.080)));pts=Array.from({length:N+1},(_,i)=>({...q.atDistance(i*q.len/N),dir:1}));}
- if(q.yields?.length||!pts||pts.length<2)return null;
+ if(!pts||pts.length<2)return null;
  const data=toData(pts),ps=fromData(data),dock=dest.type==='boat'?[w.A,w.B][dest.dock]:null;
  const tr=fromSamples(w,ps,3.055,[],dock,0);if(tr.clearance<.003)return null;
  if(!startsForward(tr,from))return null;
- const cat=atlasGeometry(w).list,N=Math.max(3,Math.ceil(tr.len/.016));let m=0n;
+ const shifted=new Map((q.yields||[]).map(y=>['w'+y.from.slot,{...y.to}]));
+ const cat=atlasGeometry(w).list.map(o=>shifted.has(o.key)?{...o,...shifted.get(o.key)}:o),N=Math.max(3,Math.ceil(tr.len/.016));let m=0n;
  for(let i=0;i<=N;i++){const p=tr.atDistance(i*tr.len/N);for(const obj of cat){if((m&obj.bit)===0n&&Math.abs(obj.z-p.z)<1.20&&Math.abs(obj.x-p.x)<1.20&&carSeparation(p,obj)<.007)m|=obj.bit;}}
- return {mask:m.toString(16),data};
+ return {mask:m.toString(16),data,...(q.yields?.length?{yield:q.yields.map(y=>[y.from.slot,Math.round((y.to.z-y.from.z)*1000)/1000])}:{})};
 }
 function startsForward(q,from){
  if(from.type==='wait'||from.kind==='wait')return true;if(!q?.atDistance)return false;
@@ -118,20 +119,22 @@ export function lookupAtlas(w,from,dest,ob,entries=atlas,speed=3.055){
  Object.assign(pts[0],{x:from.x,z:from.z,yaw:from.yaw});
  const end=dock?{x:dock.x+w.SLOTS[dest.slot].x,z:dock.z+w.SLOTS[dest.slot].z}:waitPoint(w,dest.slot);
  Object.assign(pts.at(-1),{x:end.x,z:end.z,yaw:0});
- const q=fromSamples(w,pts,speed,[],dock,0,true);q.verified=true;q.method='release-atlas';return q;
+ const q=fromSamples(w,pts,speed,[],dock,0,true);
+ if(item.yield){q.yields=item.yield.flatMap(([slot,dz])=>{const car=ob.find(o=>(o.type||o.kind)==='wait'&&o.slot===slot);return car?[{id:car.id,from:{...car},to:{...car,z:car.z+dz}}]:[]});}
+ q.verified=true;q.method='release-atlas';return q;
 }
 export function planDrive(w,{from,path=[],dest,obstacles=[],speed=3.055,recordRoute,noAtlas=false,disableYield=false}){
  const dock=dest.type==='boat'?[w.A,w.B][dest.dock]:null, s=dock?w.SLOTS[dest.slot]:null;
  const end=dock?v(w,dock.x+s.x,dock.z+s.z):waitPoint(w,dest.slot),start=simple(w,from);
  const ob=obstacles.filter(o=>Number.isFinite(o.x)&&Number.isFinite(o.z)).map(o=>({...o,yaw:o.yaw??0}));
- const sig=signature(from,end,ob),id=idFor(sig),memKey=sig+'@'+speed+':'+(w.atlasSafety||0);let memo=memorized.get(w);if(!memo){memo=new Map();memorized.set(w,memo);}
+ const sig=signature(from,end,ob),id=idFor(sig),memKey=sig+'@'+speed+':'+(w.atlasSafety||0)+':'+(w.forceYield?1:0);let memo=memorized.get(w);if(!memo){memo=new Map();memorized.set(w,memo);}
  if(!noAtlas){const a=lookupAtlas(w,from,dest,ob,atlas,speed);if(a)return a;}
  if(memo.has(memKey))return memo.get(memKey);
  const keep=q=>{q.verified=true;if(!q.yields?.length){if(memo.size>=192)memo.delete(memo.keys().next().value);memo.set(memKey,q);if(recordRoute&&q.sampled)recordRoute(id,toData(q.sampled));}return q;};
  // Baked routes are candidate geometry, not an exemption from collision checking:
  // confirm origin, slot and full swept envelope again against this exact scene.
  const data=precomputed[id];
- if(data){let pts=fromData(data),a=pts[0],b=pts.at(-1);
+ if(data&&!w.forceYield){let pts=fromData(data),a=pts[0],b=pts.at(-1);
   if(Math.hypot(a.x-from.x,a.z-from.z)<.001&&Math.abs(turn(a.yaw,from.yaw))<.001&&Math.hypot(b.x-end.x,b.z-end.z)<.001){
   Object.assign(a,{x:from.x,z:from.z,yaw:from.yaw});Object.assign(b,{x:end.x,z:end.z,yaw:0});
   const q=fromSamples(w,pts,speed,ob,dock,0);if(q.clearance>=(w.atlasSafety||.007)&&startsForward(q,from)){q.method='saved-turn';return keep(q);}
@@ -151,34 +154,37 @@ export function planDrive(w,{from,path=[],dest,obstacles=[],speed=3.055,recordRo
  }
  const prefix=[start,initial,...path.slice(1).filter(p=>p.y>=0).map(p=>gridPoint(w,p.x,p.y))];
  const xc=path.length?gridPoint(w,path.at(-1).x,0).x:from.x;
- for(const via of [
+ for(const via of (w.forceYield?[]:[
   [], [v(w,xc,.27)], [v(w,xc,.20),v(w,end.x,.15)], 
   [v(w,xc,-.83),v(w,end.x,-.89)],
   ...[-2.4,2.4,-2.14,2.14,0,-.41,.5,1.08,-1.23].flatMap(x=>[.33,.12,.62].map(z=>[v(w,xc,z+.18),v(w,x,z),v(w,x,-.89),v(w,end.x,-1.07)])),
- ]){const q=test([...prefix,...via,...suffix]);if(q)return keep(q);}
+ ])){const q=test([...prefix,...via,...suffix]);if(q)return keep(q);}
  // A full waiting row leaves one narrow lateral aisle in front. Quantised
  // car-centre motion uses an exact horizontal guide through it, and can back
  // up for a three-point manoeuvre rather than sliding through a parked car.
  // The packing pattern can differ while the actual lane still fits. Before
  // running A*, try short trajectories previously verified between these bays;
  // certify each against the CURRENT obstacles, never just a matching colour.
- for(const trial of alternativesFor(from,end)){
+ for(const trial of (w.forceYield?[]:alternativesFor(from,end))){
    const pts=trial.slice(),a=pts[0],b=pts.at(-1);
    if(Math.hypot(a.x-from.x,a.z-from.z)>.006||Math.abs(turn(a.yaw,from.yaw))>.008)continue;
    pts[0]={...a,x:from.x,z:from.z,yaw:from.yaw};pts[pts.length-1]={...b,x:end.x,z:end.z,yaw:0};
    const q=fromSamples(w,pts,speed,ob,dock,0);
    if(q.clearance>=(w.atlasSafety||.007)&&startsForward(q,from)){q.method='shared-lane';return keep(q);}
  }
- const trip=searchTrip(w,from,end,dock,ob,speed);
+ const trip=w.forceYield?null:searchTrip(w,from,end,dock,ob,speed);
  if(trip)return keep(trip);
  // Sometimes a bumper entirely masks the turning throat. A queue car may
  // ease back within its marked bay to yield; certify its move AND its return
  // before permitting the manoeuvre. Occupants/colours and logical FIFO stay put.
  if(disableYield)return null;
- for(const shift of [.18,.29,.36]){
+ const configurations=w.yieldMode?[w.yieldMode]:['back','front','checker','outer','inner'];
+ for(const mode of configurations)for(const shift of [.24,.40,.48,.15]){
+
   const yields=[],moved=ob.map(o=>({...o}));
   for(let i=0;i<ob.length;i++){const o=ob[i];if((o.type||o.kind)!=='wait'||!o.id)continue;
-   let amount=shift;const rear=amount=>({...o,x:o.x+Math.sin(o.yaw)*amount,z:o.z+Math.cos(o.yaw)*amount});
+   const polarity=mode==='back'?1:mode==='front'?-1:mode==='checker'?(o.slot%2?1:-1):mode==='outer'?(Math.abs(o.x-from.x)<.80?-1:1):(Math.abs(o.x-end.x)<.80?1:-1);
+   let amount=shift;const rear=amount=>({...o,x:o.x+Math.sin(o.yaw)*amount*polarity,z:o.z+Math.cos(o.yaw)*amount*polarity});
    const others=ob.filter((_,k)=>k!==i);const endpoint={x:end.x,z:end.z,yaw:0};
    while(amount>=.07){let clear=true;
     for(let n=0;n<=12&&clear;n++){const q=rear(amount*n/12);
@@ -211,10 +217,10 @@ function searchTrip(w,from,end,dock,obs,speed){
     return false;
   }
   const iz=z-.247*Math.abs(s)-.531*Math.abs(c);
-  if(iz>w.EDGE+.008)return true;
+  if(iz>w.EDGE+.028)return true;
   if(!dock||Math.abs(x-dock.x)>1.29)return false;
   if(z+ .247*Math.abs(s)+.531*Math.abs(c)<dock.z+w.STERN)return Math.abs(x-dock.x)+.247*Math.abs(c)+.531*Math.abs(s)<.80;
-  return rampMargin(w,{x,z,yaw},dock)>=lo;
+  return rampMargin(w,{x,z,yaw},dock,Math.max(.008,lo*.5))>=lo;
  };
  // Cheap centre-space field around parked cars guides the more expensive
  // full-pose planner into the correct side aisle; it never replaces SAT.
@@ -253,7 +259,7 @@ function searchTrip(w,from,end,dock,obs,speed){
     const q=fromSamples(w,[...path,...finish],speed,obs,dock,count);if(q.clearance>=.007)return q;}
   }
   for(const stride of (a.g<.61?[.09,ds]:[ds]))for(const dir of (a.g<.20&&from.type!=='wait'&&from.kind!=='wait'?[1]:[1,-1]))for(const steer of ((a.z<-.6&&a.z>-1.6)?[0,1,-1,2,-2,4,-4]:[0,2,-2,4,-4])){
-   const dy=steer*Math.PI*2/Y, yaw=a.yaw+dy,mid=a.yaw+dy/2,L=stride*dir;
+   if(w.strictLot&&dir<0&&a.z>.26)continue;const dy=steer*Math.PI*2/Y, yaw=a.yaw+dy,mid=a.yaw+dy/2,L=stride*dir;
    const pivot=.40; let nx=a.x-L*Math.sin(mid)+pivot*(Math.sin(a.yaw)-Math.sin(yaw)),nz=a.z-L*Math.cos(mid)+pivot*(Math.cos(a.yaw)-Math.cos(yaw));
    const horizontal=Math.abs(Math.cos(yaw))<.001;
    if(horizontal&&Math.abs(nz-guide)<.065)nz=guide;

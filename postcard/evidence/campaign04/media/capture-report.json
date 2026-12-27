@@ -1,0 +1,303 @@
+{
+  "method": "Real unaccelerated compositor JPEGs -> hold last frame on a 30 fps output timeline; simultaneous native WebAudio mirrored to Opus, transcode AAC with no gain/normalization. First level uses empty storage. Middle, exam and shop start from documented unlocked progress fixtures strictly before recording. All moves and purchase via real touchscreen. No fabricated animation or physical-device claim.",
+  "version": "0.4.0",
+  "viewport": {
+    "width": 360,
+    "height": 640,
+    "dpr": 1
+  },
+  "clips": [
+    {
+      "entry": "1",
+      "n": 1,
+      "id": "harbor04-001",
+      "fixture": "Empty save.",
+      "actions": [
+        {
+          "id": "c0_0",
+          "x": 61.72808897847031,
+          "y": 365.875353196191,
+          "t": 772.987060546875
+        },
+        {
+          "id": "c1_0",
+          "x": 140.5760296594901,
+          "y": 365.875353196191,
+          "t": 3211.987060546875
+        },
+        {
+          "id": "c2_0",
+          "x": 219.4239703405099,
+          "y": 365.875353196191,
+          "t": 4503.987060546875
+        },
+        {
+          "id": "c0_1",
+          "x": 56.926240159066346,
+          "y": 434.7279742273246,
+          "t": 5952.987060546875
+        },
+        {
+          "id": "c1_1",
+          "x": 138.97541338635546,
+          "y": 434.7279742273246,
+          "t": 7360.987060546875
+        },
+        {
+          "id": "c2_1",
+          "x": 221.02458661364454,
+          "y": 434.7279742273246,
+          "t": 9298.987060546875
+        }
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "actualResultScreenshotAtMs": 22178.287109375,
+      "end": {
+        "level": 1,
+        "moves": 6,
+        "status": "won",
+        "physical": {
+          "delivered": 6,
+          "bonuses": 2,
+          "score": 760,
+          "rendererFailures": 0,
+          "busy": false,
+          "screen": "won"
+        }
+      },
+      "file": "take-1.mp4",
+      "duration": 23.866666666666667,
+      "nativeFrames": 36,
+      "observedSourceFPS": 1.5065417111067319,
+      "audioOffsetMs": 2108,
+      "r128": {
+        "input_i": "-16.33",
+        "input_tp": "-3.75",
+        "input_lra": "4.70",
+        "input_thresh": "-27.11",
+        "output_i": "-23.54",
+        "output_tp": "-9.40",
+        "output_lra": "2.50",
+        "output_thresh": "-34.32",
+        "normalization_type": "dynamic",
+        "target_offset": "-0.46"
+      }
+    },
+    {
+      "entry": "50",
+      "n": 50,
+      "id": "harbor04-050",
+      "fixture": "Pre-existing chapter access only. No move, hint, object or visual state injected.",
+      "actions": [
+        {
+          "id": "c2_0",
+          "x": 219.4239703405099,
+          "y": 365.875353196191,
+          "t": 404.654052734375
+        },
+        {
+          "id": "c1_0",
+          "x": 140.5760296594901,
+          "y": 365.875353196191,
+          "t": 3104.654052734375
+        },
+        {
+          "id": "c3_0",
+          "x": 298.27191102152966,
+          "y": 365.875353196191,
+          "t": 4484.654052734375
+        },
+        {
+          "id": "c2_1",
+          "x": 221.02458661364454,
+          "y": 434.7279742273246,
+          "t": 6838.654052734375
+        },
+        {
+          "id": "c3_1",
+          "x": 303.07375984093363,
+          "y": 434.7279742273246,
+          "t": 8207.654052734375
+        }
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "end": {
+        "level": 50,
+        "moves": 5,
+        "status": "playing",
+        "physical": {
+          "delivered": 4,
+          "bonuses": 0,
+          "score": 400,
+          "rendererFailures": 0,
+          "busy": true,
+          "screen": "play"
+        }
+      },
+      "file": "take-50.mp4",
+      "duration": 11.766666666666667,
+      "nativeFrames": 15,
+      "observedSourceFPS": 1.272161681810995,
+      "audioOffsetMs": 2018,
+      "r128": {
+        "input_i": "-16.75",
+        "input_tp": "-4.40",
+        "input_lra": "2.20",
+        "input_thresh": "-27.47",
+        "output_i": "-23.65",
+        "output_tp": "-8.67",
+        "output_lra": "1.60",
+        "output_thresh": "-34.35",
+        "normalization_type": "dynamic",
+        "target_offset": "-0.35"
+      }
+    },
+    {
+      "entry": "100",
+      "n": 100,
+      "id": "harbor04-100",
+      "fixture": "Pre-existing chapter access only. No move, hint, object or visual state injected.",
+      "actions": [
+        {
+          "id": "c0_0",
+          "x": 61.72808897847031,
+          "y": 365.875353196191,
+          "t": 421.75
+        },
+        {
+          "id": "c3_0",
+          "x": 298.27191102152966,
+          "y": 365.875353196191,
+          "t": 2570.75
+        },
+        {
+          "id": "c0_1",
+          "x": 56.926240159066346,
+          "y": 434.7279742273246,
+          "t": 4392.75
+        },
+        {
+          "id": "c0_2",
+          "x": 51.71798013944045,
+          "y": 509.40803327329377,
+          "t": 6253.75
+        },
+        {
+          "id": "c2_0",
+          "x": 219.4239703405099,
+          "y": 365.875353196191,
+          "t": 9860.75
+        }
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "end": {
+        "level": 100,
+        "moves": 5,
+        "status": "playing",
+        "physical": {
+          "delivered": 1,
+          "bonuses": 0,
+          "score": 100,
+          "rendererFailures": 0,
+          "busy": true,
+          "screen": "play"
+        }
+      },
+      "file": "take-100.mp4",
+      "duration": 13.333333333333334,
+      "nativeFrames": 16,
+      "observedSourceFPS": 1.1975465353068828,
+      "audioOffsetMs": 1541,
+      "r128": {
+        "input_i": "-16.92",
+        "input_tp": "-4.17",
+        "input_lra": "2.20",
+        "input_thresh": "-28.04",
+        "output_i": "-23.36",
+        "output_tp": "-7.78",
+        "output_lra": "3.50",
+        "output_thresh": "-34.52",
+        "normalization_type": "dynamic",
+        "target_offset": "-0.64"
+      }
+    },
+    {
+      "entry": "shop",
+      "n": 3,
+      "id": "harbor04-003",
+      "fixture": "Pre-existing chapter access only. 48 virtual coins and two completion records seeded before recording to show a real 42-coin transaction.",
+      "actions": [
+        {
+          "cmd": "home",
+          "t": 1631.957763671875
+        },
+        {
+          "cmd": "shop",
+          "t": 5571.957763671875
+        },
+        {
+          "cmd": "shopTab",
+          "value": "style",
+          "t": 11948.957763671875
+        },
+        {
+          "cmd": "buy",
+          "value": "car-stripe",
+          "t": 12881.957763671875
+        }
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "pre": 48,
+      "post": {
+        "coins": 6,
+        "owned": [
+          "car-stripe"
+        ]
+      },
+      "file": "take-shop.mp4",
+      "duration": 16.166666666666668,
+      "nativeFrames": 27,
+      "observedSourceFPS": 1.6681950510273822,
+      "audioOffsetMs": 4652,
+      "r128": {
+        "input_i": "-19.62",
+        "input_tp": "-6.86",
+        "input_lra": "21.70",
+        "input_thresh": "-31.21",
+        "output_i": "-17.90",
+        "output_tp": "-3.79",
+        "output_lra": "24.30",
+        "output_thresh": "-29.64",
+        "normalization_type": "dynamic",
+        "target_offset": "-6.10"
+      }
+    }
+  ],
+  "browserErrors": [],
+  "date": "2026-12-27T14:24:42.157Z",
+  "browser": "159.0.8154.112",
+  "final": {
+    "name": "Dockside-Jam-04-gameplay.mp4",
+    "duration": 65.154362,
+    "width": 360,
+    "height": 640,
+    "audio": "aac",
+    "hz": "48000",
+    "channels": 2,
+    "bytes": 2724535,
+    "loudness": {
+      "input_i": "-16.62",
+      "input_tp": "-3.75",
+      "input_lra": "8.10",
+      "input_thresh": "-27.67",
+      "output_i": "-23.86",
+      "output_tp": "-9.24",
+      "output_lra": "5.70",
+      "output_thresh": "-34.77",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.14"
+    },
+    "sha256": "24814831c26293920f89ef2a506e9bc685451b7e74061623a289b7e58d885f10"
+  },
+  "captureEndNote": "Repeated only L1 from the same immutable QA bundle to include a native Playwright compositor screenshot of the visible win overlay within the real recording timeline."
+}

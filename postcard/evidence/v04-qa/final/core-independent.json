@@ -1,0 +1,5250 @@
+{
+  "method": "Independent graph traversal with immutable actual shipping transitions, BFS by car nose independently; cumulative route occupancy checked; full frontier random and one-step cautious absorption, no sampled seeds; wrong turns are true unwinnable descendants of a solvable state.",
+  "levels": [
+    {
+      "level": 1,
+      "id": "harbor04-001",
+      "random": 1,
+      "cautious": 1,
+      "shortest": 6,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c1_1",
+        "c2_1"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 26,
+      "acceptedEdges": 54,
+      "refusedTapChecks": 27,
+      "maxBranches": 3
+    },
+    {
+      "level": 2,
+      "id": "harbor04-002",
+      "random": 1,
+      "cautious": 0.9999999999999999,
+      "shortest": 8,
+      "solution": [
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c3_1",
+        "c1_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 97,
+      "acceptedEdges": 307,
+      "refusedTapChecks": 44,
+      "maxBranches": 6
+    },
+    {
+      "level": 3,
+      "id": "harbor04-003",
+      "random": 0.9999999999999999,
+      "cautious": 1,
+      "shortest": 9,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c0_2",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 443,
+      "acceptedEdges": 1256,
+      "refusedTapChecks": 442,
+      "maxBranches": 6
+    },
+    {
+      "level": 4,
+      "id": "harbor04-004",
+      "random": 1,
+      "cautious": 1,
+      "shortest": 10,
+      "solution": [
+        "c0_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c2_1",
+        "c1_1",
+        "c0_2",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 106,
+      "acceptedEdges": 243,
+      "refusedTapChecks": 272,
+      "maxBranches": 4
+    },
+    {
+      "level": 5,
+      "id": "harbor04-005",
+      "random": 1,
+      "cautious": 1,
+      "shortest": 8,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c3_1",
+        "c0_2",
+        "c1_2"
+      ],
+      "traps": [],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 104,
+      "acceptedEdges": 270,
+      "refusedTapChecks": 131,
+      "maxBranches": 5
+    },
+    {
+      "level": 6,
+      "id": "harbor04-006",
+      "random": 0.375,
+      "cautious": 0.9381734791666669,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c3_0",
+        "c0_0",
+        "c0_1",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c1_2",
+        "c0_2",
+        "c3_2",
+        "c2_0"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 98,
+      "acceptedEdges": 217,
+      "refusedTapChecks": 327,
+      "maxBranches": 4
+    },
+    {
+      "level": 7,
+      "id": "harbor04-007",
+      "random": 0.5,
+      "cautious": 0.9713750000000001,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c1_1",
+        "c3_0",
+        "c0_1",
+        "c2_1",
+        "c0_0",
+        "c3_1",
+        "c1_2",
+        "c2_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 193,
+      "acceptedEdges": 583,
+      "refusedTapChecks": 472,
+      "maxBranches": 6
+    },
+    {
+      "level": 8,
+      "id": "harbor04-008",
+      "random": 0.16993795010288065,
+      "cautious": 0.8394566593023538,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c2_1",
+        "c1_0",
+        "c1_1",
+        "c3_2",
+        "c2_2",
+        "c1_2",
+        "c2_0",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 5,
+          "wrong": "c0_2",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c2_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c2_0",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 138,
+      "acceptedEdges": 326,
+      "refusedTapChecks": 426,
+      "maxBranches": 5
+    },
+    {
+      "level": 9,
+      "id": "harbor04-009",
+      "random": 0.3333333333333333,
+      "cautious": 0.9416055286331164,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c1_2",
+        "c3_2",
+        "c0_0",
+        "c0_1",
+        "c1_1",
+        "c0_2",
+        "c3_0"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_0",
+          "winning": "c0_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 237,
+      "acceptedEdges": 591,
+      "refusedTapChecks": 811,
+      "maxBranches": 6
+    },
+    {
+      "level": 10,
+      "id": "harbor04-010",
+      "random": 0.025527263374485597,
+      "cautious": 0.6661458166244567,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c3_0",
+        "c1_1",
+        "c3_1",
+        "c2_1",
+        "c2_2",
+        "c0_0",
+        "c0_1",
+        "c1_2",
+        "c0_2",
+        "c2_0",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 7,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 8,
+          "wrong": "c2_0",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 85,
+      "acceptedEdges": 186,
+      "refusedTapChecks": 310,
+      "maxBranches": 6
+    },
+    {
+      "level": 11,
+      "id": "harbor04-011",
+      "random": 0.41666666666666663,
+      "cautious": 0.8526898406250002,
+      "shortest": 10,
+      "solution": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c2_1",
+        "c3_1",
+        "c1_0",
+        "c2_2",
+        "c3_2",
+        "c0_2",
+        "c1_2"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c0_2",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_2",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_2",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_2",
+          "winning": "c1_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 44,
+      "acceptedEdges": 93,
+      "refusedTapChecks": 153,
+      "maxBranches": 4
+    },
+    {
+      "level": 12,
+      "id": "harbor04-012",
+      "random": 0.29195601851851855,
+      "cautious": 0.9603596545956135,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c0_0",
+        "c1_0",
+        "c1_1",
+        "c0_1",
+        "c2_1",
+        "c2_2",
+        "c0_2",
+        "c1_2",
+        "c3_0",
+        "c3_1",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_2",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c3_2",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 9,
+          "wrong": "c3_2",
+          "winning": "c3_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 156,
+      "acceptedEdges": 410,
+      "refusedTapChecks": 459,
+      "maxBranches": 6
+    },
+    {
+      "level": 13,
+      "id": "harbor04-013",
+      "random": 0.19907407407407407,
+      "cautious": 0.80965072645714,
+      "shortest": 11,
+      "solution": [
+        "c1_1",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c2_1",
+        "c2_2",
+        "c1_2",
+        "c0_2",
+        "c3_1",
+        "c3_2",
+        "c0_0"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_0",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 102,
+      "acceptedEdges": 216,
+      "refusedTapChecks": 298,
+      "maxBranches": 4
+    },
+    {
+      "level": 14,
+      "id": "harbor04-014",
+      "random": 0.35416666666666663,
+      "cautious": 0.9163741666666667,
+      "shortest": 10,
+      "solution": [
+        "c0_1",
+        "c2_0",
+        "c1_2",
+        "c2_1",
+        "c2_2",
+        "c1_0",
+        "c3_0",
+        "c0_2",
+        "c3_2",
+        "c3_1"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 79,
+      "acceptedEdges": 166,
+      "refusedTapChecks": 223,
+      "maxBranches": 5
+    },
+    {
+      "level": 15,
+      "id": "harbor04-015",
+      "random": 0.2766203703703704,
+      "cautious": 0.797620454802616,
+      "shortest": 12,
+      "solution": [
+        "c3_0",
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c1_1",
+        "c2_1",
+        "c1_2",
+        "c0_2",
+        "c2_2",
+        "c3_1",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c3_1",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_1",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_1",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_1",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_1",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 146,
+      "acceptedEdges": 368,
+      "refusedTapChecks": 598,
+      "maxBranches": 5
+    },
+    {
+      "level": 16,
+      "id": "harbor04-016",
+      "random": 0.24305555555555555,
+      "cautious": 0.7065555555555556,
+      "shortest": 11,
+      "solution": [
+        "c0_0",
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c1_0",
+        "c3_0",
+        "c1_1",
+        "c0_2",
+        "c1_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_2",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 143,
+      "acceptedEdges": 330,
+      "refusedTapChecks": 386,
+      "maxBranches": 6
+    },
+    {
+      "level": 17,
+      "id": "harbor04-017",
+      "random": 0.34143518518518523,
+      "cautious": 0.8917936223611115,
+      "shortest": 10,
+      "solution": [
+        "c0_0",
+        "c3_0",
+        "c2_0",
+        "c1_1",
+        "c3_1",
+        "c3_2",
+        "c2_2",
+        "c1_2",
+        "c0_2",
+        "c0_1"
+      ],
+      "traps": [
+        {
+          "offset": 3,
+          "wrong": "c0_1",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_1",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_1",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_1",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_1",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 41,
+      "acceptedEdges": 82,
+      "refusedTapChecks": 115,
+      "maxBranches": 3
+    },
+    {
+      "level": 18,
+      "id": "harbor04-018",
+      "random": 0.2572337962962963,
+      "cautious": 0.9056257233796297,
+      "shortest": 11,
+      "solution": [
+        "c1_0",
+        "c0_0",
+        "c2_0",
+        "c0_1",
+        "c0_2",
+        "c2_2",
+        "c3_0",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c0_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 142,
+      "acceptedEdges": 328,
+      "refusedTapChecks": 456,
+      "maxBranches": 5
+    },
+    {
+      "level": 19,
+      "id": "harbor04-019",
+      "random": 0.15625,
+      "cautious": 0.7891412500000001,
+      "shortest": 11,
+      "solution": [
+        "c1_1",
+        "c0_1",
+        "c0_2",
+        "c2_1",
+        "c2_0",
+        "c3_1",
+        "c0_0",
+        "c1_2",
+        "c2_2",
+        "c3_2",
+        "c3_0"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c3_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 44,
+      "acceptedEdges": 88,
+      "refusedTapChecks": 155,
+      "maxBranches": 5
+    },
+    {
+      "level": 20,
+      "id": "harbor04-020",
+      "random": 0.03125,
+      "cautious": 0.4210711626311126,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c1_1",
+        "c2_1",
+        "c1_2",
+        "c2_2",
+        "c3_2",
+        "c3_1",
+        "c0_1",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_1",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_1",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_1",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_1",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c0_1",
+          "winning": "c3_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 64,
+      "acceptedEdges": 143,
+      "refusedTapChecks": 273,
+      "maxBranches": 4
+    },
+    {
+      "level": 21,
+      "id": "harbor04-021",
+      "random": 0.1550925925925926,
+      "cautious": 0.644250925925926,
+      "shortest": 10,
+      "solution": [
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c3_2",
+        "c1_1",
+        "c2_1",
+        "c0_2",
+        "c1_0",
+        "c1_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_0",
+          "winning": "c3_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 47,
+      "acceptedEdges": 85,
+      "refusedTapChecks": 166,
+      "maxBranches": 4
+    },
+    {
+      "level": 22,
+      "id": "harbor04-022",
+      "random": 0.0625,
+      "cautious": 0.855625,
+      "shortest": 10,
+      "solution": [
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c1_0",
+        "c3_0",
+        "c0_1",
+        "c1_2",
+        "c0_2",
+        "c3_2",
+        "c1_1"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 58,
+      "acceptedEdges": 138,
+      "refusedTapChecks": 94,
+      "maxBranches": 5
+    },
+    {
+      "level": 23,
+      "id": "harbor04-023",
+      "random": 0.125,
+      "cautious": 0.8050300000000001,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c1_0",
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_1",
+        "c1_1",
+        "c1_2",
+        "c2_2",
+        "c3_2",
+        "c2_1",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c3_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_2",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_2",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_2",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 20,
+      "acceptedEdges": 29,
+      "refusedTapChecks": 107,
+      "maxBranches": 3
+    },
+    {
+      "level": 24,
+      "id": "harbor04-024",
+      "random": 0.08333333333333333,
+      "cautious": 0.7727033333333334,
+      "shortest": 11,
+      "solution": [
+        "c3_0",
+        "c2_1",
+        "c1_1",
+        "c2_2",
+        "c1_2",
+        "c0_0",
+        "c1_0",
+        "c0_1",
+        "c3_1",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 254,
+      "acceptedEdges": 801,
+      "refusedTapChecks": 364,
+      "maxBranches": 7
+    },
+    {
+      "level": 25,
+      "id": "harbor04-025",
+      "random": 0.1483129179526749,
+      "cautious": 0.7722821314973742,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c3_1",
+        "c1_1",
+        "c2_1",
+        "c3_2",
+        "c1_2",
+        "c0_2",
+        "c0_0",
+        "c0_1",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 66,
+      "acceptedEdges": 146,
+      "refusedTapChecks": 254,
+      "maxBranches": 5
+    },
+    {
+      "level": 26,
+      "id": "harbor04-026",
+      "random": 0.1111111111111111,
+      "cautious": 0.8711111111111112,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c0_1",
+        "c0_2",
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c1_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 55,
+      "acceptedEdges": 123,
+      "refusedTapChecks": 136,
+      "maxBranches": 5
+    },
+    {
+      "level": 27,
+      "id": "harbor04-027",
+      "random": 0.078125,
+      "cautious": 0.7788250624999999,
+      "shortest": 11,
+      "solution": [
+        "c3_0",
+        "c0_0",
+        "c3_2",
+        "c0_1",
+        "c1_1",
+        "c2_1",
+        "c0_2",
+        "c1_0",
+        "c2_0",
+        "c1_2",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 78,
+      "acceptedEdges": 197,
+      "refusedTapChecks": 196,
+      "maxBranches": 5
+    },
+    {
+      "level": 28,
+      "id": "harbor04-028",
+      "random": 0.13194444444444445,
+      "cautious": 0.8351319444444446,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c1_0",
+        "c2_1",
+        "c1_1",
+        "c1_2",
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c0_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 48,
+      "acceptedEdges": 96,
+      "refusedTapChecks": 163,
+      "maxBranches": 4
+    },
+    {
+      "level": 29,
+      "id": "harbor04-029",
+      "random": 0.10500000000000001,
+      "cautious": 0.6139705390000001,
+      "shortest": 10,
+      "solution": [
+        "c1_0",
+        "c2_1",
+        "c2_2",
+        "c3_2",
+        "c1_1",
+        "c3_1",
+        "c0_0",
+        "c0_1",
+        "c1_2",
+        "c3_0"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c3_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_0",
+          "winning": "c0_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 97,
+      "acceptedEdges": 200,
+      "refusedTapChecks": 368,
+      "maxBranches": 6
+    },
+    {
+      "level": 30,
+      "id": "harbor04-030",
+      "random": 0.03125,
+      "cautious": 0.38350212222222235,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c0_1",
+        "c0_2",
+        "c2_0",
+        "c2_1",
+        "c2_2",
+        "c1_2",
+        "c1_1",
+        "c3_0",
+        "c3_1",
+        "c1_0",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c1_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c1_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c1_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 8,
+          "wrong": "c1_0",
+          "winning": "c3_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 40,
+      "acceptedEdges": 75,
+      "refusedTapChecks": 144,
+      "maxBranches": 4
+    },
+    {
+      "level": 31,
+      "id": "harbor04-031",
+      "random": 0.16666666666666666,
+      "cautious": 0.8866666666666667,
+      "shortest": 10,
+      "solution": [
+        "c1_0",
+        "c1_1",
+        "c1_2",
+        "c0_0",
+        "c2_0",
+        "c0_1",
+        "c3_1",
+        "c0_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 55,
+      "acceptedEdges": 132,
+      "refusedTapChecks": 68,
+      "maxBranches": 5
+    },
+    {
+      "level": 32,
+      "id": "harbor04-032",
+      "random": 0.08333333333333333,
+      "cautious": 0.8109587083333334,
+      "shortest": 11,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c3_0",
+        "c0_1",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c3_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 54,
+      "acceptedEdges": 119,
+      "refusedTapChecks": 172,
+      "maxBranches": 5
+    },
+    {
+      "level": 33,
+      "id": "harbor04-033",
+      "random": 0.0625,
+      "cautious": 0.855625,
+      "shortest": 11,
+      "solution": [
+        "c1_0",
+        "c1_1",
+        "c1_2",
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c3_2",
+        "c2_2",
+        "c2_0",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 29,
+      "acceptedEdges": 54,
+      "refusedTapChecks": 106,
+      "maxBranches": 4
+    },
+    {
+      "level": 34,
+      "id": "harbor04-034",
+      "random": 0.125,
+      "cautious": 0.87875,
+      "shortest": 11,
+      "solution": [
+        "c2_0",
+        "c2_1",
+        "c2_2",
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c3_1",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 57,
+      "acceptedEdges": 131,
+      "refusedTapChecks": 106,
+      "maxBranches": 5
+    },
+    {
+      "level": 35,
+      "id": "harbor04-035",
+      "random": 0.08680555555555555,
+      "cautious": 0.7703023140555556,
+      "shortest": 11,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c3_1",
+        "c3_2",
+        "c2_2",
+        "c1_2",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_1",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_1",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 64,
+      "acceptedEdges": 141,
+      "refusedTapChecks": 209,
+      "maxBranches": 5
+    },
+    {
+      "level": 36,
+      "id": "harbor04-036",
+      "random": 0.1522633744855967,
+      "cautious": 0.7739384778951264,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c3_1",
+        "c3_2",
+        "c1_1",
+        "c1_2",
+        "c0_2",
+        "c0_1",
+        "c2_2",
+        "c2_1"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_1",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_1",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_1",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 85,
+      "acceptedEdges": 194,
+      "refusedTapChecks": 351,
+      "maxBranches": 4
+    },
+    {
+      "level": 37,
+      "id": "harbor04-037",
+      "random": 0.11338305898491083,
+      "cautious": 0.787206320384088,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c0_0",
+        "c2_0",
+        "c3_0",
+        "c3_1",
+        "c2_1",
+        "c1_1",
+        "c2_2",
+        "c0_1",
+        "c0_2",
+        "c1_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_1",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_1",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_2",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c3_2",
+          "winning": "c0_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 56,
+      "acceptedEdges": 113,
+      "refusedTapChecks": 296,
+      "maxBranches": 5
+    },
+    {
+      "level": 38,
+      "id": "harbor04-038",
+      "random": 0.0684156378600823,
+      "cautious": 0.7826248223884389,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c1_1",
+        "c2_1",
+        "c2_2",
+        "c1_2",
+        "c3_2",
+        "c3_1",
+        "c3_0",
+        "c0_1",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_1",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_1",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_1",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c0_1",
+          "winning": "c3_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 54,
+      "acceptedEdges": 102,
+      "refusedTapChecks": 237,
+      "maxBranches": 4
+    },
+    {
+      "level": 39,
+      "id": "harbor04-039",
+      "random": 0.13541666666666666,
+      "cautious": 0.7787222874986086,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c1_1",
+        "c0_1",
+        "c0_2",
+        "c1_2",
+        "c2_1",
+        "c3_1",
+        "c3_2",
+        "c2_2",
+        "c0_0"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 8,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 9,
+          "wrong": "c0_0",
+          "winning": "c3_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 90,
+      "acceptedEdges": 217,
+      "refusedTapChecks": 380,
+      "maxBranches": 6
+    },
+    {
+      "level": 40,
+      "id": "harbor04-040",
+      "random": 0.026314943415637858,
+      "cautious": 0.38256931305467146,
+      "shortest": 12,
+      "solution": [
+        "c3_0",
+        "c2_0",
+        "c2_1",
+        "c1_1",
+        "c1_0",
+        "c1_2",
+        "c3_1",
+        "c3_2",
+        "c0_0",
+        "c0_1",
+        "c0_2",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 8,
+          "wrong": "c2_2",
+          "winning": "c0_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 68,
+      "acceptedEdges": 143,
+      "refusedTapChecks": 331,
+      "maxBranches": 4
+    },
+    {
+      "level": 41,
+      "id": "harbor04-041",
+      "random": 0.16666666666666666,
+      "cautious": 0.8791666666666667,
+      "shortest": 9,
+      "solution": [
+        "c1_0",
+        "c1_2",
+        "c0_1",
+        "c3_0",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c0_0",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c3_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 38,
+      "acceptedEdges": 70,
+      "refusedTapChecks": 108,
+      "maxBranches": 4
+    },
+    {
+      "level": 42,
+      "id": "harbor04-042",
+      "random": 0.125,
+      "cautious": 0.8017639166666668,
+      "shortest": 11,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c3_1",
+        "c3_2",
+        "c2_1",
+        "c1_1",
+        "c2_0",
+        "c0_2",
+        "c0_1",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c2_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 52,
+      "acceptedEdges": 108,
+      "refusedTapChecks": 172,
+      "maxBranches": 5
+    },
+    {
+      "level": 43,
+      "id": "harbor04-043",
+      "random": 0.09785300925925926,
+      "cautious": 0.9516428138259262,
+      "shortest": 11,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c1_1",
+        "c0_1",
+        "c3_1",
+        "c2_1",
+        "c2_2",
+        "c2_0",
+        "c1_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 223,
+      "acceptedEdges": 559,
+      "refusedTapChecks": 637,
+      "maxBranches": 6
+    },
+    {
+      "level": 44,
+      "id": "harbor04-044",
+      "random": 0.0678121624228395,
+      "cautious": 0.8080812901199683,
+      "shortest": 11,
+      "solution": [
+        "c2_0",
+        "c3_0",
+        "c0_0",
+        "c0_1",
+        "c3_1",
+        "c3_2",
+        "c2_2",
+        "c1_1",
+        "c0_2",
+        "c1_2",
+        "c2_1"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_1",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_1",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c1_1",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c1_1",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c2_1",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 8,
+          "wrong": "c2_1",
+          "winning": "c0_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 141,
+      "acceptedEdges": 306,
+      "refusedTapChecks": 526,
+      "maxBranches": 5
+    },
+    {
+      "level": 45,
+      "id": "harbor04-045",
+      "random": 0.109375,
+      "cautious": 0.7836062500000001,
+      "shortest": 10,
+      "solution": [
+        "c2_0",
+        "c1_0",
+        "c1_1",
+        "c2_1",
+        "c2_2",
+        "c0_0",
+        "c3_0",
+        "c0_2",
+        "c1_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 72,
+      "acceptedEdges": 178,
+      "refusedTapChecks": 141,
+      "maxBranches": 5
+    },
+    {
+      "level": 46,
+      "id": "harbor04-046",
+      "random": 0.08333333333333333,
+      "cautious": 0.8633333333333334,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c1_1",
+        "c0_1",
+        "c0_0",
+        "c2_0",
+        "c3_0",
+        "c2_1",
+        "c2_2",
+        "c3_1",
+        "c0_2",
+        "c3_2",
+        "c1_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 73,
+      "acceptedEdges": 174,
+      "refusedTapChecks": 223,
+      "maxBranches": 5
+    },
+    {
+      "level": 47,
+      "id": "harbor04-047",
+      "random": 0.13773148148148148,
+      "cautious": 0.7953213773148149,
+      "shortest": 12,
+      "solution": [
+        "c3_0",
+        "c1_0",
+        "c2_0",
+        "c1_1",
+        "c0_1",
+        "c0_2",
+        "c0_0",
+        "c2_1",
+        "c3_1",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c3_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_1",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_1",
+          "winning": "c0_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 60,
+      "acceptedEdges": 135,
+      "refusedTapChecks": 188,
+      "maxBranches": 4
+    },
+    {
+      "level": 48,
+      "id": "harbor04-048",
+      "random": 0.12037037037037036,
+      "cautious": 0.8189336153703706,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c3_0",
+        "c2_1",
+        "c1_1",
+        "c0_1",
+        "c0_0",
+        "c3_1",
+        "c0_2",
+        "c1_2",
+        "c1_0",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 4,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 6,
+          "wrong": "c1_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c1_0",
+          "winning": "c0_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 67,
+      "acceptedEdges": 155,
+      "refusedTapChecks": 189,
+      "maxBranches": 5
+    },
+    {
+      "level": 49,
+      "id": "harbor04-049",
+      "random": 0.07638888888888888,
+      "cautious": 0.7821313888888892,
+      "shortest": 10,
+      "solution": [
+        "c1_0",
+        "c0_1",
+        "c2_0",
+        "c1_2",
+        "c0_0",
+        "c2_1",
+        "c3_0",
+        "c3_2",
+        "c0_2",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_2",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_2",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_2",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_2",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 38,
+      "acceptedEdges": 76,
+      "refusedTapChecks": 98,
+      "maxBranches": 4
+    },
+    {
+      "level": 50,
+      "id": "harbor04-050",
+      "random": 0.037037037037037035,
+      "cautious": 0.4068918998209722,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c1_0",
+        "c3_0",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c3_2",
+        "c1_2",
+        "c0_2",
+        "c0_0",
+        "c1_1",
+        "c0_1"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c1_1",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 108,
+      "acceptedEdges": 276,
+      "refusedTapChecks": 402,
+      "maxBranches": 6
+    },
+    {
+      "level": 51,
+      "id": "harbor04-051",
+      "random": 0.16145833333333331,
+      "cautious": 0.9107202602900303,
+      "shortest": 9,
+      "solution": [
+        "c3_0",
+        "c3_1",
+        "c2_0",
+        "c2_1",
+        "c2_2",
+        "c1_1",
+        "c0_2",
+        "c1_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c3_2",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_2",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 107,
+      "acceptedEdges": 223,
+      "refusedTapChecks": 220,
+      "maxBranches": 4
+    },
+    {
+      "level": 52,
+      "id": "harbor04-052",
+      "random": 0.06459217463991769,
+      "cautious": 0.7691863338733896,
+      "shortest": 11,
+      "solution": [
+        "c0_0",
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c1_0",
+        "c1_1",
+        "c3_0",
+        "c0_1",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 177,
+      "acceptedEdges": 356,
+      "refusedTapChecks": 539,
+      "maxBranches": 5
+    },
+    {
+      "level": 53,
+      "id": "harbor04-053",
+      "random": 0.125,
+      "cautious": 0.8317006944444446,
+      "shortest": 10,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c0_2",
+        "c1_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_1",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_2",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_2",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 45,
+      "acceptedEdges": 90,
+      "refusedTapChecks": 136,
+      "maxBranches": 4
+    },
+    {
+      "level": 54,
+      "id": "harbor04-054",
+      "random": 0.09675925925925924,
+      "cautious": 0.8009100925925925,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c2_0",
+        "c1_1",
+        "c0_1",
+        "c2_1",
+        "c2_2",
+        "c3_2",
+        "c3_1",
+        "c1_2",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_1",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 94,
+      "acceptedEdges": 165,
+      "refusedTapChecks": 418,
+      "maxBranches": 5
+    },
+    {
+      "level": 55,
+      "id": "harbor04-055",
+      "random": 0.046875,
+      "cautious": 0.7061109209876546,
+      "shortest": 10,
+      "solution": [
+        "c2_0",
+        "c0_0",
+        "c3_0",
+        "c3_1",
+        "c1_1",
+        "c1_2",
+        "c0_1",
+        "c2_2",
+        "c2_1",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_1",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_1",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_2",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_2",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_2",
+          "winning": "c0_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 70,
+      "acceptedEdges": 133,
+      "refusedTapChecks": 250,
+      "maxBranches": 4
+    },
+    {
+      "level": 56,
+      "id": "harbor04-056",
+      "random": 0.11680555555555555,
+      "cautious": 0.7645242855555557,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c0_1",
+        "c1_1",
+        "c1_0",
+        "c3_0",
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c0_2",
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_2",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_2",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_2",
+          "winning": "c2_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 128,
+      "acceptedEdges": 302,
+      "refusedTapChecks": 306,
+      "maxBranches": 6
+    },
+    {
+      "level": 57,
+      "id": "harbor04-057",
+      "random": 0.07827503429355281,
+      "cautious": 0.6628629998784294,
+      "shortest": 11,
+      "solution": [
+        "c0_0",
+        "c3_0",
+        "c3_1",
+        "c0_1",
+        "c1_1",
+        "c2_1",
+        "c0_2",
+        "c1_0",
+        "c2_0",
+        "c1_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_2",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_2",
+          "winning": "c1_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 211,
+      "acceptedEdges": 424,
+      "refusedTapChecks": 662,
+      "maxBranches": 5
+    },
+    {
+      "level": 58,
+      "id": "harbor04-058",
+      "random": 0.1511603330761317,
+      "cautious": 0.8419180595074145,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c2_1",
+        "c1_1",
+        "c2_2",
+        "c0_0",
+        "c0_1",
+        "c3_1",
+        "c1_0",
+        "c3_0",
+        "c1_2",
+        "c3_2",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c3_1",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_1",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_1",
+          "winning": "c0_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 240,
+      "acceptedEdges": 551,
+      "refusedTapChecks": 881,
+      "maxBranches": 6
+    },
+    {
+      "level": 59,
+      "id": "harbor04-059",
+      "random": 0.11013122492283951,
+      "cautious": 0.8779846342202496,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c0_0",
+        "c2_1",
+        "c3_0",
+        "c1_0",
+        "c0_1",
+        "c3_1",
+        "c2_2",
+        "c0_2",
+        "c1_2",
+        "c1_1",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c1_1",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c1_1",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c1_1",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c1_1",
+          "winning": "c0_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 373,
+      "acceptedEdges": 815,
+      "refusedTapChecks": 1328,
+      "maxBranches": 5
+    },
+    {
+      "level": 60,
+      "id": "harbor04-060",
+      "random": 0.027777777777777776,
+      "cautious": 0.38725115902777785,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c3_0",
+        "c2_1",
+        "c3_1",
+        "c3_2",
+        "c1_1",
+        "c0_0",
+        "c0_1",
+        "c0_2",
+        "c1_0",
+        "c1_2",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 215,
+      "acceptedEdges": 456,
+      "refusedTapChecks": 794,
+      "maxBranches": 6
+    },
+    {
+      "level": 61,
+      "id": "harbor04-061",
+      "random": 0.1670833333333333,
+      "cautious": 0.8288159965136055,
+      "shortest": 10,
+      "solution": [
+        "c3_0",
+        "c0_1",
+        "c1_2",
+        "c2_0",
+        "c0_2",
+        "c2_2",
+        "c3_2",
+        "c0_0",
+        "c2_1",
+        "c3_1"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 327,
+      "acceptedEdges": 814,
+      "refusedTapChecks": 903,
+      "maxBranches": 7
+    },
+    {
+      "level": 62,
+      "id": "harbor04-062",
+      "random": 0.10590277777777776,
+      "cautious": 0.7704469652777777,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c0_1",
+        "c2_0",
+        "c1_0",
+        "c3_0",
+        "c1_1",
+        "c0_2",
+        "c2_1",
+        "c2_2",
+        "c3_2",
+        "c3_1",
+        "c1_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_1",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 78,
+      "acceptedEdges": 127,
+      "refusedTapChecks": 359,
+      "maxBranches": 4
+    },
+    {
+      "level": 63,
+      "id": "harbor04-063",
+      "random": 0.0625,
+      "cautious": 0.855625,
+      "shortest": 12,
+      "solution": [
+        "c3_0",
+        "c3_1",
+        "c2_1",
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c0_1",
+        "c2_2",
+        "c3_2",
+        "c0_2",
+        "c1_2",
+        "c1_1"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 79,
+      "acceptedEdges": 182,
+      "refusedTapChecks": 246,
+      "maxBranches": 5
+    },
+    {
+      "level": 64,
+      "id": "harbor04-064",
+      "random": 0.12962962962962962,
+      "cautious": 0.8071581198322079,
+      "shortest": 11,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c2_1",
+        "c1_1",
+        "c1_2",
+        "c0_1",
+        "c0_2",
+        "c2_2",
+        "c3_2",
+        "c3_1"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c3_1",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_1",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_1",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c3_1",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 103,
+      "acceptedEdges": 214,
+      "refusedTapChecks": 365,
+      "maxBranches": 5
+    },
+    {
+      "level": 65,
+      "id": "harbor04-065",
+      "random": 0.10385230909922269,
+      "cautious": 0.7961914572936672,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c0_1",
+        "c1_0",
+        "c2_0",
+        "c2_1",
+        "c1_1",
+        "c3_1",
+        "c1_2",
+        "c3_0",
+        "c0_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_0",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 235,
+      "acceptedEdges": 457,
+      "refusedTapChecks": 911,
+      "maxBranches": 4
+    },
+    {
+      "level": 66,
+      "id": "harbor04-066",
+      "random": 0.06069958847736625,
+      "cautious": 0.7124591435699589,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c3_2",
+        "c1_2",
+        "c1_1",
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 60,
+      "acceptedEdges": 122,
+      "refusedTapChecks": 231,
+      "maxBranches": 4
+    },
+    {
+      "level": 67,
+      "id": "harbor04-067",
+      "random": 0.13020833333333331,
+      "cautious": 0.8362928137152781,
+      "shortest": 10,
+      "solution": [
+        "c0_0",
+        "c3_1",
+        "c2_0",
+        "c0_1",
+        "c0_2",
+        "c3_2",
+        "c2_2",
+        "c1_2",
+        "c1_1",
+        "c2_1"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_1",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_1",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_1",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_1",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_1",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 109,
+      "acceptedEdges": 187,
+      "refusedTapChecks": 389,
+      "maxBranches": 4
+    },
+    {
+      "level": 68,
+      "id": "harbor04-068",
+      "random": 0.078125,
+      "cautious": 0.8089133854166668,
+      "shortest": 10,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c3_1",
+        "c2_1",
+        "c2_2",
+        "c2_0",
+        "c1_1",
+        "c0_1",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c2_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 37,
+      "acceptedEdges": 63,
+      "refusedTapChecks": 174,
+      "maxBranches": 4
+    },
+    {
+      "level": 69,
+      "id": "harbor04-069",
+      "random": 0.14004629629629628,
+      "cautious": 0.8528378210479053,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c3_0",
+        "c0_0",
+        "c0_1",
+        "c3_1",
+        "c0_2",
+        "c2_1",
+        "c2_2",
+        "c1_2",
+        "c2_0",
+        "c1_1",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_0",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 172,
+      "acceptedEdges": 371,
+      "refusedTapChecks": 779,
+      "maxBranches": 5
+    },
+    {
+      "level": 70,
+      "id": "harbor04-070",
+      "random": 0.027006172839506168,
+      "cautious": 0.4098180602657216,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c1_1",
+        "c2_0",
+        "c0_1",
+        "c2_1",
+        "c3_1",
+        "c3_0",
+        "c2_2",
+        "c1_2",
+        "c0_2",
+        "c3_2",
+        "c0_0"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c1_2",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_2",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 53,
+      "acceptedEdges": 100,
+      "refusedTapChecks": 260,
+      "maxBranches": 4
+    },
+    {
+      "level": 71,
+      "id": "harbor04-071",
+      "random": 0.17097568729995427,
+      "cautious": 0.7781339622952163,
+      "shortest": 10,
+      "solution": [
+        "c2_0",
+        "c3_0",
+        "c3_1",
+        "c2_2",
+        "c1_0",
+        "c0_1",
+        "c1_1",
+        "c0_2",
+        "c1_2",
+        "c2_1"
+      ],
+      "traps": [
+        {
+          "offset": 3,
+          "wrong": "c1_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_1",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_1",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c2_1",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c2_1",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 79,
+      "acceptedEdges": 143,
+      "refusedTapChecks": 253,
+      "maxBranches": 4
+    },
+    {
+      "level": 72,
+      "id": "harbor04-072",
+      "random": 0.14206468621399176,
+      "cautious": 0.580907158354673,
+      "shortest": 11,
+      "solution": [
+        "c1_0",
+        "c0_0",
+        "c2_0",
+        "c2_1",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c1_2",
+        "c3_2",
+        "c0_2",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 4,
+          "wrong": "c3_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_2",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_2",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c2_2",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c2_2",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 9,
+          "wrong": "c2_2",
+          "winning": "c0_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 327,
+      "acceptedEdges": 701,
+      "refusedTapChecks": 897,
+      "maxBranches": 5
+    },
+    {
+      "level": 73,
+      "id": "harbor04-073",
+      "random": 0.09519675925925926,
+      "cautious": 0.7280436107326536,
+      "shortest": 12,
+      "solution": [
+        "c3_0",
+        "c0_0",
+        "c1_0",
+        "c0_1",
+        "c0_2",
+        "c1_1",
+        "c1_2",
+        "c2_0",
+        "c2_1",
+        "c2_2",
+        "c3_2",
+        "c3_1"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 8,
+          "wrong": "c3_1",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 9,
+          "wrong": "c3_1",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 65,
+      "acceptedEdges": 135,
+      "refusedTapChecks": 332,
+      "maxBranches": 5
+    },
+    {
+      "level": 74,
+      "id": "harbor04-074",
+      "random": 0.06960455246913581,
+      "cautious": 0.8506915964177469,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c3_0",
+        "c3_1",
+        "c3_2",
+        "c2_2",
+        "c2_1",
+        "c2_0",
+        "c1_1",
+        "c1_0",
+        "c0_1",
+        "c0_2",
+        "c1_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 4,
+          "wrong": "c1_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c1_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 113,
+      "acceptedEdges": 231,
+      "refusedTapChecks": 437,
+      "maxBranches": 5
+    },
+    {
+      "level": 75,
+      "id": "harbor04-075",
+      "random": 0.13335185185185186,
+      "cautious": 0.7874199316222225,
+      "shortest": 10,
+      "solution": [
+        "c1_0",
+        "c3_0",
+        "c1_1",
+        "c2_1",
+        "c1_2",
+        "c3_2",
+        "c0_1",
+        "c2_0",
+        "c0_2",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_0",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 163,
+      "acceptedEdges": 392,
+      "refusedTapChecks": 288,
+      "maxBranches": 5
+    },
+    {
+      "level": 76,
+      "id": "harbor04-076",
+      "random": 0.09360474537037039,
+      "cautious": 0.7317739103710129,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c3_0",
+        "c3_1",
+        "c2_1",
+        "c0_1",
+        "c2_2",
+        "c1_1",
+        "c1_2",
+        "c0_2",
+        "c2_0",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 276,
+      "acceptedEdges": 585,
+      "refusedTapChecks": 988,
+      "maxBranches": 6
+    },
+    {
+      "level": 77,
+      "id": "harbor04-077",
+      "random": 0.06362500482253086,
+      "cautious": 0.8575445823884544,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c2_0",
+        "c2_1",
+        "c1_0",
+        "c3_0",
+        "c0_1",
+        "c1_1",
+        "c2_2",
+        "c0_2",
+        "c3_1",
+        "c1_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_2",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_2",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_2",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_2",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c3_2",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 9,
+          "wrong": "c3_2",
+          "winning": "c3_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 712,
+      "acceptedEdges": 1621,
+      "refusedTapChecks": 1980,
+      "maxBranches": 5
+    },
+    {
+      "level": 78,
+      "id": "harbor04-078",
+      "random": 0.12238807441700959,
+      "cautious": 0.8042388471644589,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c2_1",
+        "c3_0",
+        "c1_1",
+        "c1_2",
+        "c0_0",
+        "c1_0",
+        "c0_1",
+        "c3_1",
+        "c0_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_1",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_1",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_1",
+          "winning": "c0_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 126,
+      "acceptedEdges": 258,
+      "refusedTapChecks": 555,
+      "maxBranches": 5
+    },
+    {
+      "level": 79,
+      "id": "harbor04-079",
+      "random": 0.08767361111111112,
+      "cautious": 0.782867543402778,
+      "shortest": 10,
+      "solution": [
+        "c1_0",
+        "c3_1",
+        "c2_1",
+        "c1_1",
+        "c2_2",
+        "c1_2",
+        "c2_0",
+        "c0_0",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 30,
+      "acceptedEdges": 57,
+      "refusedTapChecks": 111,
+      "maxBranches": 4
+    },
+    {
+      "level": 80,
+      "id": "harbor04-080",
+      "random": 0.033130787037037035,
+      "cautious": 0.4275580005787037,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c3_0",
+        "c3_1",
+        "c3_2",
+        "c2_2",
+        "c0_0",
+        "c1_0",
+        "c0_1",
+        "c0_2",
+        "c1_2",
+        "c1_1",
+        "c2_1"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c3_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 83,
+      "acceptedEdges": 158,
+      "refusedTapChecks": 426,
+      "maxBranches": 5
+    },
+    {
+      "level": 81,
+      "id": "harbor04-081",
+      "random": 0.16953985339506172,
+      "cautious": 0.887445801225998,
+      "shortest": 10,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c3_1",
+        "c3_2",
+        "c0_0",
+        "c2_1",
+        "c1_1",
+        "c0_1",
+        "c0_2",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_1",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_1",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_1",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_1",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 487,
+      "acceptedEdges": 1073,
+      "refusedTapChecks": 659,
+      "maxBranches": 6
+    },
+    {
+      "level": 82,
+      "id": "harbor04-082",
+      "random": 0.07847595164609053,
+      "cautious": 0.8297800907578645,
+      "shortest": 10,
+      "solution": [
+        "c2_0",
+        "c0_1",
+        "c1_1",
+        "c2_1",
+        "c2_2",
+        "c3_0",
+        "c1_0",
+        "c1_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_2",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_2",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_2",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 173,
+      "acceptedEdges": 369,
+      "refusedTapChecks": 410,
+      "maxBranches": 6
+    },
+    {
+      "level": 83,
+      "id": "harbor04-083",
+      "random": 0.13145833333333334,
+      "cautious": 0.7497582723958334,
+      "shortest": 11,
+      "solution": [
+        "c1_0",
+        "c0_1",
+        "c1_1",
+        "c1_2",
+        "c2_1",
+        "c2_2",
+        "c2_0",
+        "c0_2",
+        "c3_2",
+        "c3_0",
+        "c3_1"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_2",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 82,
+      "acceptedEdges": 200,
+      "refusedTapChecks": 244,
+      "maxBranches": 5
+    },
+    {
+      "level": 84,
+      "id": "harbor04-084",
+      "random": 0.09944296553497942,
+      "cautious": 0.6977199366050821,
+      "shortest": 11,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c2_1",
+        "c1_1",
+        "c0_0",
+        "c0_1",
+        "c3_1",
+        "c1_2",
+        "c0_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_2",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_2",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_2",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 8,
+          "wrong": "c3_2",
+          "winning": "c1_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 452,
+      "acceptedEdges": 936,
+      "refusedTapChecks": 1078,
+      "maxBranches": 6
+    },
+    {
+      "level": 85,
+      "id": "harbor04-085",
+      "random": 0.07407407407407407,
+      "cautious": 0.8140740740740742,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c2_0",
+        "c3_0",
+        "c3_1",
+        "c1_0",
+        "c2_1",
+        "c0_1",
+        "c1_1",
+        "c2_2",
+        "c0_2",
+        "c1_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_1",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_1",
+          "winning": "c3_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 161,
+      "acceptedEdges": 391,
+      "refusedTapChecks": 385,
+      "maxBranches": 5
+    },
+    {
+      "level": 86,
+      "id": "harbor04-086",
+      "random": 0.1412037037037037,
+      "cautious": 0.8095878703703705,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c3_1",
+        "c2_1",
+        "c3_2",
+        "c2_2",
+        "c1_0",
+        "c0_2",
+        "c1_2",
+        "c1_1"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c1_0",
+          "winning": "c3_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 59,
+      "acceptedEdges": 103,
+      "refusedTapChecks": 353,
+      "maxBranches": 4
+    },
+    {
+      "level": 87,
+      "id": "harbor04-087",
+      "random": 0.09268919753086419,
+      "cautious": 0.7907674292447533,
+      "shortest": 10,
+      "solution": [
+        "c2_0",
+        "c0_1",
+        "c1_1",
+        "c1_2",
+        "c1_0",
+        "c3_0",
+        "c2_1",
+        "c0_2",
+        "c2_2",
+        "c3_1"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_2",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_2",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 6,
+          "wrong": "c2_2",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 233,
+      "acceptedEdges": 528,
+      "refusedTapChecks": 593,
+      "maxBranches": 5
+    },
+    {
+      "level": 88,
+      "id": "harbor04-088",
+      "random": 0.09283657889660493,
+      "cautious": 0.751766576865851,
+      "shortest": 11,
+      "solution": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c2_2",
+        "c1_1",
+        "c1_2",
+        "c0_1",
+        "c3_0",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c3_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c3_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c3_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c3_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c3_0",
+          "winning": "c0_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 160,
+      "acceptedEdges": 355,
+      "refusedTapChecks": 498,
+      "maxBranches": 5
+    },
+    {
+      "level": 89,
+      "id": "harbor04-089",
+      "random": 0.12354166666666665,
+      "cautious": 0.9352613887881945,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c1_0",
+        "c2_2",
+        "c3_2",
+        "c1_2",
+        "c1_1",
+        "c3_0",
+        "c0_2",
+        "c0_1"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c3_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c3_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c1_1",
+          "winning": "c2_2"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 111,
+      "acceptedEdges": 272,
+      "refusedTapChecks": 437,
+      "maxBranches": 6
+    },
+    {
+      "level": 90,
+      "id": "harbor04-090",
+      "random": 0.03125,
+      "cautious": 0.39198253419444457,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c3_1",
+        "c0_2",
+        "c1_0",
+        "c1_1",
+        "c2_1",
+        "c2_2",
+        "c1_2",
+        "c2_0",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_0",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_0",
+          "winning": "c1_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 45,
+      "acceptedEdges": 80,
+      "refusedTapChecks": 243,
+      "maxBranches": 4
+    },
+    {
+      "level": 91,
+      "id": "harbor04-091",
+      "random": 0.15117559523809523,
+      "cautious": 0.8350605457464286,
+      "shortest": 9,
+      "solution": [
+        "c0_1",
+        "c2_1",
+        "c1_2",
+        "c1_0",
+        "c3_0",
+        "c3_2",
+        "c2_0",
+        "c0_2",
+        "c2_2"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c2_2",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 3,
+          "wrong": "c2_2",
+          "winning": "c1_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 130,
+      "acceptedEdges": 235,
+      "refusedTapChecks": 295,
+      "maxBranches": 7
+    },
+    {
+      "level": 92,
+      "id": "harbor04-092",
+      "random": 0.10486111111111111,
+      "cautious": 0.8018112611111113,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c2_0",
+        "c3_0",
+        "c0_1",
+        "c0_2",
+        "c1_1",
+        "c2_1",
+        "c1_2",
+        "c2_2",
+        "c3_2",
+        "c1_0",
+        "c3_1"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c1_0",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c1_0",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 5,
+          "wrong": "c1_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 50,
+      "acceptedEdges": 88,
+      "refusedTapChecks": 288,
+      "maxBranches": 5
+    },
+    {
+      "level": 93,
+      "id": "harbor04-093",
+      "random": 0.06481481481481481,
+      "cautious": 0.7883407783564816,
+      "shortest": 11,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c2_1",
+        "c1_1",
+        "c0_2",
+        "c3_1",
+        "c1_2",
+        "c0_0",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 55,
+      "acceptedEdges": 108,
+      "refusedTapChecks": 233,
+      "maxBranches": 5
+    },
+    {
+      "level": 94,
+      "id": "harbor04-094",
+      "random": 0.14329475308641976,
+      "cautious": 0.844001937333642,
+      "shortest": 11,
+      "solution": [
+        "c1_1",
+        "c2_0",
+        "c2_1",
+        "c2_2",
+        "c0_1",
+        "c0_0",
+        "c3_0",
+        "c3_2",
+        "c3_1",
+        "c0_2",
+        "c1_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_2",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_2",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_2",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 4,
+          "wrong": "c3_2",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c3_2",
+          "winning": "c0_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 140,
+      "acceptedEdges": 311,
+      "refusedTapChecks": 519,
+      "maxBranches": 6
+    },
+    {
+      "level": 95,
+      "id": "harbor04-095",
+      "random": 0.10483337962962963,
+      "cautious": 0.8223386640256222,
+      "shortest": 11,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c3_0",
+        "c1_1",
+        "c0_1",
+        "c1_2",
+        "c0_0",
+        "c2_1",
+        "c3_2",
+        "c3_1",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c1_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_2",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_2",
+          "winning": "c0_0"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_2",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 8,
+          "wrong": "c0_2",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 9,
+          "wrong": "c0_2",
+          "winning": "c3_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 298,
+      "acceptedEdges": 659,
+      "refusedTapChecks": 639,
+      "maxBranches": 5
+    },
+    {
+      "level": 96,
+      "id": "harbor04-096",
+      "random": 0.06249999999999999,
+      "cautious": 0.8348125000000001,
+      "shortest": 12,
+      "solution": [
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c0_0",
+        "c1_0",
+        "c1_1",
+        "c3_0",
+        "c0_1",
+        "c1_2",
+        "c0_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 0,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 1,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_2",
+          "winning": "c3_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 197,
+      "acceptedEdges": 522,
+      "refusedTapChecks": 361,
+      "maxBranches": 7
+    },
+    {
+      "level": 97,
+      "id": "harbor04-097",
+      "random": 0.1330365983474794,
+      "cautious": 0.8136997592305241,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c0_1",
+        "c3_0",
+        "c2_0",
+        "c2_1",
+        "c3_1",
+        "c0_2",
+        "c1_2",
+        "c2_2",
+        "c1_0",
+        "c1_1",
+        "c3_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 3,
+          "wrong": "c1_1",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 4,
+          "wrong": "c1_1",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c1_1",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 6,
+          "wrong": "c1_1",
+          "winning": "c0_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c1_1",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c1_1",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 9,
+          "wrong": "c1_1",
+          "winning": "c1_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 268,
+      "acceptedEdges": 550,
+      "refusedTapChecks": 1034,
+      "maxBranches": 5
+    },
+    {
+      "level": 98,
+      "id": "harbor04-098",
+      "random": 0.09019823495370369,
+      "cautious": 0.8997397565481018,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c2_0",
+        "c1_1",
+        "c2_1",
+        "c3_1",
+        "c3_2",
+        "c1_2",
+        "c2_2",
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c0_2"
+      ],
+      "traps": [
+        {
+          "offset": 2,
+          "wrong": "c0_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 3,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c2_2",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 5,
+          "wrong": "c2_2",
+          "winning": "c3_2"
+        },
+        {
+          "offset": 6,
+          "wrong": "c0_0",
+          "winning": "c1_2"
+        },
+        {
+          "offset": 7,
+          "wrong": "c0_0",
+          "winning": "c2_2"
+        },
+        {
+          "offset": 8,
+          "wrong": "c3_0",
+          "winning": "c0_0"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 829,
+      "acceptedEdges": 1826,
+      "refusedTapChecks": 2228,
+      "maxBranches": 6
+    },
+    {
+      "level": 99,
+      "id": "harbor04-099",
+      "random": 0.06076388888888889,
+      "cautious": 0.7401131297447224,
+      "shortest": 12,
+      "solution": [
+        "c1_0",
+        "c3_0",
+        "c1_1",
+        "c0_1",
+        "c2_0",
+        "c2_1",
+        "c0_2",
+        "c1_2",
+        "c3_1",
+        "c3_2",
+        "c2_2",
+        "c0_0"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c2_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c2_0",
+          "winning": "c1_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c0_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c0_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 51,
+      "acceptedEdges": 101,
+      "refusedTapChecks": 222,
+      "maxBranches": 5
+    },
+    {
+      "level": 100,
+      "id": "harbor04-100",
+      "random": 0.024305555555555552,
+      "cautious": 0.41691805555555556,
+      "shortest": 12,
+      "solution": [
+        "c0_0",
+        "c3_0",
+        "c0_1",
+        "c0_2",
+        "c2_0",
+        "c3_1",
+        "c3_2",
+        "c2_1",
+        "c1_0",
+        "c1_1",
+        "c2_2",
+        "c1_2"
+      ],
+      "traps": [
+        {
+          "offset": 1,
+          "wrong": "c1_0",
+          "winning": "c3_0"
+        },
+        {
+          "offset": 2,
+          "wrong": "c1_0",
+          "winning": "c0_1"
+        },
+        {
+          "offset": 4,
+          "wrong": "c1_0",
+          "winning": "c2_0"
+        },
+        {
+          "offset": 5,
+          "wrong": "c1_0",
+          "winning": "c3_1"
+        },
+        {
+          "offset": 7,
+          "wrong": "c1_0",
+          "winning": "c2_1"
+        }
+      ],
+      "trapsOK": true,
+      "randomGoal": true,
+      "states": 57,
+      "acceptedEdges": 100,
+      "refusedTapChecks": 221,
+      "maxBranches": 4
+    }
+  ],
+  "failures": []
+}

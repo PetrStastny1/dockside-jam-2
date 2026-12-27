@@ -25,3 +25,7 @@ ffmpeg -i /tmp/v04-mix/speaker.wav -af loudnorm=print_format=json -f null -
 | 0.4 | -16.44 LUFS | -4.33 dBTP | -21.17 LUFS |
 
 The full first-level pilot revealed a quieter balance than the fixture. The final in-game trim was raised by 0.51 dB and the controlled fixture rerun. No exported recording is loudness-normalized.
+
+## Actual gameplay recording
+
+The final 0.4 real-time capture (L1, L50, L100 and shop, stereo AAC; no post-gain): **-16.85 LUFS-I, -4.17 dBTP**, 66.62 seconds. Native emitter-to-output end-to-end, including silence. See `../media/capture-report.json` and source/build fingerprints. The original 0.3.0 full first-level recording and the edited multi-chapter 0.4 run are not identical action sequences; the paired scripted fixture above controls for that.

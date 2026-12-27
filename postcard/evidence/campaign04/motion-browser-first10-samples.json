@@ -1,0 +1,184 @@
+{
+  "browser": "159.0.8154.112",
+  "description": "Real Chromium WebGL scene mesh transforms, fixed 30 Hz clock. Renderer transactions, not DOM input. No physical phone tested.",
+  "errors": [],
+  "results": [
+    {
+      "level": 1,
+      "test": "solver",
+      "status": "won",
+      "commands": [
+        [
+          "c0_0"
+        ],
+        [
+          "c1_0"
+        ],
+        [
+          "c2_0"
+        ],
+        [
+          "c0_1"
+        ],
+        [
+          "c1_1"
+        ],
+        [
+          "c2_1"
+        ]
+      ],
+      "frames": 337,
+      "comparisons": 3696,
+      "rampSamples": 126,
+      "minGap": 0.08980882503341592,
+      "minRamp": 0.03455829214454553,
+      "maxInput": 26.400000000023283,
+      "two": true,
+      "issues": []
+    },
+    {
+      "level": 3,
+      "test": "solver",
+      "status": "won",
+      "commands": [
+        [
+          "c1_0"
+        ],
+        [
+          "c0_0"
+        ],
+        [
+          "c3_0"
+        ],
+        [
+          "c0_1"
+        ],
+        [
+          "c3_1"
+        ],
+        [
+          "c1_2"
+        ],
+        [
+          "c3_2"
+        ],
+        [
+          "c0_2"
+        ],
+        [
+          "c2_2"
+        ]
+      ],
+      "frames": 731,
+      "comparisons": 11502,
+      "rampSamples": 195,
+      "minGap": 0.0898088250118434,
+      "minRamp": 0.01075306774797724,
+      "maxInput": 13.900000000023283,
+      "two": true,
+      "issues": []
+    },
+    {
+      "level": 7,
+      "test": "solver",
+      "status": "won",
+      "commands": [
+        [
+          "c1_0"
+        ],
+        [
+          "c1_1"
+        ],
+        [
+          "c3_0"
+        ],
+        [
+          "c0_1"
+        ],
+        [
+          "c2_1"
+        ],
+        [
+          "c2_0"
+        ],
+        [
+          "c3_1"
+        ],
+        [
+          "c1_2"
+        ],
+        [
+          "c2_2"
+        ],
+        [
+          "c0_0"
+        ],
+        [
+          "c0_2"
+        ],
+        [
+          "c3_2"
+        ]
+      ],
+      "frames": 1984,
+      "comparisons": 55995,
+      "rampSamples": 260,
+      "minGap": 0.05326321137898882,
+      "minRamp": 0.012243943286354697,
+      "maxInput": 10.599999999976717,
+      "two": true,
+      "issues": []
+    },
+    {
+      "level": 10,
+      "test": "solver",
+      "status": "won",
+      "commands": [
+        [
+          "c1_0"
+        ],
+        [
+          "c3_0"
+        ],
+        [
+          "c1_1"
+        ],
+        [
+          "c3_1"
+        ],
+        [
+          "c2_1"
+        ],
+        [
+          "c2_2"
+        ],
+        [
+          "c0_0"
+        ],
+        [
+          "c0_1"
+        ],
+        [
+          "c1_2"
+        ],
+        [
+          "c0_2"
+        ],
+        [
+          "c2_0"
+        ],
+        [
+          "c3_2"
+        ]
+      ],
+      "frames": 1561,
+      "comparisons": 44268,
+      "rampSamples": 263,
+      "minGap": 0.03282974606264255,
+      "minRamp": 0.022496133321904144,
+      "maxInput": 1.599999999976717,
+      "two": true,
+      "issues": []
+    }
+  ]
+}

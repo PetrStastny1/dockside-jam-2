@@ -1,0 +1,42 @@
+{
+  "kind": "Headless Chromium, SwiftShader WebGL. Native pointer & touch inputs. Seeded saved progress for shop, no human or physical iPhone.",
+  "checks": [
+    "Fresh save: campaign map locks future crossings.",
+    "Touch office → map → settings → Czech → 3 daily orders → daily challenge → pause/resume.",
+    "Legitimate two-win save: purchase deducts exactly 42; cosmetic equipped; no real charge.",
+    "Extra waiting bay is paid, reversible and does not change board positions.",
+    "Blocked nose tap costs no turn.",
+    "One tap reserves exactly one car; reload restores it with wallet unchanged.",
+    "One modal at a time; six required viewports fit the screen.",
+    "No page errors."
+  ],
+  "errors": [],
+  "screens": [
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      836,
+      470
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "browser": "159.0.8154.112",
+  "pass": true
+}

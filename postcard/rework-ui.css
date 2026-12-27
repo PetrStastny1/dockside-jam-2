@@ -211,3 +211,18 @@
 #game .dj2-card h2{padding-inline:13px}#game .dj2-cta{min-height:44px}
 @container(max-width:260px){#game .dj4-chip,#game .dj4-office,#game .dj4-tools{width:35px;height:35px;min-width:35px;min-height:35px}#game .dj4-shortcuts{right:40px;top:3.3%}#game .dj4-forecast{font-size:10px}#game .dj4-dock>i{height:12px;min-width:12px;line-height:10px}}
 @media(max-height:500px) and (orientation:landscape){#game .dj4-scroll{max-height:34dvh}#game .dj4-map{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}#game .dj4-map button{min-height:35px}#game .dj2-card .dj2-nav{gap:3px}#game .dj2-card .dj2-row,#game .dj2-card .dj2-cta{min-height:36px}}
+/* The plate remains portrait on a wide display. Keep the compact artwork,
+   but never make a landscape player's hit targets touch or overlap. */
+@media(orientation:landscape){
+ #game .dj4-shortcuts{right:calc(1.5% + 46px);top:max(5.6%,calc(env(safe-area-inset-top,0px) + 6.2cqw));gap:2px}
+ #game .dj4-chip,#game .dj4-office,#game .dj4-tools{width:44px;height:44px;min-width:44px;min-height:44px}
+}
+/* Separate portrait hitboxes as well. Compensate only the tiny painted
+   symbols, preserving their approved portrait coordinates pixel for pixel. */
+@media(orientation:portrait){
+ #game .dj4-shortcuts{right:calc(1.5% + 46px);gap:2px}
+ #game .dj4-shortcuts .dj4-chip{--glyph-offset:8px}
+ #game .dj4-shortcuts .dj4-chip:last-child{--glyph-offset:6px}
+ #game .dj4-shortcuts .dj4-chip::before,#game .dj4-shortcuts .dj4-chip>.dj2-icon{translate:var(--glyph-offset) 0}
+ #game .dj4-shortcuts .muted::after{left:calc(50% + var(--glyph-offset))}
+}

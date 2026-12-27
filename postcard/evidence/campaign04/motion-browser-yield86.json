@@ -1,0 +1,60 @@
+{
+  "browser": "159.0.8154.112",
+  "description": "Real Chromium WebGL scene mesh transforms, fixed 30 Hz clock. Renderer transactions, not DOM input. No physical phone tested.",
+  "errors": [],
+  "results": [
+    {
+      "level": 86,
+      "test": "solver",
+      "status": "won",
+      "commands": [
+        [
+          "c3_0"
+        ],
+        [
+          "c2_0"
+        ],
+        [
+          "c3_1"
+        ],
+        [
+          "c2_1"
+        ],
+        [
+          "c0_0"
+        ],
+        [
+          "c0_1"
+        ],
+        [
+          "c3_2"
+        ],
+        [
+          "c2_2"
+        ],
+        [
+          "c1_0"
+        ],
+        [
+          "c0_2"
+        ],
+        [
+          "c1_2"
+        ],
+        [
+          "c1_1"
+        ]
+      ],
+      "frames": 2382,
+      "comparisons": 96719,
+      "rampSamples": 339,
+      "minGap": 0.02074358158054873,
+      "minRamp": 0.0408478644352227,
+      "maxInput": 12.699999999953434,
+      "two": true,
+      "didYield": true,
+      "issues": [],
+      "lastDeliveryAt": 75.53333333333161
+    }
+  ]
+}

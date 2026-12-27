@@ -1,0 +1,719 @@
+{
+  "cases": 202824,
+  "blockedPreUnion": 73,
+  "normalStates": 71687,
+  "postStates": 365582,
+  "coveredLevels": 100,
+  "normalMisses": 0,
+  "levels": [
+    {
+      "n": 1,
+      "normal": 27,
+      "post": 53,
+      "choices": 81,
+      "blocked": 0
+    },
+    {
+      "n": 2,
+      "normal": 98,
+      "post": 163,
+      "choices": 351,
+      "blocked": 0
+    },
+    {
+      "n": 3,
+      "normal": 698,
+      "post": 2327,
+      "choices": 2207,
+      "blocked": 0
+    },
+    {
+      "n": 4,
+      "normal": 143,
+      "post": 1162,
+      "choices": 551,
+      "blocked": 0
+    },
+    {
+      "n": 5,
+      "normal": 117,
+      "post": 672,
+      "choices": 431,
+      "blocked": 0
+    },
+    {
+      "n": 6,
+      "normal": 255,
+      "post": 1312,
+      "choices": 1059,
+      "blocked": 0
+    },
+    {
+      "n": 7,
+      "normal": 535,
+      "post": 1534,
+      "choices": 2146,
+      "blocked": 0
+    },
+    {
+      "n": 8,
+      "normal": 377,
+      "post": 1412,
+      "choices": 1382,
+      "blocked": 0
+    },
+    {
+      "n": 9,
+      "normal": 696,
+      "post": 2298,
+      "choices": 2855,
+      "blocked": 0
+    },
+    {
+      "n": 10,
+      "normal": 399,
+      "post": 1263,
+      "choices": 1403,
+      "blocked": 0
+    },
+    {
+      "n": 11,
+      "normal": 122,
+      "post": 381,
+      "choices": 413,
+      "blocked": 0
+    },
+    {
+      "n": 12,
+      "normal": 632,
+      "post": 2708,
+      "choices": 2385,
+      "blocked": 16
+    },
+    {
+      "n": 13,
+      "normal": 548,
+      "post": 2028,
+      "choices": 2123,
+      "blocked": 0
+    },
+    {
+      "n": 14,
+      "normal": 272,
+      "post": 1005,
+      "choices": 838,
+      "blocked": 0
+    },
+    {
+      "n": 15,
+      "normal": 845,
+      "post": 4492,
+      "choices": 3438,
+      "blocked": 0
+    },
+    {
+      "n": 16,
+      "normal": 968,
+      "post": 2517,
+      "choices": 2838,
+      "blocked": 0
+    },
+    {
+      "n": 17,
+      "normal": 71,
+      "post": 351,
+      "choices": 279,
+      "blocked": 0
+    },
+    {
+      "n": 18,
+      "normal": 656,
+      "post": 2488,
+      "choices": 2140,
+      "blocked": 0
+    },
+    {
+      "n": 19,
+      "normal": 162,
+      "post": 581,
+      "choices": 613,
+      "blocked": 0
+    },
+    {
+      "n": 20,
+      "normal": 110,
+      "post": 750,
+      "choices": 546,
+      "blocked": 0
+    },
+    {
+      "n": 21,
+      "normal": 141,
+      "post": 799,
+      "choices": 453,
+      "blocked": 0
+    },
+    {
+      "n": 22,
+      "normal": 255,
+      "post": 967,
+      "choices": 751,
+      "blocked": 0
+    },
+    {
+      "n": 23,
+      "normal": 59,
+      "post": 378,
+      "choices": 241,
+      "blocked": 0
+    },
+    {
+      "n": 24,
+      "normal": 766,
+      "post": 2534,
+      "choices": 2691,
+      "blocked": 8
+    },
+    {
+      "n": 25,
+      "normal": 231,
+      "post": 803,
+      "choices": 818,
+      "blocked": 0
+    },
+    {
+      "n": 26,
+      "normal": 177,
+      "post": 610,
+      "choices": 605,
+      "blocked": 0
+    },
+    {
+      "n": 27,
+      "normal": 249,
+      "post": 726,
+      "choices": 909,
+      "blocked": 0
+    },
+    {
+      "n": 28,
+      "normal": 188,
+      "post": 1306,
+      "choices": 663,
+      "blocked": 0
+    },
+    {
+      "n": 29,
+      "normal": 710,
+      "post": 2262,
+      "choices": 2128,
+      "blocked": 0
+    },
+    {
+      "n": 30,
+      "normal": 132,
+      "post": 871,
+      "choices": 526,
+      "blocked": 0
+    },
+    {
+      "n": 31,
+      "normal": 174,
+      "post": 498,
+      "choices": 466,
+      "blocked": 1
+    },
+    {
+      "n": 32,
+      "normal": 168,
+      "post": 513,
+      "choices": 544,
+      "blocked": 0
+    },
+    {
+      "n": 33,
+      "normal": 172,
+      "post": 550,
+      "choices": 573,
+      "blocked": 0
+    },
+    {
+      "n": 34,
+      "normal": 212,
+      "post": 888,
+      "choices": 724,
+      "blocked": 0
+    },
+    {
+      "n": 35,
+      "normal": 192,
+      "post": 659,
+      "choices": 655,
+      "blocked": 0
+    },
+    {
+      "n": 36,
+      "normal": 240,
+      "post": 1136,
+      "choices": 1062,
+      "blocked": 0
+    },
+    {
+      "n": 37,
+      "normal": 466,
+      "post": 3005,
+      "choices": 1423,
+      "blocked": 0
+    },
+    {
+      "n": 38,
+      "normal": 183,
+      "post": 1244,
+      "choices": 653,
+      "blocked": 0
+    },
+    {
+      "n": 39,
+      "normal": 359,
+      "post": 1264,
+      "choices": 1480,
+      "blocked": 0
+    },
+    {
+      "n": 40,
+      "normal": 331,
+      "post": 1639,
+      "choices": 1275,
+      "blocked": 0
+    },
+    {
+      "n": 41,
+      "normal": 215,
+      "post": 826,
+      "choices": 664,
+      "blocked": 1
+    },
+    {
+      "n": 42,
+      "normal": 147,
+      "post": 579,
+      "choices": 508,
+      "blocked": 0
+    },
+    {
+      "n": 43,
+      "normal": 724,
+      "post": 2221,
+      "choices": 2450,
+      "blocked": 0
+    },
+    {
+      "n": 44,
+      "normal": 731,
+      "post": 2878,
+      "choices": 2434,
+      "blocked": 0
+    },
+    {
+      "n": 45,
+      "normal": 228,
+      "post": 559,
+      "choices": 768,
+      "blocked": 0
+    },
+    {
+      "n": 46,
+      "normal": 220,
+      "post": 923,
+      "choices": 830,
+      "blocked": 0
+    },
+    {
+      "n": 47,
+      "normal": 137,
+      "post": 581,
+      "choices": 518,
+      "blocked": 0
+    },
+    {
+      "n": 48,
+      "normal": 141,
+      "post": 574,
+      "choices": 516,
+      "blocked": 0
+    },
+    {
+      "n": 49,
+      "normal": 216,
+      "post": 577,
+      "choices": 610,
+      "blocked": 0
+    },
+    {
+      "n": 50,
+      "normal": 298,
+      "post": 1112,
+      "choices": 1279,
+      "blocked": 0
+    },
+    {
+      "n": 51,
+      "normal": 354,
+      "post": 1326,
+      "choices": 942,
+      "blocked": 0
+    },
+    {
+      "n": 52,
+      "normal": 1250,
+      "post": 9845,
+      "choices": 3248,
+      "blocked": 0
+    },
+    {
+      "n": 53,
+      "normal": 136,
+      "post": 1021,
+      "choices": 431,
+      "blocked": 0
+    },
+    {
+      "n": 54,
+      "normal": 293,
+      "post": 3189,
+      "choices": 902,
+      "blocked": 0
+    },
+    {
+      "n": 55,
+      "normal": 317,
+      "post": 2741,
+      "choices": 930,
+      "blocked": 0
+    },
+    {
+      "n": 56,
+      "normal": 696,
+      "post": 3134,
+      "choices": 2020,
+      "blocked": 0
+    },
+    {
+      "n": 57,
+      "normal": 1191,
+      "post": 6130,
+      "choices": 3114,
+      "blocked": 0
+    },
+    {
+      "n": 58,
+      "normal": 1187,
+      "post": 7103,
+      "choices": 3275,
+      "blocked": 0
+    },
+    {
+      "n": 59,
+      "normal": 2180,
+      "post": 10214,
+      "choices": 5256,
+      "blocked": 0
+    },
+    {
+      "n": 60,
+      "normal": 1272,
+      "post": 6297,
+      "choices": 3612,
+      "blocked": 4
+    },
+    {
+      "n": 61,
+      "normal": 1108,
+      "post": 4633,
+      "choices": 3198,
+      "blocked": 0
+    },
+    {
+      "n": 62,
+      "normal": 767,
+      "post": 4723,
+      "choices": 2432,
+      "blocked": 2
+    },
+    {
+      "n": 63,
+      "normal": 228,
+      "post": 916,
+      "choices": 778,
+      "blocked": 0
+    },
+    {
+      "n": 64,
+      "normal": 503,
+      "post": 2875,
+      "choices": 1557,
+      "blocked": 2
+    },
+    {
+      "n": 65,
+      "normal": 2551,
+      "post": 16402,
+      "choices": 6668,
+      "blocked": 0
+    },
+    {
+      "n": 66,
+      "normal": 258,
+      "post": 1029,
+      "choices": 911,
+      "blocked": 0
+    },
+    {
+      "n": 67,
+      "normal": 357,
+      "post": 3654,
+      "choices": 1076,
+      "blocked": 0
+    },
+    {
+      "n": 68,
+      "normal": 115,
+      "post": 1186,
+      "choices": 469,
+      "blocked": 0
+    },
+    {
+      "n": 69,
+      "normal": 822,
+      "post": 4592,
+      "choices": 3307,
+      "blocked": 0
+    },
+    {
+      "n": 70,
+      "normal": 441,
+      "post": 2492,
+      "choices": 1262,
+      "blocked": 0
+    },
+    {
+      "n": 71,
+      "normal": 562,
+      "post": 2532,
+      "choices": 1619,
+      "blocked": 0
+    },
+    {
+      "n": 72,
+      "normal": 2356,
+      "post": 15839,
+      "choices": 6460,
+      "blocked": 0
+    },
+    {
+      "n": 73,
+      "normal": 298,
+      "post": 2896,
+      "choices": 1232,
+      "blocked": 0
+    },
+    {
+      "n": 74,
+      "normal": 443,
+      "post": 2755,
+      "choices": 1351,
+      "blocked": 0
+    },
+    {
+      "n": 75,
+      "normal": 510,
+      "post": 2069,
+      "choices": 1392,
+      "blocked": 0
+    },
+    {
+      "n": 76,
+      "normal": 1699,
+      "post": 7431,
+      "choices": 5241,
+      "blocked": 7
+    },
+    {
+      "n": 77,
+      "normal": 3163,
+      "post": 18492,
+      "choices": 8754,
+      "blocked": 0
+    },
+    {
+      "n": 78,
+      "normal": 734,
+      "post": 3790,
+      "choices": 2055,
+      "blocked": 11
+    },
+    {
+      "n": 79,
+      "normal": 121,
+      "post": 390,
+      "choices": 355,
+      "blocked": 0
+    },
+    {
+      "n": 80,
+      "normal": 507,
+      "post": 3595,
+      "choices": 1649,
+      "blocked": 0
+    },
+    {
+      "n": 81,
+      "normal": 2480,
+      "post": 12344,
+      "choices": 5002,
+      "blocked": 0
+    },
+    {
+      "n": 82,
+      "normal": 1266,
+      "post": 3290,
+      "choices": 2681,
+      "blocked": 0
+    },
+    {
+      "n": 83,
+      "normal": 217,
+      "post": 750,
+      "choices": 747,
+      "blocked": 0
+    },
+    {
+      "n": 84,
+      "normal": 4727,
+      "post": 23813,
+      "choices": 11467,
+      "blocked": 1
+    },
+    {
+      "n": 85,
+      "normal": 579,
+      "post": 5560,
+      "choices": 1856,
+      "blocked": 0
+    },
+    {
+      "n": 86,
+      "normal": 546,
+      "post": 3505,
+      "choices": 2040,
+      "blocked": 20
+    },
+    {
+      "n": 87,
+      "normal": 1060,
+      "post": 7526,
+      "choices": 2635,
+      "blocked": 0
+    },
+    {
+      "n": 88,
+      "normal": 1420,
+      "post": 6810,
+      "choices": 3508,
+      "blocked": 0
+    },
+    {
+      "n": 89,
+      "normal": 401,
+      "post": 1542,
+      "choices": 1411,
+      "blocked": 0
+    },
+    {
+      "n": 90,
+      "normal": 280,
+      "post": 2755,
+      "choices": 993,
+      "blocked": 0
+    },
+    {
+      "n": 91,
+      "normal": 1056,
+      "post": 3988,
+      "choices": 1556,
+      "blocked": 0
+    },
+    {
+      "n": 92,
+      "normal": 320,
+      "post": 2547,
+      "choices": 1185,
+      "blocked": 0
+    },
+    {
+      "n": 93,
+      "normal": 277,
+      "post": 854,
+      "choices": 878,
+      "blocked": 0
+    },
+    {
+      "n": 94,
+      "normal": 1139,
+      "post": 4245,
+      "choices": 2410,
+      "blocked": 0
+    },
+    {
+      "n": 95,
+      "normal": 3477,
+      "post": 16282,
+      "choices": 7032,
+      "blocked": 0
+    },
+    {
+      "n": 96,
+      "normal": 1277,
+      "post": 3299,
+      "choices": 3638,
+      "blocked": 0
+    },
+    {
+      "n": 97,
+      "normal": 3931,
+      "post": 25867,
+      "choices": 9838,
+      "blocked": 0
+    },
+    {
+      "n": 98,
+      "normal": 3818,
+      "post": 20338,
+      "choices": 8853,
+      "blocked": 0
+    },
+    {
+      "n": 99,
+      "normal": 240,
+      "post": 709,
+      "choices": 783,
+      "blocked": 0
+    },
+    {
+      "n": 100,
+      "normal": 564,
+      "post": 3288,
+      "choices": 1519,
+      "blocked": 0
+    }
+  ],
+  "policy": "One tow/attempt. An unavailable target cannot be charged, consumed or animated. Includes extra queue place and compact-on-restore layouts at every point. Only tow targets whose entire future road graph has a reusable hull certificate are selectable.",
+  "uniquePublicSignatures": 41,
+  "addedHelperTracks": 712,
+  "isolatedUncertifiedGeometries": 43,
+  "actualRuntimeMaskedChoices": 77,
+  "actualRuntimePermittedChoices": 202747,
+  "permittedWithAnyUncertifiedFuture": 0,
+  "actualRuntimeLevels": 100,
+  "verification": "Imported shipping JSON and executed canLift on each candidate. DP checked every possible remaining road choice incl compact restore. Physical bay identity differences conservatively unioned."
+}

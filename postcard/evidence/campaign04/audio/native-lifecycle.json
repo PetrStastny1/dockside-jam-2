@@ -26,17 +26,17 @@
   "isolatedCues": [
     {
       "sound": "drive",
-      "strongest300to2500HzBinDb": -31.77,
+      "strongest300to2500HzBinDb": -32.3,
       "peakLinear": 0.5234
     },
     {
       "sound": "stock",
-      "strongest300to2500HzBinDb": -30.43,
+      "strongest300to2500HzBinDb": -30.33,
       "peakLinear": 0.5907
     },
     {
       "sound": "harbor",
-      "strongest300to2500HzBinDb": -32.2,
+      "strongest300to2500HzBinDb": -32.22,
       "peakLinear": 0.6121
     },
     {
@@ -46,7 +46,7 @@
     },
     {
       "sound": "reed",
-      "strongest300to2500HzBinDb": -28.55,
+      "strongest300to2500HzBinDb": -28.83,
       "peakLinear": 0.5679
     },
     {
@@ -56,8 +56,13 @@
     },
     {
       "sound": "echo",
-      "strongest300to2500HzBinDb": -30.84,
+      "strongest300to2500HzBinDb": -30.86,
       "peakLinear": 0.59
     }
-  ]
+  ],
+  "stress": {
+    "peakLinear": 0.72965,
+    "durationMs": 901,
+    "method": "12 rapidly started motors, 4 horns and 4 latches with music; software analyser observed sample peaks only, not a physical distortion test."
+  }
 }
