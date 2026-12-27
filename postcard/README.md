@@ -8,23 +8,27 @@ Tap a reachable car to dispatch the automatically selected same-paint convoy. Dr
 ## Build and verification
 Node 20.19+; npm ci --ignore-scripts --no-audit --no-fund; npm run build. Serve dist/ via a local HTTP server. The game has no external runtime dependencies, tracking or advertising. This is the ordinary HTML5 playtest edition; Poki/CrazyGames integrations and actual portal QA are not part of this one-level milestone.
 
-## Visual direction / asset provenance
-The art is explicitly photographic **2.5D**, not real-time Three.js. The harbor environment, ferry sprite and distinct independently moved and recolored car sprites were generated with the built-in image tool using the supplied reference. Every car is interactive; locations, ferry capacity, ramps, sinking, departure, arrivals and shadows are calculated live. Original local Web Audio procedural score and effects remain; no third-party music recording or paid external model assets. Runtime assets are optimized WebP, source visual files are retained privately. The owner should confirm rights to the supplied reference before commercial distribution. See ASSET-PROMPTS.md. No portal acceptance or human playtest claim.
+## Visual direction / asset provenance — v0.3.0
+The supplied original Three.js scene (`dockside-scena-3d.zip`, SHA256 `0c5337ec97d757b01f5cf607f6bab43b6093ea749abbb52c79d9181963e709c5`) is the source of the renderer and all scenic assets. The painting itself remains the supplied stationary background with its original animated water shader; all moving cars and ships, shadows, hulls, cabins, decks, hinged ramps and wake are rendered in real 3D using the two supplied GLB meshes. Original camera, lights, paint shader, sea mask and physical scale are preserved. No new generative image, model or soundtrack. The supplied note attributes the two models to the owner's Meshy account; commercial licensing remains for the owner to confirm. The original source guidance is retained in [CTI-MNE-reference.md](CTI-MNE-reference.md). Earlier sprite editions are in Git history, not in this runtime distribution.
 
-## Portal requirements baseline
-Reviewed official [Poki requirements](https://developers.poki.com/guide/requirements-quality) and [CrazyGames technical requirements](https://docs.crazygames.com/requirements/technical/) on 2026-12-26. Responsive full viewport, local assets, touch/mouse/keyboard, and fail-soft storage are the targets of this checkpoint. A later commercial build needs a full SDK/review pass with live portal tools and physical-device tests.
-
-Validation details and measured results: see the final test report.
+## v0.3.0 — original Three.js review
+The same 4×3 puzzle; right berth now serves Y2 R3 G2 G3 and the west berth B2. The logical core and audio source are byte-identical to 0.2.3. Boarding credit, visual route planning and shared sailing-channel reservations are separated from deterministic game rules. The same save namespace and records remain. The scene uses the authored 9:16 camera on phones and desktops, with blurred outer area to preserve the entire playfield at other aspect ratios.
 
 ```sh
-npm test                         # exact solver, state graph, seeded policy simulation
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
 npm run build
-# Optional independent browser checks with Playwright available on NODE_PATH:
-node tests/polish-browser.mjs
-node tests/polish-browser.mjs --release
-# Promo capture: normal-time native touch recording; requires Chromium, Playwright and FFmpeg.
-node promo/capture.mjs
+# Fixed-step geometry audit; native browser baseline separate
+VITE_REVIEW_QA=1 npm run build -- --outDir dist-review
+QA_BUILD=dist-review node tests/three-browser.mjs
+node tests/three-paths.mjs 75
+# Real-time gameplay recording and source-vs-game visual comparison
+# See promo/THREE-CAPTURE.md
 ```
+
+[QA-3D.md](QA-3D.md) explains the independent tests and limitations. This is only the one-scene review, not a portal-approved product or a new campaign.
+
+## Historical versions (prior sprite renderer; not current tests)
 
 ## 0.2.1 — Riviera video-reference polish
 The owner preferred the 18-second scene at <https://petrstastny1.github.io/ruffo/dockside-jam/scena.mp4>. This revision uses that visual direction while retaining the real convoy rules: 12 cars on 4×3, four scheduled ships, larger clear lane markings, contextual dotted routes, ramp/wake and shared road movement, and a quieter title/score HUD. New save namespace imports only the older language and settings; the old 16-car level remains in Git history. See [QA-POLISH.md](QA-POLISH.md) for measurements and known limits.

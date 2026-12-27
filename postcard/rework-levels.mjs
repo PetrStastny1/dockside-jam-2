@@ -23,12 +23,12 @@ export const levels=[{
   index:0, number:1,
   name:{en:'Summer crossing',cs:'Letní plavba'},
   width:4,height:3,cars,
-  ferries:[ferry('B2'),ferry('Y2 R3 G5')],
+  ferries:[ferry('B2'),ferry('Y2 R3 G2 G3')],
   waitingCapacity:5,
   tutorialCar:'c0_0',
   par:7,
   difficulty:'normal',
-  intent:'Send the blue pair, uncover the second yellow car, and save enough waiting space to reach the red tickets. Five queued green cars can fill the last ship together.'
+  intent:'Send the blue pair, uncover the second yellow car, and save enough waiting space to reach the red tickets. Five queued green cars board two successive ferries, two then three.'
 }];
 export const LEVELS=levels;
 export default levels;

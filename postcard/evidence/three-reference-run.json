@@ -1,0 +1,92 @@
+{
+  "info": {
+    "berths": {
+      "yellow": [
+        1.4620046571632839,
+        -3.985125,
+        0
+      ],
+      "red": -11.285125,
+      "blue": -3.985125
+    },
+    "stage": [
+      [
+        1.35,
+        3.6
+      ],
+      [
+        3.1,
+        5.95
+      ],
+      [
+        4.9,
+        8.08
+      ],
+      [
+        9.3,
+        10.36
+      ],
+      [
+        14,
+        17.57
+      ],
+      [
+        14.8,
+        16.86
+      ]
+    ],
+    "trees": {
+      "frame": 55,
+      "calls": 94,
+      "triangles": 548104,
+      "points": 0,
+      "lines": 0
+    },
+    "modelCount": 19,
+    "carScale": [
+      1,
+      1,
+      1
+    ],
+    "dimensions": [
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        1920
+      ]
+    ],
+    "version": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36"
+  },
+  "requests": [
+    "/?t=0",
+    "/index.html?html-proxy&index=0.js",
+    "/@vite/client",
+    "/main.js",
+    "/node_modules/vite/dist/client/env.mjs",
+    "/node_modules/.vite/deps/three.js?v=decf3727",
+    "/node_modules/.vite/deps/three_examples_jsm_libs_meshopt___decoder__module__js.js?v=decf3727",
+    "/node_modules/.vite/deps/three_examples_jsm_loaders_GLTFLoader__js.js?v=decf3727",
+    "/node_modules/.vite/deps/three.module-Ct_6pw3n.js?v=decf3727",
+    "/sea.png",
+    "/lines.png",
+    "/plate.webp",
+    "/undo.webp",
+    "/shuffle.webp",
+    "/coin.webp",
+    "/sign.webp",
+    "/ferry.glb",
+    "/car.glb",
+    "blob:/685a6a4f-3341-464e-b5d1-cc71c9364dcb",
+    "blob:/713f3acb-c423-4d11-8585-5a83e3eea545",
+    "blob:/20769795-7ece-42d3-8946-270c0514c116",
+    "blob:/265960a2-1943-4cbc-94e1-16350c301fca",
+    "blob:/e1beb680-7d0d-4ea3-9c91-cf29ba424663",
+    "blob:/af7994ab-3b9d-44eb-9845-7351925e71e1"
+  ],
+  "errors": [],
+  "consoleLog": [],
+  "log": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> dev\n> vite --host 127.0.0.1 --port 4183 --strictPort\n\n\n  VITE v8.4.6  ready in 180 ms\n\n  ➜  Local:   http://127.0.0.1:4183/\n"
+}
