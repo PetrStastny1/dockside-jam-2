@@ -1,0 +1,145 @@
+{
+  "method": "Production build (no QA hooks), Chromium software WebGL, native touch, Czech save fixture with 8 cleared levels. No physical device or FPS measurement.",
+  "rows": [
+    {
+      "w": 320,
+      "h": 568,
+      "gapPx": 4.21875,
+      "centreDriftPx": 2.7890625,
+      "pause": {
+        "x": 207.046875,
+        "y": 0,
+        "right": 251.046875,
+        "bottom": 44,
+        "width": 44,
+        "height": 44
+      },
+      "clearTitle": true,
+      "clearLighthouse": true,
+      "tapResume": true
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "gapPx": 4,
+      "centreDriftPx": 0.359375,
+      "pause": {
+        "x": 239.34375,
+        "y": 0,
+        "right": 283.34375,
+        "bottom": 44,
+        "width": 44,
+        "height": 44
+      },
+      "clearTitle": true,
+      "clearLighthouse": true,
+      "tapResume": true
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "gapPx": 3.828125,
+      "centreDriftPx": 0,
+      "pause": {
+        "x": 263.453125,
+        "y": 76.78125,
+        "right": 307.453125,
+        "bottom": 120.78125,
+        "width": 44,
+        "height": 44
+      },
+      "clearTitle": true,
+      "clearLighthouse": true,
+      "tapResume": true
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "gapPx": 3.609375,
+      "centreDriftPx": 0.0078125,
+      "pause": {
+        "x": 295.59375,
+        "y": 87.640625,
+        "right": 339.59375,
+        "bottom": 131.640625,
+        "width": 44,
+        "height": 44
+      },
+      "clearTitle": true,
+      "clearLighthouse": true,
+      "tapResume": true
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "gapPx": 4.765625,
+      "centreDriftPx": 8.8203125,
+      "pause": {
+        "x": 438.625,
+        "y": 0,
+        "right": 482.625,
+        "bottom": 44,
+        "width": 44,
+        "height": 44
+      },
+      "clearTitle": true,
+      "clearLighthouse": true,
+      "tapResume": true
+    },
+    {
+      "w": 836,
+      "h": 470,
+      "gapPx": 4.515625,
+      "centreDriftPx": 6.1015625,
+      "pause": {
+        "x": 448.296875,
+        "y": 0,
+        "right": 492.296875,
+        "bottom": 44,
+        "width": 44,
+        "height": 44
+      },
+      "clearTitle": true,
+      "clearLighthouse": true,
+      "tapResume": true
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "gapPx": 3.75,
+      "centreDriftPx": 0.0078125,
+      "pause": {
+        "x": 713,
+        "y": 2.359375,
+        "right": 757,
+        "bottom": 46.359375,
+        "width": 44,
+        "height": 44
+      },
+      "clearTitle": true,
+      "clearLighthouse": true,
+      "tapResume": true
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "gapPx": 2.625,
+      "centreDriftPx": 0.0078125,
+      "pause": {
+        "x": 1094.5,
+        "y": 14.546875,
+        "right": 1138.5,
+        "bottom": 58.546875,
+        "width": 44,
+        "height": 44
+      },
+      "clearTitle": true,
+      "clearLighthouse": true,
+      "tapResume": true
+    }
+  ],
+  "errors": [],
+  "browser": "151.0.7922.34",
+  "shopLabel": "čekací místo levněji: 4 mince místo 6",
+  "pass": true
+}

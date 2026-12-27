@@ -47,3 +47,6 @@ First ten preview now superseded by full 100 playable crossings, five chapters o
 
 ## 0.4.1 – first chapter review
 Only levels 1–20 have new calibrated direct-first difficulty, no-parking notches, raised physical lock ramps with matching key and ticket teaching, and spaced waiting capacity. The original 21–100 content and saved progress remain. Settings/audio via pause, mini ferry forecast, actual model shop thumbnails and horn previews, two additional early upgrades and five-win daily missions. See QA-0.4.1.md and evidence/campaign041/BALANCE.md, PROGRESSION-041.md, CSV. Chapters 2–5 redesign and separate sunset concept await approval.
+
+## 0.4.2 – independent sailings
+Owner-provided relocated island background and water mask; ferries have separate straight lanes and no unnecessary west-berth detour. The same berth is exclusive through a replacement; the opposite berth can sail simultaneously. Pause moved alongside wallet, empty parking cells subtly hatched, Czech quay permit label clarified. All 100 level definitions and game rules are unchanged. Further chapter redesign awaits human playtesting. See QA-0.4.2.md.

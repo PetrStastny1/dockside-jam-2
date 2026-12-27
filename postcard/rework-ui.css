@@ -156,7 +156,9 @@
  height:3.229%;border:0;border-radius:8cqw;background:#10263f;box-shadow:0 .37cqw .93cqw #00142873;display:flex;align-items:center;margin:0;padding:0;gap:0;}
 #game .dj2-coin-art{position:absolute;left:-3.26%;width:41.3%;height:auto;}
 #game .dj2-purse strong{margin-left:43.48%;font:700 clamp(10px,3.55cqw,40px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.03em;color:#fff;}
-#game .dj2-toptools>.dj2-small{position:absolute;left:auto;top:max(5.6%,calc(env(safe-area-inset-top,0px) + 6.2cqw));right:1.5%;width:44px;height:44px;}
+/* Pause belongs beside the purse, not over the lighthouse below it. The
+   painted button stays compact, while its 44px hitbox clears the coin. */
+#game .dj2-toptools>.dj2-small{position:absolute;left:auto;top:max(env(safe-area-inset-top,0px),calc(max(1.77%,env(safe-area-inset-top,0px)) + 1.6145% - 22px));right:calc(19.63% + 6px);bottom:auto;width:44px;height:44px;}
 #game .dj2-foot>.dj2-wheel{display:block;position:absolute;top:auto;bottom:max(.625%,env(safe-area-inset-bottom,0px));
  width:max(44px,16.6667%);height:max(44px,10%);border:0;border-radius:50%;background:none;box-shadow:none;padding:0;}
 #game .dj2-wheel img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;}

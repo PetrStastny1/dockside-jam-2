@@ -1,0 +1,33 @@
+{
+  "test": "Supplied same-berth 0.5-second overlap before correction (negative control); both berths swapping simultaneously. All successes and failures here refer to this simulated overlap, not the final scheduler. Put archived candidate photo-scene source in QA_ARCHIVE_PATCH when reproducing.",
+  "diffSHA256": "811f77c43082ec04fe9a13bb928f8d8ffb48c4b799223cc1faa603b6635fd82c",
+  "archivedSourceSHA256": "129aaea41120c48a92590b2c1b8de9a63f6dedb2ec8f79a33ee0b195abef683f",
+  "bothSameLaneHullsVisibleFramesAt60Hz": 28,
+  "contacts": [
+    {
+      "t": 24.23333333333324,
+      "gap": -0.9342117975555286,
+      "boats": [
+        "0:1",
+        "0:0"
+      ]
+    },
+    {
+      "t": 24.23333333333324,
+      "gap": -0.9294591481394505,
+      "boats": [
+        "1:1",
+        "1:0"
+      ]
+    }
+  ],
+  "worstWaterlineSeparation": {
+    "t": 24.399999999999896,
+    "gap": -1.3309003784203646,
+    "boats": [
+      "1:1",
+      "1:0"
+    ]
+  },
+  "finalFix": "The outgoing hull is offstage before the next appears in the same lane. Separate lanes can continue independently."
+}

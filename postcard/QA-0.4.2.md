@@ -1,0 +1,19 @@
+# Dockside Jam 0.4.2 – independent ferry lanes
+Base: `db266fbaa99c18784bcfa2628dd2a7cdcdfb1532` (0.4.1).
+User-supplied dockside-ostrov.zip SHA-256 `493b10dc448ce5003c93a2fd443e53e168dd0656f3aa4ee0b2e3275f47db8477`; the two unchanged source images are copied byte-for-byte. The supplied diff applies cleanly; safety correction reserves each lane until the outgoing vessel has finished rather than allowing .48 s overlapping same-quay trajectories. Global rollback now also restores both per-berth reservations. Removed obsolete cross-quay shunt code, not the underlying delivery rules. No procedural changes to the 100 levels, scoring, car routes, economy values, music/sound or stored progress. Pause alongside wallet, faint hatch without brown P sign, clarified Czech upgrade caption.
+
+## Actual verification
+- `npm test`: all 24 unit/regression tests pass, independent per-quay and rollback unit tests included. Exact first20 verifier: 2,198 states / 5,827 transitions; unchanged balance and solver witnesses. All 100 source level definitions, core and car geometry/atlas are byte-identical to base.
+- `npm run build`: successful, production runtime copied exactly to docs/postcard (old media retained).
+- Real Chrome headless 151.0.7922.34 native touch, from blank save, 390×844, identical solver inputs on base and final: all 20 levels completed, 186 dispatch taps in each. Mean final physical boarding 41.342→32.280 scene seconds; all motion settled 45.887→35.898 (21.77% reduction). 44 old shunts→0, 1,307 simultaneous transit ticks and 2,003 qualifying samples of a partial moored west vessel with zero drift. Fixed 30Hz scene-time measure, not human time/phone FPS. No page errors or external requests.
+- Undo and restart via real buttons during simultaneous departure in L3: 7→6, 7→0; no stale callbacks or queues, next input succeeds.
+- Native L3 lock/relay: all 11 checks pass, exactly one bell triggered by physical arrival; visible intermediate ramp lowering and no early scoring. This verifies audio callback, not acoustic device loudness.
+- Seven forced simultaneous-direction & replacement scenarios: actual GLB hull geometry in Chrome, 1,694 60Hz ticks, 3,362 hull poses, 204,827,054 visible waterline mask pixels, all 255 (water); zero land or ship contacts, minimum waterline SAT gap 0.67968 world units, conservative whole-hull cross-lane X gap 0.39117. No same-lane overlap. Stationary sister remained moored.
+- Limitations: no actual human playtests or physical iPhone, no external portal review. Keep levels 21–100 unmodified until owner has human feedback on 1–20.
+
+Raw evidence and reproductions: `evidence/campaign042/`, `tests/campaign042/` (Playwright, Chromium executable via QA_CHROME; water mask audit also requires Python numpy/scipy/Pillow). Historical baseline checkout pinned to db266fb. Original 0.4.1 media is historical, not labelled as 0.4.2 gameplay.
+
+Production UI (Chrome, no diagnostic hooks): eight viewports 320×568, 360×640, 390×844, 430×932, 844×390, 836×470, 1280×720 and 1920×1080 passed real touch pause/resume; 44×44 CSS px targets left of the wallet, clear of title/lighthouse. Actual Czech shop displays exact requested caption, no page/HTTP errors. See `ui.json`.
+Negative control: original supplied 0.5 s early arrival produced simultaneous visible same-lane hulls with waterline SAT penetration as large as 1.33 world units. See `water-negative-control.json`. Final per-lane exclusivity removes this collision without serializing opposite quays.
+
+Continuous geometry proof: conservative projected full-hull envelopes across entire cubic paths (including all phases, tilt/load extrema and one-pixel margin) cover 412,623 native mask pixels, all 255; global inter-lane physical gap at least 0.36731 world units for any relative timing. See `water-lanes.json`.

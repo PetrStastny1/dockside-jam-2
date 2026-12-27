@@ -13,7 +13,7 @@ function item(id,type,en,cs,price,gate=0,style=id){items.push({id,type,en,cs,pri
 item('car-stripe','car','Racing stripe','Závodní pruh',42,2,'stripe');
 item('lookout','upgrade','Lookout: see two ferries ahead','Vyhlídka: uvidíš dvě další lodě',72,4);
 item('flag-sun','flag','Sun pennant','Sluneční vlajka',100,7,'sun');
-item('quay-permit','upgrade','Quay permit: extra bay costs 4 instead of 6','Povolenka: čekací místo za 4 místo 6 mincí',58,8);
+item('quay-permit','upgrade','Quay permit: extra bay costs 4 instead of 6','čekací místo levněji: 4 mince místo 6',58,8);
 item('harbor','horn','Harbour bell','Přístavní zvon',100,10,'harbor');
 item('chest-seal','upgrade','Brass seal: +4 coins in each unassisted chest','Mosazná pečeť: +4 mince v každé truhle bez pomoci',82,13);
 item('ferry-cream','ferry','Ivory cabin trim','Slonovinový lem kajuty',110,14,'cream');
