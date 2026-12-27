@@ -152,9 +152,9 @@ const animated = []
   const RAMP_FOOT = EDGE + 0.12
   const height = (z, f) => { const deck = DECK + f.swim.position.y; return z > RAMP_FOOT ? 0 : z < f.position.z + STERN ? deck : THREE.MathUtils.lerp(0.035, deck, clamp((RAMP_FOOT - z) / (RAMP_FOOT - f.position.z - STERN))) }
   // ---------- sailing
-  /** Straight out to sea (blue), or left through the gap between the island and the headland (yellow); checked against the sea mask. */
+  /** Independent straight lanes past the relocated island; checked against the sea mask. */
   const way = (P) => new THREE.CubicBezierCurve3(...P.map(([x, z]) => new THREE.Vector3(x, 0, z)))
-  const OUT = [[way([[A.x, A.z], [A.x, A.z - 1.2], [A.x - 0.02, A.z - 4], [A.x - 0.05, -11.5]]), 3.7, 0], [way([[B.x, B.z], [0, B.z - 0.02], [-1, -5.5], [-1, -11.5]]), 4.0, 0.42]]
+  const OUT = [[way([[A.x, A.z], [A.x, A.z - 1.2], [A.x - 0.02, A.z - 4], [A.x - 0.05, -11.5]]), 3.7, 0], [way([[B.x, B.z], [B.x, B.z - 1.2], [B.x - 0.01, B.z - 4], [B.x - 0.03, -11.5]]), 3.7, 0]]
   const sail = (f, [curve, T, turn], from, t) => { const k = clamp((t - from) / T), u = k ** 1.75, q = curve.getPoint(u); f.position.set(q.x, 0, q.z); f.rotation.y = turn * Math.sin(Math.PI * clamp(u / 0.8) ** 0.75); f.visible = t < from + T + 1.4
     f.foam.material.uniforms.wake.value = smooth((t - from) / 1.3) * (1 - smooth((t - from - T + 0.5) / 1.9)); f.foam.material.uniforms.lag.value = u * 7 }
   const lift = (f, up) => { f.ramp.rotation.x = -1.12 * up + (1 - up) * Math.atan2(DECK + f.swim.position.y - 0.03, RAMP) }
@@ -219,13 +219,9 @@ const animated = []
   });
   const previews=[0,1].map(d=>[0,1].map(i=>{const o=new THREE.Sprite();o.name='next-ferry-'+d+'-'+i;const p=P(d?840:148,559-i*58);o.position.copy(p);o.position.y=.08;o.scale.set(i?.56:.70,i?.39:.49,1);o.renderOrder=9;o.visible=false;scene.add(o);return o}));
   const forecast=(d,colors)=>{for(const [i,o] of previews[d].entries()){o.visible=!!colors[i];if(o.visible){o.material=forecastMat(colors[i]);o.userData.color=colors[i]}}};
-  // Crossed parking P + diagonal no-parking strokes. Cars may traverse but
-  // never start here: these are painted empty circulation aisles, not walls.
+  // Empty circulation aisles: subtle diagonal paint only, never a waiting-bay sign.
   const hatch=document.createElement('canvas');hatch.width=hatch.height=192;const h=hatch.getContext('2d');
-  h.strokeStyle='rgba(255,244,215,.48)';h.lineWidth=5;h.beginPath();for(let x=-160;x<344;x+=32){h.moveTo(x,178);h.lineTo(x+95,15)}h.stroke();
-  h.fillStyle='rgba(90,64,43,.76)';h.beginPath();h.arc(96,96,44,0,Math.PI*2);h.fill();h.strokeStyle='#f8eed5';h.lineWidth=5;h.stroke();
-  h.font='bold 64px system-ui';h.textBaseline='middle';h.textAlign='center';h.fillStyle='#f8eed5';h.fillText('P',96,102);
-  h.lineWidth=8;h.beginPath();h.moveTo(66,126);h.lineTo(127,65);h.stroke();
+  h.strokeStyle='rgba(255,244,215,.24)';h.lineWidth=3;h.beginPath();for(let x=-160;x<344;x+=32){h.moveTo(x,178);h.lineTo(x+95,15)}h.stroke();
   const hatchTex=new THREE.CanvasTexture(hatch);hatchTex.colorSpace=THREE.SRGBColorSpace;hatchTex.anisotropy=8;
   const hatchMat=new THREE.MeshBasicMaterial({map:hatchTex,transparent:true,depthWrite:false,toneMapped:false});
   const hatches=Array.from({length:12},(_,i)=>{const a=flat(1.05,1.08,hatchMat,-1.8+1.2*(i%4),.010,1+1.24*(i>>2),3);a.visible=false;return a});

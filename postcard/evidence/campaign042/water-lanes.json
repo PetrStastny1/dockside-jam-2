@@ -1,0 +1,254 @@
+{
+  "method": "Actual GLB and camera transforms in Chromium. Real per-quay scheduler driven through exhaustive direction combinations and tight same-quay replacements at 60 Hz. Added stationary-sister and full-load cases. Land means supplied sea mask values below 128; no synthetic terrain map. Timings are scene seconds, not real handset FPS.",
+  "browser": "151.0.7922.34",
+  "hashes": {
+    "photo-scene.mjs": "84da54efe252f7c403898121bcb68baad21aea50e9b5693bf8384f3424a14ed8",
+    "three-world.mjs": "8a60262c87618c9c12ca8d6b3456006896f7f6adf5da9b3c8409b474b7751e31",
+    "public/scene3d/ferry.glb": "48aa6ca41ddf629e5ba27db1e0e60160e7dcc8bf941238c1343c6108f8092882",
+    "public/scene3d/plate.webp": "5f1b57275f351898cbbf3ee363d0ff03a5936b9a2e773d1c96e502f4935d5b71",
+    "public/scene3d/sea.png": "5d238c6bcbb8c167c347709ef1bbe5d6e134b84018aaa43cfb4413e19a8d9927"
+  },
+  "cases": [
+    {
+      "i": 0,
+      "left": "out",
+      "right": "out",
+      "frames": 212,
+      "simultaneouslySailingFrames": 208,
+      "sameLaneVisibleFrames": 0,
+      "stationarySisterNeverMoved": true,
+      "jobs": [
+        {
+          "key": "0:0",
+          "dock": 0,
+          "kind": "depart",
+          "start": 0.025,
+          "end": 3.498846153846154
+        },
+        {
+          "key": "1:0",
+          "dock": 1,
+          "kind": "depart",
+          "start": 0.025,
+          "end": 3.498846153846154
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "left": "in",
+      "right": "in",
+      "frames": 212,
+      "simultaneouslySailingFrames": 208,
+      "sameLaneVisibleFrames": 0,
+      "stationarySisterNeverMoved": true,
+      "jobs": [
+        {
+          "key": "0:0",
+          "dock": 0,
+          "kind": "arrive",
+          "start": 3.5583333333333256,
+          "end": 7.032179487179479
+        },
+        {
+          "key": "1:0",
+          "dock": 1,
+          "kind": "arrive",
+          "start": 3.5583333333333256,
+          "end": 7.032179487179479
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "left": "out",
+      "right": "in",
+      "frames": 212,
+      "simultaneouslySailingFrames": 208,
+      "sameLaneVisibleFrames": 0,
+      "stationarySisterNeverMoved": true,
+      "jobs": [
+        {
+          "key": "0:0",
+          "dock": 0,
+          "kind": "depart",
+          "start": 7.091666666666647,
+          "end": 10.5655128205128
+        },
+        {
+          "key": "1:0",
+          "dock": 1,
+          "kind": "arrive",
+          "start": 7.091666666666647,
+          "end": 10.5655128205128
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "left": "in",
+      "right": "out",
+      "frames": 212,
+      "simultaneouslySailingFrames": 208,
+      "sameLaneVisibleFrames": 0,
+      "stationarySisterNeverMoved": true,
+      "jobs": [
+        {
+          "key": "0:0",
+          "dock": 0,
+          "kind": "arrive",
+          "start": 10.625000000000107,
+          "end": 14.09884615384626
+        },
+        {
+          "key": "1:0",
+          "dock": 1,
+          "kind": "depart",
+          "start": 10.625000000000107,
+          "end": 14.09884615384626
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "left": "out",
+      "right": "stationary",
+      "frames": 212,
+      "simultaneouslySailingFrames": 0,
+      "sameLaneVisibleFrames": 0,
+      "stationarySisterNeverMoved": true,
+      "jobs": [
+        {
+          "key": "0:0",
+          "dock": 0,
+          "kind": "depart",
+          "start": 14.158333333333616,
+          "end": 17.632179487179773
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "left": "stationary",
+      "right": "out",
+      "frames": 212,
+      "simultaneouslySailingFrames": 0,
+      "sameLaneVisibleFrames": 0,
+      "stationarySisterNeverMoved": true,
+      "jobs": [
+        {
+          "key": "1:0",
+          "dock": 1,
+          "kind": "depart",
+          "start": 17.691666666666944,
+          "end": 21.165512820513097
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "left": "swap",
+      "right": "swap",
+      "frames": 422,
+      "simultaneouslySailingFrames": 416,
+      "sameLaneVisibleFrames": 0,
+      "stationarySisterNeverMoved": true,
+      "jobs": [
+        {
+          "key": "0:0",
+          "dock": 0,
+          "kind": "depart",
+          "start": 21.225000000000076,
+          "end": 24.69884615384623
+        },
+        {
+          "key": "0:1",
+          "dock": 0,
+          "kind": "arrive",
+          "start": 24.71884615384623,
+          "end": 28.192692307692386
+        },
+        {
+          "key": "1:0",
+          "dock": 1,
+          "kind": "depart",
+          "start": 21.225000000000076,
+          "end": 24.69884615384623
+        },
+        {
+          "key": "1:1",
+          "dock": 1,
+          "kind": "arrive",
+          "start": 24.71884615384623,
+          "end": 28.192692307692386
+        }
+      ]
+    }
+  ],
+  "globalIntervalXZ": {
+    "minX": [
+      -1.7403885312597382,
+      0.5261386094712849
+    ],
+    "maxX": [
+      0.13496517264225827,
+      2.3745784763659468
+    ],
+    "worstXGapAcrossAnySampledPhases": 0.3911734368290266
+  },
+  "audit": {
+    "continuous": [
+      {
+        "dock": 0,
+        "x": [
+          -1.7492677686953404,
+          0.143372904191295
+        ],
+        "z": [
+          -13.181787150484455,
+          -2.3033378495155445
+        ],
+        "expandedTiltBound": 0.016751187425983707,
+        "allTimesMaskPixels": 207530,
+        "minMask": 255,
+        "darkPixels": 0
+      },
+      {
+        "dock": 1,
+        "x": [
+          0.5106843207199662,
+          2.383324993606602
+        ],
+        "z": [
+          -13.181787150484455,
+          -2.3033378495155445
+        ],
+        "expandedTiltBound": 0.016751187425983707,
+        "allTimesMaskPixels": 205093,
+        "minMask": 255,
+        "darkPixels": 0
+      }
+    ],
+    "continuousCrossLaneGap": 0.36731141652867116,
+    "method": "GLB waterline triangle plane intersection in real transform, conservative convex envelope, every in-image pixel from the original mask; dark <128 of 255; separation uses world XZ SAT",
+    "frames": 1694,
+    "hullSamplesIncludingMoored": 3362,
+    "inFrameSamples": 3054,
+    "entirelyOffscreenSamples": 308,
+    "pixelsTested": 204827054,
+    "lowestSeaPixel": 255,
+    "maxDarkPixels": 0,
+    "land": [],
+    "minimumShipGap": {
+      "t": 15.583333333333687,
+      "gap": 0.6796843639524125,
+      "boats": [
+        "1:0",
+        "0:0"
+      ]
+    },
+    "shipContact": []
+  },
+  "errors": [],
+  "pass": true
+}

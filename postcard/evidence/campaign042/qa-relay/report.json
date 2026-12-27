@@ -1,0 +1,233 @@
+{
+  "method": "Real Chrome native touch under Linux SwiftShader at 390×844, loaded Three.js meshes. Actual tween advanced at 60Hz for deterministic ramp checks. Audio verifies effect callback, not acoustic loudness.",
+  "checks": [
+    {
+      "n": "Czech auto-detected on fresh install",
+      "ok": true,
+      "details": "cs"
+    },
+    {
+      "n": "L3 textless lock intro uses correct physical sign pair",
+      "ok": true,
+      "details": {
+        "id": "c1_0",
+        "key": "key",
+        "lock": "lock",
+        "color": "yellow"
+      }
+    },
+    {
+      "n": "L3 moored locked ramp raised at first frame",
+      "ok": true,
+      "details": -1.12
+    },
+    {
+      "n": "native tap on 3D lock highlights physical key car, no move or cost",
+      "ok": true,
+      "details": {
+        "id": "c1_0",
+        "glow": true,
+        "moves": 0,
+        "coins": 0
+      }
+    },
+    {
+      "n": "no early logical score/mesh unlock before pilot physically attaches",
+      "ok": true,
+      "details": {
+        "t": 2.049931333333331,
+        "angle": -1.12,
+        "fold": 1,
+        "rel": false,
+        "aboard": false,
+        "score": 0,
+        "delivered": 0,
+        "kind": "lock"
+      }
+    },
+    {
+      "n": "one unlock bell within a physical step of boarding",
+      "ok": true,
+      "details": [
+        {
+          "name": "unlockBell",
+          "clock": 2.0665979999999977
+        }
+      ]
+    },
+    {
+      "n": "ramp travels through intermediate angles, not instant pop",
+      "ok": true,
+      "details": {
+        "initial": {
+          "t": 0.016597999999999957,
+          "angle": -1.12,
+          "fold": 1,
+          "rel": false,
+          "aboard": false,
+          "score": 0,
+          "delivered": 0,
+          "kind": "lock"
+        },
+        "beforeBoard": {
+          "t": 2.049931333333331,
+          "angle": -1.12,
+          "fold": 1,
+          "rel": false,
+          "aboard": false,
+          "score": 0,
+          "delivered": 0,
+          "kind": "lock"
+        },
+        "firstBoard": {
+          "t": 2.0665979999999977,
+          "angle": -1.119906883639162,
+          "fold": 0.9999139782543324,
+          "rel": true,
+          "aboard": true,
+          "score": 100,
+          "delivered": 1,
+          "kind": null
+        },
+        "midOpen": {
+          "t": 2.39993133333333,
+          "angle": -0.6292739474594845,
+          "fold": 0.5474454045818627,
+          "rel": true,
+          "aboard": true,
+          "score": 100,
+          "delivered": 1,
+          "kind": null
+        },
+        "fullyOpen": {
+          "t": 3.2665979999999935,
+          "angle": -0.03930926979992598,
+          "fold": 0,
+          "rel": true,
+          "aboard": true,
+          "score": 100,
+          "delivered": 1,
+          "kind": null
+        },
+        "frames": 196,
+        "sounds": [
+          {
+            "name": "unlockBell",
+            "clock": 2.0665979999999977
+          },
+          {
+            "name": "latch",
+            "clock": 2.0665979999999977
+          }
+        ]
+      }
+    },
+    {
+      "n": "reserved seat uses unique ticket sign and does not raise ramp",
+      "ok": true,
+      "details": {
+        "demo": "ticket",
+        "car": "ticket",
+        "ship": "ticket",
+        "angle": -0.050921406649173336,
+        "fold": 0
+      }
+    },
+    {
+      "n": "L4 tests same rule without demo",
+      "ok": true,
+      "details": {
+        "pilots": [
+          "c2_1"
+        ],
+        "tickets": []
+      }
+    },
+    {
+      "n": "L6 tests same rule without demo",
+      "ok": true,
+      "details": {
+        "pilots": [],
+        "tickets": [
+          "c1_2"
+        ]
+      }
+    },
+    {
+      "n": "no extra network origins",
+      "ok": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "hashes": {
+    "index.html": "926f1de8ba7bdf05ddf26d45f9ea761f1cf4dc7f93e41485f21d386c7b1cd544",
+    "assets/index-D9kEN1r5.js": "a7527de3055d0dffa9befae67d2e8e5310a66cab16396d2425a81bcc4223065e",
+    "assets/index-uwnR7it2.css": "b37ffda20a6cdc71be6c1b3028c1c1e35b01b09e9e52999e69a4b92da816982d"
+  },
+  "browser": "151.0.7922.34",
+  "ramp": {
+    "initial": {
+      "t": 0.016597999999999957,
+      "angle": -1.12,
+      "fold": 1,
+      "rel": false,
+      "aboard": false,
+      "score": 0,
+      "delivered": 0,
+      "kind": "lock"
+    },
+    "beforeBoard": {
+      "t": 2.049931333333331,
+      "angle": -1.12,
+      "fold": 1,
+      "rel": false,
+      "aboard": false,
+      "score": 0,
+      "delivered": 0,
+      "kind": "lock"
+    },
+    "firstBoard": {
+      "t": 2.0665979999999977,
+      "angle": -1.119906883639162,
+      "fold": 0.9999139782543324,
+      "rel": true,
+      "aboard": true,
+      "score": 100,
+      "delivered": 1,
+      "kind": null
+    },
+    "midOpen": {
+      "t": 2.39993133333333,
+      "angle": -0.6292739474594845,
+      "fold": 0.5474454045818627,
+      "rel": true,
+      "aboard": true,
+      "score": 100,
+      "delivered": 1,
+      "kind": null
+    },
+    "fullyOpen": {
+      "t": 3.2665979999999935,
+      "angle": -0.03930926979992598,
+      "fold": 0,
+      "rel": true,
+      "aboard": true,
+      "score": 100,
+      "delivered": 1,
+      "kind": null
+    },
+    "frames": 196,
+    "sounds": [
+      {
+        "name": "unlockBell",
+        "clock": 2.0665979999999977
+      },
+      {
+        "name": "latch",
+        "clock": 2.0665979999999977
+      }
+    ]
+  }
+}
