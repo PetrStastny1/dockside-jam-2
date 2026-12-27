@@ -14,7 +14,7 @@ const w={THREE,P,STERN,EDGE,A:berth(334),B:berth(668),SLOTS:[[-.35,-.14],[.35,-.
 const DIR={N:0,W:Math.PI/2,S:Math.PI,E:-Math.PI/2},cat=atlasGeometry(w).list;
 const [source,output,report,...inputs]=process.argv.slice(2),catalog=atlasGeometry(w).list,atlas=JSON.parse(fs.readFileSync(source));
 let all=[];for(const f of inputs){const r=JSON.parse(fs.readFileSync(f));all.push(...(r.failures||r));}
-const targetIndex=+(process.env.MOTION_PART||0),parts=+(process.env.MOTION_PARTS||1),keys=[...new Set(all.map(x=>x.key))].sort().filter((_,i)=>i%parts===targetIndex),remaining=[];let n=0,fixed=0,viaYield=0;
+w.strictLot=process.env.MOTION_STRICT==='1';const targetIndex=+(process.env.MOTION_PART||0),parts=+(process.env.MOTION_PARTS||1),keys=[...new Set(all.map(x=>x.key))].sort().filter((_,i)=>i%parts===targetIndex),remaining=[];let n=0,fixed=0,viaYield=0;
 for(const k of keys){
  const [kfrom,ya,kto]=k.split('/'),from={...catalog.find(o=>o.key===kfrom),yaw:(+ya)*Math.PI/2};
  const dest=kto[0]==='d'?{type:'boat',dock:+kto[1],slot:+kto[2]}:{type:'wait',slot:+kto[1]},list=atlas[k]||(atlas[k]=[]);
@@ -23,13 +23,13 @@ for(const k of keys){
   const obs=catalog.filter(o=>o.bit&m).map(o=>({...o,id:o.key}));let ok=false;
   // Try broad proof for existing tracks before spending CPU on a fresh turning manoeuvre.
   for(const q of list.slice()){
-   const x=recheck(k,{...q,mask:'0'});if(x.valid&&!(x.mask&m)){list.push({...q,mask:x.mask.toString(16)});ok=true;break;}
+   const x=recheck(k,{...q,mask:'0'});if(x.valid&&!(x.mask&m)&&(!w.strictLot||k[0]!=='g'||!x.reverse)){list.push({...q,mask:x.mask.toString(16)});ok=true;break;}
   }
   for(const mode of ['ordinary','front','back','checker','outer','inner']){if(ok)break;
    for(const clearance of [0,.025,.014,.045]){w.atlasSafety=clearance;w.atlasDense=!!clearance;w.forceYield=mode!=='ordinary';w.yieldMode=mode;
     const q=planDrive(w,{from,dest,obstacles:obs,path:f.path||[],noAtlas:true,disableYield:!w.forceYield});
     let rec=q&&atlasCandidate(w,q,dest,from);if(!rec)continue;
-    const x=recheck(k,{...rec,mask:'0'});if(x.valid&&!(x.mask&m)){rec.mask=x.mask.toString(16);list.push(rec);if(rec.yield)viaYield++;ok=true;break}
+    const x=recheck(k,{...rec,mask:'0'});if(x.valid&&!(x.mask&m)&&(!w.strictLot||k[0]!=='g'||!x.reverse)){rec.mask=x.mask.toString(16);list.push(rec);if(rec.yield)viaYield++;ok=true;break}
    }
   }
   if(!ok){remaining.push(f);console.error('still unresolved',k,f.mask,f.level);}else {fixed++;console.log('fixed',k,f.mask,'yields',viaYield);}

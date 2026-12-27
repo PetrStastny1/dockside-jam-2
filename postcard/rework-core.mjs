@@ -17,6 +17,8 @@ export function validate(l){
   need(typeof c.color==='string'&&c.color&&Object.hasOwn(D,c.dir??'N')&&Number.isInteger(c.x)&&Number.isInteger(c.y)&&inside(l,c.x,c.y),'car properties');
   const i=index(l,c.x,c.y);need(!tiles.has(i),'overlapping cars');tiles.add(i);ids.set(c.id,c);net.set(c.color,(net.get(c.color)||0)+1);
  }
+ // Hatching means NO PARKING, not a physical wall: tyres may cross the asphalt.
+ const closed=l.closedCells??[];need(Array.isArray(closed)&&new Set(closed).size===closed.length&&closed.every(i=>Number.isInteger(i)&&i>=0&&i<w*h&&!tiles.has(i)),'closed parking bays');
  need(l.waitingPolicy==null||['eligible','fifo'].includes(l.waitingPolicy),'waiting policy');
  need(Number.isInteger(l.waitingCapacity??5)&&(l.waitingCapacity??5)>=1&&(l.waitingCapacity??5)<=5,'waiting spaces');
  for(const dock of ferries){
@@ -36,7 +38,7 @@ export function validate(l){
 function live(s,d,i){const f=s.ferries[d][i];return f?{...f,key:d+':'+i,dock:d,index:i,loaded:0,clean:true}:null}
 export function initial(l){
  validate(l);const ferries=l.ferries.map(d=>d.map(f=>({...f,...(f.manifest?{manifest:f.manifest.slice()}:{})})));
- const s={levelId:l.id,width:l.width,height:l.height,cars:l.cars.map(c=>({...c,dir:c.dir??'N'})),ferries,boats:[],waiting:[],waitingPolicy:l.waitingPolicy??'eligible',waitingCapacity:l.waitingCapacity??5,status:'playing',moves:0,bonuses:0,delivered:0,totalCars:l.cars.length,departed:[0,0],extraSlotUsed:false,relays:[],pilots:[],tickets:[]};
+ const s={levelId:l.id,width:l.width,height:l.height,closedCells:[...(l.closedCells??[])],cars:l.cars.map(c=>({...c,dir:c.dir??'N'})),ferries,boats:[],waiting:[],waitingPolicy:l.waitingPolicy??'eligible',waitingCapacity:l.waitingCapacity??5,status:'playing',moves:0,bonuses:0,delivered:0,totalCars:l.cars.length,departed:[0,0],extraSlotUsed:false,relays:[],pilots:[],tickets:[]};
  for(const d of ferries)for(const f of d){if(f.releaseBy&&!s.pilots.includes(f.releaseBy))s.pilots.push(f.releaseBy);for(const id of f.manifest||[])if(id)s.tickets.push(id)}
  s.boats=ferries.map((_,d)=>live(s,d,0));s.status=hasMove(s)?'playing':'lost';return s;
 }

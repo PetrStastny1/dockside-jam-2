@@ -1,0 +1,16 @@
+{
+  "version": "159.0.8154.112",
+  "fixture": "native WebAudio, muted music, real activation. No physical listening or loudness claim.",
+  "tests": {
+    "auditionHz": 213,
+    "notEquipped_deptHz": 205,
+    "pilotBellHz": [
+      739,
+      987
+    ],
+    "twoStrikesMs": 170,
+    "mutedSuppressed": true,
+    "adMutedSuppressed": true,
+    "invalidSuppressed": true
+  }
+}

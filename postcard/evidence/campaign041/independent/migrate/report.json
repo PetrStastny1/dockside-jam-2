@@ -1,0 +1,45 @@
+{
+  "method": "Uninstrumented release build, fresh Chromium contexts initialised with a v0.4 localStorage save. An actual reload tests idempotence; physical iPhone not tested.",
+  "checks": [
+    {
+      "n": 3,
+      "oldMoves": 2,
+      "restoredMoves": 2,
+      "unchangedBytesInBackup": 523,
+      "unchangedCoins": 187,
+      "retainedRecords": 2,
+      "retainedLang": "en",
+      "resetExplained": null,
+      "secondReloadIdentical": true
+    },
+    {
+      "n": 6,
+      "oldMoves": 2,
+      "restoredMoves": 0,
+      "unchangedBytesInBackup": 671,
+      "unchangedCoins": 187,
+      "retainedRecords": 5,
+      "retainedLang": "en",
+      "resetExplained": true,
+      "secondReloadIdentical": true
+    },
+    {
+      "n": 21,
+      "oldMoves": 2,
+      "restoredMoves": 2,
+      "unchangedBytesInBackup": 1419,
+      "unchangedCoins": 187,
+      "retainedRecords": 20,
+      "retainedLang": "en",
+      "resetExplained": null,
+      "secondReloadIdentical": true
+    }
+  ],
+  "errors": [],
+  "hashes": {
+    "index.html": "b79c508aaec61eccc594a4c3920b276b2c3e6e92b75b60c824f64bac77ca0425",
+    "assets/index-B9Ubl59E.css": "bfd16224923ecc5c8e652d5de5833e788d3015509b53de11d6b6a9c9b40b8223",
+    "assets/index-U2YPmxx9.js": "d3dd91f9f71aaa5e344e4af794a2480fb828c96979315a44fac18bd1b3a99c75"
+  },
+  "browser": "159.0.8154.112"
+}

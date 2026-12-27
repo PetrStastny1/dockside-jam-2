@@ -1,0 +1,1713 @@
+{
+  "pacing": {
+    "test": "120 combinations: 20 first-chapter start levels × six UTC objective rotations, real unassisted winning routes. Windows run into preserved chapter 2 only for measurement. This is completion pace conditional on wins, not time or player retention.",
+    "durationMedian": 5,
+    "durationRange": [
+      5,
+      7
+    ],
+    "individualMedians": {
+      "cars": 5,
+      "boats": 4,
+      "clean": 5,
+      "wins": 5,
+      "stars": 5,
+      "flow": 5
+    },
+    "fiveWinMeasurements": {
+      "cars": [
+        40,
+        43,
+        45,
+        47,
+        48,
+        52,
+        51,
+        51,
+        49,
+        49,
+        47,
+        47,
+        47,
+        45,
+        46,
+        47,
+        49,
+        49,
+        54,
+        54
+      ],
+      "boats": [
+        14,
+        15,
+        17,
+        20,
+        22,
+        25,
+        26,
+        27,
+        25,
+        23,
+        22,
+        21,
+        20,
+        19,
+        20,
+        20,
+        21,
+        21,
+        22,
+        21
+      ],
+      "clean": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wins": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "stars": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "flow": [
+        40,
+        42,
+        41,
+        43,
+        44,
+        47,
+        45,
+        43,
+        39,
+        32,
+        31,
+        29,
+        28,
+        24,
+        29,
+        28,
+        30,
+        34,
+        37,
+        36
+      ]
+    },
+    "rotations": [
+      {
+        "startLevel": 1,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "cars": 5,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 1,
+        "rotation": 2,
+        "completeAfter": 6,
+        "goals": {
+          "cars": 5,
+          "stars": 5,
+          "boats": 6
+        }
+      },
+      {
+        "startLevel": 1,
+        "rotation": 3,
+        "completeAfter": 6,
+        "goals": {
+          "clean": 5,
+          "wins": 5,
+          "boats": 6
+        }
+      },
+      {
+        "startLevel": 1,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "clean": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 1,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 1,
+        "rotation": 6,
+        "completeAfter": 6,
+        "goals": {
+          "flow": 4,
+          "wins": 5,
+          "boats": 6
+        }
+      },
+      {
+        "startLevel": 2,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "cars": 5,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 2,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 5,
+          "boats": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 2,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 5,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 2,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "clean": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 2,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 2,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "wins": 5,
+          "boats": 5
+        }
+      },
+      {
+        "startLevel": 3,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "cars": 5,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 3,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 5,
+          "boats": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 3,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 5,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 3,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "clean": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 3,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 3,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "wins": 5,
+          "boats": 5
+        }
+      },
+      {
+        "startLevel": 4,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "cars": 5,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 4,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 5,
+          "boats": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 4,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 5,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 4,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "clean": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 4,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 4,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "wins": 5,
+          "boats": 5
+        }
+      },
+      {
+        "startLevel": 5,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "cars": 5,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 5,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 5,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 5,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "clean": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 5,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 5,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "boats": 4,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 6,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "cars": 4,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 6,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "boats": 4,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 6,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 6,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "clean": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 6,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "stars": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 6,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "boats": 4,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 7,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "cars": 4,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 7,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "cars": 4,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 7,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 7,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "clean": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 7,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "stars": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 7,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "flow": 4,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 8,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 3,
+          "cars": 4,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 8,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "cars": 4,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 8,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 8,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 3,
+          "clean": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 8,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "stars": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 8,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 3,
+          "boats": 3,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 9,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "cars": 4,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 9,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "cars": 4,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 9,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 9,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 4,
+          "clean": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 9,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "stars": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 9,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "flow": 4,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 10,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 5,
+          "cars": 5,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 10,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 10,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 10,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 5
+        }
+      },
+      {
+        "startLevel": 10,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 10,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 3,
+          "wins": 5,
+          "flow": 5
+        }
+      },
+      {
+        "startLevel": 11,
+        "rotation": 1,
+        "completeAfter": 6,
+        "goals": {
+          "cars": 5,
+          "clean": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 11,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 11,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 11,
+        "rotation": 4,
+        "completeAfter": 6,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 11,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 11,
+        "rotation": 6,
+        "completeAfter": 6,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 12,
+        "rotation": 1,
+        "completeAfter": 6,
+        "goals": {
+          "cars": 5,
+          "clean": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 12,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 12,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 12,
+        "rotation": 4,
+        "completeAfter": 6,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 12,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 12,
+        "rotation": 6,
+        "completeAfter": 6,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 13,
+        "rotation": 1,
+        "completeAfter": 7,
+        "goals": {
+          "cars": 5,
+          "clean": 5,
+          "flow": 7
+        }
+      },
+      {
+        "startLevel": 13,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 13,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 13,
+        "rotation": 4,
+        "completeAfter": 7,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 7
+        }
+      },
+      {
+        "startLevel": 13,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 13,
+        "rotation": 6,
+        "completeAfter": 7,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 7
+        }
+      },
+      {
+        "startLevel": 14,
+        "rotation": 1,
+        "completeAfter": 6,
+        "goals": {
+          "cars": 5,
+          "clean": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 14,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 14,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 14,
+        "rotation": 4,
+        "completeAfter": 6,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 14,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 14,
+        "rotation": 6,
+        "completeAfter": 6,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 15,
+        "rotation": 1,
+        "completeAfter": 6,
+        "goals": {
+          "cars": 5,
+          "clean": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 15,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 15,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 15,
+        "rotation": 4,
+        "completeAfter": 6,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 15,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 15,
+        "rotation": 6,
+        "completeAfter": 6,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 16,
+        "rotation": 1,
+        "completeAfter": 6,
+        "goals": {
+          "cars": 5,
+          "clean": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 16,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 16,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 16,
+        "rotation": 4,
+        "completeAfter": 6,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 16,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 16,
+        "rotation": 6,
+        "completeAfter": 6,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 17,
+        "rotation": 1,
+        "completeAfter": 6,
+        "goals": {
+          "cars": 5,
+          "clean": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 17,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 17,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 17,
+        "rotation": 4,
+        "completeAfter": 6,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 17,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 17,
+        "rotation": 6,
+        "completeAfter": 6,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 6
+        }
+      },
+      {
+        "startLevel": 18,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "flow": 5,
+          "cars": 5,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 18,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "cars": 5,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 18,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 18,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 5
+        }
+      },
+      {
+        "startLevel": 18,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "stars": 5,
+          "wins": 5,
+          "cars": 5
+        }
+      },
+      {
+        "startLevel": 18,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 5
+        }
+      },
+      {
+        "startLevel": 19,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "flow": 5,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 19,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "boats": 4,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 19,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 19,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 5
+        }
+      },
+      {
+        "startLevel": 19,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "stars": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 19,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 5
+        }
+      },
+      {
+        "startLevel": 20,
+        "rotation": 1,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "flow": 5,
+          "clean": 5
+        }
+      },
+      {
+        "startLevel": 20,
+        "rotation": 2,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "boats": 4,
+          "stars": 5
+        }
+      },
+      {
+        "startLevel": 20,
+        "rotation": 3,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "clean": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 20,
+        "rotation": 4,
+        "completeAfter": 5,
+        "goals": {
+          "clean": 5,
+          "stars": 5,
+          "flow": 5
+        }
+      },
+      {
+        "startLevel": 20,
+        "rotation": 5,
+        "completeAfter": 5,
+        "goals": {
+          "cars": 4,
+          "stars": 5,
+          "wins": 5
+        }
+      },
+      {
+        "startLevel": 20,
+        "rotation": 6,
+        "completeAfter": 5,
+        "goals": {
+          "boats": 4,
+          "wins": 5,
+          "flow": 5
+        }
+      }
+    ]
+  },
+  "campaign": [
+    {
+      "levelsPerDay": 1,
+      "first": {
+        "level": 2,
+        "id": "car-stripe"
+      },
+      "last": {
+        "level": 88,
+        "id": "car-laurel"
+      },
+      "purchases": [
+        {
+          "level": 2,
+          "id": "car-stripe"
+        },
+        {
+          "level": 4,
+          "id": "lookout"
+        },
+        {
+          "level": 7,
+          "id": "flag-sun"
+        },
+        {
+          "level": 8,
+          "id": "quay-permit"
+        },
+        {
+          "level": 10,
+          "id": "harbor"
+        },
+        {
+          "level": 13,
+          "id": "chest-seal"
+        },
+        {
+          "level": 15,
+          "id": "ferry-cream"
+        },
+        {
+          "level": 17,
+          "id": "dividend"
+        },
+        {
+          "level": 21,
+          "id": "car-duo"
+        },
+        {
+          "level": 24,
+          "id": "towpass"
+        },
+        {
+          "level": 28,
+          "id": "steam"
+        },
+        {
+          "level": 32,
+          "id": "flag-tide"
+        },
+        {
+          "level": 36,
+          "id": "ferry-navy"
+        },
+        {
+          "level": 40,
+          "id": "car-check"
+        },
+        {
+          "level": 44,
+          "id": "flag-swallow"
+        },
+        {
+          "level": 48,
+          "id": "reed"
+        },
+        {
+          "level": 52,
+          "id": "ferry-gold"
+        },
+        {
+          "level": 56,
+          "id": "car-sun"
+        },
+        {
+          "level": 60,
+          "id": "flag-compass"
+        },
+        {
+          "level": 64,
+          "id": "brass"
+        },
+        {
+          "level": 68,
+          "id": "ferry-wave"
+        },
+        {
+          "level": 72,
+          "id": "car-comet"
+        },
+        {
+          "level": 76,
+          "id": "flag-night"
+        },
+        {
+          "level": 80,
+          "id": "echo"
+        },
+        {
+          "level": 84,
+          "id": "ferry-pearl"
+        },
+        {
+          "level": 88,
+          "id": "car-laurel"
+        }
+      ],
+      "wallet": 1395,
+      "items": 26
+    },
+    {
+      "levelsPerDay": 5,
+      "first": {
+        "level": 2,
+        "id": "car-stripe"
+      },
+      "last": {
+        "level": 88,
+        "id": "car-laurel"
+      },
+      "purchases": [
+        {
+          "level": 2,
+          "id": "car-stripe"
+        },
+        {
+          "level": 4,
+          "id": "lookout"
+        },
+        {
+          "level": 7,
+          "id": "flag-sun"
+        },
+        {
+          "level": 8,
+          "id": "quay-permit"
+        },
+        {
+          "level": 10,
+          "id": "harbor"
+        },
+        {
+          "level": 13,
+          "id": "chest-seal"
+        },
+        {
+          "level": 15,
+          "id": "ferry-cream"
+        },
+        {
+          "level": 19,
+          "id": "dividend"
+        },
+        {
+          "level": 21,
+          "id": "car-duo"
+        },
+        {
+          "level": 25,
+          "id": "towpass"
+        },
+        {
+          "level": 28,
+          "id": "steam"
+        },
+        {
+          "level": 32,
+          "id": "flag-tide"
+        },
+        {
+          "level": 36,
+          "id": "ferry-navy"
+        },
+        {
+          "level": 40,
+          "id": "car-check"
+        },
+        {
+          "level": 44,
+          "id": "flag-swallow"
+        },
+        {
+          "level": 48,
+          "id": "reed"
+        },
+        {
+          "level": 52,
+          "id": "ferry-gold"
+        },
+        {
+          "level": 56,
+          "id": "car-sun"
+        },
+        {
+          "level": 60,
+          "id": "flag-compass"
+        },
+        {
+          "level": 64,
+          "id": "brass"
+        },
+        {
+          "level": 68,
+          "id": "ferry-wave"
+        },
+        {
+          "level": 72,
+          "id": "car-comet"
+        },
+        {
+          "level": 76,
+          "id": "flag-night"
+        },
+        {
+          "level": 80,
+          "id": "echo"
+        },
+        {
+          "level": 84,
+          "id": "ferry-pearl"
+        },
+        {
+          "level": 88,
+          "id": "car-laurel"
+        }
+      ],
+      "wallet": 1054,
+      "items": 26
+    },
+    {
+      "levelsPerDay": 100,
+      "first": {
+        "level": 2,
+        "id": "car-stripe"
+      },
+      "last": {
+        "level": 88,
+        "id": "car-laurel"
+      },
+      "purchases": [
+        {
+          "level": 2,
+          "id": "car-stripe"
+        },
+        {
+          "level": 4,
+          "id": "lookout"
+        },
+        {
+          "level": 7,
+          "id": "flag-sun"
+        },
+        {
+          "level": 8,
+          "id": "quay-permit"
+        },
+        {
+          "level": 11,
+          "id": "harbor"
+        },
+        {
+          "level": 14,
+          "id": "chest-seal"
+        },
+        {
+          "level": 17,
+          "id": "dividend"
+        },
+        {
+          "level": 20,
+          "id": "ferry-cream"
+        },
+        {
+          "level": 23,
+          "id": "car-duo"
+        },
+        {
+          "level": 26,
+          "id": "towpass"
+        },
+        {
+          "level": 29,
+          "id": "steam"
+        },
+        {
+          "level": 32,
+          "id": "flag-tide"
+        },
+        {
+          "level": 36,
+          "id": "ferry-navy"
+        },
+        {
+          "level": 40,
+          "id": "car-check"
+        },
+        {
+          "level": 44,
+          "id": "flag-swallow"
+        },
+        {
+          "level": 48,
+          "id": "reed"
+        },
+        {
+          "level": 52,
+          "id": "ferry-gold"
+        },
+        {
+          "level": 56,
+          "id": "car-sun"
+        },
+        {
+          "level": 60,
+          "id": "flag-compass"
+        },
+        {
+          "level": 64,
+          "id": "brass"
+        },
+        {
+          "level": 68,
+          "id": "ferry-wave"
+        },
+        {
+          "level": 72,
+          "id": "car-comet"
+        },
+        {
+          "level": 76,
+          "id": "flag-night"
+        },
+        {
+          "level": 80,
+          "id": "echo"
+        },
+        {
+          "level": 84,
+          "id": "ferry-pearl"
+        },
+        {
+          "level": 88,
+          "id": "car-laurel"
+        }
+      ],
+      "wallet": 635,
+      "items": 26
+    }
+  ]
+}

@@ -1,0 +1,919 @@
+[
+  {
+    "level": 1,
+    "id": "harbor04-001",
+    "title": "Painted bows",
+    "random": 1,
+    "direct": 1,
+    "cautious": 1,
+    "randomPct": 100,
+    "directPct": 100,
+    "cautiousPct": 100,
+    "optimal": 6,
+    "solution": [
+      "c0_0",
+      "c1_0",
+      "c2_0",
+      "c0_1",
+      "c1_1",
+      "c2_1"
+    ],
+    "traps": 0,
+    "trapExamples": [],
+    "states": 26,
+    "j": 0
+  },
+  {
+    "level": 2,
+    "id": "harbor04-002",
+    "title": "Turn by the café",
+    "random": 1,
+    "direct": 1,
+    "cautious": 1,
+    "randomPct": 100,
+    "directPct": 100,
+    "cautiousPct": 100,
+    "optimal": 8,
+    "solution": [
+      "c2_0",
+      "c3_0",
+      "c0_1",
+      "c1_1",
+      "c3_1",
+      "c1_2",
+      "c0_2",
+      "c3_2"
+    ],
+    "traps": 0,
+    "trapExamples": [],
+    "states": 97,
+    "j": 0
+  },
+  {
+    "level": 3,
+    "id": "harbor04-003",
+    "title": "The bell pilot",
+    "random": 1,
+    "direct": 1,
+    "cautious": 1,
+    "randomPct": 100,
+    "directPct": 100,
+    "cautiousPct": 100,
+    "optimal": 9,
+    "solution": [
+      "c0_0",
+      "c1_0",
+      "c3_0",
+      "c0_1",
+      "c3_1",
+      "c0_2",
+      "c1_2",
+      "c2_2",
+      "c3_2"
+    ],
+    "traps": 0,
+    "trapExamples": [],
+    "states": 443,
+    "j": 0
+  },
+  {
+    "level": 4,
+    "id": "harbor04-004",
+    "title": "Borrowed berth",
+    "random": 0.7152777777777777,
+    "direct": 1,
+    "cautious": 0.9999492361111111,
+    "randomPct": 71.52778,
+    "directPct": 100,
+    "cautiousPct": 99.99492,
+    "optimal": 9,
+    "solution": [
+      "c1_0",
+      "c0_0",
+      "c0_1",
+      "c2_0",
+      "c2_1",
+      "c1_1",
+      "c3_1",
+      "c1_2",
+      "c2_2"
+    ],
+    "traps": 2,
+    "trapExamples": [
+      {
+        "after": [
+          "c1_0",
+          "c0_0",
+          "c0_1"
+        ],
+        "wrong": "c3_1"
+      },
+      {
+        "after": [
+          "c1_0",
+          "c0_0",
+          "c0_1",
+          "c2_0"
+        ],
+        "wrong": "c3_1"
+      }
+    ],
+    "states": 92,
+    "j": 4393
+  },
+  {
+    "level": 5,
+    "id": "harbor04-005",
+    "title": "A seat with your flag",
+    "random": 1,
+    "direct": 1,
+    "cautious": 1,
+    "randomPct": 100,
+    "directPct": 100,
+    "cautiousPct": 100,
+    "optimal": 8,
+    "solution": [
+      "c0_0",
+      "c1_0",
+      "c3_0",
+      "c1_1",
+      "c0_1",
+      "c3_1",
+      "c2_2",
+      "c3_2"
+    ],
+    "traps": 0,
+    "trapExamples": [],
+    "states": 144,
+    "j": 0
+  },
+  {
+    "level": 6,
+    "id": "harbor04-006",
+    "title": "The reserved crossing",
+    "random": 0.9614197530864198,
+    "direct": 0.861111111111111,
+    "cautious": 0.9706939567901236,
+    "randomPct": 96.14198,
+    "directPct": 86.11111,
+    "cautiousPct": 97.0694,
+    "optimal": 9,
+    "solution": [
+      "c1_0",
+      "c2_0",
+      "c2_1",
+      "c1_1",
+      "c3_1",
+      "c0_0",
+      "c0_1",
+      "c1_2",
+      "c2_2"
+    ],
+    "traps": 1,
+    "trapExamples": [
+      {
+        "after": [
+          "c1_0",
+          "c2_0",
+          "c2_1",
+          "c1_1",
+          "c3_1"
+        ],
+        "wrong": "c2_2"
+      }
+    ],
+    "states": 158,
+    "j": 18321
+  },
+  {
+    "level": 7,
+    "id": "harbor04-007",
+    "title": "The olive turn",
+    "random": 0.7962962962962963,
+    "direct": 0.7870370370370371,
+    "cautious": 0.3795044212962963,
+    "randomPct": 79.62963,
+    "directPct": 78.7037,
+    "cautiousPct": 37.95044,
+    "optimal": 10,
+    "solution": [
+      "c3_0",
+      "c2_0",
+      "c1_0",
+      "c0_0",
+      "c3_1",
+      "c2_1",
+      "c0_1",
+      "c1_1",
+      "c2_2",
+      "c1_2"
+    ],
+    "traps": 2,
+    "trapExamples": [
+      {
+        "after": [
+          "c3_0",
+          "c2_0",
+          "c1_0"
+        ],
+        "wrong": "c1_1"
+      },
+      {
+        "after": [
+          "c3_0",
+          "c2_0",
+          "c1_0",
+          "c0_0"
+        ],
+        "wrong": "c0_1"
+      }
+    ],
+    "states": 75,
+    "j": 2665
+  },
+  {
+    "level": 8,
+    "id": "harbor04-008",
+    "title": "Leave a gap",
+    "random": 0.7743055555555557,
+    "direct": 0.8333333333333334,
+    "cautious": 0.9998204513888889,
+    "randomPct": 77.43056,
+    "directPct": 83.33333,
+    "cautiousPct": 99.98205,
+    "optimal": 11,
+    "solution": [
+      "c0_0",
+      "c2_0",
+      "c3_0",
+      "c1_0",
+      "c1_1",
+      "c2_1",
+      "c0_1",
+      "c3_1",
+      "c0_2",
+      "c1_2",
+      "c3_2"
+    ],
+    "traps": 2,
+    "trapExamples": [
+      {
+        "after": [
+          "c0_0",
+          "c2_0",
+          "c3_0"
+        ],
+        "wrong": "c0_1"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c2_0",
+          "c3_0",
+          "c1_0"
+        ],
+        "wrong": "c0_1"
+      }
+    ],
+    "states": 215,
+    "j": 4039
+  },
+  {
+    "level": 9,
+    "id": "harbor04-009",
+    "title": "Two whistles",
+    "random": 0.8703703703703702,
+    "direct": 0.8703703703703702,
+    "cautious": 0.9842120539641204,
+    "randomPct": 87.03704,
+    "directPct": 87.03704,
+    "cautiousPct": 98.42121,
+    "optimal": 10,
+    "solution": [
+      "c0_0",
+      "c0_1",
+      "c3_1",
+      "c1_0",
+      "c0_2",
+      "c2_0",
+      "c2_1",
+      "c1_1",
+      "c2_2",
+      "c3_2"
+    ],
+    "traps": 3,
+    "trapExamples": [
+      {
+        "after": [
+          "c0_0",
+          "c0_1",
+          "c3_1"
+        ],
+        "wrong": "c3_2"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c0_1",
+          "c3_1",
+          "c1_0"
+        ],
+        "wrong": "c3_2"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c0_1",
+          "c3_1",
+          "c1_0",
+          "c0_2"
+        ],
+        "wrong": "c3_2"
+      }
+    ],
+    "states": 345,
+    "j": 2227
+  },
+  {
+    "level": 10,
+    "id": "harbor04-010",
+    "title": "The bellmaker",
+    "random": 0.5,
+    "direct": 0.5,
+    "cautious": 0.09500000000000003,
+    "randomPct": 50,
+    "directPct": 50,
+    "cautiousPct": 9.5,
+    "optimal": 12,
+    "solution": [
+      "c0_0",
+      "c1_0",
+      "c2_0",
+      "c3_0",
+      "c0_1",
+      "c2_1",
+      "c1_1",
+      "c3_1",
+      "c2_2",
+      "c1_2",
+      "c0_2",
+      "c3_2"
+    ],
+    "traps": 2,
+    "trapExamples": [
+      {
+        "after": [
+          "c0_0"
+        ],
+        "wrong": "c0_1"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c1_0"
+        ],
+        "wrong": "c0_1"
+      }
+    ],
+    "states": 410,
+    "j": 43
+  },
+  {
+    "level": 11,
+    "id": "harbor04-011",
+    "title": "Second sailing",
+    "random": 0.3422222222222222,
+    "direct": 0.6416666666666667,
+    "cautious": 0.9909045347222222,
+    "randomPct": 34.22222,
+    "directPct": 64.16667,
+    "cautiousPct": 99.09045,
+    "optimal": 8,
+    "solution": [
+      "c1_0",
+      "c2_0",
+      "c0_0",
+      "c0_1",
+      "c1_2",
+      "c3_1",
+      "c2_1",
+      "c2_2"
+    ],
+    "traps": 2,
+    "trapExamples": [
+      {
+        "after": [
+          "c1_0",
+          "c2_0"
+        ],
+        "wrong": "c3_1"
+      },
+      {
+        "after": [
+          "c1_0",
+          "c2_0",
+          "c0_0"
+        ],
+        "wrong": "c3_1"
+      }
+    ],
+    "states": 132,
+    "j": 2701
+  },
+  {
+    "level": 12,
+    "id": "harbor04-012",
+    "title": "Lemon crates",
+    "random": 0.4317928497942387,
+    "direct": 0.5817258230452675,
+    "cautious": 0.9944129241542621,
+    "randomPct": 43.17928,
+    "directPct": 58.17258,
+    "cautiousPct": 99.44129,
+    "optimal": 10,
+    "solution": [
+      "c0_0",
+      "c1_0",
+      "c3_0",
+      "c1_1",
+      "c3_1",
+      "c1_2",
+      "c2_2",
+      "c3_2",
+      "c0_1",
+      "c0_2"
+    ],
+    "traps": 2,
+    "trapExamples": [
+      {
+        "after": [
+          "c0_0",
+          "c1_0",
+          "c3_0",
+          "c1_1",
+          "c3_1"
+        ],
+        "wrong": "c0_1"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c1_0",
+          "c3_0",
+          "c1_1",
+          "c3_1",
+          "c1_2"
+        ],
+        "wrong": "c0_1"
+      }
+    ],
+    "states": 482,
+    "j": 559
+  },
+  {
+    "level": 13,
+    "id": "harbor04-013",
+    "title": "Behind the kiosk",
+    "random": 0.3899016203703704,
+    "direct": 0.6805555555555557,
+    "cautious": 0.9410187688078703,
+    "randomPct": 38.99016,
+    "directPct": 68.05556,
+    "cautiousPct": 94.10188,
+    "optimal": 9,
+    "solution": [
+      "c1_0",
+      "c2_0",
+      "c0_0",
+      "c2_1",
+      "c0_1",
+      "c1_2",
+      "c3_0",
+      "c1_1",
+      "c3_2"
+    ],
+    "traps": 3,
+    "trapExamples": [
+      {
+        "after": [
+          "c1_0",
+          "c2_0"
+        ],
+        "wrong": "c3_0"
+      },
+      {
+        "after": [
+          "c1_0",
+          "c2_0",
+          "c0_0"
+        ],
+        "wrong": "c3_0"
+      },
+      {
+        "after": [
+          "c1_0",
+          "c2_0",
+          "c0_0",
+          "c2_1"
+        ],
+        "wrong": "c1_1"
+      }
+    ],
+    "states": 118,
+    "j": 4246
+  },
+  {
+    "level": 14,
+    "id": "harbor04-014",
+    "title": "Long way round",
+    "random": 0.5,
+    "direct": 0.5,
+    "cautious": 0.12433333333333338,
+    "randomPct": 50,
+    "directPct": 50,
+    "cautiousPct": 12.43333,
+    "optimal": 10,
+    "solution": [
+      "c3_0",
+      "c0_0",
+      "c2_0",
+      "c1_0",
+      "c0_1",
+      "c1_2",
+      "c2_1",
+      "c3_1",
+      "c2_2",
+      "c3_2"
+    ],
+    "traps": 3,
+    "trapExamples": [
+      {
+        "after": [
+          "c3_0"
+        ],
+        "wrong": "c3_1"
+      },
+      {
+        "after": [
+          "c3_0",
+          "c0_0"
+        ],
+        "wrong": "c3_1"
+      },
+      {
+        "after": [
+          "c3_0",
+          "c0_0",
+          "c2_0"
+        ],
+        "wrong": "c3_1"
+      }
+    ],
+    "states": 90,
+    "j": 4750
+  },
+  {
+    "level": 15,
+    "id": "harbor04-015",
+    "title": "Two-colour quay",
+    "random": 0.3860918209876543,
+    "direct": 0.5,
+    "cautious": 0.9235472181251543,
+    "randomPct": 38.60918,
+    "directPct": 50,
+    "cautiousPct": 92.35472,
+    "optimal": 10,
+    "solution": [
+      "c0_0",
+      "c1_0",
+      "c0_1",
+      "c3_0",
+      "c2_1",
+      "c2_2",
+      "c1_1",
+      "c2_0",
+      "c0_2",
+      "c1_2"
+    ],
+    "traps": 4,
+    "trapExamples": [
+      {
+        "after": [
+          "c0_0",
+          "c1_0",
+          "c0_1"
+        ],
+        "wrong": "c0_2"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c1_0",
+          "c0_1",
+          "c3_0"
+        ],
+        "wrong": "c2_0"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c1_0",
+          "c0_1",
+          "c3_0",
+          "c2_1"
+        ],
+        "wrong": "c2_0"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c1_0",
+          "c0_1",
+          "c3_0",
+          "c2_1",
+          "c2_2"
+        ],
+        "wrong": "c2_0"
+      }
+    ],
+    "states": 340,
+    "j": 2436
+  },
+  {
+    "level": 16,
+    "id": "harbor04-016",
+    "title": "Slipstream",
+    "random": 0.16203703703703703,
+    "direct": 0.611111111111111,
+    "cautious": 0.9739678703703706,
+    "randomPct": 16.2037,
+    "directPct": 61.11111,
+    "cautiousPct": 97.39679,
+    "optimal": 8,
+    "solution": [
+      "c3_1",
+      "c2_0",
+      "c1_0",
+      "c2_1",
+      "c2_2",
+      "c1_2",
+      "c0_0",
+      "c0_1"
+    ],
+    "traps": 4,
+    "trapExamples": [
+      {
+        "after": [
+          "c3_1"
+        ],
+        "wrong": "c0_0"
+      },
+      {
+        "after": [
+          "c3_1",
+          "c2_0"
+        ],
+        "wrong": "c0_0"
+      },
+      {
+        "after": [
+          "c3_1",
+          "c2_0",
+          "c1_0"
+        ],
+        "wrong": "c0_0"
+      },
+      {
+        "after": [
+          "c3_1",
+          "c2_0",
+          "c1_0",
+          "c2_1"
+        ],
+        "wrong": "c0_0"
+      }
+    ],
+    "states": 51,
+    "j": 2262
+  },
+  {
+    "level": 17,
+    "id": "harbor04-017",
+    "title": "Lost postcard",
+    "random": 0.32407407407407407,
+    "direct": 0.611111111111111,
+    "cautious": 0.49397779803240754,
+    "randomPct": 32.40741,
+    "directPct": 61.11111,
+    "cautiousPct": 49.39778,
+    "optimal": 10,
+    "solution": [
+      "c1_0",
+      "c0_0",
+      "c3_0",
+      "c3_1",
+      "c0_1",
+      "c1_1",
+      "c2_1",
+      "c0_2",
+      "c2_2",
+      "c3_2"
+    ],
+    "traps": 4,
+    "trapExamples": [
+      {
+        "after": [
+          "c1_0"
+        ],
+        "wrong": "c2_1"
+      },
+      {
+        "after": [
+          "c1_0",
+          "c0_0"
+        ],
+        "wrong": "c2_1"
+      },
+      {
+        "after": [
+          "c1_0",
+          "c0_0",
+          "c3_0"
+        ],
+        "wrong": "c2_1"
+      },
+      {
+        "after": [
+          "c1_0",
+          "c0_0",
+          "c3_0",
+          "c3_1"
+        ],
+        "wrong": "c2_1"
+      }
+    ],
+    "states": 109,
+    "j": 939
+  },
+  {
+    "level": 18,
+    "id": "harbor04-018",
+    "title": "Follow the bell",
+    "random": 0.43055555555555547,
+    "direct": 0.6666666666666666,
+    "cautious": 0.9814289409722223,
+    "randomPct": 43.05556,
+    "directPct": 66.66667,
+    "cautiousPct": 98.14289,
+    "optimal": 7,
+    "solution": [
+      "c2_0",
+      "c0_0",
+      "c1_0",
+      "c0_1",
+      "c2_1",
+      "c2_2",
+      "c3_1"
+    ],
+    "traps": 4,
+    "trapExamples": [
+      {
+        "after": [
+          "c2_0"
+        ],
+        "wrong": "c3_1"
+      },
+      {
+        "after": [
+          "c2_0",
+          "c0_0"
+        ],
+        "wrong": "c3_1"
+      },
+      {
+        "after": [
+          "c2_0",
+          "c0_0",
+          "c1_0"
+        ],
+        "wrong": "c3_1"
+      },
+      {
+        "after": [
+          "c2_0",
+          "c0_0",
+          "c1_0",
+          "c0_1"
+        ],
+        "wrong": "c3_1"
+      }
+    ],
+    "states": 59,
+    "j": 1350
+  },
+  {
+    "level": 19,
+    "id": "harbor04-019",
+    "title": "Change of watch",
+    "random": 0.25925925925925924,
+    "direct": 0.5555555555555555,
+    "cautious": 0.982888425925926,
+    "randomPct": 25.92593,
+    "directPct": 55.55556,
+    "cautiousPct": 98.28884,
+    "optimal": 11,
+    "solution": [
+      "c1_0",
+      "c0_0",
+      "c2_0",
+      "c2_1",
+      "c1_2",
+      "c3_0",
+      "c1_1",
+      "c0_1",
+      "c3_1",
+      "c0_2",
+      "c3_2"
+    ],
+    "traps": 3,
+    "trapExamples": [
+      {
+        "after": [
+          "c1_0"
+        ],
+        "wrong": "c3_0"
+      },
+      {
+        "after": [
+          "c1_0",
+          "c0_0"
+        ],
+        "wrong": "c3_0"
+      },
+      {
+        "after": [
+          "c1_0",
+          "c0_0",
+          "c2_0"
+        ],
+        "wrong": "c3_0"
+      }
+    ],
+    "states": 175,
+    "j": 103
+  },
+  {
+    "level": 20,
+    "id": "harbor04-020",
+    "title": "Last boat at noon",
+    "random": 0.08806689814814814,
+    "direct": 0.2711226851851852,
+    "cautious": 0.9178869740006483,
+    "randomPct": 8.80669,
+    "directPct": 27.11227,
+    "cautiousPct": 91.7887,
+    "optimal": 11,
+    "solution": [
+      "c0_0",
+      "c3_0",
+      "c3_1",
+      "c2_1",
+      "c1_1",
+      "c1_0",
+      "c1_2",
+      "c0_2",
+      "c2_0",
+      "c3_2",
+      "c0_1"
+    ],
+    "traps": 3,
+    "trapExamples": [
+      {
+        "after": [
+          "c0_0"
+        ],
+        "wrong": "c1_0"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c3_0"
+        ],
+        "wrong": "c1_0"
+      },
+      {
+        "after": [
+          "c0_0",
+          "c3_0",
+          "c3_1",
+          "c2_1",
+          "c1_1",
+          "c1_0"
+        ],
+        "wrong": "c3_2"
+      }
+    ],
+    "states": 125,
+    "j": 2159
+  }
+]

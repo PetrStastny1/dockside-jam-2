@@ -1,0 +1,21 @@
+﻿Úroveň;Název;Mechanika nebo záměr;Auta;Barvy;Čekací místa;Nejkratší řešení (tahy);Minimum zastávek v čekárně;Náhodný (%);Přímo na loď, jinak náhodně (%);Původní přímo na loď (%)
+1;Barevné přídě;Přímá jízda: první ukázka;6;2;4;6;0;100,000;100,000;100,000
+2;Zatáčka u kavárny;Volná zatáčka a směr výjezdu;8;2;4;8;0;100,000;100,000;100,000
+3;Lodivod se zvonkem;Klíč a sklopení rampy: ukázka;9;3;4;9;0;100,000;100,000;100,000
+4;Půjčené stání;Najdi cestu k autu s klíčem;9;3;4;9;0;71,528;100,000;100,000
+5;Místo s tvou vlajkou;Rezervované místo: ukázka;8;3;4;8;0;100,000;100,000;100,000
+6;Zamluvená plavba;Vyber auto s rezervací;9;3;4;9;1;96,142;86,111;50,000
+7;U olivovníku;První tříčlenná čekárna;10;4;3;10;1;79,630;78,704;50,000
+8;Nech mezeru;Odblokuj klíč zezadu;11;4;3;11;0;77,431;83,333;35,677
+9;Dvě houknutí;Využij volný roh;10;3;3;10;0;87,037;87,037;33,333
+10;Zkouška zvonaře;Zkouška: tři čekací místa;12;4;3;12;1;50,000;50,000;11,111
+11;Druhá plavba;Oddech v zúženém dvoře;8;3;3;8;1;34,222;64,167;50,000
+12;Bedny citronů;Rezervace na rozděleném dvoře;10;4;3;10;1;43,179;58,173;48,611
+13;Za stánkem;Pořadí v zalomené uličce;9;3;3;9;1;38,990;68,056;36,111
+14;Objížďka;Dvě cesty kolem vynechaných stání;10;4;3;10;4;50,000;50,000;58,333
+15;Dvoubarevné nábřeží;Příliš brzy naplněná čekárna;10;2;3;10;0;38,609;50,000;25,000
+16;V závěsu;Dvě místa, časný odjezd;8;3;2;8;1;16,204;61,111;47,917
+17;Ztracená pohlednice;Klíč za dvěma mezerami;10;4;2;10;2;32,407;61,111;50,000
+18;Za zvonkem;Krátká směna se zamluveným místem;7;3;2;7;1;43,056;66,667;47,917
+19;Výměna stráží;Uvolni auto s klíčem včas;11;4;2;11;1;25,926;55,556;25,000
+20;Poslední polední loď;Zkouška: společný plán pro obě mola;11;4;2;11;1;8,807;27,112;50,000

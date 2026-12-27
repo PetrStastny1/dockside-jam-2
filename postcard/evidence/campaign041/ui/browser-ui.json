@@ -1,0 +1,120 @@
+{
+  "method": "Clean production build with read-only QA observations; Chromium software-emulated WebGL, native DOM touch, Czech and English. Not physical iPhone.",
+  "viewports": [
+    {
+      "lang": "cs",
+      "w": 360,
+      "h": 640,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "cs",
+      "w": 390,
+      "h": 844,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "cs",
+      "w": 844,
+      "h": 390,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "cs",
+      "w": 836,
+      "h": 470,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "cs",
+      "w": 1280,
+      "h": 720,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "cs",
+      "w": 1920,
+      "h": 1080,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "en",
+      "w": 360,
+      "h": 640,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "en",
+      "w": 390,
+      "h": 844,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "en",
+      "w": 844,
+      "h": 390,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "en",
+      "w": 836,
+      "h": 470,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "en",
+      "w": 1280,
+      "h": 720,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    },
+    {
+      "lang": "en",
+      "w": 1920,
+      "h": 1080,
+      "topHud": "pause+wallet only",
+      "threeNearestLocked": 3,
+      "photos": true,
+      "pauseSwitch": true
+    }
+  ],
+  "assertions": [
+    "cs: browser default + manual persistence, 3 nearest across tabs, production photos loaded, preview before purchase without wallet/equip mutation, prices, cost/purchase effect, undo and 3 daily missions.",
+    "en: browser default + manual persistence, 3 nearest across tabs, production photos loaded, preview before purchase without wallet/equip mutation, prices, cost/purchase effect, undo and 3 daily missions."
+  ],
+  "errors": [],
+  "browser": "159.0.8154.112",
+  "pass": true
+}

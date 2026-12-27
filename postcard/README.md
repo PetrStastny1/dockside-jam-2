@@ -1,9 +1,9 @@
-# Dockside Jam — Postcard Showcase
+# Dockside Jam — 0.4.1 First Chapter Review
 
-A fully playable **one-level vertical slice**, made specifically to assess the visual direction and the core convoy puzzle. It is not the previously planned 480-level campaign, and not a portal-approved release. The other review versions remain separate.
+A playable 100-level, single-car ferry puzzle built from the owner-provided authentic Three.js harbour scene. This 0.4.1 review updates only the first twenty levels; chapter 2–5 data remain from the published 0.4 release pending approval. This is not a portal-approved product.
 
 ## Play
-Tap a reachable car to dispatch the automatically selected same-paint convoy. Drag directly across side-adjacent matching cars to select a smaller chain if a ferry or the waiting lane cannot fit the whole convoy. Two ferries each have their own schedule; nonmatching cars enter the five-place holding lane and automatically board when their ferry arrives. A full ferry loaded with one convoy earns a bonus. Invalid selections consume no moves or currency. There is a final score, replay, undo, restart, pause, separate music/effects and reduced-motion options, and English/Czech UI. Personal records save locally under a new key so older checkpoints are untouched.
+Tap one car facing a clear forward cell and a route to the quay. A matching ferry receives it; otherwise it waits for the correct arrival. A locked ferry has its ramp raised until its key-marked car actually boards the other ferry. The ticket symbol represents reserved seats, not a lock. Next-ship miniatures show each berth’s schedule. Blocked requests cost nothing. Choose campaign, daily crossing, garage, pause, EN/CS, undo and optional help. Save progress locally; the old profile stays backed up.
 
 ## Build and verification
 Node 20.19+; npm ci --ignore-scripts --no-audit --no-fund; npm run build. Serve dist/ via a local HTTP server. The game has no external runtime dependencies, tracking or advertising. This is the ordinary HTML5 playtest edition; Poki/CrazyGames integrations and actual portal QA are not part of this one-level milestone.
@@ -44,3 +44,6 @@ Active campaign is ten crossings. Single-tap fixed-facing rules, cross-berth rel
 
 ## 0.4.0 — full 100 campaign
 First ten preview now superseded by full 100 playable crossings, five chapters of 20, deterministic validated relay, manifests and queue challenges, shop, goals and native sound. Original Three.js scene unchanged. See QA-0.4-FINAL.md and evidence/campaign04/Dockside-Jam-0.4-100-urovni.csv. Install locked dependencies and run `npm test && npm run build`; detailed reproducible campaigns and QA in tests/campaign04/README.md.
+
+## 0.4.1 – first chapter review
+Only levels 1–20 have new calibrated direct-first difficulty, no-parking notches, raised physical lock ramps with matching key and ticket teaching, and spaced waiting capacity. The original 21–100 content and saved progress remain. Settings/audio via pause, mini ferry forecast, actual model shop thumbnails and horn previews, two additional early upgrades and five-win daily missions. See QA-0.4.1.md and evidence/campaign041/BALANCE.md, PROGRESSION-041.md, CSV. Chapters 2–5 redesign and separate sunset concept await approval.
