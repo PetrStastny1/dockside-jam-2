@@ -1,4 +1,6 @@
 import {initial,preview,dispatch,legalMoves,solve,tow,extraBay} from './rework-core.mjs';
+import {usesForwardBays,replayWaitingSlots} from './waiting-slots.mjs';
+import {canBuyBay,canLift} from './three-tow-policy.mjs';
 import {levels as fullCampaign} from './rework-levels.mjs';
 import {HarborScene} from './photo-scene.mjs';
 import {createUI} from './rework-ui.mjs';
@@ -14,6 +16,7 @@ const t=(en,cs)=>profile?.lang==='cs'?cs:en;
 const get=k=>{try{return JSON.parse(portal.getItem(k)||'null')}catch{return null}};
 function load(){
  const raw=get(SAVE_KEY);if(raw?.version===4&&!raw.edition&&!get(BACKUP_040)){try{portal.setItem(BACKUP_040,JSON.stringify(raw))}catch{}}
+ const backup043='dockside.jam.campaign.v4.pre043';if(raw?.version===4&&raw.edition!=='0.4.3'&&!get(backup043)){try{portal.setItem(backup043,JSON.stringify(raw))}catch{}}
  profile=restoreProfile(raw,get(OLD_KEY),get(ANCIENT_KEY),matchMedia('(prefers-reduced-motion: reduce)').matches,browserLocale(portal.locale()));
 }
 const dailyNumber=()=>{const d=dayUTC();return dailyLevel(d,levels.length,profile.daily[d]?.challengeLevel)};
@@ -30,7 +33,7 @@ function lifecycle(){
  audio.set({sfx:profile.settings.sfx,music:profile.settings.music,muted:document.hidden||portal.muted(),horn:cosmetics(profile).horn});
  audio.active(!halted&&started&&(state?.status==='playing'||!!scene?.busy));portal.playing(!halted&&started&&state?.status==='playing');
 }
-function sync(){syncing=true;try{physical={delivered:state.delivered,bonuses:state.bonuses};scene.setState(state,level);scene.setCosmetics?.(cosmetics(profile))}finally{syncing=false}}
+function sync(){syncing=true;try{physical={delivered:state.delivered,bonuses:state.bonuses};scene.setState(state,level,usesForwardBays(state)?replayWaitingSlots(level,commands):null);scene.setCosmetics?.(cosmetics(profile))}finally{syncing=false}}
 function physicalBoard({delivered,bonuses}){if(!state||syncing)return;const last=physical.bonuses;physical={delivered,bonuses};if(bonuses>last)ui.toast(t('Clean ferry!','Čistá nakládka!'));update()}
 function outside(s){return s&&s!=='play'}
 function change(s){token++;clearPress();towPick=false;screen=s;guideKey='';ui.guide(null);ui.toast(null);update();if(s==='play'&&state.status!=='playing')settle();else if(s==='play')guide()}
@@ -42,7 +45,8 @@ function recordCommand(cmd,after,r=null){
 }
 function applySaved(cmd){
  if(!cmd||!['drive','tow','bay'].includes(cmd.kind)||state.status==='won')return false;
- if(cmd.kind==='bay'){const after=extraBay(state);if(after===state)return false;recordCommand(cmd,after);return true}
+ if(cmd.kind==='bay'){if(usesForwardBays(state)&&!canBuyBay(state))return false;const after=extraBay(state);if(after===state)return false;recordCommand(cmd,after);return true}
+ if(cmd.kind==='tow'&&usesForwardBays(state)&&!canLift(state,cmd.id))return false;
  const r=cmd.kind==='tow'?tow(state,cmd.id):dispatch(state,cmd.id);if(!r.ok)return false;recordCommand(cmd,r.after,r);return true;
 }
 function open(n,m='campaign',restore=true,review=false){
@@ -56,6 +60,7 @@ function open(n,m='campaign',restore=true,review=false){
   for(const cmd of a.commands)if(!applySaved(cmd)){incompatible=true;break;}
   undos=Math.min(999,Number(a.undos)||0);assists=Math.min(999,Number(a.assists)||0);tows=Math.min(999,Number(a.tows)||0);
  }
+ if(!incompatible&&usesForwardBays(state)&&!replayWaitingSlots(level,commands))incompatible=true;
  if(incompatible){state=initial(level);commands=[];snapshots=[];observed=[];undos=assists=tows=0;}
  scene.setReducedMotion?.(profile.settings.reducedMotion);sync();save();if(state.status!=='playing')settle(true);else{update();guide()}
  if(incompatible)ui.toast(t('This crossing changed. It starts fresh; your coins and records are safe.','Tahle plavba se změnila. Začínáš ji znovu, mince i rekordy ti zůstaly.'),5500);
@@ -69,7 +74,7 @@ function upcoming(){
 function update(){if(!state)return;
  const legal=legalMoves(state),towTargets=(towPick||screen==='helpers')?state.cars.filter(c=>scene?.canTow?.(state,c.id)!==false&&tow(state,c.id).ok).map(c=>c.id):null;
  scene?.setForecastDepth?.(profile.owned.includes('lookout')?2:1);if(towPick)scene?.highlight?.(towTargets||[]);scene?.setCapacity?.(state.waitingCapacity);scene?.setReachable?.(legal.map(a=>Array.isArray(a)?a[0]:a));const d=dayUTC();modalDay=d;
- ui.update({lang:profile.lang,level:number,total:levels.length,boardWon:committed,recordCount:cleared(profile),available:unlocked(profile,levels.length),mode,day:d,waitingPolicy:state.waitingPolicy,chapterLabels:Array.from({length:Math.ceil(levels.length/20)},(_,k)=>levels[k*20]?.chapterName?.[profile.lang]),levelTitle:level.name?.[profile.lang]||'',score:screen==='won'?earned.score:score(),delivered:physical.delivered,totalCars:state.totalCars,waiting:state.waiting.length,capacity:state.waitingCapacity,stars:earned?.stars||0,earned,coins:profile.coins,records:profile.records,settings:profile.settings,screen,canUndo:!!snapshots.length&&!committed,canTow:!committed&&tows===0&&(!towTargets||towTargets.length>0)&&profile.coins>=assistCost(profile,'tow',tows),canBay:!committed&&!state.extraSlotUsed&&profile.coins>=assistCost(profile,'bay'),towPrice:assistCost(profile,'tow',tows),bayPrice:assistCost(profile,'bay'),towPick,shopTab,subPage,owned:profile.owned,equipped:profile.equipped,paints:profile.paints,legacy:profile.legacy,streak:profile.streak.days,daily:profile.daily[d]||{},missions:missions(d),dailyN:dailyNumber(),next:nextReward(profile),upcoming:upcoming(),moves:state.moves,best:mode==='daily'?(profile.daily[date]?.best||0):(profile.records[number]?.score||0),tutorial:mode==='campaign'&&number===1&&!profile.tutorialSeen&&!commands.length,pilots:state.pilots||[],relays:state.relays||[]});
+ ui.update({lang:profile.lang,level:number,total:levels.length,boardWon:committed,recordCount:cleared(profile),available:unlocked(profile,levels.length),mode,day:d,waitingPolicy:state.waitingPolicy,chapterLabels:Array.from({length:Math.ceil(levels.length/20)},(_,k)=>levels[k*20]?.chapterName?.[profile.lang]),levelTitle:level.name?.[profile.lang]||'',score:screen==='won'?earned.score:score(),delivered:physical.delivered,totalCars:state.totalCars,waiting:state.waiting.length,capacity:state.waitingCapacity,stars:earned?.stars||0,earned,coins:profile.coins,records:profile.records,settings:profile.settings,screen,canUndo:!!snapshots.length&&!committed,canTow:!committed&&tows===0&&(!towTargets||towTargets.length>0)&&profile.coins>=assistCost(profile,'tow',tows),bayUnsafe:usesForwardBays(state)&&!state.extraSlotUsed&&!canBuyBay(state),towUnsafe:usesForwardBays(state)&&tows===0&&!!towTargets&&!towTargets.length,canBay:!committed&&!state.extraSlotUsed&&canBuyBay(state)&&profile.coins>=assistCost(profile,'bay'),towPrice:assistCost(profile,'tow',tows),bayPrice:assistCost(profile,'bay'),towPick,shopTab,subPage,owned:profile.owned,equipped:profile.equipped,paints:profile.paints,legacy:profile.legacy,streak:profile.streak.days,daily:profile.daily[d]||{},missions:missions(d),dailyN:dailyNumber(),next:nextReward(profile),upcoming:upcoming(),moves:state.moves,best:mode==='daily'?(profile.daily[date]?.best||0):(profile.records[number]?.score||0),tutorial:mode==='campaign'&&number===1&&!profile.tutorialSeen&&!commands.length,pilots:state.pilots||[],relays:state.relays||[]});
  document.documentElement.lang=profile.lang;canvas.setAttribute('aria-label',t('Tap one car with space ahead. Arrow keys select; Enter sends it.','Klepni na auto, které má před sebou volno. Šipky vybírají, Enter ho pošle.'));lifecycle();
 }
 function guide(){
@@ -116,7 +121,7 @@ function onAction(action,value){
  case 'undo':if(snapshots.length&&!committed){token++;state=snapshots.pop();commands.pop();observed.pop();undos++;screen='play';towPick=false;sync();save();update();}break;
  case 'tow':if(!committed&&tows===0&&profile.coins>=assistCost(profile,'tow',tows)){token++;screen='play';towPick=true;ui.guide(null);update();ui.toast(t('Tap the car to lift. Tap the hook to cancel.','Klepni na auto pro odtah. Hákem akci zrušíš.'));}break;
  case 'cancelTow':towPick=false;scene.highlight([]);update();if(state.status==='lost')settle();break;
- case 'bay':if(!committed&&!state.extraSlotUsed&&profile.coins>=assistCost(profile,'bay')){const a=extraBay(state);if(a!==state){profile.coins-=assistCost(profile,'bay');recordCommand({kind:'bay'},a);assists++;token++;screen='play';save();update();if(a.status!=='playing')settle()}}break;
+ case 'bay':if(!committed&&!state.extraSlotUsed&&canBuyBay(state)&&profile.coins>=assistCost(profile,'bay')){const a=extraBay(state);if(a!==state){profile.coins-=assistCost(profile,'bay');recordCommand({kind:'bay'},a);assists++;token++;screen='play';save();update();if(a.status!=='playing')settle()}}break;
  case 'previewHorn':{const item=catalogue.find(i=>i.id===value&&i.type==='horn');if(item){if(profile.settings.sfx)audio.previewHorn?.(item.style);else ui.toast(t('Sound effects are off in Pause.','Zvukové efekty jsou v pauze vypnuté.'))}break;}
  case 'buy':if(buy(profile,String(value))){persist();scene.setCosmetics?.(cosmetics(profile));update();audio.effect(catalogue.find(i=>i.id===value)?.type==='horn'?'horn':'purchase')}break;
  case 'setLanguage':profile.lang=value==='cs'?'cs':'en';save();update();break;

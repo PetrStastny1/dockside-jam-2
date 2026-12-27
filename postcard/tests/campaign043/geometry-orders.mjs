@@ -1,0 +1,5 @@
+import fs from 'fs';import{collect}from'./geometry-masks.mjs';import{levels}from'../../rework-levels.mjs';import{openWaitingSlots}from'../../waiting-slots.mjs';const bank=JSON.parse(fs.readFileSync(process.argv[2]||'three-forward-atlas.json')),out={};let wanted=process.argv.slice(3).map(Number);
+for(const l of levels.slice(0,20)){if(wanted.length&&!wanted.includes(l.number))continue;const a=openWaitingSlots(l),L=a.filter(i=>i<2),R=a.filter(i=>i>2);let candidates=[];
+ for(const a of [L,[...L].reverse()])for(const b of [R,[...R].reverse()]){let order=[...a,...b];if(candidates.some(p=>String(p.order)===String(order)))continue;let r=collect(l,{slotOrder:order}),gaps=0,gridWait=0,missing=[];for(const [k,ms] of Object.entries(r.needs))for(const m of ms)if(!(bank[k]||[]).some(e=>(BigInt('0x'+e.mask)&BigInt('0x'+m))===0n)){gaps++;if(k.includes('/w'))gridWait++;missing.push(k+':'+m);}candidates.push({order,gaps,gridWait,missing});}
+ out[l.number]=candidates;console.log(l.number,candidates.map(c=>c.order+': '+c.gaps+' ('+c.gridWait+')').join(' | '));}
+fs.writeFileSync('/tmp/geometry-orders.json',JSON.stringify(out));

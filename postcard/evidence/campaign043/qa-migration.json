@@ -1,0 +1,71 @@
+{
+  "method": "Uninstrumented release build, fresh Chromium contexts initialised with a v0.4.2-compatible localStorage save built with the actual prior level data and original commands. An actual reload tests idempotence; physical iPhone not tested.",
+  "checks": [
+    {
+      "n": 1,
+      "oldMoves": 2,
+      "restoredMoves": 2,
+      "unchangedBytesInBackup": 743,
+      "unchangedCoins": 187,
+      "retainedRecords": 0,
+      "retainedLang": "en",
+      "resetExplained": null,
+      "secondReloadIdentical": true
+    },
+    {
+      "n": 3,
+      "oldMoves": 2,
+      "restoredMoves": 0,
+      "unchangedBytesInBackup": 994,
+      "unchangedCoins": 187,
+      "retainedRecords": 2,
+      "retainedLang": "en",
+      "resetExplained": true,
+      "secondReloadIdentical": true
+    },
+    {
+      "n": 17,
+      "oldMoves": 2,
+      "restoredMoves": 2,
+      "unchangedBytesInBackup": 1754,
+      "unchangedCoins": 187,
+      "retainedRecords": 16,
+      "retainedLang": "en",
+      "resetExplained": null,
+      "secondReloadIdentical": true
+    },
+    {
+      "n": 20,
+      "oldMoves": 2,
+      "restoredMoves": 0,
+      "unchangedBytesInBackup": 1967,
+      "unchangedCoins": 187,
+      "retainedRecords": 19,
+      "retainedLang": "en",
+      "resetExplained": true,
+      "secondReloadIdentical": true
+    },
+    {
+      "n": 21,
+      "oldMoves": 2,
+      "restoredMoves": 2,
+      "unchangedBytesInBackup": 1437,
+      "unchangedCoins": 187,
+      "retainedRecords": 20,
+      "retainedLang": "en",
+      "resetExplained": null,
+      "secondReloadIdentical": true
+    }
+  ],
+  "errors": [],
+  "untouchedLevels": {
+    "levels": 80,
+    "normalizedSha256": "84f3dcb14206600e752240bfa4d221a40723b1108bff82dde8b7b70d5f541fe9"
+  },
+  "hashes": {
+    "index.html": "b306944a03bb06257bc2e1a8903a862ded6e073c29074ccb8865a87b9ccdcc00",
+    "assets/index-C9Y95pOA.js": "43eb9300c9bb6bf3b233b020ee84b5a8fd2dd3926a2e8dbfcf6b69fb7097270b",
+    "assets/index-uwnR7it2.css": "b37ffda20a6cdc71be6c1b3028c1c1e35b01b09e9e52999e69a4b92da816982d"
+  },
+  "browser": "151.0.7922.34"
+}

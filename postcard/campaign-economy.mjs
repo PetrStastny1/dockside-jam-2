@@ -63,7 +63,7 @@ export const dayUTC=(date=new Date())=>date.toISOString().slice(0,10);
 export const epochDay=d=>Math.floor(Date.parse(d+'T00:00:00Z')/864e5);
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(epochDay(d));
 function plain(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
-export function fresh(){return {version:4,lang:'en',settings:{music:true,sfx:true,reducedMotion:false},coins:0,records:{},owned:[],equipped:{},attempts:{},lastLevel:1,tutorialSeen:false,chests:[],paints:[],daily:{},streak:{days:0,last:''},legacy:null,edition:'0.4.1'}}
+export function fresh(){return {version:4,lang:'en',settings:{music:true,sfx:true,reducedMotion:false},coins:0,records:{},owned:[],equipped:{},attempts:{},lastLevel:1,tutorialSeen:false,chests:[],paints:[],daily:{},streak:{days:0,last:''},legacy:null,edition:'0.4.3'}}
 export function restoreProfile(raw,old,fallback=null,reduced=false,locale='en'){
  const p=fresh(),v=plain(raw?.version===4?raw:null),o=plain(old||fallback),src=Object.keys(v).length?v:o;
  p.lang=src.lang==='cs'?'cs':src.lang==='en'?'en':browserLocale(locale,null);
