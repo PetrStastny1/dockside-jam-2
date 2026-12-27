@@ -59,8 +59,9 @@ function upcoming(){
  return state.boats.map((b,d)=>b?state.ferries[d].slice(b.index+1,b.index+1+depth).map(f=>({color:f.color,capacity:f.capacity,relay:!!f.releaseBy})):[]);
 }
 function update(){if(!state)return;
- const legal=legalMoves(state);scene?.setCapacity?.(state.waitingCapacity);scene?.setReachable?.(legal.map(a=>Array.isArray(a)?a[0]:a));const d=dayUTC();modalDay=d;
- ui.update({lang:profile.lang,level:number,total:levels.length,boardWon:committed,recordCount:cleared(profile),available:unlocked(profile,levels.length),mode,day:d,waitingPolicy:state.waitingPolicy,chapterLabels:Array.from({length:Math.ceil(levels.length/20)},(_,k)=>levels[k*20]?.chapterName?.[profile.lang]),levelTitle:level.name?.[profile.lang]||'',score:screen==='won'?earned.score:score(),delivered:physical.delivered,totalCars:state.totalCars,waiting:state.waiting.length,capacity:state.waitingCapacity,stars:earned?.stars||0,earned,coins:profile.coins,records:profile.records,settings:profile.settings,screen,canUndo:!!snapshots.length&&!committed,canTow:!committed&&tows<state.totalCars&&profile.coins>=assistCost(profile,'tow',tows),canBay:!committed&&!state.extraSlotUsed&&profile.coins>=assistCost(profile,'bay'),towPrice:assistCost(profile,'tow',tows),bayPrice:assistCost(profile,'bay'),towPick,shopTab,subPage,owned:profile.owned,equipped:profile.equipped,paints:profile.paints,legacy:profile.legacy,streak:profile.streak.days,daily:profile.daily[d]||{},missions:missions(d),dailyN:dailyNumber(),next:nextReward(profile),upcoming:upcoming(),moves:state.moves,best:profile.records[number]?.score||0,tutorial:mode==='campaign'&&number===1&&!profile.tutorialSeen&&!commands.length,pilots:state.pilots||[],relays:state.relays||[]});
+ const legal=legalMoves(state),towTargets=(towPick||screen==='helpers')?state.cars.filter(c=>scene?.canTow?.(state,c.id)!==false&&tow(state,c.id).ok).map(c=>c.id):null;
+ if(towPick)scene?.highlight?.(towTargets||[]);scene?.setCapacity?.(state.waitingCapacity);scene?.setReachable?.(legal.map(a=>Array.isArray(a)?a[0]:a));const d=dayUTC();modalDay=d;
+ ui.update({lang:profile.lang,level:number,total:levels.length,boardWon:committed,recordCount:cleared(profile),available:unlocked(profile,levels.length),mode,day:d,waitingPolicy:state.waitingPolicy,chapterLabels:Array.from({length:Math.ceil(levels.length/20)},(_,k)=>levels[k*20]?.chapterName?.[profile.lang]),levelTitle:level.name?.[profile.lang]||'',score:screen==='won'?earned.score:score(),delivered:physical.delivered,totalCars:state.totalCars,waiting:state.waiting.length,capacity:state.waitingCapacity,stars:earned?.stars||0,earned,coins:profile.coins,records:profile.records,settings:profile.settings,screen,canUndo:!!snapshots.length&&!committed,canTow:!committed&&tows===0&&(!towTargets||towTargets.length>0)&&profile.coins>=assistCost(profile,'tow',tows),canBay:!committed&&!state.extraSlotUsed&&profile.coins>=assistCost(profile,'bay'),towPrice:assistCost(profile,'tow',tows),bayPrice:assistCost(profile,'bay'),towPick,shopTab,subPage,owned:profile.owned,equipped:profile.equipped,paints:profile.paints,legacy:profile.legacy,streak:profile.streak.days,daily:profile.daily[d]||{},missions:missions(d),dailyN:dailyNumber(),next:nextReward(profile),upcoming:upcoming(),moves:state.moves,best:mode==='daily'?(profile.daily[date]?.best||0):(profile.records[number]?.score||0),tutorial:mode==='campaign'&&number===1&&!profile.tutorialSeen&&!commands.length,pilots:state.pilots||[],relays:state.relays||[]});
  document.documentElement.lang=profile.lang;canvas.setAttribute('aria-label',t('Tap one car with space ahead. Arrow keys select; Enter sends it.','Klepni na auto, které má před sebou volno. Šipky vybírají, Enter ho pošle.'));lifecycle();
 }
 function guide(){
@@ -79,7 +80,7 @@ function reject(id,r){if(typeof scene.blocked==='function')scene.blocked(id,r.bl
  if(r.reason==='capacity'||r.reason==='full')ui.toast(t('The quay is full. Board a ferry first.','Řada je plná. Pošli auto na trajekt.'));return false}
 function act(id){if(screen!=='play'||(!towPick&&state.status!=='playing')||state.status==='won'||!id)return false;
  audio.unlock();started=true;
- const towing=towPick,r=towing?tow(state,id):dispatch(state,id);
+ const towing=towPick;if(towing&&tows!==0)return false;if(towing&&scene.canTow?.(state,id)===false){update();scene.blocked?.(id,null);ui.toast(t('Choose a highlighted car.','Vyber zvýrazněné auto.'));return false}const r=towing?tow(state,id):dispatch(state,id);
  if(!r.ok)return reject(id,r);
  const cost=towing?assistCost(profile,'tow',tows):0;if(profile.coins<cost)return false;
  if(scene.animate(r)===false){rendererFailures++;return reject(id,r)}
@@ -105,8 +106,8 @@ function onAction(action,value){
  case 'next':if(mode==='daily'||number>=levels.length)changePage('home');else open(number+1);break;
  case 'restart':open(number,mode,false);break;
  case 'undo':if(snapshots.length&&!committed){token++;state=snapshots.pop();commands.pop();observed.pop();undos++;screen='play';towPick=false;sync();save();update();}break;
- case 'tow':if(!committed&&profile.coins>=assistCost(profile,'tow',tows)){token++;screen='play';towPick=true;ui.guide(null);update();ui.toast(t('Tap the car to lift. Tap the hook to cancel.','Klepni na auto pro odtah. Hákem akci zrušíš.'));}break;
- case 'cancelTow':towPick=false;update();if(state.status==='lost')settle();break;
+ case 'tow':if(!committed&&tows===0&&profile.coins>=assistCost(profile,'tow',tows)){token++;screen='play';towPick=true;ui.guide(null);update();ui.toast(t('Tap the car to lift. Tap the hook to cancel.','Klepni na auto pro odtah. Hákem akci zrušíš.'));}break;
+ case 'cancelTow':towPick=false;scene.highlight([]);update();if(state.status==='lost')settle();break;
  case 'bay':if(!committed&&!state.extraSlotUsed&&profile.coins>=assistCost(profile,'bay')){const a=extraBay(state);if(a!==state){profile.coins-=assistCost(profile,'bay');recordCommand({kind:'bay'},a);assists++;token++;screen='play';save();update();if(a.status!=='playing')settle()}}break;
  case 'buy':if(buy(profile,String(value))){persist();scene.setCosmetics?.(cosmetics(profile));update();audio.effect(catalogue.find(i=>i.id===value)?.type==='horn'?'horn':'purchase')}break;
  case 'setLanguage':profile.lang=value==='cs'?'cs':'en';save();update();break;

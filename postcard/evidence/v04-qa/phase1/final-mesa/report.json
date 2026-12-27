@@ -1,0 +1,614 @@
+{
+  "method": "Unmodified production web build. Chromium159 software WebGL. Native touch, keyboard and mouse; normal rAF; simulated viewport, no physical iPhone.",
+  "name": "dj-qa-final10fixed",
+  "layouts": [
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 640,
+        "top": 0,
+        "right": 360,
+        "bottom": 640,
+        "left": 0
+      },
+      "buttons": [
+        {
+          "id": "pause",
+          "x": 310.609375,
+          "y": 35.828125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "settings",
+          "x": 226.609375,
+          "y": 35.828125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "toggleSfx",
+          "x": 270.609375,
+          "y": 35.828125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "home",
+          "x": 10.796875,
+          "y": 583.203125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "helpers",
+          "x": 305.203125,
+          "y": 583.203125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "undo",
+          "x": 107.984375,
+          "y": 572,
+          "width": 60,
+          "height": 64,
+          "inFrame": true,
+          "hit": true,
+          "disabled": true
+        },
+        {
+          "id": "restart",
+          "x": 193.53125,
+          "y": 579.734375,
+          "width": 52.90625,
+          "height": 52.90625,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "canvas": {
+        "x": 0,
+        "y": 75.328125,
+        "width": 390,
+        "height": 693.328125,
+        "top": 75.328125,
+        "right": 390,
+        "bottom": 768.65625,
+        "left": 0
+      },
+      "buttons": [
+        {
+          "id": "pause",
+          "x": 340.15625,
+          "y": 114.140625,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "settings",
+          "x": 256.15625,
+          "y": 114.140625,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "toggleSfx",
+          "x": 300.15625,
+          "y": 114.140625,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "home",
+          "x": 11.6875,
+          "y": 710.796875,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "helpers",
+          "x": 334.3125,
+          "y": 710.796875,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "undo",
+          "x": 116.984375,
+          "y": 695,
+          "width": 65,
+          "height": 69.328125,
+          "inFrame": true,
+          "hit": true,
+          "disabled": true
+        },
+        {
+          "id": "restart",
+          "x": 209.6640625,
+          "y": 703.359375,
+          "width": 57.328125,
+          "height": 57.328125,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": {
+        "x": 312.3125,
+        "y": 0,
+        "width": 219.375,
+        "height": 390,
+        "top": 0,
+        "right": 531.6875,
+        "bottom": 390,
+        "left": 312.3125
+      },
+      "buttons": [
+        {
+          "id": "pause",
+          "x": 484.40625,
+          "y": 21.828125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "settings",
+          "x": 421.6875,
+          "y": 12.859375,
+          "width": 35,
+          "height": 35,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "toggleSfx",
+          "x": 456.6875,
+          "y": 12.859375,
+          "width": 35,
+          "height": 35,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "home",
+          "x": 318.890625,
+          "y": 347.203125,
+          "width": 35,
+          "height": 35,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "helpers",
+          "x": 490.109375,
+          "y": 347.203125,
+          "width": 35,
+          "height": 35,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "undo",
+          "x": 374.390625,
+          "y": 343.5625,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": true
+        },
+        {
+          "id": "restart",
+          "x": 424.359375,
+          "y": 341.515625,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "viewport": [
+        836,
+        470
+      ],
+      "canvas": {
+        "x": 285.8125,
+        "y": 0,
+        "width": 264.375,
+        "height": 470,
+        "top": 0,
+        "right": 550.1875,
+        "bottom": 470,
+        "left": 285.8125
+      },
+      "buttons": [
+        {
+          "id": "pause",
+          "x": 502.234375,
+          "y": 26.3125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "settings",
+          "x": 418.234375,
+          "y": 26.3125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "toggleSfx",
+          "x": 462.234375,
+          "y": 26.3125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "home",
+          "x": 293.734375,
+          "y": 416.609375,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "helpers",
+          "x": 498.265625,
+          "y": 416.609375,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "undo",
+          "x": 365.109375,
+          "y": 420.0625,
+          "width": 44.0625,
+          "height": 47,
+          "inFrame": true,
+          "hit": true,
+          "disabled": true
+        },
+        {
+          "id": "restart",
+          "x": 425.359375,
+          "y": 420.609375,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "canvas": {
+        "x": 437.5,
+        "y": 0,
+        "width": 405,
+        "height": 720,
+        "top": 0,
+        "right": 842.5,
+        "bottom": 720,
+        "left": 437.5
+      },
+      "buttons": [
+        {
+          "id": "pause",
+          "x": 792.4375,
+          "y": 40.3125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "settings",
+          "x": 708.4375,
+          "y": 40.3125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "toggleSfx",
+          "x": 752.4375,
+          "y": 40.3125,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "home",
+          "x": 449.640625,
+          "y": 661.609375,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "helpers",
+          "x": 786.359375,
+          "y": 661.609375,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "undo",
+          "x": 558.984375,
+          "y": 643.5,
+          "width": 67.5,
+          "height": 72,
+          "inFrame": true,
+          "hit": true,
+          "disabled": true
+        },
+        {
+          "id": "restart",
+          "x": 655.21875,
+          "y": 652.203125,
+          "width": 59.53125,
+          "height": 59.53125,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "canvas": {
+        "x": 656.25,
+        "y": 0,
+        "width": 607.5,
+        "height": 1080,
+        "top": 0,
+        "right": 1263.75,
+        "bottom": 1080,
+        "left": 656.25
+      },
+      "buttons": [
+        {
+          "id": "pause",
+          "x": 1210.640625,
+          "y": 60.46875,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "settings",
+          "x": 1126.640625,
+          "y": 60.46875,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "toggleSfx",
+          "x": 1170.640625,
+          "y": 60.46875,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "home",
+          "x": 674.46875,
+          "y": 1014.40625,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "helpers",
+          "x": 1201.53125,
+          "y": 1014.40625,
+          "width": 44,
+          "height": 44,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "undo",
+          "x": 838.484375,
+          "y": 965.25,
+          "width": 101.25,
+          "height": 108,
+          "inFrame": true,
+          "hit": true,
+          "disabled": true
+        },
+        {
+          "id": "restart",
+          "x": 982.8359375,
+          "y": 978.296875,
+          "width": 89.296875,
+          "height": 89.296875,
+          "inFrame": true,
+          "hit": true,
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "what": "production diagnostic globals absent",
+      "pass": true
+    },
+    {
+      "what": "nose-blocked tap costs nothing/no progress",
+      "pass": true
+    },
+    {
+      "what": "two immediate native touches saved without waiting for arrivals",
+      "pass": true
+    },
+    {
+      "what": "undo restores first dispatch",
+      "pass": true
+    },
+    {
+      "what": "circular restart resets attempt",
+      "pass": true
+    },
+    {
+      "what": "Esc opens pause",
+      "pass": true
+    },
+    {
+      "what": "Czech persisted and one modal only",
+      "pass": true
+    },
+    {
+      "what": "in-frame reachable controls 360×640",
+      "pass": true,
+      "details": []
+    },
+    {
+      "what": "in-frame reachable controls 390×844",
+      "pass": true,
+      "details": []
+    },
+    {
+      "what": "in-frame reachable controls 844×390",
+      "pass": true,
+      "details": []
+    },
+    {
+      "what": "in-frame reachable controls 836×470",
+      "pass": true,
+      "details": []
+    },
+    {
+      "what": "in-frame reachable controls 1280×720",
+      "pass": true,
+      "details": []
+    },
+    {
+      "what": "in-frame reachable controls 1920×1080",
+      "pass": true,
+      "details": []
+    },
+    {
+      "what": "native desktop click after rotation",
+      "pass": true
+    },
+    {
+      "what": "saved desktop dispatch restored through reload",
+      "pass": true
+    },
+    {
+      "what": "no runtime errors or extra origins",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "hashes": {
+    "index.html": "18e4d864ab1c6bd8229374c2d8d2216c6088dbc49cff7bd984342a6a6344b369",
+    "assets/index-CUWLznzf.js": "a4c1194ddad2618fb0b03f4246171edaa628214cdf8a6af5b1b14f0be0ef17ca",
+    "assets/index-fLh9PN7m.css": "bcbbde08e5d596c31ecc32c4a7d3cdc8394d1bf30e56dfd4b4cf3b906ca4a376"
+  },
+  "browser": "159.0.8154.112"
+}

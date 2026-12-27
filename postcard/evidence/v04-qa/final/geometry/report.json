@@ -1,0 +1,305 @@
+{
+  "method": "Chromium native touch, 30 Hz fixed Three.js advancement for geometry, periodic renders; no physical phone or real-time FPS claim",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "checks": [
+    {
+      "what": "clean boot enters level 1",
+      "pass": true
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L50",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.014851764619775887
+      }
+    },
+    {
+      "what": "native completion, real single-car motion and mesh clearance L100",
+      "pass": true,
+      "detail": {
+        "stars": 3,
+        "firstFailure": null,
+        "minGap": 0.024718622422937098
+      }
+    },
+    {
+      "what": "only local requests and no page errors",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "external": []
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "levels": [
+    {
+      "n": 50,
+      "frames": 1315,
+      "comparisons": 36072,
+      "minGap": 0.014851764619775887,
+      "minRamp": 0.035682341278967855,
+      "moves": [
+        {
+          "id": "c2_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 12,
+          "now": 11,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 11,
+          "now": 10,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c0_0",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 11,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 12,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c1_2",
+        "c0_0",
+        "driving",
+        "parked",
+        5.9999999999999885
+      ],
+      "closestRamp": [
+        "c0_0",
+        34.500000000000604
+      ],
+      "stars": 3,
+      "coins": 45,
+      "secondsScene": 43.83333333333341,
+      "overall": true
+    },
+    {
+      "n": 100,
+      "frames": 1633,
+      "comparisons": 65116,
+      "minGap": 0.024718622422937098,
+      "minRamp": 0.026914500205684977,
+      "moves": [
+        {
+          "id": "c0_0",
+          "j": 1,
+          "queuedWhileBusy": false,
+          "was": 12,
+          "now": 11,
+          "fault": null
+        },
+        {
+          "id": "c3_0",
+          "j": 2,
+          "queuedWhileBusy": true,
+          "was": 11,
+          "now": 10,
+          "fault": null
+        },
+        {
+          "id": "c0_1",
+          "j": 3,
+          "queuedWhileBusy": true,
+          "was": 10,
+          "now": 9,
+          "fault": null
+        },
+        {
+          "id": "c0_2",
+          "j": 4,
+          "queuedWhileBusy": true,
+          "was": 9,
+          "now": 8,
+          "fault": null
+        },
+        {
+          "id": "c2_0",
+          "j": 5,
+          "queuedWhileBusy": true,
+          "was": 8,
+          "now": 7,
+          "fault": null
+        },
+        {
+          "id": "c2_1",
+          "j": 6,
+          "queuedWhileBusy": true,
+          "was": 7,
+          "now": 6,
+          "fault": null
+        },
+        {
+          "id": "c1_0",
+          "j": 7,
+          "queuedWhileBusy": true,
+          "was": 6,
+          "now": 5,
+          "fault": null
+        },
+        {
+          "id": "c2_2",
+          "j": 8,
+          "queuedWhileBusy": true,
+          "was": 5,
+          "now": 4,
+          "fault": null
+        },
+        {
+          "id": "c3_1",
+          "j": 9,
+          "queuedWhileBusy": true,
+          "was": 4,
+          "now": 3,
+          "fault": null
+        },
+        {
+          "id": "c3_2",
+          "j": 10,
+          "queuedWhileBusy": true,
+          "was": 3,
+          "now": 2,
+          "fault": null
+        },
+        {
+          "id": "c1_1",
+          "j": 11,
+          "queuedWhileBusy": true,
+          "was": 2,
+          "now": 1,
+          "fault": null
+        },
+        {
+          "id": "c1_2",
+          "j": 12,
+          "queuedWhileBusy": true,
+          "was": 1,
+          "now": 0,
+          "fault": null
+        }
+      ],
+      "closest": [
+        "c0_2",
+        "c3_0",
+        "driving",
+        "waiting",
+        49.73333333333307
+      ],
+      "closestRamp": [
+        "c1_1",
+        92.59999999999731
+      ],
+      "stars": 3,
+      "coins": 82,
+      "secondsScene": 98.26666666666365,
+      "overall": true
+    }
+  ],
+  "failures": [],
+  "fixture": "Read-only level selection hook opens the specified unlocked-style boards; all dispatches are real native touch. No campaign progression claimed from these samples.",
+  "entryHash": "97540f9ed9f5ac281f6cad99d709e39305e79c67931aeee9303155c267af0da8",
+  "assets": {
+    "index-Z-kAtglR.js": "18946de2f858087e623246159cbe95c30e3d4407df4a6184ad5d0c16b5ed9bfe",
+    "index-fLh9PN7m.css": "bcbbde08e5d596c31ecc32c4a7d3cdc8394d1bf30e56dfd4b4cf3b906ca4a376"
+  },
+  "browser": "159.0.8154.112",
+  "layout": {
+    "w": 390,
+    "h": 844,
+    "rect": {
+      "x": 0,
+      "y": 75.328125,
+      "width": 390,
+      "height": 693.328125,
+      "top": 75.328125,
+      "right": 390,
+      "bottom": 768.65625,
+      "left": 0
+    }
+  }
+}

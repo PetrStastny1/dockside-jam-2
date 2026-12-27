@@ -41,3 +41,6 @@ Visual correction following the owner's mobile screenshot. The ferry must be siz
 
 ## 0.4.0 — first 10 levels
 Active campaign is ten crossings. Single-tap fixed-facing rules, cross-berth relay at level 3, wallet/shop/daily missions, help controls, new actual boarding-based score and star goals. See QA-0.4-FIRST10.md. The complete 100-level expansion follows separately; the earlier 3D assets and historical tests remain.
+
+## 0.4.0 — full 100 campaign
+First ten preview now superseded by full 100 playable crossings, five chapters of 20, deterministic validated relay, manifests and queue challenges, shop, goals and native sound. Original Three.js scene unchanged. See QA-0.4-FINAL.md and evidence/campaign04/Dockside-Jam-0.4-100-urovni.csv. Install locked dependencies and run `npm test && npm run build`; detailed reproducible campaigns and QA in tests/campaign04/README.md.

@@ -2,6 +2,7 @@
  * Rules commit atomically; this independent harbour clock consumes the rule
  * events in order. The plan map describes the END of the reservation queue,
  * never an object's current/displayed position. */
+import {canLift} from './three-tow-policy.mjs';
 import {createWorld} from './three-world.mjs';
 import {gridPoint,waitPoint,planDrive} from './three-paths.mjs';
 
@@ -75,6 +76,7 @@ export class HarborScene {
   }
   for(const [i,o] of this.closedBays.entries())o.visible=i>=n;
  }
+ canTow(s,id){return canLift(s,id)}
  setReducedMotion(on){this.reduced=!!on}
  setReachable(ids){
   this.reach=ids||[];

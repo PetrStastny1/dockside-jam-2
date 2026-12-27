@@ -1,0 +1,15 @@
+{
+  "source": "three-atlas.json",
+  "groups": 468,
+  "before": 2482,
+  "after": 2438,
+  "shoreRemoved": 0,
+  "obstacleAmendments": 0,
+  "laterReversesOnLot": 401,
+  "helperReversesOnLot": 0,
+  "checks": 5248174,
+  "intervals": 167594,
+  "deepest": 11,
+  "tolerance": 0.0015,
+  "method": "Exact segment hull-displacement bound; adaptive interval subdivision; unresolved intervals rejected. All fixed car obstacles & moving chassis v. physical ramp footprint. Ship/schedule tests separate."
+}

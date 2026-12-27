@@ -263,7 +263,7 @@
   {
     "id": "harbor04-016",
     "parWaits": 2,
-    "visited": 131,
+    "visited": 127,
     "witness": [
       "c2_0",
       "c2_1",
@@ -1571,7 +1571,7 @@
   {
     "id": "harbor04-088",
     "parWaits": 1,
-    "visited": 536,
+    "visited": 159,
     "witness": [
       "c0_0",
       "c1_0",

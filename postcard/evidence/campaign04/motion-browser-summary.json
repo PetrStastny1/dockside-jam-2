@@ -1,0 +1,27 @@
+{
+  "campaignWins": 100,
+  "transformFrames": 152417,
+  "vehiclePairChecks": 3983151,
+  "checksCrossingRamp": 25097,
+  "minVehicleSeparation": 0.011602061709434786,
+  "minRampEdgeClearance": 0.010361237531345546,
+  "simultaneousMovementInWins": 100,
+  "issues": [],
+  "firstFiveFinalLandingSeconds": [
+    5.23,
+    7.17,
+    20.2,
+    25.03,
+    28.5
+  ],
+  "secondHalfMedianLandingSeconds": 51.9333333332861,
+  "assistedL86": {
+    "won": true,
+    "actuallyYielded": true,
+    "frames": 2382,
+    "minVehicleSeparation": 0.02074358158054873,
+    "issues": []
+  },
+  "realDevice": false,
+  "clock": "30Hz simulated game time in real Chromium WebGL; not a benchmark of GPU frame time or human completion time. Each case directly drives renderer/core. Native touch/UI separate."
+}

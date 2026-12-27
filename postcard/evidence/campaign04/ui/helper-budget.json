@@ -1,0 +1,13 @@
+{
+  "kind": "Headless Chromium native touchscreen at 320\u00d7568; two-win fixture; 3D GPU software; no physical iPhone.",
+  "checks": [
+    "One tow moves exactly one selected car and costs exactly 8.",
+    "After a tow, extra bay remains allowed; second tow is unavailable. Bay costs exactly 6.",
+    "Undoing the board does not duplicate the tow allowance or the wallet.",
+    "A clean replay restores one tow allowance."
+  ],
+  "errors": [],
+  "browser": "159.0.8154.112",
+  "pass": true,
+  "fixtureCar": "Level 3 c0_1; accessible also by road (this test concerns the wallet and per-attempt limit)."
+}

@@ -1,0 +1,38 @@
+{
+  "method": "Unmodified production web build. Chromium159 software WebGL. Native touch, keyboard and mouse; normal rAF; simulated viewport, no physical iPhone.",
+  "name": "dj-qa-final10fixed",
+  "layouts": [],
+  "checks": [
+    {
+      "what": "production diagnostic globals absent",
+      "pass": true
+    },
+    {
+      "what": "nose-blocked tap costs nothing/no progress",
+      "pass": true
+    },
+    {
+      "what": "two immediate native touches saved without waiting for arrivals",
+      "pass": true
+    },
+    {
+      "what": "continuous play: two immediate taps survive full active reload",
+      "pass": true,
+      "details": {
+        "ms": 8151
+      }
+    },
+    {
+      "what": "no runtime errors or extra origins",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "hashes": {
+    "index.html": "18e4d864ab1c6bd8229374c2d8d2216c6088dbc49cff7bd984342a6a6344b369",
+    "assets/index-CUWLznzf.js": "a4c1194ddad2618fb0b03f4246171edaa628214cdf8a6af5b1b14f0be0ef17ca",
+    "assets/index-fLh9PN7m.css": "bcbbde08e5d596c31ecc32c4a7d3cdc8394d1bf30e56dfd4b4cf3b906ca4a376"
+  },
+  "browser": "159.0.8154.112"
+}
