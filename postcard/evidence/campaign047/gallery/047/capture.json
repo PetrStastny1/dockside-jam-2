@@ -1,0 +1,294 @@
+{
+  "version": "0.4.7",
+  "productionBundle": [
+    {
+      "name": "index-OZoTIOev.js",
+      "sha256": "fe9dd0cdfc30e2deac7dc48f83209c5782c4a51b7c1f2324c943964dbfe11dfe"
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "watermark": "Unmodified production. Boards at the start of the named level except explicit P1-P5 bonus: restored from a legal extra-bay command history. CSS viewport at DPR 1; English HUD. Real Chromium WebGL using SwiftShader, time held by Playwright Clock across matched captures. No physical device.",
+  "rows": [
+    {
+      "name": "L80-540x960.png",
+      "level": 80,
+      "width": 540,
+      "height": 960,
+      "detail": null,
+      "bootPolls": 2,
+      "sha256": "3043c81a11184263e8b76e591a8e263640c70ae06ac6d2d4fc101fa9b4a520ff",
+      "bytes": 1040693,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 80,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 80\n0\nLeft berth: Blue 2. Right berth: Red 3",
+      "dev": false,
+      "canvas": [
+        0,
+        0,
+        540,
+        960
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L01-390x844.png",
+      "level": 1,
+      "width": 390,
+      "height": 844,
+      "detail": null,
+      "bootPolls": 2,
+      "sha256": "12e876193671dee877583cc9d7e86cda33a6adb339ba1a62687acc08212e9345",
+      "bytes": 540656,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 1,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 1\n0\nLeft berth: Last ferry. Right berth: Last ferry",
+      "dev": false,
+      "canvas": [
+        0,
+        75.328125,
+        390,
+        693.328125
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L01-375x667.png",
+      "level": 1,
+      "width": 375,
+      "height": 667,
+      "detail": null,
+      "bootPolls": 1,
+      "sha256": "d62a3eda1fb14ee85fd9750ad9bfffe91a076816de1761ff0436dfa67031a01a",
+      "bytes": 492202,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 1,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 1\n0\nLeft berth: Last ferry. Right berth: Last ferry",
+      "dev": false,
+      "canvas": [
+        0,
+        0.171875,
+        375,
+        666.65625
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L01-1280x720.png",
+      "level": 1,
+      "width": 1280,
+      "height": 720,
+      "detail": null,
+      "bootPolls": 1,
+      "sha256": "6407b08735aff72f24b7c8b45680f7863b6fcdffdd5f0ad16fb737273eed8990",
+      "bytes": 818834,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 1,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 1\n0\nLeft berth: Last ferry. Right berth: Last ferry",
+      "dev": false,
+      "canvas": [
+        437.5,
+        0,
+        405,
+        720
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L10-390x844.png",
+      "level": 10,
+      "width": 390,
+      "height": 844,
+      "detail": null,
+      "bootPolls": 1,
+      "sha256": "ded1ec79a9f613a173ac8ceb873d7bdb91cfe2cc918639fc0d1321c803c7c228",
+      "bytes": 550535,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 10,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 10\n0\nLeft berth: Green 3. Right berth: Blue 4",
+      "dev": false,
+      "canvas": [
+        0,
+        75.328125,
+        390,
+        693.328125
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L10-375x667.png",
+      "level": 10,
+      "width": 375,
+      "height": 667,
+      "detail": null,
+      "bootPolls": 1,
+      "sha256": "607c3578d716dc478c8eae21f68369929a5cd174f3cdb7e1816121c02937a1fe",
+      "bytes": 501345,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 10,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 10\n0\nLeft berth: Green 3. Right berth: Blue 4",
+      "dev": false,
+      "canvas": [
+        0,
+        0.171875,
+        375,
+        666.65625
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L10-1280x720.png",
+      "level": 10,
+      "width": 1280,
+      "height": 720,
+      "detail": null,
+      "bootPolls": 2,
+      "sha256": "52dec0a5e0b8f4f816224c17b67f430b51b425fbef8d16484fa7e7f15a385090",
+      "bytes": 824836,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 10,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 10\n0\nLeft berth: Green 3. Right berth: Blue 4",
+      "dev": false,
+      "canvas": [
+        437.5,
+        0,
+        405,
+        720
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L80-390x844.png",
+      "level": 80,
+      "width": 390,
+      "height": 844,
+      "detail": null,
+      "bootPolls": 2,
+      "sha256": "d174621ee5d353f4569ce336b43a38bc2e82f1468eeba84d0fcc98883fff9611",
+      "bytes": 551101,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 80,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 80\n0\nLeft berth: Blue 2. Right berth: Red 3",
+      "dev": false,
+      "canvas": [
+        0,
+        75.328125,
+        390,
+        693.328125
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L80-375x667.png",
+      "level": 80,
+      "width": 375,
+      "height": 667,
+      "detail": null,
+      "bootPolls": 1,
+      "sha256": "6f00985616481c91772fc82a3e7968a6ed9f19b3c5841d05b19b7e1894f57b5b",
+      "bytes": 500739,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 80,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 80\n0\nLeft berth: Blue 2. Right berth: Red 3",
+      "dev": false,
+      "canvas": [
+        0,
+        0.171875,
+        375,
+        666.65625
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L80-1280x720.png",
+      "level": 80,
+      "width": 1280,
+      "height": 720,
+      "detail": null,
+      "bootPolls": 1,
+      "sha256": "268f46b147438d029bc55b240a4359c870fb149e8a82ca2037678be5d6e5e4c3",
+      "bytes": 824044,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 80,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 80\n0\nLeft berth: Blue 2. Right berth: Red 3",
+      "dev": false,
+      "canvas": [
+        437.5,
+        0,
+        405,
+        720
+      ],
+      "DPR": 1
+    },
+    {
+      "name": "L80-390x844-P1-P5.png",
+      "level": 80,
+      "width": 390,
+      "height": 844,
+      "detail": "P1-P5",
+      "bootPolls": 1,
+      "sha256": "d8d5cd431ab1346f4270d1facc59ad69f6054dd2868ee36801ab8b8dc22f4a16",
+      "bytes": 545830,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 80,
+      "coins": 31,
+      "moves": [
+        {
+          "kind": "drive",
+          "id": "c3_0"
+        },
+        {
+          "kind": "drive",
+          "id": "c3_1"
+        },
+        {
+          "kind": "drive",
+          "id": "c3_2"
+        },
+        {
+          "kind": "drive",
+          "id": "c2_0"
+        },
+        {
+          "kind": "bay"
+        },
+        {
+          "kind": "drive",
+          "id": "c1_0"
+        }
+      ],
+      "hud": "Dockside Jam\nLevel 80\n2/12\n31\nLeft berth: Yellow 3. Right berth: Red 3",
+      "dev": false,
+      "canvas": [
+        0,
+        75.328125,
+        390,
+        693.328125
+      ],
+      "DPR": 1
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "paintSha256": "5f1b57275f351898cbbf3ee363d0ff03a5936b9a2e773d1c96e502f4935d5b71",
+  "pass": true
+}

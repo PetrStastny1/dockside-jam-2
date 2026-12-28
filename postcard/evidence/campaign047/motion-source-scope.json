@@ -1,0 +1,421 @@
+{
+  "baseline": "1e959da45451447e12410a27e6fd4ab77867bd71",
+  "harness": {
+    "file": "tests/campaign046/bench-taps.mjs",
+    "baselineSHA256": "33845f370fac186a426c41a0497f9da2c3477e7ab051daa581b95eeb5fbb7acc",
+    "currentSHA256": "33845f370fac186a426c41a0497f9da2c3477e7ab051daa581b95eeb5fbb7acc"
+  },
+  "purpose": "Compare top-level postcard runtime JS/JSON/CSS/HTML/config/dependency files and all public assets against the exact published 0.4.6 commit. Report templates, tests, evidence and generated output not part of this source audit.",
+  "counts": {
+    "identical": 64,
+    "release-version-only": 2,
+    "paint-only": 1
+  },
+  "violations": [],
+  "pass": true,
+  "files": [
+    {
+      "file": "audio.mjs",
+      "beforeSHA256": "266dcf0e3bdfd10683972b453883a1aa15eedfa599411ab1c600b9f99fb58710",
+      "afterSHA256": "266dcf0e3bdfd10683972b453883a1aa15eedfa599411ab1c600b9f99fb58710",
+      "status": "identical"
+    },
+    {
+      "file": "campaign-economy.mjs",
+      "beforeSHA256": "440381da609b87d421b201a65fbd9d6e4a6e4a0382afdf80e8bcb3c7aa0b3b4a",
+      "afterSHA256": "440381da609b87d421b201a65fbd9d6e4a6e4a0382afdf80e8bcb3c7aa0b3b4a",
+      "status": "identical"
+    },
+    {
+      "file": "forward-bank046.json",
+      "beforeSHA256": "300ef6cb694eb5cf3c3739e79b9542ea3f70552ca922964665f4b8ebb028eece",
+      "afterSHA256": "300ef6cb694eb5cf3c3739e79b9542ea3f70552ca922964665f4b8ebb028eece",
+      "status": "identical"
+    },
+    {
+      "file": "forward-paths046.mjs",
+      "beforeSHA256": "b603b03d1172e0d62b78959ca22b5accbc3685725048100929103e81ab176c7d",
+      "afterSHA256": "b603b03d1172e0d62b78959ca22b5accbc3685725048100929103e81ab176c7d",
+      "status": "identical"
+    },
+    {
+      "file": "index.html",
+      "beforeSHA256": "c3669a5516c90742fff77ca0da89d19eec980f1d4f10cf0d51bae8d2c8c2cec7",
+      "afterSHA256": "c3669a5516c90742fff77ca0da89d19eec980f1d4f10cf0d51bae8d2c8c2cec7",
+      "status": "identical"
+    },
+    {
+      "file": "motion044.mjs",
+      "beforeSHA256": "e4ac0a2311bf8be9df77bb4e4f4d76e6776cb09eba07da0ab8082dd1611c8ba1",
+      "afterSHA256": "e4ac0a2311bf8be9df77bb4e4f4d76e6776cb09eba07da0ab8082dd1611c8ba1",
+      "status": "identical"
+    },
+    {
+      "file": "navigation-geometry.mjs",
+      "beforeSHA256": "1c92f9d9a2d7a5eb6dcd80ad382f1d86c3a25d4387e4655094c7498862a82163",
+      "afterSHA256": "1c92f9d9a2d7a5eb6dcd80ad382f1d86c3a25d4387e4655094c7498862a82163",
+      "status": "identical"
+    },
+    {
+      "file": "package-lock.json",
+      "beforeSHA256": "90dfc1a54cfdf562589ffb2ddb8cd1c5e7d2a8a91e9195690c5b1b265c794cb2",
+      "afterSHA256": "076fe87a26c8c9671bc6ea950b3c00cdfb499505a28f23a068a8e3a0be077335",
+      "status": "release-version-only"
+    },
+    {
+      "file": "package.json",
+      "beforeSHA256": "84358adae31f4ca6e7a0ddc60d094127b7d042eb4755b0f2e4d628792dce1a95",
+      "afterSHA256": "73da6587fdcb57032f21ce0723766e3576c2aafa86bfadf68e8642049f895a17",
+      "status": "release-version-only"
+    },
+    {
+      "file": "photo-main.mjs",
+      "beforeSHA256": "630ddf55872fcbc7a62c536cc6553da3cff40c4b86220b3acd7034efe0babe8a",
+      "afterSHA256": "630ddf55872fcbc7a62c536cc6553da3cff40c4b86220b3acd7034efe0babe8a",
+      "status": "identical"
+    },
+    {
+      "file": "photo-scene.mjs",
+      "beforeSHA256": "4d83301ee3b3c84122b0dfa6dd5e31bc96a4cf555e6c0f08ced3fa8f33713c0a",
+      "afterSHA256": "4d83301ee3b3c84122b0dfa6dd5e31bc96a4cf555e6c0f08ced3fa8f33713c0a",
+      "status": "identical"
+    },
+    {
+      "file": "platform-adapter.mjs",
+      "beforeSHA256": "bd7b44acc58db2544e04dd5b2eb7a92fab5e89c1c65913e677e11cfd4a69328c",
+      "afterSHA256": "bd7b44acc58db2544e04dd5b2eb7a92fab5e89c1c65913e677e11cfd4a69328c",
+      "status": "identical"
+    },
+    {
+      "file": "portal.mjs",
+      "beforeSHA256": "4821eea017c4218a01d6e9507ff40d2d65039e0a33aef0294a1de10cdc762b28",
+      "afterSHA256": "4821eea017c4218a01d6e9507ff40d2d65039e0a33aef0294a1de10cdc762b28",
+      "status": "identical"
+    },
+    {
+      "file": "public/favicon.svg",
+      "beforeSHA256": "a3d4805f5115bbe2d5a554626776446a19805f1eb0856487f901b60a9ee5d0a2",
+      "afterSHA256": "a3d4805f5115bbe2d5a554626776446a19805f1eb0856487f901b60a9ee5d0a2",
+      "status": "identical"
+    },
+    {
+      "file": "public/scene3d/car.glb",
+      "beforeSHA256": "5c32c7f3dac8f13b8e05be41c41284f061920af63dc36a79d4b04478ecf39e6a",
+      "afterSHA256": "5c32c7f3dac8f13b8e05be41c41284f061920af63dc36a79d4b04478ecf39e6a",
+      "status": "identical"
+    },
+    {
+      "file": "public/scene3d/coin.webp",
+      "beforeSHA256": "fbd01d66bbf3e2dccb1916cf2396c78cc8e222370db3fb15db8468adb5af0938",
+      "afterSHA256": "fbd01d66bbf3e2dccb1916cf2396c78cc8e222370db3fb15db8468adb5af0938",
+      "status": "identical"
+    },
+    {
+      "file": "public/scene3d/ferry.glb",
+      "beforeSHA256": "48aa6ca41ddf629e5ba27db1e0e60160e7dcc8bf941238c1343c6108f8092882",
+      "afterSHA256": "48aa6ca41ddf629e5ba27db1e0e60160e7dcc8bf941238c1343c6108f8092882",
+      "status": "identical"
+    },
+    {
+      "file": "public/scene3d/lines.png",
+      "beforeSHA256": "6eb35a17ff930025164af6feb0f17b0831c507a7642dc447a7ccdd38f081cfa2",
+      "afterSHA256": "6eb35a17ff930025164af6feb0f17b0831c507a7642dc447a7ccdd38f081cfa2",
+      "status": "identical"
+    },
+    {
+      "file": "public/scene3d/plate.webp",
+      "beforeSHA256": "5f1b57275f351898cbbf3ee363d0ff03a5936b9a2e773d1c96e502f4935d5b71",
+      "afterSHA256": "5f1b57275f351898cbbf3ee363d0ff03a5936b9a2e773d1c96e502f4935d5b71",
+      "status": "identical"
+    },
+    {
+      "file": "public/scene3d/sea.png",
+      "beforeSHA256": "5d238c6bcbb8c167c347709ef1bbe5d6e134b84018aaa43cfb4413e19a8d9927",
+      "afterSHA256": "5d238c6bcbb8c167c347709ef1bbe5d6e134b84018aaa43cfb4413e19a8d9927",
+      "status": "identical"
+    },
+    {
+      "file": "public/scene3d/shuffle.webp",
+      "beforeSHA256": "b31acbc44448ba70fd461b2e94a166ba3288a43b93572169e46edbe1962dbb2e",
+      "afterSHA256": "b31acbc44448ba70fd461b2e94a166ba3288a43b93572169e46edbe1962dbb2e",
+      "status": "identical"
+    },
+    {
+      "file": "public/scene3d/sign.webp",
+      "beforeSHA256": "df1fe1ab85e053f9fcc3b59d318cf7e6f2b882f0f4bd2cdf7132cdd517e18b48",
+      "afterSHA256": "df1fe1ab85e053f9fcc3b59d318cf7e6f2b882f0f4bd2cdf7132cdd517e18b48",
+      "status": "identical"
+    },
+    {
+      "file": "public/scene3d/undo.webp",
+      "beforeSHA256": "4dbacd73a3c4258138b852b4144e05eaefab72a3dbf067f181d093a9b3e44776",
+      "afterSHA256": "4dbacd73a3c4258138b852b4144e05eaefab72a3dbf067f181d093a9b3e44776",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/car-check.webp",
+      "beforeSHA256": "e51aa85c5a9d3a3814b54e57c834a1fb254f7fe1845ea604503297dcf2d8a2c1",
+      "afterSHA256": "e51aa85c5a9d3a3814b54e57c834a1fb254f7fe1845ea604503297dcf2d8a2c1",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/car-comet.webp",
+      "beforeSHA256": "5c2ee544c9e4962a941e1fa6f75877a8fc411085db517e6dc91f4fb7d8fffabe",
+      "afterSHA256": "5c2ee544c9e4962a941e1fa6f75877a8fc411085db517e6dc91f4fb7d8fffabe",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/car-duo.webp",
+      "beforeSHA256": "52ae25bee7c5f2b5ed919fb465d005032586e8c325a76140d7461ab7d51e6b0c",
+      "afterSHA256": "52ae25bee7c5f2b5ed919fb465d005032586e8c325a76140d7461ab7d51e6b0c",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/car-laurel.webp",
+      "beforeSHA256": "8e3711e6a95c43cdaa9b6d796fbafbc03b1a45a4533dfdde945f193478cf32f8",
+      "afterSHA256": "8e3711e6a95c43cdaa9b6d796fbafbc03b1a45a4533dfdde945f193478cf32f8",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/car-stripe.webp",
+      "beforeSHA256": "150a617feba2cb1662ac5f31a3836e14ae3179ebf92b03b2de253eece19ebadd",
+      "afterSHA256": "150a617feba2cb1662ac5f31a3836e14ae3179ebf92b03b2de253eece19ebadd",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/car-sun.webp",
+      "beforeSHA256": "2fa1beaab03565c97ea587f603014d33c8742f4cc87c132033d10ca63bc38732",
+      "afterSHA256": "2fa1beaab03565c97ea587f603014d33c8742f4cc87c132033d10ca63bc38732",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/chapter-1.webp",
+      "beforeSHA256": "9df6830967e67f38db7572875675baf73a7dfa187c9b095f9fcf3cd02a39ece9",
+      "afterSHA256": "9df6830967e67f38db7572875675baf73a7dfa187c9b095f9fcf3cd02a39ece9",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/chapter-2.webp",
+      "beforeSHA256": "58fd39b95e1c0e90d764446ace599262ec739ebbff9fb8e61b696022632e6ced",
+      "afterSHA256": "58fd39b95e1c0e90d764446ace599262ec739ebbff9fb8e61b696022632e6ced",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/chapter-3.webp",
+      "beforeSHA256": "2f4c57c787a80cd88c850c5dbafd30053723d2a97ef08f1ca82774212f1c7929",
+      "afterSHA256": "2f4c57c787a80cd88c850c5dbafd30053723d2a97ef08f1ca82774212f1c7929",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/chapter-4.webp",
+      "beforeSHA256": "a75b67da19a0e08b6aece1f6b81e6c7ed95259f4b80060f777a8d7d8f2a21481",
+      "afterSHA256": "a75b67da19a0e08b6aece1f6b81e6c7ed95259f4b80060f777a8d7d8f2a21481",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/chapter-5.webp",
+      "beforeSHA256": "46133b4b944d36298b449b4edc4bde093f324007521ebf67e924ed0c6033b09c",
+      "afterSHA256": "46133b4b944d36298b449b4edc4bde093f324007521ebf67e924ed0c6033b09c",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/ferry-cream.webp",
+      "beforeSHA256": "4afad5bba6b82a93ecd9bbd9eeaf7d7a9290ac389acf519406efb555247ee6ed",
+      "afterSHA256": "4afad5bba6b82a93ecd9bbd9eeaf7d7a9290ac389acf519406efb555247ee6ed",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/ferry-gold.webp",
+      "beforeSHA256": "52ac99014e85dfe3c3a3a52cf40f7dd49e3a6600133eca79e15e41c42870861e",
+      "afterSHA256": "52ac99014e85dfe3c3a3a52cf40f7dd49e3a6600133eca79e15e41c42870861e",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/ferry-navy.webp",
+      "beforeSHA256": "6465af70e73f79a12297734b1fdc39ed3ac6cb63fad36621c95c68a05e66b394",
+      "afterSHA256": "6465af70e73f79a12297734b1fdc39ed3ac6cb63fad36621c95c68a05e66b394",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/ferry-pearl.webp",
+      "beforeSHA256": "e09e1f2455e661d7ff6fa46cad91a05a571dc889cd9787255ee3710ba11401b1",
+      "afterSHA256": "e09e1f2455e661d7ff6fa46cad91a05a571dc889cd9787255ee3710ba11401b1",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/ferry-wave.webp",
+      "beforeSHA256": "936b4fd2cff1d4180cce8156519ace87ff89d321f636b08bccd8ac5970c5ed19",
+      "afterSHA256": "936b4fd2cff1d4180cce8156519ace87ff89d321f636b08bccd8ac5970c5ed19",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/flag-compass.webp",
+      "beforeSHA256": "ee18aed5a773211861eadfa06170611daad97e47c2ce608ca3cd6134a44d7a2c",
+      "afterSHA256": "ee18aed5a773211861eadfa06170611daad97e47c2ce608ca3cd6134a44d7a2c",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/flag-night.webp",
+      "beforeSHA256": "4b4275d21671cef05272651ab1ad4fc16dfbd546be7cec1da6b26e841e602636",
+      "afterSHA256": "4b4275d21671cef05272651ab1ad4fc16dfbd546be7cec1da6b26e841e602636",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/flag-sun.webp",
+      "beforeSHA256": "399f4883a24da41c45ba61740f2b5215821a37c0890a9bcc31aa6f6bfb1565e6",
+      "afterSHA256": "399f4883a24da41c45ba61740f2b5215821a37c0890a9bcc31aa6f6bfb1565e6",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/flag-swallow.webp",
+      "beforeSHA256": "77147db9a267142b67c2f2677d0737c44d966c760e16f3f723827c56d50eff84",
+      "afterSHA256": "77147db9a267142b67c2f2677d0737c44d966c760e16f3f723827c56d50eff84",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/flag-tide.webp",
+      "beforeSHA256": "69e5102e1490cfda310e38777718f809f20a6e160e003e84430a60223d69652d",
+      "afterSHA256": "69e5102e1490cfda310e38777718f809f20a6e160e003e84430a60223d69652d",
+      "status": "identical"
+    },
+    {
+      "file": "public/shop041/stock-ferry.webp",
+      "beforeSHA256": "886ce4916eab4738c34a5118ac896caab37f2126374203f6aba46f99f4c9e77d",
+      "afterSHA256": "886ce4916eab4738c34a5118ac896caab37f2126374203f6aba46f99f4c9e77d",
+      "status": "identical"
+    },
+    {
+      "file": "quay-paint046.mjs",
+      "beforeSHA256": "7d0370d97ce8a5c4838807cc25e7eb12436eff1b9ed2509763418991ffbffb0f",
+      "afterSHA256": "8f4127ed16eb19c74550a149de2ff8321d3fca34323372edeaf265e92e480b1f",
+      "status": "paint-only",
+      "unchangedJsFooterSHA256": "1307a4092fe2b0241f4f2d191986c7bc162e7c357da43063b1708a3bb68ae555"
+    },
+    {
+      "file": "rework-core.mjs",
+      "beforeSHA256": "46a5881604786489e812da120edbb445661def7ff6c216283d5ab179d46053fd",
+      "afterSHA256": "46a5881604786489e812da120edbb445661def7ff6c216283d5ab179d46053fd",
+      "status": "identical"
+    },
+    {
+      "file": "rework-levels.mjs",
+      "beforeSHA256": "85da5bb64db38df99abe75b3891c534a6fb31d3335d159f8328ba4853cebc426",
+      "afterSHA256": "85da5bb64db38df99abe75b3891c534a6fb31d3335d159f8328ba4853cebc426",
+      "status": "identical"
+    },
+    {
+      "file": "rework-ui.css",
+      "beforeSHA256": "221bcda7edadfb3fe1ebd994fd4a2f119e619fd700f99ad0bde2c73bddff7e61",
+      "afterSHA256": "221bcda7edadfb3fe1ebd994fd4a2f119e619fd700f99ad0bde2c73bddff7e61",
+      "status": "identical"
+    },
+    {
+      "file": "rework-ui.mjs",
+      "beforeSHA256": "9d54fe0c3d4440ed2d3bae2677e196cd426fae599125e43a6f5fbdaeca1525ee",
+      "afterSHA256": "9d54fe0c3d4440ed2d3bae2677e196cd426fae599125e43a6f5fbdaeca1525ee",
+      "status": "identical"
+    },
+    {
+      "file": "star-goals.mjs",
+      "beforeSHA256": "6f3c75609e86ba632783859cac5b90ab54fd79ad5c9985d4244fcd6e5981c8cc",
+      "afterSHA256": "6f3c75609e86ba632783859cac5b90ab54fd79ad5c9985d4244fcd6e5981c8cc",
+      "status": "identical"
+    },
+    {
+      "file": "three-atlas.json",
+      "beforeSHA256": "577b96b3447f267ef1def1338162646e5825892ed8d726fc9690401647abe511",
+      "afterSHA256": "577b96b3447f267ef1def1338162646e5825892ed8d726fc9690401647abe511",
+      "status": "identical"
+    },
+    {
+      "file": "three-extra-043.json",
+      "beforeSHA256": "b5321d818dd3a7cff269bcd280bd32e1905e1ad8b73d2d12d7b1a7ef51bb9d82",
+      "afterSHA256": "b5321d818dd3a7cff269bcd280bd32e1905e1ad8b73d2d12d7b1a7ef51bb9d82",
+      "status": "identical"
+    },
+    {
+      "file": "three-forward-atlas.json",
+      "beforeSHA256": "408f70ce444917844f4d8ee892adbca36477ad8515bc69c0859a672e007ef350",
+      "afterSHA256": "408f70ce444917844f4d8ee892adbca36477ad8515bc69c0859a672e007ef350",
+      "status": "identical"
+    },
+    {
+      "file": "three-path-cache.json",
+      "beforeSHA256": "59f222aab3a17c572aef26424732ec820c3ffaeab5e309389eba321e93b7c824",
+      "afterSHA256": "59f222aab3a17c572aef26424732ec820c3ffaeab5e309389eba321e93b7c824",
+      "status": "identical"
+    },
+    {
+      "file": "three-paths.mjs",
+      "beforeSHA256": "a65a7cfbe5b4ca3d2b6dbe06af1d8b4324f05caa256f54beeda58232beb7efd4",
+      "afterSHA256": "a65a7cfbe5b4ca3d2b6dbe06af1d8b4324f05caa256f54beeda58232beb7efd4",
+      "status": "identical"
+    },
+    {
+      "file": "three-tow-043.json",
+      "beforeSHA256": "8bf762f8065b1e7f92c3635f4bc28d410535ce938d98e6c27e7879d367ee4c6a",
+      "afterSHA256": "8bf762f8065b1e7f92c3635f4bc28d410535ce938d98e6c27e7879d367ee4c6a",
+      "status": "identical"
+    },
+    {
+      "file": "three-tow-policy.json",
+      "beforeSHA256": "7ed344b839589b4a1ddfee3836cc4588884cbcc5bb134f0ea63e9d3fc50ea237",
+      "afterSHA256": "7ed344b839589b4a1ddfee3836cc4588884cbcc5bb134f0ea63e9d3fc50ea237",
+      "status": "identical"
+    },
+    {
+      "file": "three-tow-policy.mjs",
+      "beforeSHA256": "e104232a75938be5003181b417857a31fa0bc69a8871df8a8ffbd6c159ea920a",
+      "afterSHA256": "e104232a75938be5003181b417857a31fa0bc69a8871df8a8ffbd6c159ea920a",
+      "status": "identical"
+    },
+    {
+      "file": "three-world.mjs",
+      "beforeSHA256": "bf9e9f36b9ea4ade822a060f0416fd72fb03b3e15d01f097e35cded906b77c8c",
+      "afterSHA256": "bf9e9f36b9ea4ade822a060f0416fd72fb03b3e15d01f097e35cded906b77c8c",
+      "status": "identical"
+    },
+    {
+      "file": "traffic-bounds046.mjs",
+      "beforeSHA256": "c2525b20bbd3607d68444fd5f4186d6b2f29caeecb3c82159bb18b60e711dcb6",
+      "afterSHA256": "c2525b20bbd3607d68444fd5f4186d6b2f29caeecb3c82159bb18b60e711dcb6",
+      "status": "identical"
+    },
+    {
+      "file": "traffic044.mjs",
+      "beforeSHA256": "e621a52e849ed9798cdbb8693952a7b523b0f484edf77a4d94ee5ec11db266d8",
+      "afterSHA256": "e621a52e849ed9798cdbb8693952a7b523b0f484edf77a4d94ee5ec11db266d8",
+      "status": "identical"
+    },
+    {
+      "file": "vite.config.mjs",
+      "beforeSHA256": "e24b17514a184c3daca6b6c9cb4650e6218e4c7d38bfa334553dc1d4c231e7de",
+      "afterSHA256": "e24b17514a184c3daca6b6c9cb4650e6218e4c7d38bfa334553dc1d4c231e7de",
+      "status": "identical"
+    },
+    {
+      "file": "voyage044.mjs",
+      "beforeSHA256": "a0baa0a3abaa1738ee5f550de4164b7ddbf95672cf868012f39d093b9b1359a4",
+      "afterSHA256": "a0baa0a3abaa1738ee5f550de4164b7ddbf95672cf868012f39d093b9b1359a4",
+      "status": "identical"
+    },
+    {
+      "file": "waiting-allocator045.json",
+      "beforeSHA256": "07cbb707f11bf1319500b2d866a9eed7d20ec9fdd0e81d1b4cd62e86c2bb2fb0",
+      "afterSHA256": "07cbb707f11bf1319500b2d866a9eed7d20ec9fdd0e81d1b4cd62e86c2bb2fb0",
+      "status": "identical"
+    },
+    {
+      "file": "waiting-restore045.json",
+      "beforeSHA256": "7804d486ab3b183462ad0d5f4b6ba1feebb806e61d3734af424f8d57ecb0b0b9",
+      "afterSHA256": "7804d486ab3b183462ad0d5f4b6ba1feebb806e61d3734af424f8d57ecb0b0b9",
+      "status": "identical"
+    },
+    {
+      "file": "waiting-slots.mjs",
+      "beforeSHA256": "7415991e4b878fc6e05a9edd37b9e4f1bd583ca5f639828dfabea3109d8fc2da",
+      "afterSHA256": "7415991e4b878fc6e05a9edd37b9e4f1bd583ca5f639828dfabea3109d8fc2da",
+      "status": "identical"
+    }
+  ]
+}

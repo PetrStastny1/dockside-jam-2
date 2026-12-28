@@ -1,0 +1,467 @@
+{
+  "method": "Real WebGL2 scene background pass, actual checked-out source of each version, visible world meshes hidden, DPR 1 / 1080x1920. Raw decoded RGB and inclusive coordinates. Test isolates background so explicitly preserved 0.4.6 P-frame narrowing is not misclassified as a painting edit. Separately observe generated full ground markings after production createWorld().",
+  "acceptanceBand": "Approximate top y787 at outer edges to 817 center; bottom y1033 left/center to 1073 right. Polygon limited to original right cast shadow below that band (required to remove). Defined independently of the 0.4.7 shader. See test code for exact points.",
+  "protectedRegions": {
+    "sea, harbour skyline and upper coast": [
+      0,
+      0,
+      1079,
+      707
+    ],
+    "water-facing stone lip, between both cleats": [
+      162,
+      751,
+      946,
+      795
+    ],
+    "left red mooring hardware and its coiled base": [
+      98,
+      718,
+      159,
+      782
+    ],
+    "left red hardware outside the P row": [
+      27,
+      692,
+      63,
+      759
+    ],
+    "right red mooring barrel, cap and base centre": [
+      990,
+      719,
+      1042,
+      784
+    ],
+    "right mooring line into the water": [
+      938,
+      598,
+      1020,
+      727
+    ],
+    "left stone flank below P": [
+      0,
+      1045,
+      78,
+      1627
+    ],
+    "right stone flank below P": [
+      1019,
+      1108,
+      1079,
+      1627
+    ],
+    "entire foreground incl. rings/flowers/olive": [
+      0,
+      1599,
+      1079,
+      1919
+    ]
+  },
+  "groundMarkingsPNG_SHA256": {
+    "045": "f4ff5a056d5d9d0b2a99d8ef7ce8531a40f0613a861829c99458b0e4983e2626",
+    "046": "aa70b7aaaf490afb5ab04779b328ba4c9e0f77c10b38058678b571436f67858f",
+    "047": "aa70b7aaaf490afb5ab04779b328ba4c9e0f77c10b38058678b571436f67858f"
+  },
+  "waveComparisons": [
+    {
+      "waveTimeSeconds": 0.5,
+      "RGB_SHA256": [
+        "66b5dec5090f67fa492d65b052c1f87191b97dd9a02c59c7cfb83a2305726c23",
+        "43dd9fe427fcc980b90a494b7510fc1a2276d98492ac508f319578135bcdb336",
+        "2a1b8b3a58884dc88921dbda7ddd2260a3562b00101a3712a338759ed1a65280"
+      ],
+      "045to046": {
+        "pixels": 635034,
+        "bbox": [
+          0,
+          565,
+          1079,
+          1919
+        ]
+      },
+      "045to047": {
+        "pixels": 95465,
+        "bbox": [
+          0,
+          788,
+          1079,
+          1100
+        ]
+      },
+      "047outsideNominalBand": {
+        "pixels": 1538,
+        "bbox": [
+          943,
+          1072,
+          1019,
+          1100
+        ]
+      },
+      "047extraBollardShadowBelowNominalBand": {
+        "pixels": 1538,
+        "bbox": [
+          943,
+          1072,
+          1019,
+          1100
+        ]
+      },
+      "047outsideBandAndShadow": {
+        "pixels": 0,
+        "bbox": []
+      },
+      "047outsideAllowedUnchangedPixels": 1818105,
+      "046outsideBandAndShadow": {
+        "pixels": 516088,
+        "bbox": [
+          0,
+          565,
+          1079,
+          1919
+        ]
+      },
+      "protectedROIChangedPixels": {
+        "sea, harbour skyline and upper coast": 0,
+        "water-facing stone lip, between both cleats": 0,
+        "left red mooring hardware and its coiled base": 0,
+        "left red hardware outside the P row": 0,
+        "right red mooring barrel, cap and base centre": 0,
+        "right mooring line into the water": 0,
+        "left stone flank below P": 0,
+        "right stone flank below P": 0,
+        "entire foreground incl. rings/flowers/olive": 0
+      },
+      "rightStoneShadowWitness": {
+        "coords": [
+          [
+            1010,
+            1074
+          ],
+          [
+            1011,
+            1075
+          ],
+          [
+            1012,
+            1072
+          ],
+          [
+            1010,
+            1069
+          ]
+        ],
+        "045RGB": [
+          [
+            98,
+            89,
+            90
+          ],
+          [
+            97,
+            82,
+            78
+          ],
+          [
+            107,
+            97,
+            100
+          ],
+          [
+            103,
+            98,
+            102
+          ]
+        ],
+        "047RGB": [
+          [
+            214,
+            179,
+            141
+          ],
+          [
+            228,
+            193,
+            152
+          ],
+          [
+            249,
+            213,
+            171
+          ],
+          [
+            218,
+            181,
+            142
+          ]
+        ]
+      }
+    },
+    {
+      "waveTimeSeconds": 2.25,
+      "RGB_SHA256": [
+        "51e7347a1effbc47485bdf9372f1c49ceefd3f3bb1035c04bd6adb30cc1c7a65",
+        "215393bf64351f5b02e0db9d5cbb587363d65cbe911dec1e8d7121adb162f499",
+        "bab85a9754dce4a2fcf5bdb3c09cadb8e31635bd63ad958e49e26f305ea0a039"
+      ],
+      "045to046": {
+        "pixels": 635033,
+        "bbox": [
+          0,
+          565,
+          1079,
+          1919
+        ]
+      },
+      "045to047": {
+        "pixels": 95465,
+        "bbox": [
+          0,
+          788,
+          1079,
+          1100
+        ]
+      },
+      "047outsideNominalBand": {
+        "pixels": 1538,
+        "bbox": [
+          943,
+          1072,
+          1019,
+          1100
+        ]
+      },
+      "047extraBollardShadowBelowNominalBand": {
+        "pixels": 1538,
+        "bbox": [
+          943,
+          1072,
+          1019,
+          1100
+        ]
+      },
+      "047outsideBandAndShadow": {
+        "pixels": 0,
+        "bbox": []
+      },
+      "047outsideAllowedUnchangedPixels": 1818105,
+      "046outsideBandAndShadow": {
+        "pixels": 516087,
+        "bbox": [
+          0,
+          565,
+          1079,
+          1919
+        ]
+      },
+      "protectedROIChangedPixels": {
+        "sea, harbour skyline and upper coast": 0,
+        "water-facing stone lip, between both cleats": 0,
+        "left red mooring hardware and its coiled base": 0,
+        "left red hardware outside the P row": 0,
+        "right red mooring barrel, cap and base centre": 0,
+        "right mooring line into the water": 0,
+        "left stone flank below P": 0,
+        "right stone flank below P": 0,
+        "entire foreground incl. rings/flowers/olive": 0
+      },
+      "rightStoneShadowWitness": {
+        "coords": [
+          [
+            1010,
+            1074
+          ],
+          [
+            1011,
+            1075
+          ],
+          [
+            1012,
+            1072
+          ],
+          [
+            1010,
+            1069
+          ]
+        ],
+        "045RGB": [
+          [
+            98,
+            89,
+            90
+          ],
+          [
+            97,
+            82,
+            78
+          ],
+          [
+            107,
+            97,
+            100
+          ],
+          [
+            103,
+            98,
+            102
+          ]
+        ],
+        "047RGB": [
+          [
+            214,
+            179,
+            141
+          ],
+          [
+            228,
+            193,
+            152
+          ],
+          [
+            249,
+            213,
+            171
+          ],
+          [
+            218,
+            181,
+            142
+          ]
+        ]
+      }
+    },
+    {
+      "waveTimeSeconds": 8.5,
+      "RGB_SHA256": [
+        "b0dca267ac5e90a7e26f980251039292c16294d7ad62926dba8ed45695697efd",
+        "d05690ad15863a80960e4c1211cd1bdce0929f78edcea5becbbcd428989ccebc",
+        "1246728d482710ead3da5c27d04f20391d0e955dd7c009d6d022994160a04c6c"
+      ],
+      "045to046": {
+        "pixels": 635061,
+        "bbox": [
+          0,
+          565,
+          1079,
+          1919
+        ]
+      },
+      "045to047": {
+        "pixels": 95465,
+        "bbox": [
+          0,
+          788,
+          1079,
+          1100
+        ]
+      },
+      "047outsideNominalBand": {
+        "pixels": 1538,
+        "bbox": [
+          943,
+          1072,
+          1019,
+          1100
+        ]
+      },
+      "047extraBollardShadowBelowNominalBand": {
+        "pixels": 1538,
+        "bbox": [
+          943,
+          1072,
+          1019,
+          1100
+        ]
+      },
+      "047outsideBandAndShadow": {
+        "pixels": 0,
+        "bbox": []
+      },
+      "047outsideAllowedUnchangedPixels": 1818105,
+      "046outsideBandAndShadow": {
+        "pixels": 516115,
+        "bbox": [
+          0,
+          565,
+          1079,
+          1919
+        ]
+      },
+      "protectedROIChangedPixels": {
+        "sea, harbour skyline and upper coast": 0,
+        "water-facing stone lip, between both cleats": 0,
+        "left red mooring hardware and its coiled base": 0,
+        "left red hardware outside the P row": 0,
+        "right red mooring barrel, cap and base centre": 0,
+        "right mooring line into the water": 0,
+        "left stone flank below P": 0,
+        "right stone flank below P": 0,
+        "entire foreground incl. rings/flowers/olive": 0
+      },
+      "rightStoneShadowWitness": {
+        "coords": [
+          [
+            1010,
+            1074
+          ],
+          [
+            1011,
+            1075
+          ],
+          [
+            1012,
+            1072
+          ],
+          [
+            1010,
+            1069
+          ]
+        ],
+        "045RGB": [
+          [
+            98,
+            89,
+            90
+          ],
+          [
+            97,
+            82,
+            78
+          ],
+          [
+            107,
+            97,
+            100
+          ],
+          [
+            103,
+            98,
+            102
+          ]
+        ],
+        "047RGB": [
+          [
+            214,
+            179,
+            141
+          ],
+          [
+            228,
+            193,
+            152
+          ],
+          [
+            249,
+            213,
+            171
+          ],
+          [
+            218,
+            181,
+            142
+          ]
+        ]
+      }
+    }
+  ],
+  "pass": true
+}

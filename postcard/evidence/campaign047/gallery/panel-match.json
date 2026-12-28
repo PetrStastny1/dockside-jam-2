@@ -1,0 +1,9 @@
+{
+  "versions": {
+    "045": "6d90967a1982df5127a44c3ae553f47a9040ad18e1663fc9304bbc9bd9ab7083",
+    "046": "6d90967a1982df5127a44c3ae553f47a9040ad18e1663fc9304bbc9bd9ab7083",
+    "047": "6d90967a1982df5127a44c3ae553f47a9040ad18e1663fc9304bbc9bd9ab7083"
+  },
+  "control": "All native RGB pixels of water, ferry superstructures and HUD within rectangle x=0:540, y=0:240 are identical across the three matched frames.",
+  "dpr": 1
+}

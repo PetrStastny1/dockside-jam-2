@@ -1,0 +1,40 @@
+{
+  "version": "0.4.7",
+  "productionBundle": [
+    {
+      "name": "index-OZoTIOev.js",
+      "sha256": "fe9dd0cdfc30e2deac7dc48f83209c5782c4a51b7c1f2324c943964dbfe11dfe"
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "watermark": "Unmodified production. Boards at the start of the named level except explicit P1-P5 bonus: restored from a legal extra-bay command history. CSS viewport at DPR 1; English HUD. Real Chromium WebGL using SwiftShader, time held by Playwright Clock across matched captures. No physical device.",
+  "rows": [
+    {
+      "name": "L80-540x960.png",
+      "level": 80,
+      "width": 540,
+      "height": 960,
+      "detail": null,
+      "bootPolls": 2,
+      "sha256": "4efd6fb9c3c203289feac9345cc046248277107557243d19a02a265f677d4797",
+      "bytes": 1040772,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 80,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 80\n0\nLeft berth: Blue 2. Right berth: Red 3",
+      "dev": false,
+      "canvas": [
+        0,
+        0,
+        540,
+        960
+      ],
+      "DPR": 1
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "paintSha256": "5f1b57275f351898cbbf3ee363d0ff03a5936b9a2e773d1c96e502f4935d5b71",
+  "pass": true
+}

@@ -1,87 +1,80 @@
-// Retouch only the pavement of the owner's 1080×1920 harbour painting.
-// Fixed camera; all coordinates below are SOURCE pixels, not viewport pixels.
-// No generated picture, repeated pavement tile, new GL texture or fetch.
-// The authentic worn stone/asphalt boundaries come from the SAME photograph.
+// 0.4.7: conserve the source harbour painting. Only extend its original
+// asphalt below the two outer P bays, and remove the right post's cast shadow.
+// Pixel coordinates refer to the unmodified 1080 x 1920 source, NOT the screen.
+// Preserve the renderer/asset binding and the narrower 0.4.6 P frames.
 export const QUAY_PAINT_046 = `
 vec2 plateUV(vec2 p){return vec2(p.x/1080.,1.-p.y/1920.);}
 vec3 swatch(vec2 p){return texture2D(map,plateUV(p)).rgb;}
 
-// The parking shoulders, in source pixels. The three samples have the same
-// perspective, native texel density, colour and illumination. Their short
-// joins are entirely in identical asphalt (never over a bollard or a flower).
-vec3 apronSwatch(vec2 p) {
-  float lower=smoothstep(1555.,1650.,p.y);
-  float lw=mix(mix(166.,63.,smoothstep(830.,1490.,p.y)),186.,lower);
-  float rw=mix(mix(162.,69.,smoothstep(1090.,1490.,p.y)),178.,lower);
-  float left=1.-smoothstep(lw-12.,lw+25.,p.x);
-  float right=smoothstep(1080.-rw-25.,1080.-rw+12.,p.x);
-  vec3 c=swatch(p);
-  if(left>0.) c=mix(c,mix(swatch(p+vec2(268.,0.)),swatch(p+vec2(440.,0.)),lower),left);
-  if(right>0.) c=mix(c,mix(swatch(p-vec2(281.,0.)),swatch(p-vec2(411.,0.)),lower),right);
-  return c;
-}
 vec3 paintApron(vec2 uv,vec2 wave,vec3 original) {
   vec2 p=vec2(uv.x*1080.,(1.-uv.y)*1920.);
-  if(p.y<565.)return original;
-
-  // Remove the two obsolete moorings entirely, including the little stretch
-  // of rope in the water; no severed line above the widened apron. Never
-  // sample a new sea texture: clone two immediately neighbouring sea swatches.
-  float leftBank=clamp((p.y-611.)/131.,0.,1.);
-  float lx=mix(208.,139.,leftBank)+max(0.,611.-p.y)*.86;
-  float lwidth=mix(14.,42.,smoothstep(698.,718.,p.y));
-  float left=(1.-smoothstep(lwidth,lwidth+10.,abs(p.x-lx)))*smoothstep(565.,580.,p.y);
-  float rightBank=clamp((p.y-625.)/117.,0.,1.);
-  float rx=mix(954.,1028.,rightBank);
-  float rwidth=mix(12.,38.,smoothstep(702.,720.,p.y));
-  float right=(1.-smoothstep(rwidth,rwidth+10.,abs(p.x-rx)))*smoothstep(611.,624.,p.y);
-  vec3 c=original;
-  if(p.y<785.) {
-    if(left>0.)c=mix(c,texture2D(map,plateUV(p+vec2(108.,0.))+wave).rgb,left);
-    if(right>0.)c=mix(c,texture2D(map,plateUV(p-vec2(112.,0.))+wave).rgb,right);
+  if(p.y<786. || p.y>1101. || (p.x>194. && p.x<886.))return original;
+  bool left=p.x<540.;
+  float x=p.x,y=p.y;
+  // Actual stone joint at the quay (left): keep the red harbour cleat on
+  // its masonry bed. On the right keep the corresponding cleat, metal base,
+  // and its footing; the right hand rope back into the water is untouched.
+  float upper=left ? mix(791.,802.,smoothstep(52.,106.,x)) :
+    798.+(8.*smoothstep(947.,975.,x))*(1.-smoothstep(1030.,1065.,x));
+  float highEdge=upper+.92*sin(x*.13)+.58*sin(x*.47+.4);
+  // Lower joins follow the perspective of the painted paving joints, not
+  // a screen-horizontal cut. Retain the OLD sidewalls verbatim below them.
+  float lowEdge=left ? 1028.+3.*smoothstep(10.,35.,x)+3.*smoothstep(41.,60.,x)
+                     : 1066.+5.*smoothstep(1008.,1052.,x);
+  float chip=.92*sin(x*.36)+1.2*sin(x*.14+.7)+.62*sin(x*.73);
+  lowEdge+=chip;
+  float shoulder=left ? 1.-smoothstep(132.,194.,x) : smoothstep(886.,946.,x);
+  // Texture donors come from unmarked original asphalt within this same
+  // illustration. Vary their location with perspective, keeping every patch
+  // at nearly native texel density and the old middle of the lot EXACT.
+  float sx=left ? 582.-x*.97+5.*sin(y*.012) : 1317.-x*.96+4.*sin(y*.013);
+  float d=y-highEdge;
+  // Crossfade *colours*, not displaced coordinates: sampling the original
+  // fine grain at constant scale keeps the upper shoulder free of streaks.
+  vec3 road=mix(swatch(vec2(sx,798.5+d)),swatch(vec2(sx,y+(left?39.:34.))),
+                smoothstep(3.,25.,d));
+  float minY=left ? mix(787.,817.,clamp((x-90.)/150.,0.,1.)) :
+                    mix(817.,787.,clamp((x-850.)/145.,0.,1.));
+  float maxY=1033.+40.*clamp((x-730.)/225.,0.,1.);
+  float maskTop=max(minY+.6,(x>=162. && x<=947.)?796.4:0.);
+  float envelope=smoothstep(maskTop,maskTop+4.,y)*(1.-smoothstep(maxY-2.,maxY,y));
+  // Where the old front stone doesn't start, fade several texels earlier
+  // into its original unshadowed asphalt instead of imposing a straight seam.
+  float fade=left ? mix(1.6,32.,smoothstep(69.,88.,x)) :
+                    mix(32.,1.6,smoothstep(938.,958.,x));
+  float band=smoothstep(-4.,2.,d)*(1.-smoothstep(lowEdge-fade,lowEdge+1.6,y))*shoulder*envelope;
+  // The right red cleat's rope to the water is above the patch. Its old
+  // trailing landward coil is gone; retain a short rounded tip against the
+  // cleat, not a length ending abruptly at the new edge of the road.
+  if(!left && x>1036. && x<1060. && y>788. && y<817.) {
+    float ropeX=1046.8+.41*(y-791.);
+    float erase=(1.-smoothstep(5.,9.,abs(x-ropeX)))*smoothstep(794.,800.,y);
+    float tip=1.-smoothstep(3.,4.4,length(p-vec2(1048.6,795.2)));
+    original=mix(original,swatch(p+vec2(12.,-1.)),erase*(1.-tip));
   }
-
-  // At the café corner the original raised pavement survives in a small
-  // wedge outside the swept envelope. Everywhere else the lip ends just on
-  // the seaward side of the unchanged physical ramp/ground join at y=755.64.
-  float shoulder=max(0.,19.-p.x),top=745.9+.20*shoulder,inside=751.5+.22*shoulder;
-  // Keep the café's small red post intact but move its base upstream of the
-  // new curb, retaining the original painted cast shadow.
-  if(p.x<85. && p.y>664. && p.y<760.) {
-    float a=(1.-smoothstep(62.,85.,p.x))*smoothstep(664.,685.,p.y);
-    c=mix(c,swatch(p+vec2(0.,10.)),a);
-  }
-  if(p.y<top) return c;
-  if(p.y<852.) {
-    float qy=p.y<inside ? mix(777.,824.,clamp((p.y-top)/(inside-top),0.,1.)) : 824.+(p.y-inside);
-    vec3 fill=apronSwatch(vec2(p.x,qy));
-    if(p.y>821.)fill=mix(fill,apronSwatch(p),smoothstep(821.,852.,p.y));
-    return mix(c,fill,smoothstep(top,top+1.5,p.y));
-  }
-
-  // Keep the old centre of the lot exactly as painted until its front masonry.
-  // Some certified outer turns also use the former foreground curb. Translate
-  // that same stone lip, iron rings and a little of the foliage out of the
-  // traffic envelope. Do not stretch it or scale the road/vehicles.
-  float edges=max(1.-smoothstep(116.,210.,p.x),smoothstep(874.,979.,p.x));
-  float front=mix(1689.,1610.,edges);
-  if(p.y<front-19.) return apronSwatch(p);
-  float inset=176.;
-  vec3 nearSide=apronSwatch(vec2(p.x,p.y-inset));
-  c=mix(apronSwatch(p),nearSide,smoothstep(front-19.,front-3.,p.y));
-  if(p.y>1855. && (p.x<119. || p.x>960.)) {
-    // Save the two characteristic flower/olive silhouettes on the only dry
-    // foreground ledge that no car traverses. Their original leaves/petals
-    // are keyed against the original neutral asphalt and paler limestone.
-    bool west=p.x<119.;
-    float xx=west?p.x/.61:1080.-(1080.-p.x)/.61;
-    vec3 plant=swatch(vec2(xx,1620.+(p.y-1855.)/.61));
-    vec3 v=sqrt(max(plant,vec3(0.)));
-    float violet=smoothstep(.011,.078,min(v.r-v.g,v.b-.97*v.g));
-    float green=smoothstep(.035,.105,v.g-v.b)*smoothstep(-.023,.020,v.g-.87*v.r);
-    green*=1.-smoothstep(.48,.75,max(v.r,v.g));
-    float a=max(violet,green)*smoothstep(1855.,1859.,p.y);
-    c=mix(c,plant,a);
+  vec3 c=mix(original,road,band);
+  // Tiny separate repair: the original dark shadow falls OUTSIDE the
+  // nominal P row. Preserve adjacent masonry, including its vertical rim.
+  // Limit to the post's dark footprint instead of widening all of the row.
+  if(!left && x>941. && x<1034. && y>1045. && y<1101.) {
+    // Restore the road-side lobe using the immediately adjacent unshadowed
+    // road, entering/exiting on an oval rather than a rectangular patch.
+    float yy=clamp((y-1053.)/29.,0.,1.);
+    vec2 lobe=vec2(mix(994.,981.,yy),clamp(y,1053.,1080.));
+    float ell=length((p-lobe)/vec2(39.,21.));
+    float t=(1.-smoothstep(.72,1.,ell))*smoothstep(1045.,1059.,y);
+    float rim=1003.7+.058*(y-1065.);
+    vec3 localRoad=swatch(p-vec2(69.,-7.));
+    c=mix(c,localRoad,t*(1.-smoothstep(rim-.6,rim+1.4,x)));
+    // A small triangular piece of the very same cast shadow fell on a curb
+    // stone too. Recover its sunlit grain along the same horizontal joint,
+    // tapering into the original bevel instead of cutting off the mortar.
+    float stoneEdge=1028.-.98*(y-1064.);
+    float stone=smoothstep(rim-1.,rim+.8,x)*(1.-smoothstep(stoneEdge-2.,stoneEdge+3.,x))*
+                smoothstep(1060.,1067.,y)*(1.-smoothstep(1078.,1081.,y));
+    float bevel=mix(.14,1.,smoothstep(rim+.3,rim+9.,x));
+    vec3 brick=swatch(p+vec2(23.,.4))*bevel;
+    c=mix(c,brick,stone*(1.-band));
   }
   return c;
 }`;

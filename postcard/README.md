@@ -63,3 +63,7 @@ One forward-only traffic engine for the entire campaign, including the two paid 
 ## 0.4.6 — painted quay and lossless route acceleration
 
 A narrowly scoped follow-up to 0.4.5: the original painting supplies the asphalt under the existing outer waiting bays and reachable swept routes. The forward-only runtime uses a lossless certificate bank and exact geometry scheduling optimizations. No changes to the campaign, rules, car/ship assets, camera or intended traffic. See [QA-0.4.6.md](QA-0.4.6.md) for measurements and limitations.
+
+## 0.4.7 — original painted harbour restored
+
+The 0.4.5 source painting is restored outside the narrow P-bay strip. Only the original painted obstructions and shadow inside the strip are removed, with natural irregular boundaries; original shore stones, moorings, side walls and foreground ornament remain. The narrower P frames and exact 0.4.6 forward-only planner, assets, rules, timing and traffic are retained. The previous fully asphalt-covered swept-footprint aesthetic requirement is explicitly superseded. See [QA-0.4.7.md](QA-0.4.7.md).

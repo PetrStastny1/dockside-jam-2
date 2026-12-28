@@ -1,0 +1,29 @@
+{
+  "base": "1e959da45451447e12410a27e6fd4ab77867bd71",
+  "gzipImplementation": "node:zlib level 9; 1.4-02826db",
+  "artShaderOccurredExactlyOnceInEachBundle": true,
+  "before": {
+    "file": "index-DzalnMTx.js",
+    "bytes": 3200885,
+    "gzip9Bytes": 900564,
+    "sha256": "17dd1cb57d681b1ffe8fa65814167f9c0e70e267be4c777cf21b5ddac9866951"
+  },
+  "after": {
+    "file": "index-OZoTIOev.js",
+    "bytes": 3201126,
+    "gzip9Bytes": 900812,
+    "sha256": "fe9dd0cdfc30e2deac7dc48f83209c5782c4a51b7c1f2324c943964dbfe11dfe"
+  },
+  "exactSamePrefix": true,
+  "exactSameSuffix": true,
+  "cssByteIdentical": true,
+  "prefixSHA256": {
+    "before": "44e13b8eecd9d86ee2c710bfa8e70f3e63eafad6f7bd90e528e0214aefad2a2a",
+    "after": "44e13b8eecd9d86ee2c710bfa8e70f3e63eafad6f7bd90e528e0214aefad2a2a"
+  },
+  "suffixSHA256": {
+    "before": "83234d10d198f6bbd5617f184558250bd5ffc8c903416146b8a14b2c65c7d915",
+    "after": "83234d10d198f6bbd5617f184558250bd5ffc8c903416146b8a14b2c65c7d915"
+  },
+  "note": "Literal byte comparison before/after the embedded paint shader, independent of movement instrumentation. If the minifier renames variables due to altered source, this optional binary-identity check must not be reported as a pass."
+}

@@ -1,0 +1,39 @@
+{
+  "version": "0.4.5",
+  "productionBundle": [
+    {
+      "name": "index-Bd2UfyZR.js",
+      "sha256": "6498add28ec0a227e494f13bac50978f4567e756b737285ab2cbaf8b55965ac8"
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "watermark": "Unmodified production. Restored panel at the start of the named level; no input or helpers. CSS viewport at DPR 1; English HUD. Real Chromium WebGL using SwiftShader, time held by Playwright Clock across matched captures. No physical device.",
+  "rows": [
+    {
+      "name": "L80-540x960.png",
+      "level": 80,
+      "width": 540,
+      "height": 960,
+      "bootPolls": 1,
+      "sha256": "d7c3dc56f0596320b32f5d73f71d2bff83131b9f2167ed2b194d4a8d9d262a80",
+      "bytes": 1052379,
+      "plate": "/gallery/postcard/scene3d/plate.webp",
+      "storageLevel": 80,
+      "coins": 0,
+      "moves": [],
+      "hud": "Dockside Jam\nLevel 80\n0\nLeft berth: Blue 2. Right berth: Red 3",
+      "dev": false,
+      "canvas": [
+        0,
+        0,
+        540,
+        960
+      ],
+      "DPR": 1
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "pass": true,
+  "paintSha256": "5f1b57275f351898cbbf3ee363d0ff03a5936b9a2e773d1c96e502f4935d5b71"
+}
