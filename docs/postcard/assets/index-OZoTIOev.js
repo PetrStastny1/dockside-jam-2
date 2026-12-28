@@ -4379,82 +4379,75 @@ void main() {
 vec2 plateUV(vec2 p){return vec2(p.x/1080.,1.-p.y/1920.);}
 vec3 swatch(vec2 p){return texture2D(map,plateUV(p)).rgb;}
 
-// The parking shoulders, in source pixels. The three samples have the same
-// perspective, native texel density, colour and illumination. Their short
-// joins are entirely in identical asphalt (never over a bollard or a flower).
-vec3 apronSwatch(vec2 p) {
-  float lower=smoothstep(1555.,1650.,p.y);
-  float lw=mix(mix(166.,63.,smoothstep(830.,1490.,p.y)),186.,lower);
-  float rw=mix(mix(162.,69.,smoothstep(1090.,1490.,p.y)),178.,lower);
-  float left=1.-smoothstep(lw-12.,lw+25.,p.x);
-  float right=smoothstep(1080.-rw-25.,1080.-rw+12.,p.x);
-  vec3 c=swatch(p);
-  if(left>0.) c=mix(c,mix(swatch(p+vec2(268.,0.)),swatch(p+vec2(440.,0.)),lower),left);
-  if(right>0.) c=mix(c,mix(swatch(p-vec2(281.,0.)),swatch(p-vec2(411.,0.)),lower),right);
-  return c;
-}
 vec3 paintApron(vec2 uv,vec2 wave,vec3 original) {
   vec2 p=vec2(uv.x*1080.,(1.-uv.y)*1920.);
-  if(p.y<565.)return original;
-
-  // Remove the two obsolete moorings entirely, including the little stretch
-  // of rope in the water; no severed line above the widened apron. Never
-  // sample a new sea texture: clone two immediately neighbouring sea swatches.
-  float leftBank=clamp((p.y-611.)/131.,0.,1.);
-  float lx=mix(208.,139.,leftBank)+max(0.,611.-p.y)*.86;
-  float lwidth=mix(14.,42.,smoothstep(698.,718.,p.y));
-  float left=(1.-smoothstep(lwidth,lwidth+10.,abs(p.x-lx)))*smoothstep(565.,580.,p.y);
-  float rightBank=clamp((p.y-625.)/117.,0.,1.);
-  float rx=mix(954.,1028.,rightBank);
-  float rwidth=mix(12.,38.,smoothstep(702.,720.,p.y));
-  float right=(1.-smoothstep(rwidth,rwidth+10.,abs(p.x-rx)))*smoothstep(611.,624.,p.y);
-  vec3 c=original;
-  if(p.y<785.) {
-    if(left>0.)c=mix(c,texture2D(map,plateUV(p+vec2(108.,0.))+wave).rgb,left);
-    if(right>0.)c=mix(c,texture2D(map,plateUV(p-vec2(112.,0.))+wave).rgb,right);
+  if(p.y<786. || p.y>1101. || (p.x>194. && p.x<886.))return original;
+  bool left=p.x<540.;
+  float x=p.x,y=p.y;
+  // Actual stone joint at the quay (left): keep the red harbour cleat on
+  // its masonry bed. On the right keep the corresponding cleat, metal base,
+  // and its footing; the right hand rope back into the water is untouched.
+  float upper=left ? mix(791.,802.,smoothstep(52.,106.,x)) :
+    798.+(8.*smoothstep(947.,975.,x))*(1.-smoothstep(1030.,1065.,x));
+  float highEdge=upper+.92*sin(x*.13)+.58*sin(x*.47+.4);
+  // Lower joins follow the perspective of the painted paving joints, not
+  // a screen-horizontal cut. Retain the OLD sidewalls verbatim below them.
+  float lowEdge=left ? 1028.+3.*smoothstep(10.,35.,x)+3.*smoothstep(41.,60.,x)
+                     : 1066.+5.*smoothstep(1008.,1052.,x);
+  float chip=.92*sin(x*.36)+1.2*sin(x*.14+.7)+.62*sin(x*.73);
+  lowEdge+=chip;
+  float shoulder=left ? 1.-smoothstep(132.,194.,x) : smoothstep(886.,946.,x);
+  // Texture donors come from unmarked original asphalt within this same
+  // illustration. Vary their location with perspective, keeping every patch
+  // at nearly native texel density and the old middle of the lot EXACT.
+  float sx=left ? 582.-x*.97+5.*sin(y*.012) : 1317.-x*.96+4.*sin(y*.013);
+  float d=y-highEdge;
+  // Crossfade *colours*, not displaced coordinates: sampling the original
+  // fine grain at constant scale keeps the upper shoulder free of streaks.
+  vec3 road=mix(swatch(vec2(sx,798.5+d)),swatch(vec2(sx,y+(left?39.:34.))),
+                smoothstep(3.,25.,d));
+  float minY=left ? mix(787.,817.,clamp((x-90.)/150.,0.,1.)) :
+                    mix(817.,787.,clamp((x-850.)/145.,0.,1.));
+  float maxY=1033.+40.*clamp((x-730.)/225.,0.,1.);
+  float maskTop=max(minY+.6,(x>=162. && x<=947.)?796.4:0.);
+  float envelope=smoothstep(maskTop,maskTop+4.,y)*(1.-smoothstep(maxY-2.,maxY,y));
+  // Where the old front stone doesn't start, fade several texels earlier
+  // into its original unshadowed asphalt instead of imposing a straight seam.
+  float fade=left ? mix(1.6,32.,smoothstep(69.,88.,x)) :
+                    mix(32.,1.6,smoothstep(938.,958.,x));
+  float band=smoothstep(-4.,2.,d)*(1.-smoothstep(lowEdge-fade,lowEdge+1.6,y))*shoulder*envelope;
+  // The right red cleat's rope to the water is above the patch. Its old
+  // trailing landward coil is gone; retain a short rounded tip against the
+  // cleat, not a length ending abruptly at the new edge of the road.
+  if(!left && x>1036. && x<1060. && y>788. && y<817.) {
+    float ropeX=1046.8+.41*(y-791.);
+    float erase=(1.-smoothstep(5.,9.,abs(x-ropeX)))*smoothstep(794.,800.,y);
+    float tip=1.-smoothstep(3.,4.4,length(p-vec2(1048.6,795.2)));
+    original=mix(original,swatch(p+vec2(12.,-1.)),erase*(1.-tip));
   }
-
-  // At the café corner the original raised pavement survives in a small
-  // wedge outside the swept envelope. Everywhere else the lip ends just on
-  // the seaward side of the unchanged physical ramp/ground join at y=755.64.
-  float shoulder=max(0.,19.-p.x),top=745.9+.20*shoulder,inside=751.5+.22*shoulder;
-  // Keep the café's small red post intact but move its base upstream of the
-  // new curb, retaining the original painted cast shadow.
-  if(p.x<85. && p.y>664. && p.y<760.) {
-    float a=(1.-smoothstep(62.,85.,p.x))*smoothstep(664.,685.,p.y);
-    c=mix(c,swatch(p+vec2(0.,10.)),a);
-  }
-  if(p.y<top) return c;
-  if(p.y<852.) {
-    float qy=p.y<inside ? mix(777.,824.,clamp((p.y-top)/(inside-top),0.,1.)) : 824.+(p.y-inside);
-    vec3 fill=apronSwatch(vec2(p.x,qy));
-    if(p.y>821.)fill=mix(fill,apronSwatch(p),smoothstep(821.,852.,p.y));
-    return mix(c,fill,smoothstep(top,top+1.5,p.y));
-  }
-
-  // Keep the old centre of the lot exactly as painted until its front masonry.
-  // Some certified outer turns also use the former foreground curb. Translate
-  // that same stone lip, iron rings and a little of the foliage out of the
-  // traffic envelope. Do not stretch it or scale the road/vehicles.
-  float edges=max(1.-smoothstep(116.,210.,p.x),smoothstep(874.,979.,p.x));
-  float front=mix(1689.,1610.,edges);
-  if(p.y<front-19.) return apronSwatch(p);
-  float inset=176.;
-  vec3 nearSide=apronSwatch(vec2(p.x,p.y-inset));
-  c=mix(apronSwatch(p),nearSide,smoothstep(front-19.,front-3.,p.y));
-  if(p.y>1855. && (p.x<119. || p.x>960.)) {
-    // Save the two characteristic flower/olive silhouettes on the only dry
-    // foreground ledge that no car traverses. Their original leaves/petals
-    // are keyed against the original neutral asphalt and paler limestone.
-    bool west=p.x<119.;
-    float xx=west?p.x/.61:1080.-(1080.-p.x)/.61;
-    vec3 plant=swatch(vec2(xx,1620.+(p.y-1855.)/.61));
-    vec3 v=sqrt(max(plant,vec3(0.)));
-    float violet=smoothstep(.011,.078,min(v.r-v.g,v.b-.97*v.g));
-    float green=smoothstep(.035,.105,v.g-v.b)*smoothstep(-.023,.020,v.g-.87*v.r);
-    green*=1.-smoothstep(.48,.75,max(v.r,v.g));
-    float a=max(violet,green)*smoothstep(1855.,1859.,p.y);
-    c=mix(c,plant,a);
+  vec3 c=mix(original,road,band);
+  // Tiny separate repair: the original dark shadow falls OUTSIDE the
+  // nominal P row. Preserve adjacent masonry, including its vertical rim.
+  // Limit to the post's dark footprint instead of widening all of the row.
+  if(!left && x>941. && x<1034. && y>1045. && y<1101.) {
+    // Restore the road-side lobe using the immediately adjacent unshadowed
+    // road, entering/exiting on an oval rather than a rectangular patch.
+    float yy=clamp((y-1053.)/29.,0.,1.);
+    vec2 lobe=vec2(mix(994.,981.,yy),clamp(y,1053.,1080.));
+    float ell=length((p-lobe)/vec2(39.,21.));
+    float t=(1.-smoothstep(.72,1.,ell))*smoothstep(1045.,1059.,y);
+    float rim=1003.7+.058*(y-1065.);
+    vec3 localRoad=swatch(p-vec2(69.,-7.));
+    c=mix(c,localRoad,t*(1.-smoothstep(rim-.6,rim+1.4,x)));
+    // A small triangular piece of the very same cast shadow fell on a curb
+    // stone too. Recover its sunlit grain along the same horizontal joint,
+    // tapering into the original bevel instead of cutting off the mortar.
+    float stoneEdge=1028.-.98*(y-1064.);
+    float stone=smoothstep(rim-1.,rim+.8,x)*(1.-smoothstep(stoneEdge-2.,stoneEdge+3.,x))*
+                smoothstep(1060.,1067.,y)*(1.-smoothstep(1078.,1081.,y));
+    float bevel=mix(.14,1.,smoothstep(rim+.3,rim+9.,x));
+    vec3 brick=swatch(p+vec2(23.,.4))*bevel;
+    c=mix(c,brick,stone*(1.-band));
   }
   return c;
 }`;function C2(C,A,B,g){const Q=[300,540,828,1059,1293],E=223,e=301,t=Math.round((g+1.5)*300-e/2);for(let I=0;I<5;I++){const i=I===0||I===4,s=Math.round((B[I]+3)*300-(E-(i?24:0))/2);if(!i){C.drawImage(A,Q[I],153,E,e,s,t,E,e);continue}const o=[0,32,70,153,191,223],n=[32,26,83,26,32];let w=s;for(let r=0;r<n.length;r++)C.drawImage(A,Q[I]+o[r],153,o[r+1]-o[r],e,w,t,n[r],e),w+=n[r]}}const cr=Math.hypot(.247,.531),rr=52e-5,ao=4.5,ar=319.99994*Math.PI/180,Dr=17,E2=17,mQ=(C,A,B)=>Math.max(A,Math.min(B,C)),Do=C=>Math.atan2(Math.sin(C),Math.cos(C));function pI(C,A){let B=0,g=C.length-1;for(;g-B>1;){let Q=B+g>>1;C[Q]<=A?B=Q:g=Q}return B}function hr(C,A,B=null){const g=[],Q=[0],E=[];let e=1;for(const p of A){if(!g.length){g.push({...p});continue}const H=g.at(-1),L=p.x-H.x,S=p.z-H.z,Z=Math.hypot(L,S),K=Do(p.yaw-H.yaw);if(p.dir<0)throw Error("Reverse path supplied to forward motion");if(Z<1e-10){if(Math.abs(K)>1e-6)throw Error("Stationary steering in forward atlas");continue}const X=H.yaw+K,b=Math.atan2(-L,-S),V=Math.cos(Math.max(Math.abs(Do(b-H.yaw)),Math.abs(Do(b-X))));E.push({dx:L/Z,dz:S/Z,k:K/Z,L:Z,dot:V}),Q.push(Q.at(-1)+Z),g.push({x:p.x,z:p.z,yaw:X}),e=Math.min(e,V)}if(!E.length)throw Error("Empty forward path");const t=Q.at(-1),I=g.map(()=>0);let i=0;for(let p=1;p<E.length;p++){const H=E[p-1],L=E[p],S=Math.hypot(L.dx-H.dx,L.dz-H.dz)+cr*Math.abs(L.k-H.k),Z=Math.max(Math.abs(H.k),Math.abs(L.k)),K=g[p].yaw,X=-Math.sin(K)*H.dx-Math.cos(K)*H.dz,b=-Math.sin(K)*L.dx-Math.cos(K)*L.dz,V=Math.min(.46*H.L,.46*L.L,S>0?4*rr/S:1/0,Z>0?.46*Math.min(X,b)/Z:1/0);I[p]=Math.max(0,V),i=Math.max(i,I[p]*S/4),e=Math.min(e,Math.min(X,b)-I[p]*Z)}function s(p){p=mQ(p,0,t);const H=pI(Q,p),L=E[H],S=g[H],Z=p-Q[H],K=Z<I[H]?H:Q[H+1]-p<I[H+1]?H+1:0;if(K>0){const X=E[K-1],b=E[K],V=g[K],W=I[K],j=p-Q[K]+W,eA=j/(2*W),_=j*eA*.5,gA=j-W;return{x:V.x+gA*X.dx+_*(b.dx-X.dx),z:V.z+gA*X.dz+_*(b.dz-X.dz),yaw:V.yaw+gA*X.k+_*(b.k-X.k),dx:X.dx+eA*(b.dx-X.dx),dz:X.dz+eA*(b.dz-X.dz),k:X.k+eA*(b.k-X.k)}}return{x:S.x+L.dx*Z,z:S.z+L.dz*Z,yaw:S.yaw+L.k*Z,dx:L.dx,dz:L.dz,k:L.k}}const o=[0],n=[];for(let p=0;p<E.length;p++){const H=E[p],L=Math.max(E.length===1?2:1,Math.ceil(H.L/.105));for(let S=1;S<=L;S++){const Z=o.at(-1),K=S===L?Q[p+1]:Q[p]+H.L*S/L,X=Math.max(Math.abs(H.k),Math.abs(s(Z).k),Math.abs(s(K).k)),b=mQ(X/1.35,0,1),V=ao-2*b*b*(3-2*b);o.push(K),n.push(Math.min(V,X?ar/X:ao))}}const w=o.map((p,H)=>!H||H===o.length-1?0:Math.min(n[H-1],n[H]));for(let p=1;p<w.length;p++)w[p]=Math.min(w[p],Math.sqrt(w[p-1]**2+2*Dr*(o[p]-o[p-1])));for(let p=w.length-2;p>=0;p--)w[p]=Math.min(w[p],Math.sqrt(w[p+1]**2+2*E2*(o[p+1]-o[p])));const r=n.map((p,H)=>w[H+1]-w[H]),D=n.map((p,H)=>o[H+1]-o[H]),a=r.map((p,H)=>p*(w[H]+w[H+1])/(2*D[H])),c=w.map((p,H)=>!H||H===w.length-1||a[H]*a[H-1]<=0?0:2/(1/a[H-1]+1/a[H])),h=p=>{const H=(w[p]+w[p+1])*.5,L=H*H+(c[p]-c[p+1])*D[p]/3;return L>=0?2*D[p]/(H+Math.sqrt(L)):1/0};for(let p=0;p<r.length;p++){if(!r[p])continue;const H=Math.abs(a[p]);c[p]=mQ(c[p],-H,H),c[p+1]=mQ(c[p+1],-H,H)}const d=[0],M=[];for(let p=0;p<r.length;p++){const H=h(p);if(!Number.isFinite(H)||H<=0)throw Error("Degenerate speed interval");const L=c[p]*H,S=3*r[p]-2*L-c[p+1]*H,Z=-2*r[p]+L+c[p+1]*H;M.push({dur:H,v:w[p],b:L,c:S,e:Z}),d.push(d[p]+H)}const u=d.at(-1),f=(p,H)=>p.dur*H*(p.v+H*(p.b/2+H*(p.c/3+H*p.e/4))),l=p=>{p=mQ(p,0,u);const H=pI(d,p),L=M[H],S=mQ((p-d[H])/L.dur,0,1);return o[H]+f(L,S)},F=p=>{if(p=mQ(p,0,t),p===0)return 0;if(p===t)return u;const H=pI(o,p),L=M[H];let S=0,Z=1;for(let K=0;K<32;K++){let X=(S+Z)/2;o[H]+f(L,X)<p?S=X:Z=X}return d[H]+S*L.dur},x=p=>{p=mQ(p,0,u);const H=pI(d,p),L=M[H],S=mQ((p-d[H])/L.dur,0,1),Z=Math.max(0,L.v+S*(L.b+S*(L.c+S*L.e))),K=(L.b+S*(2*L.c+3*S*L.e))/L.dur,X=o[H]+f(L,S),b=s(X);return{x:b.x,z:b.z,yaw:b.yaw,speed:Z*Math.hypot(b.dx,b.dz),turn:Z*b.k,acc:mQ(K/Dr,-1,1),acceleration:K,distance:X}},G=p=>{const{x:H,z:L,yaw:S}=p,Z=-.29*Math.sin(S),K=-.29*Math.cos(S),X=(b,V)=>new C.THREE.Vector3(b,0,V);return{...p,p:X(H,L),a:X(H+Z,L+K),b:X(H-Z,L-K)}};let Y=t;if(B){for(let p=1;p<Q.length;p++)if(Math.min(g[p-1].z,g[p].z)-cr-rr<=(C.RAMP_FOOT??C.EDGE+.12)){Y=Q[p-1];break}}return{traffic044:!0,T:u,duration:u,len:t,sampled:A,method:"forward-atlas",verified:!0,clearance:.0015-i,searched:0,maxLinear:ao,maxAngular:ar,maxDeviation:i,minNose:e,rampEntryTime:B?F(Y):u,distanceAtTime:l,timeAtDistance:F,sample:x,arc:s,sampleFootprint:p=>s(l(p)),atDistance:p=>G(s(p)),pose:p=>G(x(p)),curve:{getPointAt:p=>{const H=s(p*t);return new C.THREE.Vector3(H.x,0,H.z)}}}}const e2=(C,A,B)=>new C.THREE.Vector3(A,0,B);function V0(C,A,B){return e2(C,-1.8+1.2*A,B<0?.29:1+1.24*B)}const z0=-.16,Oo=Object.freeze([-2.4,-1.2,0,1.2,2.4,2.92]);function $e(C,A){return new C.THREE.Vector3(Oo[A]??Oo[5],0,z0)}const lr=new WeakMap;function Qw(C){let A=lr.get(C);if(A)return A;const B=[],g=new Map,Q=(E,e)=>{E={...E,key:e,bit:1n<<BigInt(B.length)},B.push(E),g.set(Cw(E),E)};for(let E=0;E<3;E++)for(let e=0;e<4;e++)for(let t=0;t<2;t++){const I=V0(C,e,E);Q({x:I.x,z:I.z,yaw:t*Math.PI/2,type:"grid"},"g"+e+E+t)}for(let E=0;E<6;E++){const e=$e(C,E);Q({x:e.x,z:e.z,yaw:0,slot:E,type:"wait"},"w"+E)}for(let E=0;E<2;E++)for(let e=0;e<4;e++){const t=E?C.B:C.A,I=C.SLOTS[e];Q({x:t.x+I.x,z:t.z+I.z,yaw:0,slot:e,dock:E,type:"boat"},"d"+E+e)}return A={list:B,loc:g},lr.set(C,A),A}function Cw(C){return[Math.round(C.x*100),Math.round(C.z*100),Math.abs(Math.sin(C.yaw||0))>.5?1:0].join(":")}function ho(C,A,B){return[Qw(C).loc.get(Cw(A))?.key,(Math.round((A.yaw||0)/(Math.PI/2))%4+4)%4,B.type==="boat"?"d"+B.dock+B.slot:"w"+B.slot].join("/")}function t2(C,A){let B=0n;for(const g of A){const Q=Qw(C).loc.get(Cw(g));if(!Q)return null;B|=Q.bit}return B}async function I2(C){const g=52.1972*Math.PI/180,Q=[0,15.97,12.38885],E=-.2,e=-1.42,t=new O0({canvas:C,antialias:!0,alpha:!1}),I=new nA(1080,1920);function i(P,AA,y=window.devicePixelRatio||1){t.setDrawingBufferSize(Math.max(1,Math.round(P)),Math.max(1,Math.round(AA)),Math.min(2,Math.max(1,y))),t.getDrawingBufferSize(I)}i(C.clientWidth||360,C.clientHeight||640),t.shadowMap.enabled=!0,t.shadowMap.type=WE,t.toneMapping=Si,t.toneMappingExposure=1.02;const s=new ui,o=new sg(28.0725,1080/1920,1,60);o.position.set(...Q),o.rotation.x=-g,o.updateMatrixWorld();const n=(P,AA=!0)=>new Promise((y,BA)=>new Wn().load(P,UA=>{AA&&(UA.colorSpace=mB),UA.anisotropy=8,y(UA)},void 0,BA)),w=P=>new d4().setMeshoptDecoder(g2).loadAsync(P),r=(P,AA,y=0)=>{const BA=new m(P/450-1,1-AA/800,.5).unproject(o).sub(o.position),UA=(y-Q[1])/BA.y;return new m(UA*BA.x,y,Q[2]+UA*BA.z)},D=(P,AA=0,y=1)=>Math.min(y,Math.max(AA,P)),a=P=>(P=D(P),P*P*(3-2*P)),c=new Ms(16769200,3.7);c.position.set(3.9,7.8,-4.4).multiplyScalar(1.6),c.target.position.set(0,0,-1.2),s.add(c,c.target),c.castShadow=!0,c.shadow.mapSize.set(2048,2048),Object.assign(c.shadow.camera,{left:-6,right:6,top:7,bottom:-7,near:1,far:32}),c.shadow.bias=-6e-4,c.shadow.normalBias=.012,c.shadow.radius=2.4,s.add(new jn(13623551,13215098,.38));{const P=new ui;P.add(new pB(new Me(20,48,32),new gQ({side:wg,vertexShader:"varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",fragmentShader:"varying vec3 p; void main(){ vec3 d = normalize(p); vec3 c = mix(vec3(.62,.80,1.), vec3(.13,.34,.78), clamp(d.y * 1.3, 0., 1.)); c = mix(c, vec3(.52,.40,.27), smoothstep(.02, -.12, d.y)); float s = max(0., dot(d, normalize(vec3(3.9, 7.8, -4.4)))); c += vec3(1., .9, .7) * (pow(s, 220.) * 26. + pow(s, 9.) * .7); float cl = smoothstep(.5, .8, sin(d.x * 7. + d.z * 3.) * sin(d.z * 5. - d.x * 2.)) * smoothstep(.1, .4, d.y); c += cl * .45; gl_FragColor = vec4(c, 1.); }"})));const AA=new ce(t);s.environment=AA.fromScene(P,.012).texture,s.environmentIntensity=.62,AA.dispose(),P.traverse(y=>{y.geometry?.dispose(),y.material?.dispose()})}const h=`float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
