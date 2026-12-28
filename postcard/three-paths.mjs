@@ -1,3 +1,4 @@
+import {forwardMotion044} from './motion044.mjs';
 import atlas from './three-atlas.json' with {type:'json'};
 import forwardAtlas from './three-forward-atlas.json' with {type:'json'};
 import extra043 from './three-extra-043.json' with {type:'json'};
@@ -124,7 +125,7 @@ export function lookupAtlas(w,from,dest,ob,entries=atlas,speed=3.055){
  Object.assign(pts[0],{x:from.x,z:from.z,yaw:from.yaw});
  const end=dock?{x:dock.x+w.SLOTS[dest.slot].x,z:dock.z+w.SLOTS[dest.slot].z}:waitPoint(w,dest.slot);
  Object.assign(pts.at(-1),{x:end.x,z:end.z,yaw:0});
- const q=fromSamples(w,pts,speed,[],dock,0,true);
+ const q=entries===forwardAtlas?forwardMotion044(w,pts,dock):fromSamples(w,pts,speed,[],dock,0,true);
  if(item.yield){q.yields=item.yield.flatMap(([slot,dz])=>{const car=ob.find(o=>(o.type||o.kind)==='wait'&&o.slot===slot);return car?[{id:car.id,from:{...car},to:{...car,z:car.z+dz}}]:[]});}
  q.verified=true;q.method=entries===forwardAtlas?'forward-atlas':'release-atlas';return q;
 }

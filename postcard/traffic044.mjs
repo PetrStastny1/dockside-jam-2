@@ -1,0 +1,155 @@
+// Continuous time/space reservations. All times are seconds in the same scene clock.
+// A certificate covers the full two OBBs, not just a distance between their centres.
+const W=.247, L=.531, R=Math.hypot(W+.022,L+.022), EPS=.00025;
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+const ease=t=>t*t*t*(10+t*(-15+6*t));
+const spans=new WeakMap(), Q=16384;
+const duration=d=>d.duration??d.T;
+function envelope(d){
+ let c=spans.get(d);
+ if(!c){c={cache:new Map(),linear:d.maxLinear??12,angular:d.maxAngular??30,T:duration(d)};spans.set(d,c);}
+ return c;
+}
+function poseAt(d,t){
+ const e=envelope(d),end=e.T;
+ const key=t<=0?-1:t>=end?-2:Math.round(t*Q);
+ let p=e.cache.get(key);
+ if(!p){
+   let u=key===-1?0:key===-2?end:clamp(key/Q,0,end);
+   const a=d.sample?d.sample(u):d.pose(u);
+   p={x:a.x??a.p.x,z:a.z??a.p.z,c:Math.cos(a.yaw),s:Math.sin(a.yaw)};
+   if(e.cache.size>24000)e.cache.clear();e.cache.set(key,p);
+ }
+ return p;
+}
+function sat(p,q,padA=0,padB=0){
+ const dx=q.x-p.x,dz=q.z-p.z,c=Math.abs(p.c*q.c+p.s*q.s),s=Math.abs(p.s*q.c-p.c*q.s),aw=W+padA,al=L+padA,bw=W+padB,bl=L+padB;
+ return Math.max(Math.abs(dx*p.c-dz*p.s)-aw-bw*c-bl*s,Math.abs(dx*p.s+dz*p.c)-al-bw*s-bl*c,Math.abs(dx*q.c-dz*q.s)-bw-aw*c-al*s,Math.abs(dx*q.s+dz*q.c)-bl-aw*s-al*c);
+}
+const stop=(p,start,end)=>({p,start,end,V:0,omega:0});
+function moving(d,start,end){const e=envelope(d);return {d,start,end,V:e.linear,omega:e.angular};}
+const sample=(s,t)=>s.p??poseAt(s.d,t-s.start);
+function hit(a,b,lo,hi){
+ if(hi<lo-1e-8)return null;
+ const sumV=a.V+b.V,sumO=a.omega+b.omega;
+ const both=!!a.d&&!!b.d,pad=both?.022:0;
+ if(sumV+sumO===0)return sat(sample(a,lo),sample(b,lo),pad,pad)>EPS?null:lo;
+ const D=sumV+sumO*R;
+ function interval(x,y,depth){
+   const t=(x+y)/2,half=(y-x)/2+1/(2*Q);
+   const p=sample(a,t),q=sample(b,t);const dx=p.x-q.x,dz=p.z-q.z,dist2=dx*dx+dz*dz;
+   const radius=2*R+sumV*half+EPS;if(dist2>radius*radius)return null;
+   const gap=sat(p,q,pad,pad);if(gap>EPS+D*half)return null;
+   if(gap<=EPS||depth>=14||y-x<.00012)return t;
+   const l=interval(x,t,depth+1);return l??interval(t,y,depth+1);
+ }
+ return interval(lo,Math.max(lo,hi),0);
+}
+function jobTimeline(jobs,id,now,releaseAt){
+ const groups=new Map();let born=now, latest=now;
+ for(const j of jobs){
+   if(j.id===id){born=Math.max(born,j.end);continue}
+   let a=groups.get(j.id);if(!a)groups.set(j.id,a=[]);a.push(j);latest=Math.max(latest,j.end);
+ }
+ const seg=[];
+ for(const a of groups.values()){
+   a.sort((x,y)=>x.start-y.start);const j0=a[0];
+   if(j0.start>now)seg.push(stop(poseAt(j0.drive,0),now,j0.start));
+   for(let i=0;i<a.length;i++){
+     const j=a[i],next=a[i+1];if(j.end>=now)seg.push(moving(j.drive,j.start,j.end));
+     const release=releaseAt?.(j);const expires=Math.min(next?.start??Infinity,Number.isFinite(release)?release:Infinity);
+     if(expires>Math.max(j.end,now))seg.push(stop(poseAt(j.drive,duration(j.drive)),Math.max(j.end,now),expires));
+   }
+ }
+ return {born,seg,latest};
+}
+function conflict(tl,d,start,now){
+ const end=start+duration(d),horizon=Math.max(end,tl.latest);
+ const segments=[moving(d,start,end)];
+ if(start>tl.born)segments.push(stop(poseAt(d,0),tl.born,start));
+ if(horizon>end)segments.push(stop(poseAt(d,duration(d)),end,horizon));
+ for(const a of segments)for(const b of tl.seg){
+   let lo=Math.max(now,a.start,b.start),hi=Math.min(horizon,a.end,b.end);if(hi<lo)continue;
+   const bad=hit(a,b,lo,hi);if(bad!==null)return {time:bad,lo,hi,active:!!a.d};
+ }
+ return null;
+}
+function rollingYield(base,delay,through){
+ const T=duration(base),finish=clamp(through-.08,.30,T);const span=Math.min(finish,Math.max(.85,1.35*delay)),offset=finish-span;
+ if(span<.3||delay/span>1.3)return null;
+ const wallAt=u=>u+delay*ease(clamp((u-offset)/span,0,1));
+ const inverse=t=>{
+   if(t<=offset)return [Math.max(0,t),1,0];if(t>=finish+delay)return [Math.min(T,t-delay),1,0];
+   let lo=offset,hi=finish,u=clamp(t-delay*.5,lo,hi),q=0,g=0,r=0;
+   for(let i=0;i<8;i++){
+     q=clamp((u-offset)/span,0,1);g=1+delay/span*30*q*q*(1-q)*(1-q);
+     r=u+delay*ease(q)-t;if(Math.abs(r)<1e-7)break;if(r>0)hi=u;else lo=u;
+     const n=u-r/g;u=n>lo&&n<hi?n:(lo+hi)/2;
+   }
+   q=clamp((u-offset)/span,0,1);g=1+delay/span*30*q*q*(1-q)*(1-q);
+   const h=delay/(span*span)*60*q*(1-q)*(1-2*q);return [u,1/g,-h/(g*g*g)];
+ };
+ return warped(base,delay,wallAt,inverse,{yieldDelay:delay});
+}
+function warped(base,delay,wallAt,inverse,meta){
+ const T=duration(base),get=(t,fast)=>{
+   const [u,k,k2]=inverse(t),o=fast&&base.sample?base.sample(u):base.pose(u);
+   const acceleration=(o.acceleration??0)*k*k+(o.speed??0)*k2;
+   return {...o,turn:(o.turn??0)*k,speed:(o.speed??0)*k,acceleration,acc:o.acceleration!=null?clamp(acceleration/17,-1,1):(o.acc??0)*k*k};
+ };
+ return {...base,T:T+delay,duration:T+delay,wallAt,rampEntryTime:Number.isFinite(base.rampEntryTime)?wallAt(base.rampEntryTime):undefined,
+ distanceAtTime:base.distanceAtTime?(t=>base.distanceAtTime(inverse(t)[0])):undefined,timeAtDistance:base.timeAtDistance?(s=>wallAt(base.timeAtDistance(s))):undefined,
+ sample:t=>get(t,true),pose:t=>get(t,false),...meta};
+}
+function approachCoast(base,gate,maxDelay){
+ if(!base.sample||gate<.25||maxDelay<.10)return null;
+ const n=Math.max(6,Math.ceil(gate/.028)),step=gate/n,edge=Math.min(.26,gate/3);
+ const speed=Array.from({length:n+1},(_,i)=>base.sample(i*step).speed);if(speed.some(v=>!Number.isFinite(v)))return null;
+ const gain=Array.from({length:n+1},(_,i)=>{
+   const u=i*step,v=Math.min(speed[i],speed[Math.max(0,i-1)],speed[Math.min(n,i+1)]);
+   const surplus=Math.max(0,(v-1.55)/1.55);return ease(clamp(u/edge,0,1))*ease(clamp((gate-u)/edge,0,1))*surplus*surplus/(surplus+.11);
+ });
+ const norm=gain.reduce((sum,y,i)=>i?sum+(gain[i-1]+y)*step*.5:sum,0);
+ const delay=Math.min(1.5,maxDelay,norm);if(delay<.10)return null;
+ const factor=delay/norm,sum=[0],wall=[0];
+ for(let i=0;i<n;i++){sum.push(sum[i]+factor*step*(gain[i]+gain[i+1])*.5);wall.push((i+1)*step+sum[i+1]);}
+ const f=(i,q)=>{const a=gain[i],dv=gain[i+1]-a;return sum[i]+factor*step*(a*q+dv*q*q*q*(1-q*.5));};
+ const wallAt=u=>{if(u<=0)return 0;if(u>=gate)return u+delay;const i=Math.min(n-1,Math.floor(u/step));return u+f(i,u/step-i);};
+ const inverse=t=>{
+   if(t<=0)return [0,1,0];if(t>=gate+delay)return [Math.min(duration(base),t-delay),1,0];
+   let l=0,h=n;while(h-l>1){let m=(l+h)>>>1;if(wall[m]<=t)l=m;else h=m;}
+   let q=clamp((t-wall[l])/(wall[l+1]-wall[l]),0,1),k;
+   const a=gain[l],b=gain[l+1]-a;
+   for(let j=0;j<4;j++){k=1+factor*(a+b*q*q*(3-2*q));const residual=(l+q)*step+f(l,q)-t;if(Math.abs(residual)<1e-10)break;q=clamp(q-residual/(step*k),0,1);}
+   k=1+factor*(a+b*q*q*(3-2*q));return [(l+q)*step,1/k,-factor*b*6*q*(1-q)/(step*k*k*k)];
+ };
+ return warped(base,delay,wallAt,inverse,{approachDelay:delay});
+}
+export function reserveDrive044({jobs=[],id,drive,now=0,earliest=now,minEnd=-Infinity,gateTime=-Infinity,gateOffset=duration(drive),releaseAt,allowYield=true}){
+ const tl=jobTimeline(jobs,id,now,releaseAt),T=duration(drive);if(!Number.isFinite(T)||T<=0||!Number.isFinite(now)||!Number.isFinite(earliest))return null;
+ const floor=d=>Math.max(tl.born,earliest,minEnd-duration(d),gateTime-(d.wallAt?d.wallAt(gateOffset):gateOffset));
+ const first=floor(drive);if(!Number.isFinite(first))return null;let best=null;
+ const test=(d,s)=>{
+   const v=conflict(tl,d,s,now);
+   if(!v){const result={start:s,end:s+duration(d),drive:d};if(!best||result.end+.45*result.start<best.end+.45*best.start)best=result;}
+   return v;
+ };
+ const tryApproach=(anchor)=>{
+   const budget=Math.min(1.5,first-Math.max(earliest,tl.born));if(!allowYield||drive.tow||!Number.isFinite(gateTime)||budget<.10||!anchor)return;
+   for(const scale of [1,.60,.32]){
+     const d=approachCoast(drive,clamp(gateOffset,0,T),budget*scale);if(!d)break;
+     const s=Math.max(floor(d),anchor.end-duration(d));if(s>=anchor.start-.06||s+duration(d)>anchor.end+.001)continue;if(!test(d,s))break;
+   }
+ };
+ const initial=test(drive,first);if(!initial){tryApproach(best);return best;}
+ let serial=Math.max(first,tl.latest+.025);for(const seg of tl.seg)if(Number.isFinite(seg.end))serial=Math.max(serial,seg.end+.005);
+ for(let i=1;i<=200;i++){const s=Math.min(serial,first+i*.095);if(!test(drive,s)||s>=serial)break;}if(!best&&serial>first+200*.095)test(drive,serial);
+ if(allowYield&&initial.active&&!drive.tow){
+   const advance=Math.max(0,(best?.start??first+1.6)-first);
+   if(advance>.07)for(const delta of [0,Math.min(.24,advance*.3),Math.min(.48,advance*.6)])for(const dly of [.30,.60,1.0,1.5]){
+     const variant=rollingYield(drive,dly,initial.time-first);if(!variant)continue;
+     const s=Math.max(first+delta,floor(variant));if(best&&(s+duration(variant)+.45*s)>=best.end+.45*best.start)continue;test(variant,s);
+   }
+ }
+ tryApproach(best);return best;
+}
