@@ -53,3 +53,6 @@ Owner-provided relocated island background and water mask; ferries have separate
 
 ## 0.4.3 — forward-only traffic
 First 20 levels only: timetable-aware side bays, exact saved slot replay, certified forward-only car paths and sequential road reservations with immediate input. Side-capacity edits maintain prior difficulty bands. Levels 21–100 and independent ferry navigation are preserved. See QA-0.4.3.md and evidence/campaign043. Further chapter redesign awaits human playtesting.
+
+## 0.4.4 — lively traffic
+First 20 crossings: continuously checked concurrent road reservations, safe anticipatory approach, smooth bounded angular rate, immediate accepted-tap feedback and independent 4.5-second replacements. Level data, rules, balance, slot assignments, art and sounds untouched. See QA-0.4.4.md and evidence/campaign044 for matched timings and remaining idle limitation.

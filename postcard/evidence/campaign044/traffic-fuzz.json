@@ -1,0 +1,11 @@
+{
+  "scenarios": 400,
+  "requests": 1600,
+  "accepted": 1412,
+  "refused": 188,
+  "rolling": 274,
+  "pairSamples": 1884505,
+  "minimumClearance": 0.006516052247725168,
+  "seed": "0x44ca451",
+  "sampleHz": 240
+}

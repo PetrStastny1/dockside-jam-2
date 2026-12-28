@@ -1,0 +1,20 @@
+{
+  "method": "Recompute original continuous OBB certificate for every record, including obstacles à mask and quay/ramp/deck. Rounding is bounded by the OBB displacement budget; run each rebuilt timed route at 120 Hz, measuring yaw, speed and nose displacement. Not physical-phone or visual-tilt testing.",
+  "routes": 1363,
+  "samples": 422041,
+  "negativeSamples": 0,
+  "earlyRampSamples": 0,
+  "minForward": 0.011937548956490716,
+  "maxReverse": 0,
+  "maxDeviation": 0.0005200000000000001,
+  "maxAngularDeg": 319.99994,
+  "maxLinear": 4.500000000000001,
+  "errors": [],
+  "hashes": {
+    "motion044.mjs": "1b0864790ea82a65c89123f6656e58437d945d644b5f3a2ae3ec24775adc2333",
+    "three-paths.mjs": "3ba69781a896ac9f852966c883799c553c386d225509a170702c0df08a27e87b",
+    "three-forward-atlas.json": "3cad75a9824cce874f40d49a64c0a3b65a1d9008e2e64f93dd5171a7cd20bf0a"
+  },
+  "medianStraightSpeed": 3.5258058200956173,
+  "medianBendSpeed": 2.826124967779757
+}
