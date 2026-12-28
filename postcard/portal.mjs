@@ -41,17 +41,19 @@ export function createPortal({
    catch{return false}
    finally{setBlocked(false)}
  }
- function store(){return cloud?driver?.data:safe(()=>root.localStorage,null)}
+ /* When the portal's script is blocked (ad blockers), progress stays in this browser instead of nowhere. */
+ const online=()=>cloud&&!!driver;
+ function store(){return online()?driver.data:safe(()=>root.localStorage,null)}
  function getItem(key){
    if(mem.has(key))return mem.get(key);
    try{const s=store();if(!s)throw 0;const v=s.getItem(key);reads.add(key);if(typeof v==='string')mem.set(key,v);return v??null}
    catch{degraded=true;failedReads.add(key);return null}
  }
  function setItem(key,value){
-   value=String(value);if(!cloud)mem.set(key,value);
-   try{const s=store();if(!s||cloud&&failedReads.has(key))throw 0;
-      if(cloud&&!reads.has(key)){const existing=s.getItem(key);if(existing!=null){mem.set(key,String(existing));degraded=true;return false}reads.add(key)}
-      if(cloud&&new TextEncoder().encode(value).length>=1048576)throw 0;
+   value=String(value);if(!online())mem.set(key,value);
+   try{const s=store();if(!s||online()&&failedReads.has(key))throw 0;
+      if(online()&&!reads.has(key)){const existing=s.getItem(key);if(existing!=null){mem.set(key,String(existing));degraded=true;return false}reads.add(key)}
+      if(online()&&new TextEncoder().encode(value).length>=1048576)throw 0;
       s.setItem(key,value);mem.set(key,value);return true
    }catch{degraded=true;mem.set(key,value);return false}
  }

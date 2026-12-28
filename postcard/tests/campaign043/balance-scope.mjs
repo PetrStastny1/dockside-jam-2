@@ -4,6 +4,7 @@ import fs from 'node:fs'; import assert from 'node:assert/strict';
 import {levels} from '../../rework-levels.mjs';
 import {boardStamp,compatibleAttempt} from '../../campaign-economy.mjs';
 import {openWaitingSlots} from '../../waiting-slots.mjs';
+import {untouched} from '../campaign050/scope.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p));
 const original=read('evidence/campaign041/first20.json'),base=read('evidence/campaign04/levels-working.json'),balance=read('evidence/campaign043/balance-20.json').levels;
 let changed=0,painted=0,time=0;
@@ -18,7 +19,7 @@ for(let i=0;i<20;i++){const o=original[i],l=levels[i],r=balance[i],same=boardSta
  assert.equal(compatibleAttempt(l,{id:o.id,board:boardStamp(o)}),same);
  if(!same)changed++;if(retime)time++;painted+=repaint;
  lines.push([l.number,openWaitingSlots(l).map(n=>n+1).join(', '),repaint,retime?'yes':'no',fmt(r.randomPct),fmt(r.directFirstPct),fmt(r.priorDirectFirstPct)].join(' | '));}
-assert.deepEqual(levels.slice(20),base.slice(20));
+assert.deepEqual(untouched(levels.slice(20)),untouched(base.slice(20)));
 const report=`# Dockside Jam 0.4.3 · Level design and balance
 
 No change to the property that one legal tap clears exactly one car, its direction, parking location, capacity, ticket policy or logical wait-queue order. The physical spaces in the following table are numbered 1–5 from the left. The middle space (3) is not used in unassisted play. Across 20 levels, ${time} timetables were revised and ${painted} existing cars repainted; five levels require neither. All 80 later level records remain unchanged. Slots for L7, L12, L13 and L20 differ from the suggested layout after schedule tuning.
@@ -43,4 +44,4 @@ Logical graph and waiting-slot proofs do **not** by themselves certify swept tra
 `;
 const dest='evidence/campaign043/BALANCE.md';
 if(process.argv.includes('--write'))fs.writeFileSync(dest,report);else assert.equal(fs.readFileSync(dest,'utf8'),report);
-console.log('PASS source geometry and IDs, 20 saved-board compatibility checks, L21–100 immutable, campaign report current');
+console.log('PASS source geometry and IDs, 20 saved-board compatibility checks, L21–100 immutable except the 38 levels of 0.5.0, campaign report current');

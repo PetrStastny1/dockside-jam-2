@@ -1,0 +1,542 @@
+[
+ {
+  "id": "harbor05-day-201",
+  "cars": 11,
+  "bays": 2,
+  "random": 15.8,
+  "careful": 89.7,
+  "traps": 4,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-202",
+  "cars": 10,
+  "bays": 1,
+  "random": 25,
+  "careful": 88.9,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-203",
+  "cars": 10,
+  "bays": 1,
+  "random": 19.4,
+  "careful": 87.3,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-204",
+  "cars": 10,
+  "bays": 1,
+  "random": 28.2,
+  "careful": 85.2,
+  "traps": 5,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-205",
+  "cars": 11,
+  "bays": 1,
+  "random": 18.5,
+  "careful": 83.5,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-206",
+  "cars": 10,
+  "bays": 1,
+  "random": 16,
+  "careful": 82.8,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-207",
+  "cars": 11,
+  "bays": 1,
+  "random": 25,
+  "careful": 85.5,
+  "traps": 4,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-208",
+  "cars": 11,
+  "bays": 1,
+  "random": 20.4,
+  "careful": 85.4,
+  "traps": 5,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-209",
+  "cars": 11,
+  "bays": 2,
+  "random": 28.4,
+  "careful": 87.3,
+  "traps": 5,
+  "goal": 3
+ },
+ {
+  "id": "harbor05-day-210",
+  "cars": 11,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 88.7,
+  "traps": 2,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-211",
+  "cars": 9,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 85.9,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-212",
+  "cars": 10,
+  "bays": 1,
+  "random": 24.1,
+  "careful": 84.6,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-213",
+  "cars": 9,
+  "bays": 1,
+  "random": 20.4,
+  "careful": 82.3,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-214",
+  "cars": 11,
+  "bays": 1,
+  "random": 29.2,
+  "careful": 85.7,
+  "traps": 5,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-215",
+  "cars": 11,
+  "bays": 1,
+  "random": 18.5,
+  "careful": 84.2,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-216",
+  "cars": 10,
+  "bays": 1,
+  "random": 16,
+  "careful": 82.8,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-217",
+  "cars": 11,
+  "bays": 1,
+  "random": 25,
+  "careful": 85.3,
+  "traps": 5,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-218",
+  "cars": 10,
+  "bays": 1,
+  "random": 21.3,
+  "careful": 86.3,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-219",
+  "cars": 11,
+  "bays": 1,
+  "random": 27.8,
+  "careful": 88.7,
+  "traps": 4,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-220",
+  "cars": 9,
+  "bays": 1,
+  "random": 18.5,
+  "careful": 83.9,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-221",
+  "cars": 10,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 84.5,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-222",
+  "cars": 9,
+  "bays": 1,
+  "random": 25,
+  "careful": 88.9,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-223",
+  "cars": 11,
+  "bays": 3,
+  "random": 20.4,
+  "careful": 93.1,
+  "traps": 5,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-224",
+  "cars": 9,
+  "bays": 2,
+  "random": 27.3,
+  "careful": 88.8,
+  "traps": 6,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-225",
+  "cars": 9,
+  "bays": 1,
+  "random": 18.5,
+  "careful": 83.9,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-226",
+  "cars": 10,
+  "bays": 1,
+  "random": 16,
+  "careful": 83,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-227",
+  "cars": 10,
+  "bays": 1,
+  "random": 25,
+  "careful": 87.4,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-228",
+  "cars": 11,
+  "bays": 1,
+  "random": 19.6,
+  "careful": 87.7,
+  "traps": 4,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-229",
+  "cars": 11,
+  "bays": 1,
+  "random": 27.8,
+  "careful": 83.2,
+  "traps": 6,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-230",
+  "cars": 11,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 88.7,
+  "traps": 2,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-231",
+  "cars": 10,
+  "bays": 1,
+  "random": 16,
+  "careful": 83,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-232",
+  "cars": 11,
+  "bays": 1,
+  "random": 25,
+  "careful": 85.7,
+  "traps": 5,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-233",
+  "cars": 10,
+  "bays": 1,
+  "random": 19.8,
+  "careful": 83.1,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-234",
+  "cars": 10,
+  "bays": 3,
+  "random": 27.8,
+  "careful": 85.6,
+  "traps": 6,
+  "goal": 3
+ },
+ {
+  "id": "harbor05-day-235",
+  "cars": 10,
+  "bays": 1,
+  "random": 18.5,
+  "careful": 83.5,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-236",
+  "cars": 10,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 88.7,
+  "traps": 2,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-237",
+  "cars": 11,
+  "bays": 1,
+  "random": 25,
+  "careful": 88.9,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-238",
+  "cars": 10,
+  "bays": 3,
+  "random": 21.3,
+  "careful": 89.2,
+  "traps": 4,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-239",
+  "cars": 9,
+  "bays": 1,
+  "random": 27.8,
+  "careful": 83.6,
+  "traps": 6,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-240",
+  "cars": 10,
+  "bays": 2,
+  "random": 18.1,
+  "careful": 86,
+  "traps": 5,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-241",
+  "cars": 11,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 85.9,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-242",
+  "cars": 11,
+  "bays": 1,
+  "random": 25,
+  "careful": 86.1,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-243",
+  "cars": 11,
+  "bays": 1,
+  "random": 19.1,
+  "careful": 91.4,
+  "traps": 3,
+  "goal": 0
+ },
+ {
+  "id": "harbor05-day-244",
+  "cars": 11,
+  "bays": 1,
+  "random": 27.6,
+  "careful": 86.3,
+  "traps": 5,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-245",
+  "cars": 10,
+  "bays": 1,
+  "random": 18.5,
+  "careful": 83.9,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-246",
+  "cars": 10,
+  "bays": 1,
+  "random": 16,
+  "careful": 83,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-247",
+  "cars": 9,
+  "bays": 1,
+  "random": 25,
+  "careful": 86,
+  "traps": 5,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-248",
+  "cars": 10,
+  "bays": 2,
+  "random": 19.1,
+  "careful": 89.3,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-249",
+  "cars": 11,
+  "bays": 1,
+  "random": 27.8,
+  "careful": 82.4,
+  "traps": 5,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-250",
+  "cars": 9,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 88.7,
+  "traps": 2,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-251",
+  "cars": 10,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 88.7,
+  "traps": 2,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-252",
+  "cars": 9,
+  "bays": 1,
+  "random": 25,
+  "careful": 90.3,
+  "traps": 2,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-253",
+  "cars": 9,
+  "bays": 2,
+  "random": 20.5,
+  "careful": 85.3,
+  "traps": 6,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-254",
+  "cars": 11,
+  "bays": 1,
+  "random": 27.8,
+  "careful": 84.2,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-255",
+  "cars": 11,
+  "bays": 1,
+  "random": 18.5,
+  "careful": 83.5,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-256",
+  "cars": 11,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 84.5,
+  "traps": 3,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-257",
+  "cars": 10,
+  "bays": 1,
+  "random": 24.1,
+  "careful": 83.6,
+  "traps": 4,
+  "goal": 1
+ },
+ {
+  "id": "harbor05-day-258",
+  "cars": 9,
+  "bays": 2,
+  "random": 20.1,
+  "careful": 81.9,
+  "traps": 6,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-259",
+  "cars": 9,
+  "bays": 2,
+  "random": 29.2,
+  "careful": 82.8,
+  "traps": 6,
+  "goal": 2
+ },
+ {
+  "id": "harbor05-day-260",
+  "cars": 9,
+  "bays": 1,
+  "random": 16.7,
+  "careful": 88.7,
+  "traps": 2,
+  "goal": 1
+ }
+]
