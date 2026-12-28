@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import { WAIT_X_045, WAIT_LINE_045 } from './three-paths.mjs'
 
 export async function createWorld(canvas) {
 const W = 1080, H = 1920, PITCH = 52.1972 * Math.PI / 180, CAM = [0, 15.97, 12.38885], WATER = -0.2, EDGE = -1.42
@@ -57,13 +58,15 @@ const animated = []
   flat(16, 12, new THREE.MeshBasicMaterial({ colorWrite: false }), 0, -0.004, EDGE + 6, -9)
   const shade = (o) => new THREE.ShadowMaterial({ color: 0x1c1420, opacity: o, transparent: true, depthWrite: false })
 
-  // The upper five waiting bays are the reference pixels, untouched. The original
-  // lower strip is irregular for the fixed cinematic; lay its actual broken paint
-  // strokes on the boundaries of the playable 4 x 3 grid (300 texture px per metre).
+  // Keep the five original worn white parking glyphs pixel-for-pixel. Center
+  // them between the grid exit lanes so parked vehicles cannot block the nose
+  // of a car that has a legal exit. Other markings and the donor artwork stay
+  // unchanged. The texture covers six metres (300 texture px per metre).
   const repainted = document.createElement('canvas');
   repainted.width = repainted.height = 1800;
   const ctx = repainted.getContext('2d'), ink = lines.image;
-  ctx.drawImage(ink,0,0,1800,485,0,0,1800,485);
+  const bayInkX=[300,540,828,1059,1293],bayW=223,bayH=301;
+  for(let i=0;i<5;i++)ctx.drawImage(ink,bayInkX[i],153,bayW,bayH,Math.round((WAIT_X_045[i]+3)*300-bayW/2),Math.round((WAIT_LINE_045+1.5)*300-bayH/2),bayW,bayH);
   const xMark=[180,540,900,1260,1620], yMark=[564,936,1308,1680];
   for(let j=0;j<yMark.length;j++) {
     for(let i=0;i<4;i++) {

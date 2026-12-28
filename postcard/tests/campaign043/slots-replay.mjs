@@ -10,7 +10,7 @@ const permitted=process.argv.includes('--permitted'),assisted=permitted||process
 const {canLift,canBuyBay}=permitted?await import('../../three-tow-policy.mjs'):{};
 const files=['rework-levels.mjs','waiting-slots.mjs',...(permitted?['three-tow-043.json']:[])];
 const inputDigests=()=>Object.fromEntries(files.map(name=>[name,createHash('sha256').update(fs.readFileSync(new URL('../../'+name,import.meta.url))).digest('hex')]));const buildInputs=inputDigests();
-const first=levels[0];assert(replayWaitingSlots(first) instanceof Map);assert.equal(replayWaitingSlots(levels[20]),null);
+const first=levels[0];assert(replayWaitingSlots(first) instanceof Map);assert(replayWaitingSlots(levels[20]) instanceof Map); // 0.4.5: later levels also restore physical bay order.
 for(const bad of [{},{kind:'tunnel'},null,{kind:'drive',id:'missing'}])assert.equal(replayWaitingSlots(first,[bad]),null);
 assert.equal(replayWaitingSlots(first,[{kind:'bay'},{kind:'bay'}]),null);
 function sameSlots(m,q){return m instanceof Map&&q instanceof Map&&m.size===q.size&&[...m].every(([id,n])=>n===q.get(id))}

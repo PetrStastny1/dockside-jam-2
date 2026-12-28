@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {HarborScene} from '../../photo-scene.mjs';
+import {FERRY_LEG_045,FERRY_HEADWAY_045} from '../../voyage044.mjs';
 
 function scene(){
   const s=Object.create(HarborScene.prototype);
@@ -8,19 +9,18 @@ function scene(){
   for(const key of ['0:0','0:1','1:0','1:1'])s.ferries.set(key,{});
   return s;
 }
-test('ferries use independent lanes and never overlap replacements in one lane',()=>{
+// 0.4.5 intentionally replaces 0.4.2's serial same-quay handoff with an
+// offshore passing pocket. Physical loading of the current boat is still a gate.
+test('sister quays are independent, incoming ship can start before its predecessor leaves the sea lane',()=>{
   const s=scene();s.lastUse.set('0:0',1.25);
-  s.voyage('0:0',0,true,.025);s.voyage('1:0',1,true,.025);
+  s.voyage('0:0',0,true,.025,{hasReplacement:false});s.voyage('1:0',1,true,.025,{hasReplacement:true});
   const [a,b]=s.boatJobs;
   assert.equal(a.start,1.25);assert.equal(b.start,.025);
   assert(b.end>a.start,'simultaneous independent voyages');
-  s.voyage('0:1',0,false,.025);s.voyage('1:1',1,false,.025);
-  const [, ,c,d]=s.boatJobs;
-  assert(c.start>=a.end);assert(d.start>=b.end);
-  assert(c.start<d.end&&d.start<c.end,'opposite docks can sail simultaneously');
-  assert.equal(s.berthReady.get('0:1'),c.end+.02);
-  assert.equal(s.berthReady.get('1:1'),d.end+.02);
-  assert.equal(s.seaTail,Math.max(c.end,d.end)+.02);
+  s.voyage('1:1',1,false,.025);
+  const c=s.boatJobs[2];assert(c.start<b.end);assert.equal(c.start,b.start+FERRY_HEADWAY_045);
+  assert.equal(s.berthReady.get('1:1'),c.end+.02);
+  assert.equal(s.seaTail,Math.max(a.end,c.end)+.02);
 });
 test('a failed reservation restores both water lanes and queued events',()=>{
   const s=scene();s.voyage('0:0',0,true,.1);

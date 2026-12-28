@@ -65,3 +65,19 @@ test('invalid duration and earliest refuse rather than emit non-finite job',()=>
  assert.equal(reserve({id:'b',drive:line(0,0,0,3,0)}),null);
  assert.equal(reserve({id:'b',drive:line(0,0,0,3),earliest:NaN}),null);
 });
+
+test('apron window blocks coincident movement but permits earlier safe traversal',()=>{
+ const d=line(0,0,0,3,1),blockage=(drive,start)=>{
+  const a=start+(drive.wallAt?.(.25)??.25),b=start+(drive.wallAt?.(.75)??.75);
+  return a<3&&b>2?{time:Math.max(a,2),lo:Math.max(a,2),hi:Math.min(b,3),active:true}:null;
+ };
+ const early=reserve({id:'c',drive:d,blocked:blockage,extraUntil:3});assert.equal(early.start,0);
+ const late=reserve({id:'c',drive:d,now:2,blocked:blockage,extraUntil:3});assert(late);assert.equal(blockage(late.drive,late.start),null);
+});
+
+test('a ground car remains parked under an exclusively reserved airborne crane, then drives after landing',()=>{
+ const T=6,pose=t=>({x:t<=.5?-3:t>=5.5?3:-3+(t-.5)*6/5,z:0,yaw:-Math.PI/2});
+ const lifted={T,duration:T,tow:true,groundSegments:[[0,.5],[5.5,6]],maxLinear:1.2,maxAngular:0,pose,sample:pose};
+ const c=job('crane',lifted),d=line(0,0,0,3,1),b=reserve({id:'c',drive:d,jobs:[c],now:.1,earliest:6.1});
+ assert.ok(b,'the grounded origin must not conflict with a fully airborne transfer');assert.equal(b.start,6.1);
+});

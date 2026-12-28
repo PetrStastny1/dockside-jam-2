@@ -1,0 +1,35 @@
+{
+  "method": "Real uninstrumented minified production bundle in Chromium, authentic native touch pointers and real animation clock, fresh seeded unlocked local profile for each level (99 records with no active attempts). Not real iPhone or all saved histories.",
+  "errors": [],
+  "external": [],
+  "rows": [
+    {
+      "n": 21,
+      "workingProfile": true,
+      "route": [
+        "c3_0",
+        "c0_0",
+        "c0_1",
+        "c3_1",
+        "c3_2",
+        "c1_1",
+        "c2_1",
+        "c0_2",
+        "c1_0",
+        "c1_2"
+      ],
+      "checks": [
+        "Queued touches, undo, reload and restart preserved same level and wallet.",
+        "Entire level won through native taps; archived record and awarded coins."
+      ],
+      "tapCount": 12,
+      "stars": 3,
+      "deltaCoins": 34
+    }
+  ],
+  "chunks": {
+    "index-quHD07jK.js": "82de2a38d813f711755e9b761203308e6a6b27ede39080aa5a1feed886d8e6a7"
+  },
+  "browser": "151.0.7922.34",
+  "pass": true
+}

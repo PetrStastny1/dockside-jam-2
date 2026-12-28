@@ -6,7 +6,7 @@ import {canLift} from './three-tow-policy.mjs';
 import {createWorld} from './three-world.mjs';
 import {gridPoint,waitPoint,planDrive} from './three-paths.mjs';
 import {usesForwardBays,openWaitingSlots,chooseWaitingSlot,restoreWaitingSlots} from './waiting-slots.mjs';
-import {FERRY_LEG_044,ferryPose044,apronIntervals044} from './voyage044.mjs';
+import {scheduleVoyage045,renderVoyage045,apronIntervals044} from './voyage044.mjs';
 import {reserveDrive044} from './traffic044.mjs';
 
 
@@ -79,7 +79,7 @@ export class HarborScene {
   const w=this.world,T=w.THREE;if(!this.closedBays){this.closedBays=[];const m=new T.MeshBasicMaterial({color:0xfbdeaa,transparent:true,opacity:.82,depthWrite:false,toneMapped:false}),g=new T.PlaneGeometry(.062,.50).rotateX(-Math.PI/2);
    for(let i=0;i<5;i++){const o=new T.Group();for(const a of [-.7,.7]){const r=new T.Mesh(g,m);r.rotation.y=a;r.renderOrder=4;o.add(r)}const p=waitPoint(w,i);o.position.set(p.x,.014,p.z);w.scene.add(o);this.closedBays.push(o);}
   }
-  const open=new Set(usesForwardBays(this.state)?openWaitingSlots({...this.state,waitingCapacity:n}):Array.from({length:n},(_,i)=>i));
+  const open=new Set(usesForwardBays(this.state)?openWaitingSlots({...this.state,waitingCapacity:n},new Map([...this.plan].filter(([,q])=>q.type==='wait').map(([id,q])=>[id,q.slot]))):Array.from({length:n},(_,i)=>i));
   for(const [i,o] of this.closedBays.entries())o.visible=!open.has(i);
  }
  canTow(s,id){return canLift(s,id)}
@@ -142,7 +142,7 @@ export class HarborScene {
  seat(dock,slot){const a=dock?this.world.B:this.world.A,s=this.world.SLOTS[slot];return {x:a.x+s.x,z:a.z+s.z,yaw:0}}
  setState(s,level=null,physicalSlots=null){
   const w=this.world;this.yieldJobs=[];this.jobs=[];this.boatJobs=[];this.events=[];this.arrivals=new Map();this.roadBarrier=this.clock;this.tail=this.roadTail=this.seaTail=this.clock;this.lanes=[this.clock,this.clock];this.apronUse=[this.clock,this.clock];this.berthReady.clear();this.lastUse.clear();this.plan.clear();this.select=[];this.reach=[];this.state=s;this.bump=null;this.markIds=[...new Set([...(s.pilots||[]),...(s.tickets||[])])];this.visualRelays=new Set(s.relays||[]);this.introAt=this.clock;this.headId=s.waitingPolicy==='fifo'?s.waiting[0]?.id:null;
-  w.chapter041=(level?.number??Number(String(s.levelId).slice(-3)))<=20;w.forward043=usesForwardBays(s)&&!s.extraSlotUsed;this.unlockAt=new Map();this.pilotBoardAt=new Map();this.focusPilot=null;
+  w.chapter041=true;w.forward043=true;this.unlockAt=new Map();this.pilotBoardAt=new Map();this.focusPilot=null;
   this.visualIndex=s.boats.map(b=>b?.index??null);this.signs=new Map();const colors=['blue','red','green','yellow','violet','turquoise'],used=new Set();
   for(const id of this.markIds){let color=(level?.cars||s.cars).find(c=>c.id===id)?.color||s.waiting.find(c=>c.id===id)?.color;
    if(!color||used.has(color))color=colors.find(c=>!used.has(c))||'blue';used.add(color);
@@ -180,16 +180,8 @@ export class HarborScene {
   return id;
  }
  schedule(at,fn){this.events.push({at,fn})}
- voyage(key,dock,out,cursor){
-  const w=this.world,f=this.ferries.get(key),route=w.OUT[dock],trip=route[1]/1.3,fold=.66/1.3,fast=usesForwardBays(this.state);
-  // Separate straight water lanes, exclusive within each berth. Boarding
-  // must finish physically before departure; the other berth stays available.
-  const lane=this.lanes??=[0,0],start=Math.max(cursor,lane[dock],this.lastUse.get(key)||0,this.berthReady.get(key)||0,fast?(this.apronUse?.[dock]||0):0),end=start+(fast?FERRY_LEG_044:trip+fold+.12),j={key,b:f,kind:out?'depart':'arrive',start,end,route,dock,fold,trip,fast};this.boatJobs.push(j);
-  this.schedule(start,()=>{f.visible=true;f.userData.status=out?'departing':'arriving';this.visualIndex[dock]=f.userData.spec.index;this.refreshForecast();if(out)this.emit('depart');else this.emit('splash')});
-  this.schedule(end,()=>{f.userData.status=out?'offstage':'moored';f.visible=!out;f.foam.material.uniforms.wake.value=0;f.foam.material.uniforms.lag.value=0;
-   if(!out){f.position.copy(dock?w.B:w.A);f.rotation.y=0;f.userData.fold=this.rampFloor(f,end);this.world.lift(f,f.userData.fold)}else f.userData.fold=1;});
-  lane[dock]=end+.02;this.seaTail=Math.max(this.seaTail,end+.02);
-  if(!out){this.arrivals.set(key,j);this.berthReady.set(key,end+.02)}return end+.02;
+ voyage(key,dock,out,cursor,options={}){
+  return scheduleVoyage045(this,key,dock,out,cursor,options);
  }
  animate(r){
   if(!r?.ok)return false;
@@ -205,12 +197,12 @@ export class HarborScene {
   }
  }
  scheduleMove(r){
-  const w=this.world;const forwardOnly=usesForwardBays(r.before)&&!r.before.extraSlotUsed;w.forward043=forwardOnly;let t=Math.max(this.clock+.025,this.roadTail),lastBoardAt=t,convoy=[];
+  const w=this.world;const forwardOnly=true;w.forward043=true;let t=Math.max(this.clock+.025,this.roadTail),lastBoardAt=t,convoy=[];
   for(const e of r.events){
    if(e.type==='bonus'){this.schedule(lastBoardAt,()=>{this.visualBonuses++;this.progress()});continue}
    if(e.type==='depart'){
     convoy=[];
-    this.voyage(e.boatKey,e.dock,true,this.clock+.025);this.boatPlan[e.dock]=null;
+    this.voyage(e.boatKey,e.dock,true,this.clock+.025,{hasReplacement:r.events.some(next=>next.type==='arrive'&&next.dock===e.dock&&next.boat.index===e.boat.index+1),waiting:r.after.waiting.length>0});this.boatPlan[e.dock]=null;
     for(const [id,q] of this.plan)if(q.boatKey===e.boatKey)this.plan.delete(id);
     continue;
    }
@@ -228,10 +220,13 @@ export class HarborScene {
    const path=from.type==='grid'?r.paths[e.id]:[];
    let drive,error;const crane=!!r.towed&&e.id===r.carIds[0]&&from.type==='grid';
    if(crane){
-    const target=aboard?this.seat(e.dock,slot):waitPoint(w,slot),T=2.45;
-    drive={duration:T,tow:true,verified:true,pose(u){const h=smooth(u/.48)*(1-smooth((u-T+.5)/.5)),p=smooth((u-.48)/(T-.99)),
-     x=from.x+(target.x-from.x)*p,z=from.z+(target.z-from.z)*p,point=new w.THREE.Vector3(x,0,z);
-     return {x,z,p:point,a:point,b:point,yaw:from.yaw*(1-p),lift:h*1.35,turn:0,acc:0};}};
+    // The crane lifts vertically before turning and translating. It never
+    // drags tyres backwards; rotation occurs while suspended and stationary.
+    const target=aboard?this.seat(e.dock,slot):waitPoint(w,slot),dx=target.x-from.x,dz=target.z-from.z,heading=Math.atan2(-dx,-dz),a=.48,b=.91,c=Math.max(.45,Math.hypot(dx,dz)*1.5/3.5),d=.91,T=a+b+c+d+a;
+    drive={duration:T,tow:true,verified:true,maxLinear:3.5,maxAngular:Math.PI*1.5/b,groundSegments:[[0,a],[T-a,T]],pose(u){
+     const h=smooth(u/a)*(1-smooth((u-T+a)/a)),p=smooth((u-a-b)/c),x=from.x+dx*p,z=from.z+dz*p,point=new w.THREE.Vector3(x,0,z);
+     const yaw=u<a+b?from.yaw+wrap(heading-from.yaw)*smooth((u-a)/b):heading+wrap(-heading)*smooth((u-a-b-c)/d);
+     return {x,z,p:point,a:point,b:point,yaw,lift:h*1.65,turn:0,acc:0};}};
    }else try{drive=planDrive(w,{from,path,dest,obstacles,forwardOnly})}catch(e){error=e}
    if(!drive||drive.verified===false)throw error||Error('No certified quay lane for '+e.id);
    let duration=drive.duration??drive.T;
@@ -253,15 +248,23 @@ export class HarborScene {
     // The traffic gate adds a temporal proof against committed active/queued
     // tracks and their stationary tails; a later drive never edits an earlier.
     const apron=apronIntervals044(w,drive),gateTime=aboard?ready:0;
-    let earliest=Math.max(this.clock+.025,this.roadBarrier);
-    for(let d=0;d<2;d++)if(apron[d]&&(!aboard||d!==e.dock))earliest=Math.max(earliest,apronReady(d)-apron[d].first);
+    const earliest=Math.max(this.clock+.025,this.roadBarrier);
+    // Reserve actual moving-hull / changing-ramp time windows, not the whole
+    // interval through the last future sailing. A car can pass an unrelated
+    // apron before the next ship moves or in a genuinely clear interval.
+    const windows=[];
+    for(let d=0;d<2;d++)if(apron[d]&&(!aboard||d!==e.dock)){
+     for(const j of this.boatJobs)if(j.dock===d)windows.push({d,start:j.start-.02,end:j.end+.02});
+     for(const [key,f] of this.ferries)if(f.userData.dock===d){const p=f.userData.spec?.releaseBy,opens=p?this.pilotBoardAt.get(p):null;if(opens!=null&&opens+RAMP_OPEN>this.clock)windows.push({d,start:opens-.02,end:opens+RAMP_OPEN+.02});}
+    }
+    function blocked(profile,start){if(!windows.length)return null;const swept=apronIntervals044(w,profile);for(const v of windows){const a=swept[v.d];if(!a)continue;const lo=start+a.first,hi=start+a.last;if(lo<v.end&&hi>v.start)return {time:Math.max(lo,v.start),lo:Math.max(lo,v.start),hi:Math.min(hi,v.end),active:true};}return null;}
     const booking=reserveDrive044({jobs:this.jobs,id:e.id,drive,now:this.clock,earliest,minEnd,gateTime:aboard?gateTime:-Infinity,gateOffset:aboard?Math.min(drive.rampEntryTime??0,apron[e.dock]?.first??Infinity):duration,
-      releaseAt:j=>j.f?this.boatJobs.find(b=>b.key===j.boatKey&&b.kind==='depart')?.end??Infinity:Infinity});
+      blocked,extraUntil:Math.max(this.clock,...windows.map(v=>v.end)),releaseAt:j=>j.f?this.boatJobs.find(b=>b.key===j.boatKey&&b.kind==='depart')?.end??Infinity:Infinity});
     if(!booking)throw Error('No safe temporal road reservation for '+e.id);
     ({start,end,drive}=booking);duration=drive.duration??drive.T;
    }else{
-    // Paid crane/P3 and the unmodified later campaign retain the conservative
-    // serial reservation where no bounded forward profile is available.
+    // A suspended crane lift has exclusive use of the road until it lands.
+    // No unsupported moving car can enter this branch.
     t=Math.max(t,ready,minEnd-duration);
     if(fast){const apron=apronIntervals044(w,drive);for(let d=0;d<2;d++)if(apron[d])t=Math.max(t,apronReady(d));}
     if(yields.length){convoy=[];for(const y of yields)this.reserveYield(y,t,yieldTime,false);t+=yieldTime+.06;}
@@ -306,9 +309,7 @@ export class HarborScene {
   }
   for(const j of this.boatJobs){
    if(t<j.start||t>=j.end)continue;const f=j.b,d=t-j.start,out=j.kind==='depart';
-   const travel=j.fast?ferryPose044(d,out):{fraction:out?clamp((d-j.fold)/j.trip):clamp(1-d/j.trip),fold:out?smooth(d/j.fold):1-smooth((d-j.trip)/j.fold)};
-   const fraction=travel.fraction;w.sail(f,j.route,0,fraction*j.route[1]);const fold=Math.max(this.rampFloor(f,t),travel.fold);w.lift(f,fold);f.userData.fold=fold;f.visible=true;
-   if(!out){f.foam.material.uniforms.wake.value=.5*fraction;f.foam.material.uniforms.lag.value=0}
+   const travel=renderVoyage045(w,j,t);const fold=Math.max(this.rampFloor(f,t),travel.fold);w.lift(f,fold);f.userData.fold=fold;f.visible=true;
   }
   for(const j of this.yieldJobs){if(t<j.start||t>=j.end)continue;const k=smooth((t-j.start)/(j.end-j.start));
    j.c.position.set(j.a.x+(j.b.x-j.a.x)*k,0,j.a.z+(j.b.z-j.a.z)*k);j.c.rotation.y=j.a.yaw+wrap(j.b.yaw-j.a.yaw)*k;

@@ -1,0 +1,6 @@
+level,seeded_trials,sampled_frames,largest_contiguous_reverse_world_units,first_car,first_time_s,first_witness_action_history
+21,8,5185,4.787585815452756,c0_1,4.05,drive:c0_0 drive:c3_0 drive:c3_1 drive:c3_2 drive:c0_1 drive:c0_2 drive:c1_1 drive:c2_1 drive:c1_2 drive:c1_0
+24,120,52771,4.947032757943958,c2_1,6.95,drive:c2_1 drive:c2_2 drive:c3_0 drive:c1_1 drive:c1_2 drive:c1_0 drive:c0_2 drive:c3_2 drive:c0_0 drive:c0_1 drive:c3_1
+80,8,7850,2.392888045564358,c0_1,13.166667,drive:c1_0 drive:c0_0 drive:c3_0 drive:c3_1 drive:c0_1
+90,8,9945,4.632568899851562,c0_2,11.766667,drive:c3_0 drive:c0_0 drive:c1_0 drive:c3_1 drive:c0_1 drive:c0_2 drive:c1_1 drive:c2_0 drive:c2_1
+100,8,3807,4.63692710506982,c0_2,4.783333,drive:c0_0 drive:c0_1 drive:c1_0 drive:c0_2

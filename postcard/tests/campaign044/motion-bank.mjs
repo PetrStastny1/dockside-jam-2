@@ -1,4 +1,4 @@
-import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+import fs from 'node:fs';import{dirname}from'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {w,spec} from '../campaign043/geometry-masks.mjs';import {geometryCertificate} from '../campaign043/geometry-proof.mjs';import {forwardMotion044} from '../../motion044.mjs';
 const a=JSON.parse(fs.readFileSync('three-forward-atlas.json')),legacy=JSON.parse(fs.readFileSync('three-atlas.json'));
 const report={method:'Recompute original continuous OBB certificate for every record, including obstacles à mask and quay/ramp/deck. Rounding is bounded by the OBB displacement budget; run each rebuilt timed route at 120 Hz, measuring yaw, speed and nose displacement. Not physical-phone or visual-tilt testing.',routes:0,samples:0,negativeSamples:0,earlyRampSamples:0,minForward:1,maxReverse:0,maxDeviation:0,maxAngularDeg:0,maxLinear:0,errors:[],hashes:{}};
@@ -26,5 +26,5 @@ for(const [k,recs] of Object.entries(a)){const {from,end,dest}=spec(k,0n),dock=d
 }
 const median=l=>(l.sort((a,b)=>a-b),l[Math.floor(l.length/2)]);
 report.medianStraightSpeed=median(lin);report.medianBendSpeed=median(curve);
-fs.mkdirSync('evidence/campaign044',{recursive:true});fs.writeFileSync('evidence/campaign044/motion-bank.json',JSON.stringify(report,null,2));
+const output=process.env.QA_MOTION_REPORT||'evidence/campaign044/motion-bank.json';fs.mkdirSync(dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2));
 console.log(JSON.stringify({...report,errors:report.errors.slice(0,5)},null,2));assert.equal(report.errors.length+report.negativeSamples+report.earlyRampSamples,0);

@@ -1,0 +1,264 @@
+{
+  "browser": "151.0.7922.34",
+  "hashes": {
+    "voyage044.mjs": "441a603a0ba9dc4ae9305fe687539f4789ea9ba503fb5787daa123899c69202a",
+    "photo-scene.mjs": "1d17ef3dabd08672b939e91b691d070e56f528c05ff0770fe9c0e48b909c1002",
+    "three-world.mjs": "4f37ab08600a841f444d510128784fa8d3c8b7eabec979bd5b479d67c3c4c7e4",
+    "public/scene3d/ferry.glb": "48aa6ca41ddf629e5ba27db1e0e60160e7dcc8bf941238c1343c6108f8092882",
+    "public/scene3d/sea.png": "5d238c6bcbb8c167c347709ef1bbe5d6e134b84018aaa43cfb4413e19a8d9927"
+  },
+  "hz": 1200,
+  "duration": 1.52,
+  "headway": 0.97,
+  "cases": [
+    {
+      "plan": [
+        "depart",
+        "depart"
+      ],
+      "frames": 190,
+      "sameBerthTwoHullsFrames": 0,
+      "overlapSailingFrames": 183,
+      "noMooredFrames": 188,
+      "biggestHullStep": 0.16238463386555219,
+      "jobs": [
+        {
+          "start": 0.025,
+          "end": 1.545,
+          "kind": "depart",
+          "dock": 0,
+          "key": "0:0"
+        },
+        {
+          "start": 0.025,
+          "end": 1.545,
+          "kind": "depart",
+          "dock": 1,
+          "key": "1:0"
+        }
+      ]
+    },
+    {
+      "plan": [
+        "arrive",
+        "arrive"
+      ],
+      "frames": 190,
+      "sameBerthTwoHullsFrames": 0,
+      "overlapSailingFrames": 183,
+      "noMooredFrames": 185,
+      "biggestHullStep": 0.10022197403584698,
+      "jobs": [
+        {
+          "start": 1.60833333333333,
+          "end": 3.1283333333333303,
+          "kind": "arrive",
+          "dock": 0,
+          "key": "0:0"
+        },
+        {
+          "start": 1.60833333333333,
+          "end": 3.1283333333333303,
+          "kind": "arrive",
+          "dock": 1,
+          "key": "1:0"
+        }
+      ]
+    },
+    {
+      "plan": [
+        "depart",
+        "arrive"
+      ],
+      "frames": 189,
+      "sameBerthTwoHullsFrames": 0,
+      "overlapSailingFrames": 183,
+      "noMooredFrames": 183,
+      "biggestHullStep": 0.16238463386555574,
+      "jobs": [
+        {
+          "start": 3.191666666666658,
+          "end": 4.711666666666658,
+          "kind": "depart",
+          "dock": 0,
+          "key": "0:0"
+        },
+        {
+          "start": 3.191666666666658,
+          "end": 4.711666666666658,
+          "kind": "arrive",
+          "dock": 1,
+          "key": "1:0"
+        }
+      ]
+    },
+    {
+      "plan": [
+        "arrive",
+        "depart"
+      ],
+      "frames": 189,
+      "sameBerthTwoHullsFrames": 0,
+      "overlapSailingFrames": 183,
+      "noMooredFrames": 183,
+      "biggestHullStep": 0.162384633865558,
+      "jobs": [
+        {
+          "start": 4.766666666666692,
+          "end": 6.286666666666692,
+          "kind": "arrive",
+          "dock": 0,
+          "key": "0:0"
+        },
+        {
+          "start": 4.766666666666692,
+          "end": 6.286666666666692,
+          "kind": "depart",
+          "dock": 1,
+          "key": "1:0"
+        }
+      ]
+    },
+    {
+      "plan": [
+        "swap",
+        "moored"
+      ],
+      "frames": 306,
+      "sameBerthTwoHullsFrames": 66,
+      "overlapSailingFrames": 66,
+      "noMooredFrames": 0,
+      "biggestHullStep": 0.162384633865558,
+      "jobs": [
+        {
+          "start": 6.341666666666771,
+          "end": 7.861666666666771,
+          "kind": "depart",
+          "dock": 0,
+          "key": "0:0"
+        },
+        {
+          "start": 7.3116666666667705,
+          "end": 8.83166666666677,
+          "kind": "arrive",
+          "dock": 0,
+          "key": "0:1"
+        }
+      ]
+    },
+    {
+      "plan": [
+        "moored",
+        "swap"
+      ],
+      "frames": 306,
+      "sameBerthTwoHullsFrames": 66,
+      "overlapSailingFrames": 66,
+      "noMooredFrames": 0,
+      "biggestHullStep": 0.16238463386553958,
+      "jobs": [
+        {
+          "start": 8.891666666666804,
+          "end": 10.411666666666804,
+          "kind": "depart",
+          "dock": 1,
+          "key": "1:0"
+        },
+        {
+          "start": 9.861666666666805,
+          "end": 11.381666666666804,
+          "kind": "arrive",
+          "dock": 1,
+          "key": "1:1"
+        }
+      ]
+    },
+    {
+      "plan": [
+        "swap",
+        "swap"
+      ],
+      "frames": 607,
+      "sameBerthTwoHullsFrames": 132,
+      "overlapSailingFrames": 132,
+      "noMooredFrames": 0,
+      "biggestHullStep": 0.16243177548802168,
+      "jobs": [
+        {
+          "start": 11.44166666666666,
+          "end": 12.961666666666659,
+          "kind": "depart",
+          "dock": 0,
+          "key": "0:0"
+        },
+        {
+          "start": 12.41166666666666,
+          "end": 13.93166666666666,
+          "kind": "arrive",
+          "dock": 0,
+          "key": "0:1"
+        },
+        {
+          "start": 13.951666666666659,
+          "end": 15.471666666666659,
+          "kind": "depart",
+          "dock": 1,
+          "key": "1:0"
+        },
+        {
+          "start": 14.92166666666666,
+          "end": 16.44166666666666,
+          "kind": "arrive",
+          "dock": 1,
+          "key": "1:1"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "pass": true,
+    "sweptHullWater": [
+      {
+        "dock": 0,
+        "out": false,
+        "minMask": 255,
+        "nonWaterPixels": 0,
+        "pixels": 219398
+      },
+      {
+        "dock": 0,
+        "out": true,
+        "minMask": 243,
+        "nonWaterPixels": 0,
+        "pixels": 225828
+      },
+      {
+        "dock": 1,
+        "out": false,
+        "minMask": 255,
+        "nonWaterPixels": 0,
+        "pixels": 219439
+      },
+      {
+        "dock": 1,
+        "out": true,
+        "minMask": 255,
+        "nonWaterPixels": 0,
+        "pixels": 225859
+      }
+    ],
+    "continuousCrossBerthMinGap": 0.2702151416774984,
+    "sameBerthMinGap": 0.37143034046993517,
+    "admissiblePhasePairs": 438906,
+    "frameSpacing": 0.0008333333333333334,
+    "conservativeBodyPadding": 0.08029932485157007,
+    "conservativeSpeedBound": 63.622330537797005,
+    "sourceMask": [
+      1080,
+      1920
+    ],
+    "chartLimit": "Chart covers viewport only; offscreen sea has no authored land mask."
+  },
+  "errors": [],
+  "pass": true
+}
