@@ -1,0 +1,260 @@
+{
+  "method": "Every 1/60s inspect real Three.js car transforms, including convex ground projections of the actual banked GLB body. Seeded legal decisions and blocked taps, zero-delay through slow inputs; terminal wins and losses. Finite stress, not all tap histories or arbitrary subframe phases.",
+  "baseline": true,
+  "rapid": true,
+  "aid": false,
+  "initialSeed": "level*101+91; LCG 1664525/1013904223; unbiased uniform legal choice in all unaided trials",
+  "rows": [
+    {
+      "n": 24,
+      "grantedBays": 0,
+      "permittedCranes": 0,
+      "undoCount": 0,
+      "restartCount": 0,
+      "airborneFrames": 0,
+      "maxAirborneRearward": 0,
+      "airborneUpperClearPairs": 0,
+      "firstBack": {
+        "car": "c2_1",
+        "game": 19,
+        "t": 6.949999999999981,
+        "history": [
+          "drive:c2_1",
+          "drive:c2_2",
+          "drive:c3_0",
+          "drive:c1_1",
+          "drive:c1_2",
+          "drive:c1_0",
+          "drive:c0_2",
+          "drive:c3_2",
+          "drive:c0_0",
+          "drive:c0_1",
+          "drive:c3_1"
+        ]
+      },
+      "firstReject": null,
+      "states": 0,
+      "edges": 495,
+      "terminalPaths": "0",
+      "allLegalPrefixes": "0",
+      "restoreAlternatives": 0,
+      "games": 120,
+      "failedGames": 120,
+      "wins": 8,
+      "refused": 0,
+      "frames": 52771,
+      "roadPairs": 106874,
+      "allPairs": 679520,
+      "allJobs": 526,
+      "waitDepartures": [
+        4,
+        27
+      ],
+      "maxSingleBackstep": 0.020583333311247266,
+      "maxBackstroke": 4.947032757943958,
+      "maxStationaryWaitMotion": 0,
+      "minGap": 0.013756181818239538,
+      "minRamp": 0.01999066191780441,
+      "maxActiveRoad": 4,
+      "maxYaw": 935.4161110983007,
+      "rampNotReady": 0,
+      "freezeErrors": 0,
+      "yields": 0,
+      "blockedTaps": 236,
+      "blockedFrames": 0,
+      "maxBlockedStroke": 0,
+      "meshCheckedPairs": 1312,
+      "meshContacts": 0,
+      "meshRampOverhangs": 136,
+      "contacts": 0,
+      "rampOverhangs": 0,
+      "issues": [
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.3333333333333335,
+          "car": "c2_1",
+          "omega": 456.587223733263
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.35,
+          "car": "c2_1",
+          "omega": 536.5810837657081
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.3666666666666667,
+          "car": "c2_1",
+          "omega": 585.4157000109433
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.3833333333333333,
+          "car": "c2_1",
+          "omega": 593.6462908287041
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.4,
+          "car": "c2_1",
+          "omega": 558.2718090934687
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.4166666666666665,
+          "car": "c2_1",
+          "omega": 490.14961649049076
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.4166666666666665,
+          "car": "c3_0",
+          "omega": 324.4015408775586
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.4333333333333331,
+          "car": "c2_1",
+          "omega": 382.0950996422634
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.4333333333333331,
+          "car": "c3_0",
+          "omega": 344.93328397107405
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.7666666666666653,
+          "car": "c2_1",
+          "omega": 495.6602660236274
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.7833333333333319,
+          "car": "c2_1",
+          "omega": 563.4219962336837
+        },
+        {
+          "type": "excessive rendered yaw rate",
+          "id": "c1_1",
+          "history": [
+            "drive:c0_0",
+            "drive:c2_1",
+            "drive:c3_0",
+            "drive:c1_1"
+          ],
+          "gameIndex": 0,
+          "clock": 1.7999999999999985,
+          "car": "c2_1",
+          "omega": 588.3677189963296
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "hashes": {
+    "rework-core.mjs": "46a5881604786489e812da120edbb445661def7ff6c216283d5ab179d46053fd",
+    "rework-levels.mjs": "85da5bb64db38df99abe75b3891c534a6fb31d3335d159f8328ba4853cebc426",
+    "photo-scene.mjs": "817cab587f5c08f6232f580416b8264d076659a755472b62479fbc8345997f4e",
+    "three-paths.mjs": "3ba69781a896ac9f852966c883799c553c386d225509a170702c0df08a27e87b",
+    "three-world.mjs": "8a60262c87618c9c12ca8d6b3456006896f7f6adf5da9b3c8409b474b7751e31",
+    "waiting-slots.mjs": "e613f1bc292ce8a057588c37aeec74e4ed92e4f5fb8cb668aae7b5f848883d46",
+    "three-forward-atlas.json": "3cad75a9824cce874f40d49a64c0a3b65a1d9008e2e64f93dd5171a7cd20bf0a",
+    "three-atlas.json": "577b96b3447f267ef1def1338162646e5825892ed8d726fc9690401647abe511",
+    "traffic044.mjs": "bac1cd1a2c9e4917f6e5ac136056558079026fb605a50d7e39fb688012742bb2",
+    "motion044.mjs": "1b0864790ea82a65c89123f6656e58437d945d644b5f3a2ae3ec24775adc2333",
+    "voyage044.mjs": "850c7ccbd207b06f4d05d22a339fd462ba45aa1f65a6e89237755dfa2bcd160c"
+  },
+  "browser": "151.0.7922.34",
+  "negativeControlReproduced": true,
+  "pass": false
+}

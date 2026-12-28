@@ -1,4 +1,7 @@
 import {initial,dispatch,tow,extraBay} from './rework-core.mjs';
+import parkingPolicy from './waiting-allocator045.json' with {type:'json'};
+import canonicalLayout from './waiting-restore045.json' with {type:'json'};
+import {assistKey043} from './three-tow-policy.mjs';
 // Display-only waiting bays. The logical waiting queue and the price/capacity
 // never change. Numeric IDs are world-space parking positions, zero from left.
 const layouts=[
@@ -7,11 +10,17 @@ const layouts=[
  [0,1,3],[3,4],[3,4],[3,4],[0,1],[3,4]
 ].map(Object.freeze);
 const num=s=>s?.number??Number(String(s?.levelId??s?.id??'').match(/(\d+)$/)?.[1]);
-export const usesForwardBays=s=>num(s)>=1&&num(s)<=layouts.length;
+// All campaign states, including daily/replayed levels, use one traffic engine.
+export const usesForwardBays=s=>!!s;
+const adaptive=s=>!(s?.waitingLayout??layouts[num(s)-1]);
+const bestSlots=d=>d===1?[3,4,0,1,2]:[0,1,3,4,2];
 export const slotDock=n=>n===0||n===1?0:n===3||n===4?1:-1;
-export function openWaitingSlots(s){
+export function openWaitingSlots(s,physicalSlots=null){
  const base=s?.waitingLayout??layouts[num(s)-1];
- if(!base)return Array.from({length:s.waitingCapacity},(_,i)=>i);
+ if(!base){
+  const ids=physicalSlots instanceof Map?[...physicalSlots.values()]:s.waiting?[...restoreWaitingSlots(s).values()]:[];
+  return [...new Set([...ids.filter(i=>Number.isInteger(i)&&i>=0),...bestSlots(0)])].slice(0,s.waitingCapacity);
+ }
  if(s.extraSlotUsed||s.waitingCapacity>base.length)return [...base,2];
  return [...base];
 }
@@ -40,6 +49,13 @@ export function preferredDock(s,car){
 }
 export function chooseWaitingSlot(s,car,occupied){
  const used=new Set(occupied instanceof Map?occupied.values():occupied||[]);
+ if(adaptive(s)){
+   const d=preferredDock(s,car),id=typeof car==='string'?car:car.id;
+   const source=s.cars.find(c=>c.id===id);
+   if(source&&occupied instanceof Map){const key=assistKey043(s)+';'+s.waiting.map(c=>occupied.get(c.id)??'x').join('')+';'+(4*source.y+source.x).toString(16);
+    const n=parkingPolicy[s.levelId]?.[key];if(Number.isInteger(n)&&!used.has(n))return n;}
+   return bestSlots(d).find(i=>!used.has(i))??-1;
+ }
  const slots=openWaitingSlots(s);
  if(!usesForwardBays(s))return slots.find(i=>!used.has(i))??-1;
  const d=preferredDock(s,car);
@@ -50,6 +66,10 @@ export function chooseWaitingSlot(s,car,occupied){
  return -1;
 }
 export function restoreWaitingSlots(s){
+ // Old saves normally have full commands; this backup covers callers that
+ // only have the current board. Use a physically reachable bay arrangement.
+ const known=canonicalLayout[s.levelId]?.[assistKey043(s)];
+ if(typeof known==='string'&&known.length===s.waiting.length)return new Map(s.waiting.map((v,i)=>[v.id,+known[i]]));
  const m=new Map();for(const car of s.waiting)m.set(car.id,chooseWaitingSlot(s,car,m));return m;
 }
 

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {HarborScene} from '../../photo-scene.mjs';
-import {FERRY_LEG_044,FERRY_RAMP_044,ferryPose044,apronIntervals044} from '../../voyage044.mjs';
+import {FERRY_LEG_044,FERRY_RAMP_044,FERRY_LEG_045,FERRY_HEADWAY_045,ferryPose044,apronIntervals044} from '../../voyage044.mjs';
 import {w} from '../campaign043/geometry-masks.mjs';
 const near=(x,y)=>assert(Math.abs(x-y)<1e-8,x+' != '+y);
 function fixture(){
@@ -16,10 +16,10 @@ test('both legs are symmetric, continuously moving in the original sea corridor;
  near(ferryPose044(0,true).fraction,0);near(ferryPose044(T,true).fraction,1);near(ferryPose044(T,false).fold,0);
  const d=ferryPose044(S/2,true),r=ferryPose044(T-S/2,false);for(const p of [d,r]){near(p.fold,.5);assert(p.fraction>0&&p.fraction<1)}
 });
-test('physical boarding gates only its own dock; berth opens after docking; replacement takes 4.50 seconds',()=>{
+test('physical boarding gates only its own dock; berth opens after docking; replacement starts before prior sailing finishes',()=>{
  const s=fixture();s.lastUse.set('0:0',2);s.apronUse[1]=.9;
- s.voyage('0:0',0,true,.05);s.voyage('1:0',1,true,.05);s.voyage('1:1',1,false,.05);const [l,o,i]=s.boatJobs;
- near(l.start,2);near(o.start,.9);near(i.start,o.end+.02);near(i.end-o.start,4.50);near(s.berthReady.get('1:1'),i.end+.02);assert(l.start<o.end&&o.start<l.end);
+ s.voyage('0:0',0,true,.05,{hasReplacement:false});s.voyage('1:0',1,true,.05,{hasReplacement:true});s.voyage('1:1',1,false,.05);const [l,o,i]=s.boatJobs;
+ near(l.start,2);near(o.start,.9);near(i.start,o.start+FERRY_HEADWAY_045);assert(i.start<o.end);near(i.end-o.start,FERRY_LEG_045+FERRY_HEADWAY_045);near(s.berthReady.get('1:1'),i.end+.02);assert(l.start<o.end&&o.start<l.end);
 });
 test('a relay stays locked during approach until physical pilot delivery and its normal opening',()=>{
  const s=fixture(),f={userData:{spec:{releaseBy:'key-car'}}},T=FERRY_LEG_044;

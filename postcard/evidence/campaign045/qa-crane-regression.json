@@ -1,0 +1,245 @@
+{
+  "stage": "Development regression and fix, NOT final release acceptance. Same seven levels and random seeds. Missing certificates in three unrelated aid trajectories remained at this checkpoint; consult final test.",
+  "before": {
+    "hashes": {
+      "rework-core.mjs": "46a5881604786489e812da120edbb445661def7ff6c216283d5ab179d46053fd",
+      "rework-levels.mjs": "85da5bb64db38df99abe75b3891c534a6fb31d3335d159f8328ba4853cebc426",
+      "photo-scene.mjs": "fb5334920720b148639db4ac8783bd61ea682fb4f8cb8bf0296814f2d101017d",
+      "three-paths.mjs": "a65a7cfbe5b4ca3d2b6dbe06af1d8b4324f05caa256f54beeda58232beb7efd4",
+      "three-world.mjs": "4f37ab08600a841f444d510128784fa8d3c8b7eabec979bd5b479d67c3c4c7e4",
+      "waiting-slots.mjs": "7415991e4b878fc6e05a9edd37b9e4f1bd583ca5f639828dfabea3109d8fc2da",
+      "three-forward-atlas.json": "e89f9a71ab966ef07e578fb94728a85db7b3cab6cb9bb8b6f5d494ec53627c56",
+      "three-atlas.json": "577b96b3447f267ef1def1338162646e5825892ed8d726fc9690401647abe511",
+      "three-tow-policy.mjs": "e104232a75938be5003181b417857a31fa0bc69a8871df8a8ffbd6c159ea920a",
+      "three-tow-043.json": "8bf762f8065b1e7f92c3635f4bc28d410535ce938d98e6c27e7879d367ee4c6a",
+      "three-extra-043.json": "b5321d818dd3a7cff269bcd280bd32e1905e1ad8b73d2d12d7b1a7ef51bb9d82",
+      "photo-main.mjs": "630ddf55872fcbc7a62c536cc6553da3cff40c4b86220b3acd7034efe0babe8a",
+      "traffic044.mjs": "38dd3feded173f71713b4f4fb127d202b3ff216fa3ca7def32e16a3ab2722081",
+      "motion044.mjs": "1b0864790ea82a65c89123f6656e58437d945d644b5f3a2ae3ec24775adc2333",
+      "voyage044.mjs": "441a603a0ba9dc4ae9305fe687539f4789ea9ba503fb5787daa123899c69202a",
+      "waiting-allocator045.json": "cdbc4dbf85341e5d2c69e7b3daf02d00d162af76a1bb9fd8fe3dd203362e7251",
+      "waiting-restore045.json": "7804d486ab3b183462ad0d5f4b6ba1feebb806e61d3734af424f8d57ecb0b0b9"
+    },
+    "totals": {
+      "levels": 7,
+      "randomGames": 21,
+      "wins": 4,
+      "frameSamples": 10113,
+      "failedGames": 7,
+      "refused": 7,
+      "permittedDecisions": 129,
+      "contacts": 0,
+      "meshedContacts": 0,
+      "maxBackstroke": 4.231262932849254e-05,
+      "backstrokesOver0001": 0,
+      "backstrokesOver005": 0,
+      "backstrokesAboardTransition": 0,
+      "maxYaw": 319.99994000008087,
+      "hullOverhangs": 0,
+      "rampNotReady": 0,
+      "peakConcurrentRoad": 8,
+      "airborneUpperClearPairs": 4668,
+      "projectedButVerticallyClearCrane": 276,
+      "maxAirborneRearward": 0,
+      "grantedBays": 13,
+      "usedCranes": 14,
+      "undos": 13,
+      "restarts": 2,
+      "noMooredWithWaiting": 150,
+      "noHullNearRampWithWaiting": 127,
+      "maxNoMooredWithWaitingSeconds": 2.499999999999996,
+      "overlappingSameBerthFrames": 561,
+      "noMooredCauses": {
+        "terminalGone": 62,
+        "terminalDeparting": 88,
+        "other": 0
+      }
+    }
+  },
+  "after": {
+    "hashes": {
+      "rework-core.mjs": "46a5881604786489e812da120edbb445661def7ff6c216283d5ab179d46053fd",
+      "rework-levels.mjs": "85da5bb64db38df99abe75b3891c534a6fb31d3335d159f8328ba4853cebc426",
+      "photo-scene.mjs": "1c4803d6e785e6cbbbbcc50282319e856fcd9275fc06ec2ee789a4912f03a892",
+      "three-paths.mjs": "a65a7cfbe5b4ca3d2b6dbe06af1d8b4324f05caa256f54beeda58232beb7efd4",
+      "three-world.mjs": "4f37ab08600a841f444d510128784fa8d3c8b7eabec979bd5b479d67c3c4c7e4",
+      "waiting-slots.mjs": "7415991e4b878fc6e05a9edd37b9e4f1bd583ca5f639828dfabea3109d8fc2da",
+      "three-forward-atlas.json": "e89f9a71ab966ef07e578fb94728a85db7b3cab6cb9bb8b6f5d494ec53627c56",
+      "three-atlas.json": "577b96b3447f267ef1def1338162646e5825892ed8d726fc9690401647abe511",
+      "three-tow-policy.mjs": "e104232a75938be5003181b417857a31fa0bc69a8871df8a8ffbd6c159ea920a",
+      "three-tow-043.json": "8bf762f8065b1e7f92c3635f4bc28d410535ce938d98e6c27e7879d367ee4c6a",
+      "three-extra-043.json": "b5321d818dd3a7cff269bcd280bd32e1905e1ad8b73d2d12d7b1a7ef51bb9d82",
+      "photo-main.mjs": "630ddf55872fcbc7a62c536cc6553da3cff40c4b86220b3acd7034efe0babe8a",
+      "traffic044.mjs": "780f2573f6a7d1de9498796ddf0f8ec33fde86ae370dd94709ffe71b5247bca5",
+      "motion044.mjs": "1b0864790ea82a65c89123f6656e58437d945d644b5f3a2ae3ec24775adc2333",
+      "voyage044.mjs": "441a603a0ba9dc4ae9305fe687539f4789ea9ba503fb5787daa123899c69202a",
+      "waiting-allocator045.json": "cdbc4dbf85341e5d2c69e7b3daf02d00d162af76a1bb9fd8fe3dd203362e7251",
+      "waiting-restore045.json": "7804d486ab3b183462ad0d5f4b6ba1feebb806e61d3734af424f8d57ecb0b0b9"
+    },
+    "totals": {
+      "levels": 7,
+      "randomGames": 21,
+      "wins": 3,
+      "frameSamples": 9169,
+      "failedGames": 3,
+      "refused": 3,
+      "permittedDecisions": 135,
+      "contacts": 0,
+      "meshedContacts": 0,
+      "maxBackstroke": 3.746475061117138e-05,
+      "backstrokesOver0001": 0,
+      "backstrokesOver005": 0,
+      "backstrokesAboardTransition": 0,
+      "maxYaw": 319.99994000008087,
+      "hullOverhangs": 0,
+      "rampNotReady": 0,
+      "peakConcurrentRoad": 8,
+      "airborneUpperClearPairs": 2568,
+      "projectedButVerticallyClearCrane": 88,
+      "maxAirborneRearward": 0,
+      "grantedBays": 12,
+      "usedCranes": 14,
+      "undos": 14,
+      "restarts": 5,
+      "noMooredWithWaiting": 150,
+      "noHullNearRampWithWaiting": 127,
+      "maxNoMooredWithWaitingSeconds": 2.499999999999996,
+      "overlappingSameBerthFrames": 429,
+      "noMooredCauses": {
+        "terminalGone": 62,
+        "terminalDeparting": 88,
+        "other": 0
+      }
+    }
+  },
+  "beforeFailures": [
+    [
+      80,
+      [
+        [
+          "No safe temporal road reservation for c0_0",
+          [
+            "tow:c0_1",
+            "drive:c0_0"
+          ]
+        ]
+      ]
+    ],
+    [
+      90,
+      [
+        [
+          "No certified quay lane for c1_0",
+          [
+            "drive:c3_0",
+            "drive:c2_0",
+            "UNDO",
+            "drive:c3_1",
+            "drive:c0_0",
+            "drive:c1_0"
+          ]
+        ],
+        [
+          "No certified quay lane for c1_0",
+          [
+            "tow:c0_2",
+            "drive:c3_0",
+            "UNDO",
+            "drive:c3_0",
+            "drive:c0_0",
+            "drive:c1_0"
+          ]
+        ]
+      ]
+    ],
+    [
+      100,
+      [
+        [
+          "No safe temporal road reservation for c2_0",
+          [
+            "tow:c3_0",
+            "drive:c2_0"
+          ]
+        ],
+        [
+          "No safe temporal road reservation for c2_0",
+          [
+            "tow:c3_0",
+            "drive:c2_0"
+          ]
+        ]
+      ]
+    ],
+    [
+      10,
+      [
+        [
+          "No safe temporal road reservation for c0_0",
+          [
+            "tow:c0_1",
+            "drive:c0_0"
+          ]
+        ]
+      ]
+    ],
+    [
+      30,
+      [
+        [
+          "No safe temporal road reservation for c0_0",
+          [
+            "tow:c0_1",
+            "drive:c0_0"
+          ]
+        ]
+      ]
+    ]
+  ],
+  "afterFailures": [
+    [
+      100,
+      [
+        [
+          "No certified quay lane for c3_1",
+          [
+            "tow:c0_1",
+            "drive:c3_0",
+            "UNDO",
+            "drive:c3_0",
+            "drive:c0_0",
+            "drive:c0_2",
+            "drive:c3_1"
+          ]
+        ]
+      ]
+    ],
+    [
+      90,
+      [
+        [
+          "No certified quay lane for c1_0",
+          [
+            "drive:c3_0",
+            "drive:c2_0",
+            "UNDO",
+            "drive:c3_1",
+            "drive:c0_0",
+            "drive:c1_0"
+          ]
+        ],
+        [
+          "No certified quay lane for c1_0",
+          [
+            "tow:c0_2",
+            "drive:c3_0",
+            "UNDO",
+            "drive:c3_0",
+            "drive:c0_0",
+            "drive:c1_0"
+          ]
+        ]
+      ]
+    ]
+  ]
+}

@@ -23,7 +23,7 @@ const dailyNumber=()=>{const d=dayUTC();return dailyLevel(d,levels.length,profil
 const attemptKey=()=>mode==='daily'?'d:'+date:'c:'+number;
 function persist(){try{portal.setItem(SAVE_KEY,JSON.stringify(profile))}catch{}}
 function save(){if(!state)return;
- if(committed)delete profile.attempts[attemptKey()];else profile.attempts[attemptKey()]={id:level.id,...(number<=20?{board:boardStamp(level)}:{}),commands:commands.map(x=>({...x})),undos,assists,tows};
+ if(committed)delete profile.attempts[attemptKey()];else profile.attempts[attemptKey()]={id:level.id,board:boardStamp(level),commands:commands.map(x=>({...x})),undos,assists,tows};
  for(const k of Object.keys(profile.attempts))if(k.startsWith('d:')&&k!=='d:'+dayUTC())delete profile.attempts[k];
  persist();
 }
@@ -55,7 +55,7 @@ function open(n,m='campaign',restore=true,review=false){
  if(m==='campaign'&&!profile.records[n])profile.lastLevel=n;
  if(mode==='daily')pinDaily(profile,date,number);
  const a=restore?profile.attempts[attemptKey()]:null;
- let incompatible=!!(a?.commands?.length&&number<=20&&!compatibleAttempt(level,a));
+ let incompatible=!!(a?.commands?.length&&!compatibleAttempt(level,a));
  if(a&&!incompatible&&a.id===level.id){
   for(const cmd of a.commands)if(!applySaved(cmd)){incompatible=true;break;}
   undos=Math.min(999,Number(a.undos)||0);assists=Math.min(999,Number(a.assists)||0);tows=Math.min(999,Number(a.tows)||0);

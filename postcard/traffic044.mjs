@@ -56,7 +56,13 @@ function jobTimeline(jobs,id,now,releaseAt){
    a.sort((x,y)=>x.start-y.start);const j0=a[0];
    if(j0.start>now)seg.push(stop(poseAt(j0.drive,0),now,j0.start));
    for(let i=0;i<a.length;i++){
-     const j=a[i],next=a[i+1];if(j.end>=now)seg.push(moving(j.drive,j.start,j.end));
+     const j=a[i],next=a[i+1];if(j.end>=now){
+       // Crane transfer holds the road exclusively. While fully suspended
+       // above the chassis-height envelope, it can pass over a parked car;
+       // keep its vertical lift/landing footprint and the usual parked tails.
+       if(j.drive.tow&&j.drive.groundSegments){for(const [lo,hi] of j.drive.groundSegments)if(j.start+hi>=now)seg.push(stop(poseAt(j.drive,lo),j.start+lo,j.start+hi));}
+       else seg.push(moving(j.drive,j.start,j.end));
+     }
      const release=releaseAt?.(j);const expires=Math.min(next?.start??Infinity,Number.isFinite(release)?release:Infinity);
      if(expires>Math.max(j.end,now))seg.push(stop(poseAt(j.drive,duration(j.drive)),Math.max(j.end,now),expires));
    }
@@ -107,10 +113,10 @@ function approachCoast(base,gate,maxDelay){
  const speed=Array.from({length:n+1},(_,i)=>base.sample(i*step).speed);if(speed.some(v=>!Number.isFinite(v)))return null;
  const gain=Array.from({length:n+1},(_,i)=>{
    const u=i*step,v=Math.min(speed[i],speed[Math.max(0,i-1)],speed[Math.min(n,i+1)]);
-   const surplus=Math.max(0,(v-1.55)/1.55);return ease(clamp(u/edge,0,1))*ease(clamp((gate-u)/edge,0,1))*surplus*surplus/(surplus+.11);
+   const surplus=Math.max(0,(v-0.78)/0.78);return ease(clamp(u/edge,0,1))*ease(clamp((gate-u)/edge,0,1))*surplus*surplus/(surplus+.11);
  });
  const norm=gain.reduce((sum,y,i)=>i?sum+(gain[i-1]+y)*step*.5:sum,0);
- const delay=Math.min(1.5,maxDelay,norm);if(delay<.10)return null;
+ const delay=Math.min(8.0,maxDelay,norm);if(delay<.10)return null;
  const factor=delay/norm,sum=[0],wall=[0];
  for(let i=0;i<n;i++){sum.push(sum[i]+factor*step*(gain[i]+gain[i+1])*.5);wall.push((i+1)*step+sum[i+1]);}
  const f=(i,q)=>{const a=gain[i],dv=gain[i+1]-a;return sum[i]+factor*step*(a*q+dv*q*q*q*(1-q*.5));};
@@ -125,24 +131,70 @@ function approachCoast(base,gate,maxDelay){
  };
  return warped(base,delay,wallAt,inverse,{approachDelay:delay});
 }
-export function reserveDrive044({jobs=[],id,drive,now=0,earliest=now,minEnd=-Infinity,gateTime=-Infinity,gateOffset=duration(drive),releaseAt,allowYield=true}){
+// Physical staging: real deceleration to a full stop before
+// an occupied ramp/crossing. The resulting drive goes through the full SAT scheduler.
+// A stopped car is stationary in idle stats; no trickle or cosmetic motion.
+function stageBeforeGate(drive, anchor, slowdown, delay){
+ const b=slowdown, T=duration(drive), start=anchor-b/2;
+ if(start<.08||anchor+b/2>T-.06||delay<b+.12)return null;
+ const hold=delay-b;const q0=start+b,q1=q0+hold,last=q1+b;
+ const sm=x=>x*x*(3-2*x),I=x=>x*x*x*(1-x*.5), inv=t=>{
+   if(t<=start) return [Math.max(0,t),1,0];
+   if(t<q0){const x=(t-start)/b;return[start+b*(x-I(x)),1-sm(x),-6*x*(1-x)/b]}
+   if(t<=q1)return[anchor,0,0];
+   if(t<last){const x=(t-q1)/b;return[anchor+b*I(x),sm(x),6*x*(1-x)/b]}
+   return [Math.min(T,t-delay),1,0];
+ };
+ const wallAt=u=>{if(u<=start)return u;if(u>=anchor+b/2)return u+delay;let lo=start,hi=last;for(let i=0;i<32;i++){const m=(lo+hi)/2;if(inv(m)[0]>=u)hi=m;else lo=m}return hi;};
+ return warped(drive,delay,wallAt,inv,{staged:true,stageWait:hold,stageLocal:anchor,wallAtEnd:u=>Math.abs(u-anchor)<1e-8?q1:wallAt(u)});
+}
+
+
+export function reserveDrive044({jobs=[],id,drive,now=0,earliest=now,minEnd=-Infinity,gateTime=-Infinity,gateOffset=duration(drive),releaseAt,blocked,extraUntil=now,allowYield=true}){
  const tl=jobTimeline(jobs,id,now,releaseAt),T=duration(drive);if(!Number.isFinite(T)||T<=0||!Number.isFinite(now)||!Number.isFinite(earliest))return null;
  const floor=d=>Math.max(tl.born,earliest,minEnd-duration(d),gateTime-(d.wallAt?d.wallAt(gateOffset):gateOffset));
  const first=floor(drive);if(!Number.isFinite(first))return null;let best=null;
  const test=(d,s)=>{
-   const v=conflict(tl,d,s,now);
+   const v=blocked?.(d,s)||conflict(tl,d,s,now);
    if(!v){const result={start:s,end:s+duration(d),drive:d};if(!best||result.end+.45*result.start<best.end+.45*best.start)best=result;}
    return v;
  };
  const tryApproach=(anchor)=>{
-   const budget=Math.min(1.5,first-Math.max(earliest,tl.born));if(!allowYield||drive.tow||!Number.isFinite(gateTime)||budget<.10||!anchor)return;
-   for(const scale of [1,.60,.32]){
-     const d=approachCoast(drive,clamp(gateOffset,0,T),budget*scale);if(!d)break;
-     const s=Math.max(floor(d),anchor.end-duration(d));if(s>=anchor.start-.06||s+duration(d)>anchor.end+.001)continue;if(!test(d,s))break;
+   if(!allowYield||drive.tow||!anchor)return;
+   const budget=Math.min(8,anchor.start-Math.max(earliest,tl.born));
+   if(budget<.10)return;
+   // If the bottleneck is another reserved vehicle rather than the berth,
+   // allow the whole first leg to carry a real approach at walking speed.
+   const bound=Number.isFinite(gateTime)&&gateTime>earliest?clamp(gateOffset,0,T):T;
+   const pts=[bound,.66*bound,.39*bound];
+   for(const to of pts)for(const scale of [1,.60,.32]){
+     const d=approachCoast(drive,to,budget*scale);if(!d)continue;
+     const s=Math.max(floor(d),anchor.end-duration(d));if(s>=best.start-.06||s+duration(d)>anchor.end+.001)continue;
+     if(!test(d,s)&&best.start<earliest+.05)return;
    }
  };
- const initial=test(drive,first);if(!initial){tryApproach(best);return best;}
- let serial=Math.max(first,tl.latest+.025);for(const seg of tl.seg)if(Number.isFinite(seg.end))serial=Math.max(serial,seg.end+.005);
+ const tryStage=()=>{
+   if(!allowYield||drive.tow||!best||!drive.sample)return;
+   const anchor=best,safe=best.start,firstBorn=Math.max(earliest,tl.born);
+   if(safe-firstBorn<1.10)return;
+   const bg=anchor.drive,rg=bg.wallAt?bg.wallAt(gateOffset):gateOffset;const total=duration(bg),lo=bg.pose(0),upper=Math.max(.35,Math.min(total-.38,Number.isFinite(gateTime)?rg-.22:total-.38));
+   const span=Math.min(safe-firstBorn,14);
+   const attempts=[1,.90,.76,.64,.51,.40,.30,.21];
+   for(const a of [.70,.45,.88,.29,.56,.78,.36,.95,.20]){
+     const at=upper*a,p=bg.pose(at);
+     if(Math.hypot((p.x??p.p.x)-(lo.x??lo.p.x),(p.z??p.p.z)-(lo.z??lo.p.z))<.62)continue;
+     const b=Math.min(.62,at-.08,(upper-at)*1.8);
+     if(b<.25)continue;
+     for(const z of attempts){const delay=span*z,stage=stageBeforeGate(bg,at,b,delay);if(!stage)continue;if(bg.wallAt){const local=stage.wallAt,localEnd=stage.wallAtEnd;stage.wallAt=u=>local(bg.wallAt(u));stage.wallAtEnd=u=>localEnd(bg.wallAtEnd?.(u)??bg.wallAt(u));}
+       const t=Math.max(floor(stage),anchor.end-duration(stage));if(t>=best.start-.24||t+duration(stage)>anchor.end+.001)continue;
+       if(!test(stage,t)&&t<firstBorn+.05)return;
+     }
+   }
+ };
+
+
+ const initial=test(drive,first);if(!initial){tryApproach(best);tryStage();return best;}
+ let serial=Math.max(first,tl.latest+.025,extraUntil+.025);for(const seg of tl.seg)if(Number.isFinite(seg.end))serial=Math.max(serial,seg.end+.005);
  for(let i=1;i<=200;i++){const s=Math.min(serial,first+i*.095);if(!test(drive,s)||s>=serial)break;}if(!best&&serial>first+200*.095)test(drive,serial);
  if(allowYield&&initial.active&&!drive.tow){
    const advance=Math.max(0,(best?.start??first+1.6)-first);
@@ -151,5 +203,5 @@ export function reserveDrive044({jobs=[],id,drive,now=0,earliest=now,minEnd=-Inf
      const s=Math.max(first+delta,floor(variant));if(best&&(s+duration(variant)+.45*s)>=best.end+.45*best.start)continue;test(variant,s);
    }
  }
- tryApproach(best);return best;
+ tryApproach(best);tryStage();return best;
 }

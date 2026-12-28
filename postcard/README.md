@@ -56,3 +56,6 @@ First 20 levels only: timetable-aware side bays, exact saved slot replay, certif
 
 ## 0.4.4 — lively traffic
 First 20 crossings: continuously checked concurrent road reservations, safe anticipatory approach, smooth bounded angular rate, immediate accepted-tap feedback and independent 4.5-second replacements. Level data, rules, balance, slot assignments, art and sounds untouched. See QA-0.4.4.md and evidence/campaign044 for matched timings and remaining idle limitation.
+
+## 0.4.5 — united traffic across all 100 crossings
+One forward-only traffic engine for the entire campaign, including the two paid assists and restoration/undo. Original waiting glyphs are moved to staggered physical bays; level data, rules, prices, rewards and scene style remain unchanged. Safe simultaneous ship passage, real anticipatory driving/coasting and bounded forward staging. See [QA-0.4.5.md](QA-0.4.5.md) and [matched comparison](evidence/campaign045/metrics-comparison.md) for all measured targets and the terminal-berth exception.

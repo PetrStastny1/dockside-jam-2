@@ -9,7 +9,12 @@ const clip=(v,l=0,h=1)=>Math.min(h,Math.max(l,v)), smooth=v=>(v=clip(v))*v*(3-2*
 const turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const v=(w,x,z)=>new w.THREE.Vector3(x,0,z);
 export function gridPoint(w,x,y){return v(w,-1.8+1.2*x,y<0?.29:1+1.24*y)}
-export function waitPoint(w,i){return w.P([197,319,470,590,711,815][i]??815,757)}
+// Capacity is logical, not physical geometry. Each waiting center falls between
+// parking columns; occupied bays never choke the entire exit lane of a column.
+// The same physical stopping line applies to every bay and every chapter.
+export const WAIT_LINE_045=-.16;
+export const WAIT_X_045=Object.freeze([-2.4,-1.2,0,1.2,2.4,2.92]);
+export function waitPoint(w,i){return new w.THREE.Vector3(WAIT_X_045[i]??WAIT_X_045[5],0,WAIT_LINE_045)}
 export function carSeparation(a,b){
   const ax=Math.cos(a.yaw),az=-Math.sin(a.yaw),bx=Math.cos(b.yaw),bz=-Math.sin(b.yaw),dx=b.x-a.x,dz=b.z-a.z;
   const c=Math.abs(ax*bx+az*bz),s=Math.abs(az*bx-ax*bz);
@@ -129,7 +134,30 @@ export function lookupAtlas(w,from,dest,ob,entries=atlas,speed=3.055){
  if(item.yield){q.yields=item.yield.flatMap(([slot,dz])=>{const car=ob.find(o=>(o.type||o.kind)==='wait'&&o.slot===slot);return car?[{id:car.id,from:{...car},to:{...car,z:car.z+dz}}]:[]});}
  q.verified=true;q.method=entries===forwardAtlas?'forward-atlas':'release-atlas';return q;
 }
-export function lookupForwardAtlas(w,from,dest,ob,speed=3.055){return lookupAtlas(w,from,dest,ob,forwardAtlas,speed);}
+// A grid ticket need not have its own baked point-to-deck record. If two
+// certified pieces use a vacant bay as their shared knot, all obstacles
+// remain static at the exact same poses. Decode both endpoints before
+// splicing: no gear change, stop, jump or new geometric corridor is added.
+export function lookupForwardAtlas(w,from,dest,ob,speed=3.055){
+ const direct=lookupAtlas(w,from,dest,ob,forwardAtlas,speed);if(direct)return direct;
+ if(from.type!=='grid'||dest.type!=='boat')return null;
+ const mask=maskFor(w,ob);if(mask==null)return null;const cat=atlasGeometry(w),dock=dest.dock?w.B:w.A;
+ const candidates=[];
+ for(let i=0;i<5;i++){
+  const p=waitPoint(w,i),mid={type:'wait',slot:i,x:p.x,z:p.z,yaw:0},mk=atlasKey(w,from,mid),tk=atlasKey(w,mid,dest);
+  if(mask&cat.loc.get(cellGeometryKey(mid)).bit)continue;
+  const fit=q=>(BigInt('0x'+q.mask)&mask)===0n,a=forwardAtlas[mk]?.find(fit),b=forwardAtlas[tk]?.find(fit);
+  if(a&&b)candidates.push({i,mid,mk,tk,a,b,d:Math.hypot(p.x-from.x,p.z-from.z)+Math.hypot(p.x-dock.x,p.z-dock.z)});
+ }
+ for(const v of candidates.sort((a,b)=>a.d-b.d)){
+  const read=(k,r)=>fromData(r.data??atlas[k][r.ref].data),l=read(v.mk,v.a),r=read(v.tk,v.b);
+  Object.assign(l[0],{x:from.x,z:from.z,yaw:from.yaw});Object.assign(l.at(-1),v.mid);
+  const end=w.SLOTS[dest.slot];Object.assign(r.at(-1),{x:dock.x+end.x,z:dock.z+end.z,yaw:0});
+  const q=forwardMotion044(w,l.concat(r.slice(1)),dock);
+  if(q.minNose>0){q.method='forward-bay-through';return q;}
+ }
+ return null;
+}
 export function lookupOverflowAtlas(w,from,dest,ob,speed=3.055){return lookupForwardAtlas(w,from,dest,ob,speed)||lookupAtlas(w,from,dest,ob,extra043,speed);}
 export function planDrive(w,{from,path=[],dest,obstacles=[],speed=3.055,recordRoute,noAtlas=false,disableYield=false,forwardOnly=w.forward043}){
  if(forwardOnly)return lookupForwardAtlas(w,from,dest,obstacles,speed); // Never fall back to a shunt or to a reversing cached path.

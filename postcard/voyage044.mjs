@@ -53,3 +53,83 @@ export function apronIntervals044(w,drive){
  });
  apronCache.set(drive,{w,intervals});return intervals;
 }
+
+// 0.4.5: same unaltered GLB and quay; hull exchanges split behind the mouth of
+// the navigable channel. Arrivals stay on the original dock axis. Departures
+// peel outward only near the open sea, never toward their sister berth.
+export const FERRY_LEG_045=1.52, FERRY_HEADWAY_045=.97, FERRY_RAMP_045=.50;
+const FPAD=.02, SERVICE=FERRY_LEG_045+FERRY_HEADWAY_045;
+export function ferryPose045(berth,dock,t,out){
+ const u=clamp(t/FERRY_LEG_045),distance=ease(out?u:1-u),z=berth.z-9.75*distance;
+ const q=clamp((-z-7.9)/2.8);
+ const dx=out?1.44*(2.8*(q*q*q-.5*q*q*q*q)+Math.max(0,-z-10.7)):0;
+ const slope=out?1.44*q*q*(3-2*q):0;
+ const hand=dock?1:-1; // departure and return never share a head-on offshore approach
+ const yaw=-hand*Math.atan(slope)*Math.min(1,dx*.26);
+ return {x:berth.x+hand*dx,z,yaw,fold:ease((out?t:FERRY_LEG_045-t)/FERRY_RAMP_045),fraction:distance};
+}
+export function renderVoyage045(w,j,t){
+ const out=j.kind==='depart',p=ferryPose045(j.dock?w.B:w.A,j.dock,t-j.start,out),f=j.b;
+ f.position.set(p.x,0,p.z);f.rotation.y=p.yaw;
+ const fo=f.foam.material.uniforms;
+ fo.wake.value=out?ease(Math.min((t-j.start)/.58,1)):.5*p.fraction;fo.lag.value=out?p.fraction*7:0;
+ return p;
+}
+// A car parked at a real P or booked to stop there, until its booked drive
+// out. This is independent of the logical queue which advances at tap time.
+function hasQuayQueueDuring(s,lo,hi){
+ const stops=new Map(),leaves=new Map();
+ for(const [id,c] of s.cars||[])if(c.visible&&c.userData?.status==='waiting')stops.set(id,s.clock);
+ for(const j of s.jobs||[]){
+   if(j.dest==='wait'&&j.end>=s.clock)stops.set(j.id,j.end);
+   if(j.from==='wait')leaves.set(j.id,j.start);
+ }
+ for(const [id,t] of stops)if(Math.max(t,lo)<Math.min(hi,leaves.get(id)??Infinity)-1e-6)return true;
+ return false;
+}
+// Two active berths stagger replacement gaps. No indefinite terminal standby:
+// a final ship may grant an already booked sister exchange at most one service
+// interval of clearance, only while a physical queue overlaps the true gap.
+export function scheduleVoyage045(s,key,dock,out,cursor,opts={}){
+ const w=s.world,hull=s.ferries.get(key),lane=s.lanes??=[0,0],kind=out?'depart':'arrive',idx=Number(key.split(':')[1]);
+ const roster=s.state?.ferries,other=1-dock,ownN=roster?.[dock]?.length??0;
+ const next=opts.hasReplacement??(ownN?idx+1<ownN:true);
+ let exchangeStart,clearanceHold=0;
+ let start=Math.max(cursor,s.apronUse?.[dock]||0,s.berthReady.get(key)||0,s.lastUse.get(key)||0);
+ if(out){
+  start=Math.max(start,lane[dock]);
+  // One of the two parallel docks remains attended throughout an exchange.
+  // Reserve only the gap between leaving and replacement mooring, not other
+  // loading or sailing after docking. No dependence on tap interval.
+  {
+    const base=start,windows=new Map();
+    for(const e of s.boatJobs)if(e.dock===other){
+      if(e.kind==='depart'&&e.successor)windows.set(e.start,Math.max(windows.get(e.start)||0,e.start+SERVICE));
+      if(e.kind==='arrive'&&Number.isFinite(e.exchangeStart))windows.set(e.exchangeStart,Math.max(windows.get(e.exchangeStart)||0,e.end));
+    }
+    for(const [lo,hi] of [...windows].sort((a,b)=>a[0]-b[0])){
+      if(next){
+        if(start<hi+FPAD && start+SERVICE+FPAD>lo)start=hi+FPAD;
+      }else if(start<hi && lo<base+SERVICE && hasQuayQueueDuring(s,Math.max(lo,start),Math.min(hi,base+SERVICE))){
+        start=Math.max(start,Math.min(hi+FPAD,base+SERVICE));clearanceHold=start-base;
+      }
+    }
+  }
+
+ }else{
+  const prev=s.boatJobs.filter(j=>j.dock===dock&&j.kind==='depart'&&j.key===dock+':'+(idx-1)).at(-1);
+  exchangeStart=prev?.start;
+  start=Math.max(start,prev?prev.start+FERRY_HEADWAY_045:lane[dock]);
+ }
+ const end=start+FERRY_LEG_045,j={key,b:hull,kind,start,end,route:w.OUT[dock],dock,fast:true,fold:FERRY_RAMP_045,trip:FERRY_LEG_045,successor:out&&next,exchangeStart,clearanceHold};
+ s.boatJobs.push(j);
+ s.schedule(start,()=>{hull.visible=true;hull.userData.status=out?'departing':'arriving';if(out){s.emit('depart')}else{s.emit('splash')}});
+ s.schedule(end,()=>{const h=hull.userData;h.status=out?'offstage':'moored';hull.visible=!out;hull.foam.material.uniforms.wake.value=0;hull.foam.material.uniforms.lag.value=0;
+   if(!out){hull.position.copy(dock?w.B:w.A);hull.rotation.y=0;h.fold=s.rampFloor(hull,end);w.lift(hull,h.fold);s.visualIndex[dock]=h.spec.index;s.refreshForecast()}else h.fold=1;});
+ lane[dock]=end+FPAD;s.seaTail=Math.max(s.seaTail,end+FPAD);
+ if(!out){
+   s.arrivals.set(key,j);s.berthReady.set(key,end+FPAD);
+
+ }
+ return end+FPAD;
+}
