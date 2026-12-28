@@ -1,0 +1,21 @@
+{
+  "note": "Uninstrumented release build mounted in local Chromium with native touches and normal real-time animation. Not physical iPhone.",
+  "errors": [],
+  "external": [],
+  "checks": [
+    "Shipping debug globals absent",
+    "Two queued native touches accepted during driving",
+    "Undo and restart cancel in-flight progress",
+    "Level 1 settled, awarded stars & coins on actual shipping animation",
+    "Next button opens level 2 with fresh progress"
+  ],
+  "jsSha256": {
+    "index-quHD07jK.js": "82de2a38d813f711755e9b761203308e6a6b27ede39080aa5a1feed886d8e6a7"
+  },
+  "browser": "151.0.7922.34",
+  "profileEdition": "0.4.3",
+  "stars": 3,
+  "carTaps": 8,
+  "coins": 32,
+  "pass": true
+}

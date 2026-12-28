@@ -1,0 +1,8 @@
+{
+  "paths": 1363,
+  "relativeTimeSamples": 422041,
+  "touchSamples": 70136,
+  "otherBerthOrWaitSamples": 1012,
+  "missing": [],
+  "method": "120 Hz rounded certified car tracks vs oriented 4-corner body clipped to each real quayside ramp apron. Tests time-gate containment only, not scheduling or physical frame rate."
+}

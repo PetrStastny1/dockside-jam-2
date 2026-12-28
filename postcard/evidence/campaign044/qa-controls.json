@@ -1,0 +1,127 @@
+{
+  "method": "Native 390x844 Chromium touch, real GLB and real WebAudio, controlled 60 Hz simulation. No physical iPhone test.",
+  "checks": [
+    "Separate immediate glow and first-frame suspension response proven while another route held; all native accepted taps scheduled both engine tones inside input handler.",
+    "Pause, resume and undo accepted during in-flight traffic; undo removed outstanding callbacks and synchronized count.",
+    "Reload restores exact post-undo attempt; restart with a newly queued car leaves no pending callbacks or stale score."
+  ],
+  "acks": [
+    {
+      "id": "c0_0",
+      "start": 0,
+      "scheduledWait": 0.025,
+      "glowAtAcceptance": true,
+      "queued": true,
+      "queuedAtFirstFrame": true,
+      "glow": true,
+      "lift": 0.00327259782807497,
+      "tones": [
+        104,
+        207
+      ],
+      "dispatchToToneMs": [
+        12.400000000023283,
+        12.600000000034925
+      ],
+      "moves": 1
+    },
+    {
+      "id": "c1_0",
+      "start": 0.016666666666666666,
+      "scheduledWait": 0.36700000000000005,
+      "glowAtAcceptance": true,
+      "queued": true,
+      "queuedAtFirstFrame": true,
+      "glow": true,
+      "lift": 0.00327259782807497,
+      "tones": [
+        104,
+        207
+      ],
+      "dispatchToToneMs": [
+        14.799999999988358,
+        15
+      ],
+      "moves": 2
+    },
+    {
+      "id": "c2_0",
+      "start": 0.03333333333333333,
+      "scheduledWait": 0.4992685336121653,
+      "glowAtAcceptance": true,
+      "queued": true,
+      "queuedAtFirstFrame": true,
+      "glow": true,
+      "lift": 0.0032725978280749705,
+      "tones": [
+        104,
+        207
+      ],
+      "dispatchToToneMs": [
+        13.099999999976717,
+        13.199999999953434
+      ],
+      "moves": 3
+    },
+    {
+      "id": "c0_1",
+      "start": 0.05,
+      "scheduledWait": 0.07114897977012884,
+      "glowAtAcceptance": true,
+      "queued": true,
+      "queuedAtFirstFrame": true,
+      "glow": true,
+      "lift": 0.0032725978280749696,
+      "tones": [
+        104,
+        207
+      ],
+      "dispatchToToneMs": [
+        7.7999999999883585,
+        7.900000000023283
+      ],
+      "moves": 4
+    },
+    {
+      "id": "c1_1",
+      "start": 0.06666666666666667,
+      "scheduledWait": 0.5950000000000001,
+      "glowAtAcceptance": true,
+      "queued": true,
+      "queuedAtFirstFrame": true,
+      "glow": true,
+      "lift": 0.0032725978280749696,
+      "tones": [
+        104,
+        207
+      ],
+      "dispatchToToneMs": [
+        3.2999999999883585,
+        3.2999999999883585
+      ],
+      "moves": 5
+    },
+    {
+      "id": "c2_1",
+      "start": 0.08333333333333333,
+      "scheduledWait": 0.5988491783845401,
+      "glowAtAcceptance": true,
+      "queued": true,
+      "queuedAtFirstFrame": true,
+      "glow": true,
+      "lift": 0.0032725978280749696,
+      "tones": [
+        104,
+        207
+      ],
+      "dispatchToToneMs": [
+        2.2000000000116415,
+        2.2999999999883585
+      ],
+      "moves": 6
+    }
+  ],
+  "errors": [],
+  "browser": "151.0.7922.34",
+  "pass": true
+}
