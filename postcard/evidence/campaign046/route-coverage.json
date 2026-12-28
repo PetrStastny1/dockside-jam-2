@@ -1,0 +1,1423 @@
+{
+  "universal": [
+    {
+      "route": "w0/0/d00",
+      "duration": 1.6995491484510241,
+      "minNose": 0.7105052405222129
+    },
+    {
+      "route": "w0/0/d01",
+      "duration": 1.8551065468802428,
+      "minNose": 0.7988548122852156
+    },
+    {
+      "route": "w0/0/d02",
+      "duration": 1.3985089232316812,
+      "minNose": 0.7988548122852156
+    },
+    {
+      "route": "w0/0/d03",
+      "duration": 1.2397341630008674,
+      "minNose": 0.9799426691261609
+    },
+    {
+      "route": "w0/0/d10",
+      "duration": 2.336632327522165,
+      "minNose": 0.7983991786177301
+    },
+    {
+      "route": "w0/0/d11",
+      "duration": 2.6420623983891103,
+      "minNose": 0.7077213820049694
+    },
+    {
+      "route": "w0/0/d12",
+      "duration": 2.2516709071051944,
+      "minNose": 0.7077213820049694
+    },
+    {
+      "route": "w0/0/d13",
+      "duration": 2.2082879109591724,
+      "minNose": 0.9320045029222409
+    },
+    {
+      "route": "w1/0/d00",
+      "duration": 1.1703486514949375,
+      "minNose": 0.9587177236776976
+    },
+    {
+      "route": "w1/0/d01",
+      "duration": 1.2755752802207865,
+      "minNose": 0.9774643581943574
+    },
+    {
+      "route": "w1/0/d02",
+      "duration": 0.9191960817531102,
+      "minNose": 0.9592733935778255
+    },
+    {
+      "route": "w1/0/d03",
+      "duration": 1.0149312128358625,
+      "minNose": 0.9797566462649909
+    },
+    {
+      "route": "w1/0/d10",
+      "duration": 2.013741184155171,
+      "minNose": 0.7108413162723303
+    },
+    {
+      "route": "w1/0/d11",
+      "duration": 2.181756156499235,
+      "minNose": 0.7108413162723303
+    },
+    {
+      "route": "w1/0/d12",
+      "duration": 1.7761367594097388,
+      "minNose": 0.7108413162723303
+    },
+    {
+      "route": "w1/0/d13",
+      "duration": 1.9065954509091665,
+      "minNose": 0.931682149822115
+    },
+    {
+      "route": "w2/0/d00",
+      "duration": 1.7276663502862382,
+      "minNose": 0.8709835466036973
+    },
+    {
+      "route": "w2/0/d01",
+      "duration": 1.345131107157286,
+      "minNose": 0.9249247046690843
+    },
+    {
+      "route": "w2/0/d02",
+      "duration": 1.337450935538715,
+      "minNose": 0.7966236179606927
+    },
+    {
+      "route": "w2/0/d03",
+      "duration": 1.0918415029528183,
+      "minNose": 0.927606781532499
+    },
+    {
+      "route": "w2/0/d10",
+      "duration": 1.5625518810967536,
+      "minNose": 0.8710925028429599
+    },
+    {
+      "route": "w2/0/d11",
+      "duration": 1.7788582089461362,
+      "minNose": 0.5634800895454054
+    },
+    {
+      "route": "w2/0/d12",
+      "duration": 1.3155179271479582,
+      "minNose": 0.8710925028429599
+    },
+    {
+      "route": "w2/0/d13",
+      "duration": 1.5338114193635781,
+      "minNose": 0.9284250479121176
+    },
+    {
+      "route": "w3/0/d00",
+      "duration": 2.003905435049805,
+      "minNose": 0.7080953407601707
+    },
+    {
+      "route": "w3/0/d01",
+      "duration": 1.7992612478826064,
+      "minNose": 0.7087402450455652
+    },
+    {
+      "route": "w3/0/d02",
+      "duration": 1.708983924040551,
+      "minNose": 0.9293929231853235
+    },
+    {
+      "route": "w3/0/d03",
+      "duration": 1.512200603175276,
+      "minNose": 0.8000933557388775
+    },
+    {
+      "route": "w3/0/d10",
+      "duration": 1.1728372213379368,
+      "minNose": 0.9623414243832711
+    },
+    {
+      "route": "w3/0/d11",
+      "duration": 1.280469166517213,
+      "minNose": 0.978553352352875
+    },
+    {
+      "route": "w3/0/d12",
+      "duration": 0.9225061024704073,
+      "minNose": 0.9608946250620143
+    },
+    {
+      "route": "w3/0/d13",
+      "duration": 1.0382966563245186,
+      "minNose": 0.9782205169692222
+    },
+    {
+      "route": "w4/0/d00",
+      "duration": 2.3813380174222782,
+      "minNose": 0.7092147189941097
+    },
+    {
+      "route": "w4/0/d01",
+      "duration": 2.2079897270388043,
+      "minNose": 0.8709835466036967
+    },
+    {
+      "route": "w4/0/d02",
+      "duration": 2.155813406948071,
+      "minNose": 0.9288055235128224
+    },
+    {
+      "route": "w4/0/d03",
+      "duration": 1.8593527932331133,
+      "minNose": 0.7993443163522096
+    },
+    {
+      "route": "w4/0/d10",
+      "duration": 1.356114967364031,
+      "minNose": 0.9739765273420264
+    },
+    {
+      "route": "w4/0/d11",
+      "duration": 1.3370628438589762,
+      "minNose": 0.9786812680540783
+    },
+    {
+      "route": "w4/0/d12",
+      "duration": 1.124337883169173,
+      "minNose": 0.9830463728836563
+    },
+    {
+      "route": "w4/0/d13",
+      "duration": 1.0736954536301695,
+      "minNose": 0.9711366996034716
+    }
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "states": 160,
+      "moves": 498,
+      "bays": 78,
+      "cranes": 162,
+      "invalid": 0,
+      "checked": 117,
+      "direct": 117,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 2,
+      "states": 474,
+      "moves": 2176,
+      "bays": 235,
+      "cranes": 698,
+      "invalid": 0,
+      "checked": 434,
+      "direct": 434,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 3,
+      "states": 3696,
+      "moves": 13202,
+      "bays": 1846,
+      "cranes": 3536,
+      "invalid": 0,
+      "checked": 1676,
+      "direct": 1672,
+      "joined": 4,
+      "missing": 0
+    },
+    {
+      "n": 4,
+      "states": 629,
+      "moves": 1914,
+      "bays": 265,
+      "cranes": 543,
+      "invalid": 0,
+      "checked": 388,
+      "direct": 368,
+      "joined": 20,
+      "missing": 0
+    },
+    {
+      "n": 5,
+      "states": 866,
+      "moves": 3364,
+      "bays": 431,
+      "cranes": 970,
+      "invalid": 0,
+      "checked": 592,
+      "direct": 575,
+      "joined": 17,
+      "missing": 0
+    },
+    {
+      "n": 6,
+      "states": 399,
+      "moves": 1140,
+      "bays": 106,
+      "cranes": 299,
+      "invalid": 0,
+      "checked": 332,
+      "direct": 332,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 7,
+      "states": 572,
+      "moves": 1732,
+      "bays": 233,
+      "cranes": 503,
+      "invalid": 0,
+      "checked": 442,
+      "direct": 439,
+      "joined": 3,
+      "missing": 0
+    },
+    {
+      "n": 8,
+      "states": 1231,
+      "moves": 4550,
+      "bays": 536,
+      "cranes": 1357,
+      "invalid": 0,
+      "checked": 1179,
+      "direct": 1177,
+      "joined": 2,
+      "missing": 0
+    },
+    {
+      "n": 9,
+      "states": 733,
+      "moves": 2696,
+      "bays": 232,
+      "cranes": 810,
+      "invalid": 0,
+      "checked": 774,
+      "direct": 774,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 10,
+      "states": 1341,
+      "moves": 5004,
+      "bays": 616,
+      "cranes": 1458,
+      "invalid": 0,
+      "checked": 1367,
+      "direct": 1361,
+      "joined": 6,
+      "missing": 0
+    },
+    {
+      "n": 11,
+      "states": 454,
+      "moves": 1408,
+      "bays": 121,
+      "cranes": 438,
+      "invalid": 0,
+      "checked": 460,
+      "direct": 459,
+      "joined": 1,
+      "missing": 0
+    },
+    {
+      "n": 12,
+      "states": 850,
+      "moves": 2464,
+      "bays": 193,
+      "cranes": 661,
+      "invalid": 0,
+      "checked": 732,
+      "direct": 634,
+      "joined": 98,
+      "missing": 0
+    },
+    {
+      "n": 13,
+      "states": 468,
+      "moves": 1413,
+      "bays": 119,
+      "cranes": 400,
+      "invalid": 0,
+      "checked": 495,
+      "direct": 495,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 14,
+      "states": 751,
+      "moves": 2522,
+      "bays": 265,
+      "cranes": 729,
+      "invalid": 0,
+      "checked": 616,
+      "direct": 594,
+      "joined": 22,
+      "missing": 0
+    },
+    {
+      "n": 15,
+      "states": 1547,
+      "moves": 5863,
+      "bays": 764,
+      "cranes": 1724,
+      "invalid": 0,
+      "checked": 1180,
+      "direct": 1179,
+      "joined": 1,
+      "missing": 0
+    },
+    {
+      "n": 16,
+      "states": 340,
+      "moves": 900,
+      "bays": 108,
+      "cranes": 283,
+      "invalid": 0,
+      "checked": 283,
+      "direct": 280,
+      "joined": 3,
+      "missing": 0
+    },
+    {
+      "n": 17,
+      "states": 628,
+      "moves": 1911,
+      "bays": 189,
+      "cranes": 543,
+      "invalid": 0,
+      "checked": 544,
+      "direct": 515,
+      "joined": 29,
+      "missing": 0
+    },
+    {
+      "n": 18,
+      "states": 429,
+      "moves": 1387,
+      "bays": 158,
+      "cranes": 417,
+      "invalid": 0,
+      "checked": 285,
+      "direct": 274,
+      "joined": 11,
+      "missing": 0
+    },
+    {
+      "n": 19,
+      "states": 437,
+      "moves": 1388,
+      "bays": 28,
+      "cranes": 441,
+      "invalid": 0,
+      "checked": 499,
+      "direct": 499,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 20,
+      "states": 283,
+      "moves": 715,
+      "bays": 37,
+      "cranes": 204,
+      "invalid": 0,
+      "checked": 321,
+      "direct": 319,
+      "joined": 2,
+      "missing": 0
+    },
+    {
+      "n": 21,
+      "states": 1124,
+      "moves": 2536,
+      "bays": 286,
+      "cranes": 612,
+      "invalid": 0,
+      "checked": 691,
+      "direct": 646,
+      "joined": 45,
+      "missing": 0
+    },
+    {
+      "n": 22,
+      "states": 1140,
+      "moves": 2728,
+      "bays": 272,
+      "cranes": 776,
+      "invalid": 0,
+      "checked": 835,
+      "direct": 823,
+      "joined": 12,
+      "missing": 0
+    },
+    {
+      "n": 23,
+      "states": 552,
+      "moves": 1232,
+      "bays": 136,
+      "cranes": 325,
+      "invalid": 0,
+      "checked": 567,
+      "direct": 560,
+      "joined": 7,
+      "missing": 0
+    },
+    {
+      "n": 24,
+      "states": 3251,
+      "moves": 12218,
+      "bays": 808,
+      "cranes": 3213,
+      "invalid": 0,
+      "checked": 3212,
+      "direct": 3129,
+      "joined": 83,
+      "missing": 0
+    },
+    {
+      "n": 25,
+      "states": 1023,
+      "moves": 3140,
+      "bays": 258,
+      "cranes": 897,
+      "invalid": 0,
+      "checked": 1243,
+      "direct": 1243,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 26,
+      "states": 844,
+      "moves": 2319,
+      "bays": 230,
+      "cranes": 685,
+      "invalid": 0,
+      "checked": 813,
+      "direct": 800,
+      "joined": 13,
+      "missing": 0
+    },
+    {
+      "n": 27,
+      "states": 1097,
+      "moves": 3625,
+      "bays": 272,
+      "cranes": 1090,
+      "invalid": 0,
+      "checked": 1283,
+      "direct": 1283,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 28,
+      "states": 1564,
+      "moves": 3663,
+      "bays": 400,
+      "cranes": 791,
+      "invalid": 0,
+      "checked": 1462,
+      "direct": 1374,
+      "joined": 88,
+      "missing": 0
+    },
+    {
+      "n": 29,
+      "states": 2160,
+      "moves": 5982,
+      "bays": 492,
+      "cranes": 1692,
+      "invalid": 0,
+      "checked": 1511,
+      "direct": 1496,
+      "joined": 15,
+      "missing": 0
+    },
+    {
+      "n": 30,
+      "states": 1048,
+      "moves": 2579,
+      "bays": 287,
+      "cranes": 579,
+      "invalid": 0,
+      "checked": 1159,
+      "direct": 1159,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 31,
+      "states": 716,
+      "moves": 1919,
+      "bays": 189,
+      "cranes": 530,
+      "invalid": 0,
+      "checked": 639,
+      "direct": 623,
+      "joined": 16,
+      "missing": 0
+    },
+    {
+      "n": 32,
+      "states": 732,
+      "moves": 2108,
+      "bays": 185,
+      "cranes": 633,
+      "invalid": 0,
+      "checked": 808,
+      "direct": 792,
+      "joined": 16,
+      "missing": 0
+    },
+    {
+      "n": 33,
+      "states": 686,
+      "moves": 1968,
+      "bays": 153,
+      "cranes": 496,
+      "invalid": 0,
+      "checked": 785,
+      "direct": 784,
+      "joined": 1,
+      "missing": 0
+    },
+    {
+      "n": 34,
+      "states": 1154,
+      "moves": 3135,
+      "bays": 274,
+      "cranes": 786,
+      "invalid": 0,
+      "checked": 1303,
+      "direct": 1290,
+      "joined": 13,
+      "missing": 0
+    },
+    {
+      "n": 35,
+      "states": 971,
+      "moves": 3041,
+      "bays": 238,
+      "cranes": 817,
+      "invalid": 0,
+      "checked": 1191,
+      "direct": 1172,
+      "joined": 19,
+      "missing": 0
+    },
+    {
+      "n": 36,
+      "states": 1458,
+      "moves": 4788,
+      "bays": 376,
+      "cranes": 1288,
+      "invalid": 0,
+      "checked": 1825,
+      "direct": 1764,
+      "joined": 61,
+      "missing": 0
+    },
+    {
+      "n": 37,
+      "states": 3027,
+      "moves": 6169,
+      "bays": 712,
+      "cranes": 1496,
+      "invalid": 0,
+      "checked": 1780,
+      "direct": 1779,
+      "joined": 1,
+      "missing": 0
+    },
+    {
+      "n": 38,
+      "states": 1490,
+      "moves": 3439,
+      "bays": 409,
+      "cranes": 825,
+      "invalid": 0,
+      "checked": 1242,
+      "direct": 1215,
+      "joined": 27,
+      "missing": 0
+    },
+    {
+      "n": 39,
+      "states": 1691,
+      "moves": 5783,
+      "bays": 372,
+      "cranes": 1639,
+      "invalid": 0,
+      "checked": 2222,
+      "direct": 2222,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 40,
+      "states": 1921,
+      "moves": 5500,
+      "bays": 445,
+      "cranes": 1255,
+      "invalid": 0,
+      "checked": 1818,
+      "direct": 1803,
+      "joined": 15,
+      "missing": 0
+    },
+    {
+      "n": 41,
+      "states": 863,
+      "moves": 2077,
+      "bays": 213,
+      "cranes": 605,
+      "invalid": 0,
+      "checked": 636,
+      "direct": 636,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 42,
+      "states": 838,
+      "moves": 2403,
+      "bays": 202,
+      "cranes": 652,
+      "invalid": 0,
+      "checked": 967,
+      "direct": 948,
+      "joined": 19,
+      "missing": 0
+    },
+    {
+      "n": 43,
+      "states": 3123,
+      "moves": 10562,
+      "bays": 888,
+      "cranes": 2893,
+      "invalid": 0,
+      "checked": 2197,
+      "direct": 2167,
+      "joined": 30,
+      "missing": 0
+    },
+    {
+      "n": 44,
+      "states": 3237,
+      "moves": 9200,
+      "bays": 806,
+      "cranes": 2528,
+      "invalid": 0,
+      "checked": 2379,
+      "direct": 2369,
+      "joined": 10,
+      "missing": 0
+    },
+    {
+      "n": 45,
+      "states": 805,
+      "moves": 2757,
+      "bays": 253,
+      "cranes": 769,
+      "invalid": 0,
+      "checked": 904,
+      "direct": 901,
+      "joined": 3,
+      "missing": 0
+    },
+    {
+      "n": 46,
+      "states": 1328,
+      "moves": 4142,
+      "bays": 267,
+      "cranes": 1082,
+      "invalid": 0,
+      "checked": 1477,
+      "direct": 1461,
+      "joined": 16,
+      "missing": 0
+    },
+    {
+      "n": 47,
+      "states": 834,
+      "moves": 2360,
+      "bays": 240,
+      "cranes": 682,
+      "invalid": 0,
+      "checked": 916,
+      "direct": 876,
+      "joined": 40,
+      "missing": 0
+    },
+    {
+      "n": 48,
+      "states": 928,
+      "moves": 2786,
+      "bays": 288,
+      "cranes": 748,
+      "invalid": 0,
+      "checked": 910,
+      "direct": 886,
+      "joined": 24,
+      "missing": 0
+    },
+    {
+      "n": 49,
+      "states": 796,
+      "moves": 2261,
+      "bays": 158,
+      "cranes": 598,
+      "invalid": 0,
+      "checked": 963,
+      "direct": 942,
+      "joined": 21,
+      "missing": 0
+    },
+    {
+      "n": 50,
+      "states": 1577,
+      "moves": 5803,
+      "bays": 430,
+      "cranes": 1605,
+      "invalid": 0,
+      "checked": 1999,
+      "direct": 1966,
+      "joined": 33,
+      "missing": 0
+    },
+    {
+      "n": 51,
+      "states": 1826,
+      "moves": 4774,
+      "bays": 454,
+      "cranes": 1121,
+      "invalid": 0,
+      "checked": 1229,
+      "direct": 1223,
+      "joined": 6,
+      "missing": 0
+    },
+    {
+      "n": 52,
+      "states": 13719,
+      "moves": 28429,
+      "bays": 2019,
+      "cranes": 4789,
+      "invalid": 0,
+      "checked": 5012,
+      "direct": 4739,
+      "joined": 273,
+      "missing": 0
+    },
+    {
+      "n": 53,
+      "states": 1426,
+      "moves": 3293,
+      "bays": 397,
+      "cranes": 564,
+      "invalid": 0,
+      "checked": 1106,
+      "direct": 1046,
+      "joined": 60,
+      "missing": 0
+    },
+    {
+      "n": 54,
+      "states": 4568,
+      "moves": 8340,
+      "bays": 1183,
+      "cranes": 1299,
+      "invalid": 0,
+      "checked": 2166,
+      "direct": 2053,
+      "joined": 113,
+      "missing": 0
+    },
+    {
+      "n": 55,
+      "states": 3868,
+      "moves": 8762,
+      "bays": 828,
+      "cranes": 1407,
+      "invalid": 0,
+      "checked": 1849,
+      "direct": 1746,
+      "joined": 103,
+      "missing": 0
+    },
+    {
+      "n": 56,
+      "states": 2750,
+      "moves": 6763,
+      "bays": 533,
+      "cranes": 1553,
+      "invalid": 0,
+      "checked": 2092,
+      "direct": 2084,
+      "joined": 8,
+      "missing": 0
+    },
+    {
+      "n": 57,
+      "states": 11424,
+      "moves": 26483,
+      "bays": 2369,
+      "cranes": 5454,
+      "invalid": 0,
+      "checked": 4809,
+      "direct": 4658,
+      "joined": 151,
+      "missing": 0
+    },
+    {
+      "n": 58,
+      "states": 9197,
+      "moves": 22882,
+      "bays": 1748,
+      "cranes": 4013,
+      "invalid": 0,
+      "checked": 3065,
+      "direct": 2881,
+      "joined": 184,
+      "missing": 0
+    },
+    {
+      "n": 59,
+      "states": 13648,
+      "moves": 31516,
+      "bays": 3201,
+      "cranes": 6431,
+      "invalid": 0,
+      "checked": 3982,
+      "direct": 3798,
+      "joined": 184,
+      "missing": 0
+    },
+    {
+      "n": 60,
+      "states": 7075,
+      "moves": 17512,
+      "bays": 1324,
+      "cranes": 3879,
+      "invalid": 0,
+      "checked": 4569,
+      "direct": 4508,
+      "joined": 61,
+      "missing": 0
+    },
+    {
+      "n": 61,
+      "states": 8863,
+      "moves": 24364,
+      "bays": 1959,
+      "cranes": 5623,
+      "invalid": 0,
+      "checked": 3091,
+      "direct": 2905,
+      "joined": 186,
+      "missing": 0
+    },
+    {
+      "n": 62,
+      "states": 4575,
+      "moves": 8945,
+      "bays": 626,
+      "cranes": 2036,
+      "invalid": 0,
+      "checked": 2294,
+      "direct": 2256,
+      "joined": 38,
+      "missing": 0
+    },
+    {
+      "n": 63,
+      "states": 1267,
+      "moves": 3672,
+      "bays": 308,
+      "cranes": 911,
+      "invalid": 0,
+      "checked": 1529,
+      "direct": 1515,
+      "joined": 14,
+      "missing": 0
+    },
+    {
+      "n": 64,
+      "states": 2735,
+      "moves": 6697,
+      "bays": 593,
+      "cranes": 1501,
+      "invalid": 0,
+      "checked": 2214,
+      "direct": 2187,
+      "joined": 27,
+      "missing": 0
+    },
+    {
+      "n": 65,
+      "states": 15258,
+      "moves": 29712,
+      "bays": 2942,
+      "cranes": 5255,
+      "invalid": 0,
+      "checked": 5018,
+      "direct": 4919,
+      "joined": 99,
+      "missing": 0
+    },
+    {
+      "n": 66,
+      "states": 1316,
+      "moves": 3552,
+      "bays": 344,
+      "cranes": 898,
+      "invalid": 0,
+      "checked": 1316,
+      "direct": 1292,
+      "joined": 24,
+      "missing": 0
+    },
+    {
+      "n": 67,
+      "states": 4572,
+      "moves": 8324,
+      "bays": 1083,
+      "cranes": 1516,
+      "invalid": 0,
+      "checked": 1338,
+      "direct": 1338,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 68,
+      "states": 1373,
+      "moves": 2628,
+      "bays": 290,
+      "cranes": 646,
+      "invalid": 0,
+      "checked": 881,
+      "direct": 844,
+      "joined": 37,
+      "missing": 0
+    },
+    {
+      "n": 69,
+      "states": 5433,
+      "moves": 15831,
+      "bays": 1196,
+      "cranes": 4012,
+      "invalid": 0,
+      "checked": 3707,
+      "direct": 3651,
+      "joined": 56,
+      "missing": 0
+    },
+    {
+      "n": 70,
+      "states": 2239,
+      "moves": 4935,
+      "bays": 458,
+      "cranes": 1111,
+      "invalid": 0,
+      "checked": 1561,
+      "direct": 1430,
+      "joined": 131,
+      "missing": 0
+    },
+    {
+      "n": 71,
+      "states": 3110,
+      "moves": 6963,
+      "bays": 572,
+      "cranes": 1720,
+      "invalid": 0,
+      "checked": 1804,
+      "direct": 1786,
+      "joined": 18,
+      "missing": 0
+    },
+    {
+      "n": 72,
+      "states": 18738,
+      "moves": 44707,
+      "bays": 3945,
+      "cranes": 7317,
+      "invalid": 0,
+      "checked": 6660,
+      "direct": 6570,
+      "joined": 90,
+      "missing": 0
+    },
+    {
+      "n": 73,
+      "states": 2634,
+      "moves": 6460,
+      "bays": 577,
+      "cranes": 1320,
+      "invalid": 0,
+      "checked": 2074,
+      "direct": 2038,
+      "joined": 36,
+      "missing": 0
+    },
+    {
+      "n": 74,
+      "states": 2948,
+      "moves": 6750,
+      "bays": 676,
+      "cranes": 1491,
+      "invalid": 0,
+      "checked": 2084,
+      "direct": 2068,
+      "joined": 16,
+      "missing": 0
+    },
+    {
+      "n": 75,
+      "states": 2955,
+      "moves": 7805,
+      "bays": 760,
+      "cranes": 1850,
+      "invalid": 0,
+      "checked": 1931,
+      "direct": 1897,
+      "joined": 34,
+      "missing": 0
+    },
+    {
+      "n": 76,
+      "states": 8438,
+      "moves": 22553,
+      "bays": 1924,
+      "cranes": 4533,
+      "invalid": 0,
+      "checked": 4672,
+      "direct": 4639,
+      "joined": 33,
+      "missing": 0
+    },
+    {
+      "n": 77,
+      "states": 24931,
+      "moves": 58461,
+      "bays": 6245,
+      "cranes": 11471,
+      "invalid": 0,
+      "checked": 7582,
+      "direct": 7224,
+      "joined": 358,
+      "missing": 0
+    },
+    {
+      "n": 78,
+      "states": 5254,
+      "moves": 13100,
+      "bays": 967,
+      "cranes": 2576,
+      "invalid": 0,
+      "checked": 3629,
+      "direct": 3623,
+      "joined": 6,
+      "missing": 0
+    },
+    {
+      "n": 79,
+      "states": 548,
+      "moves": 1332,
+      "bays": 119,
+      "cranes": 392,
+      "invalid": 0,
+      "checked": 560,
+      "direct": 560,
+      "joined": 0,
+      "missing": 0
+    },
+    {
+      "n": 80,
+      "states": 3851,
+      "moves": 7316,
+      "bays": 744,
+      "cranes": 1821,
+      "invalid": 0,
+      "checked": 1988,
+      "direct": 1960,
+      "joined": 28,
+      "missing": 0
+    },
+    {
+      "n": 81,
+      "states": 15575,
+      "moves": 31768,
+      "bays": 4065,
+      "cranes": 5635,
+      "invalid": 0,
+      "checked": 5034,
+      "direct": 5003,
+      "joined": 31,
+      "missing": 0
+    },
+    {
+      "n": 82,
+      "states": 4458,
+      "moves": 10916,
+      "bays": 915,
+      "cranes": 2706,
+      "invalid": 0,
+      "checked": 2684,
+      "direct": 2674,
+      "joined": 10,
+      "missing": 0
+    },
+    {
+      "n": 83,
+      "states": 1184,
+      "moves": 3572,
+      "bays": 292,
+      "cranes": 985,
+      "invalid": 0,
+      "checked": 1255,
+      "direct": 1230,
+      "joined": 25,
+      "missing": 0
+    },
+    {
+      "n": 84,
+      "states": 25047,
+      "moves": 57019,
+      "bays": 5154,
+      "cranes": 9351,
+      "invalid": 0,
+      "checked": 7840,
+      "direct": 7406,
+      "joined": 434,
+      "missing": 0
+    },
+    {
+      "n": 85,
+      "states": 5374,
+      "moves": 12399,
+      "bays": 1307,
+      "cranes": 2039,
+      "invalid": 0,
+      "checked": 4045,
+      "direct": 3984,
+      "joined": 61,
+      "missing": 0
+    },
+    {
+      "n": 86,
+      "states": 2533,
+      "moves": 5354,
+      "bays": 490,
+      "cranes": 1349,
+      "invalid": 0,
+      "checked": 1570,
+      "direct": 1562,
+      "joined": 8,
+      "missing": 0
+    },
+    {
+      "n": 87,
+      "states": 8867,
+      "moves": 18605,
+      "bays": 2247,
+      "cranes": 3244,
+      "invalid": 0,
+      "checked": 3195,
+      "direct": 3158,
+      "joined": 37,
+      "missing": 0
+    },
+    {
+      "n": 88,
+      "states": 6930,
+      "moves": 14312,
+      "bays": 1288,
+      "cranes": 3236,
+      "invalid": 0,
+      "checked": 3908,
+      "direct": 3883,
+      "joined": 25,
+      "missing": 0
+    },
+    {
+      "n": 89,
+      "states": 2155,
+      "moves": 6383,
+      "bays": 424,
+      "cranes": 1684,
+      "invalid": 0,
+      "checked": 2220,
+      "direct": 2212,
+      "joined": 8,
+      "missing": 0
+    },
+    {
+      "n": 90,
+      "states": 3178,
+      "moves": 5882,
+      "bays": 561,
+      "cranes": 1317,
+      "invalid": 0,
+      "checked": 2286,
+      "direct": 2272,
+      "joined": 14,
+      "missing": 0
+    },
+    {
+      "n": 91,
+      "states": 5055,
+      "moves": 8409,
+      "bays": 1084,
+      "cranes": 1486,
+      "invalid": 0,
+      "checked": 1305,
+      "direct": 1290,
+      "joined": 15,
+      "missing": 0
+    },
+    {
+      "n": 92,
+      "states": 2385,
+      "moves": 4496,
+      "bays": 471,
+      "cranes": 1035,
+      "invalid": 0,
+      "checked": 1455,
+      "direct": 1433,
+      "joined": 22,
+      "missing": 0
+    },
+    {
+      "n": 93,
+      "states": 1089,
+      "moves": 3010,
+      "bays": 227,
+      "cranes": 865,
+      "invalid": 0,
+      "checked": 1185,
+      "direct": 1184,
+      "joined": 1,
+      "missing": 0
+    },
+    {
+      "n": 94,
+      "states": 4623,
+      "moves": 9186,
+      "bays": 862,
+      "cranes": 2359,
+      "invalid": 0,
+      "checked": 2377,
+      "direct": 2310,
+      "joined": 67,
+      "missing": 0
+    },
+    {
+      "n": 95,
+      "states": 12712,
+      "moves": 26624,
+      "bays": 2698,
+      "cranes": 4721,
+      "invalid": 0,
+      "checked": 3990,
+      "direct": 3856,
+      "joined": 134,
+      "missing": 0
+    },
+    {
+      "n": 96,
+      "states": 3996,
+      "moves": 13076,
+      "bays": 794,
+      "cranes": 3498,
+      "invalid": 0,
+      "checked": 3362,
+      "direct": 3195,
+      "joined": 167,
+      "missing": 0
+    },
+    {
+      "n": 97,
+      "states": 50459,
+      "moves": 105962,
+      "bays": 5988,
+      "cranes": 16497,
+      "invalid": 0,
+      "checked": 13591,
+      "direct": 12169,
+      "joined": 1422,
+      "missing": 0
+    },
+    {
+      "n": 98,
+      "states": 26924,
+      "moves": 60982,
+      "bays": 5997,
+      "cranes": 12441,
+      "invalid": 0,
+      "checked": 6151,
+      "direct": 5914,
+      "joined": 237,
+      "missing": 0
+    },
+    {
+      "n": 99,
+      "states": 1097,
+      "moves": 3013,
+      "bays": 214,
+      "cranes": 933,
+      "invalid": 0,
+      "checked": 1216,
+      "direct": 1204,
+      "joined": 12,
+      "missing": 0
+    },
+    {
+      "n": 100,
+      "states": 2992,
+      "moves": 5709,
+      "bays": 530,
+      "cranes": 1148,
+      "invalid": 0,
+      "checked": 1950,
+      "direct": 1946,
+      "joined": 4,
+      "missing": 0
+    }
+  ],
+  "failures": [],
+  "joined": 5955,
+  "regular": 202929,
+  "uniqueObligations": 208884,
+  "reachableStates": 435438,
+  "legalEdges": 1028008,
+  "craneOptions": 213802,
+  "bayOptions": 93091,
+  "hashes": {
+    "three-forward-atlas.json": "408f70ce444917844f4d8ee892adbca36477ad8515bc69c0859a672e007ef350",
+    "three-paths.mjs": "a65a7cfbe5b4ca3d2b6dbe06af1d8b4324f05caa256f54beeda58232beb7efd4",
+    "waiting-slots.mjs": "7415991e4b878fc6e05a9edd37b9e4f1bd583ca5f639828dfabea3109d8fc2da",
+    "rework-core.mjs": "46a5881604786489e812da120edbb445661def7ff6c216283d5ab179d46053fd",
+    "rework-levels.mjs": "85da5bb64db38df99abe75b3891c534a6fb31d3335d159f8328ba4853cebc426",
+    "photo-scene.mjs": "4d83301ee3b3c84122b0dfa6dd5e31bc96a4cf555e6c0f08ced3fa8f33713c0a"
+  },
+  "pass": true
+}

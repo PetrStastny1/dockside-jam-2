@@ -1,0 +1,87 @@
+{
+  "method": "Real uninstrumented minified production bundle in Chromium, authentic native touch pointers and real animation clock, fresh seeded unlocked local profile for each level (99 records with no active attempts). Not real iPhone or all saved histories.",
+  "errors": [],
+  "external": [],
+  "rows": [
+    {
+      "n": 10,
+      "workingProfile": true,
+      "route": [
+        "c0_0",
+        "c1_0",
+        "c2_0",
+        "c2_1",
+        "c3_0",
+        "c1_1",
+        "c3_1",
+        "c2_2",
+        "c1_2",
+        "c0_2",
+        "c0_1",
+        "c3_2"
+      ],
+      "checks": [
+        "Queued touches, undo, reload and restart preserved same level and wallet.",
+        "Entire level won through native taps; archived record and awarded coins."
+      ],
+      "tapCount": 14,
+      "stars": 2,
+      "deltaCoins": 43
+    },
+    {
+      "n": 30,
+      "workingProfile": true,
+      "route": [
+        "c0_0",
+        "c0_1",
+        "c0_2",
+        "c2_0",
+        "c2_1",
+        "c3_0",
+        "c3_1",
+        "c1_0",
+        "c3_2",
+        "c2_2",
+        "c1_2",
+        "c1_1"
+      ],
+      "checks": [
+        "Queued touches, undo, reload and restart preserved same level and wallet.",
+        "Entire level won through native taps; archived record and awarded coins."
+      ],
+      "tapCount": 14,
+      "stars": 3,
+      "deltaCoins": 44
+    },
+    {
+      "n": 80,
+      "workingProfile": true,
+      "route": [
+        "c3_0",
+        "c3_1",
+        "c2_0",
+        "c3_2",
+        "c2_2",
+        "c0_0",
+        "c0_1",
+        "c0_2",
+        "c1_2",
+        "c1_0",
+        "c1_1",
+        "c2_1"
+      ],
+      "checks": [
+        "Queued touches, undo, reload and restart preserved same level and wallet.",
+        "Entire level won through native taps; archived record and awarded coins."
+      ],
+      "tapCount": 14,
+      "stars": 2,
+      "deltaCoins": 49
+    }
+  ],
+  "chunks": {
+    "index-DzalnMTx.js": "17dd1cb57d681b1ffe8fa65814167f9c0e70e267be4c777cf21b5ddac9866951"
+  },
+  "browser": "151.0.7922.34",
+  "pass": true
+}

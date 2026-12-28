@@ -1,0 +1,29 @@
+{
+  "method": "Projected centres of every texel at source-ink alpha >32; world y=0, referenced to actual game canvas, excluding blurred side wings. Conservative filtering antialias fringe can affect the visually perceived edge by up to a pixel.",
+  "rows": [
+    {
+      "viewportWidth": 390,
+      "canvasWidth": 390,
+      "inkMarginCSSpx": [
+        4.075651143794403,
+        3.8452053395020895
+      ]
+    },
+    {
+      "viewportWidth": 375,
+      "canvasWidth": 375,
+      "inkMarginCSSpx": [
+        3.918895330571541,
+        3.697312826444317
+      ]
+    },
+    {
+      "viewportWidth": 1280,
+      "canvasWidth": 405,
+      "inkMarginCSSpx": [
+        4.232406957017265,
+        3.9930978525598624
+      ]
+    }
+  ]
+}

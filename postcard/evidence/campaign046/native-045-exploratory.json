@@ -1,0 +1,329 @@
+{
+ "tag": "045-exploratory",
+ "js": "assets/index-Bd2UfyZR.js",
+ "sha": "6498add28ec0a227e494f13bac50978f4567e756b737285ab2cbaf8b55965ac8",
+ "cpu": 4,
+ "viewport": [
+  360,
+  640
+ ],
+ "levels": [
+  1,
+  10,
+  37,
+  80
+ ],
+ "interval": 0.8,
+ "method": "Unmodified production bundle and assets, instrumented canvas pointerdown/up event handler including raycast/core/scene/save/UI. Native CDP touch; real JS CPU time. Throttle 4x via CDP. Scene clock fixed at 10 Hz; no physical phone, no GPU-to-display or input queue latency claim. Start each level in fresh context with earlier records populated.",
+ "samples": [
+  {
+   "n": 1,
+   "id": "c0_0",
+   "order": 1,
+   "pointerdown": 115.30000000004657,
+   "pointerup": 58.79999999998836
+  },
+  {
+   "n": 1,
+   "id": "c1_0",
+   "order": 2,
+   "pointerdown": 14.5,
+   "pointerup": 2.6000000000349246
+  },
+  {
+   "n": 1,
+   "id": "c2_0",
+   "order": 3,
+   "pointerdown": 10.199999999953434,
+   "pointerup": 2.599999999976717
+  },
+  {
+   "n": 1,
+   "id": "c0_1",
+   "order": 4,
+   "pointerdown": 7.099999999976717,
+   "pointerup": 10.799999999988358
+  },
+  {
+   "n": 1,
+   "id": "c1_1",
+   "order": 5,
+   "pointerdown": 7.2999999999883585,
+   "pointerup": 10.700000000011642
+  },
+  {
+   "n": 1,
+   "id": "c2_1",
+   "order": 6,
+   "pointerdown": 6.7999999999883585,
+   "pointerup": 16
+  },
+  {
+   "n": 10,
+   "id": "c0_0",
+   "order": 1,
+   "pointerdown": 213.30000000004657,
+   "pointerup": 54.899999999965075
+  },
+  {
+   "n": 10,
+   "id": "c1_0",
+   "order": 2,
+   "pointerdown": 17.300000000046566,
+   "pointerup": 14
+  },
+  {
+   "n": 10,
+   "id": "c2_0",
+   "order": 3,
+   "pointerdown": 12.799999999988358,
+   "pointerup": 43.399999999965075
+  },
+  {
+   "n": 10,
+   "id": "c2_1",
+   "order": 4,
+   "pointerdown": 2.5,
+   "pointerup": 47.20000000001164
+  },
+  {
+   "n": 10,
+   "id": "c3_0",
+   "order": 5,
+   "pointerdown": 14.5,
+   "pointerup": 37.20000000001164
+  },
+  {
+   "n": 10,
+   "id": "c1_1",
+   "order": 6,
+   "pointerdown": 13.100000000034925,
+   "pointerup": 41
+  },
+  {
+   "n": 10,
+   "id": "c3_1",
+   "order": 7,
+   "pointerdown": 13.599999999976717,
+   "pointerup": 43.800000000046566
+  },
+  {
+   "n": 10,
+   "id": "c2_2",
+   "order": 8,
+   "pointerdown": 7.2000000000116415,
+   "pointerup": 34.70000000001164
+  },
+  {
+   "n": 10,
+   "id": "c1_2",
+   "order": 9,
+   "pointerdown": 7.400000000023283,
+   "pointerup": 28.600000000034925
+  },
+  {
+   "n": 10,
+   "id": "c0_2",
+   "order": 10,
+   "pointerdown": 11.099999999976717,
+   "pointerup": 46.79999999998836
+  },
+  {
+   "n": 10,
+   "id": "c0_1",
+   "order": 11,
+   "pointerdown": 12.299999999988358,
+   "pointerup": 17.100000000034925
+  },
+  {
+   "n": 10,
+   "id": "c3_2",
+   "order": 12,
+   "pointerdown": 12.399999999965075,
+   "pointerup": 33.5
+  },
+  {
+   "n": 37,
+   "id": "c2_0",
+   "order": 1,
+   "pointerdown": 59.79999999993015,
+   "pointerup": 69.69999999995343
+  },
+  {
+   "n": 37,
+   "id": "c3_0",
+   "order": 2,
+   "pointerdown": 22.5,
+   "pointerup": 41.800000000046566
+  },
+  {
+   "n": 37,
+   "id": "c1_0",
+   "order": 3,
+   "pointerdown": 13,
+   "pointerup": 34.39999999990687
+  },
+  {
+   "n": 37,
+   "id": "c0_0",
+   "order": 4,
+   "pointerdown": 17.300000000046566,
+   "pointerup": 58.699999999953434
+  },
+  {
+   "n": 37,
+   "id": "c3_1",
+   "order": 5,
+   "pointerdown": 12.199999999953434,
+   "pointerup": 27.399999999906868
+  },
+  {
+   "n": 37,
+   "id": "c2_1",
+   "order": 6,
+   "pointerdown": 12.599999999976717,
+   "pointerup": 27.20000000006985
+  },
+  {
+   "n": 37,
+   "id": "c1_1",
+   "order": 7,
+   "pointerdown": 14,
+   "pointerup": 41.09999999997672
+  },
+  {
+   "n": 37,
+   "id": "c2_2",
+   "order": 8,
+   "pointerdown": 13.400000000023283,
+   "pointerup": 17.800000000046566
+  },
+  {
+   "n": 37,
+   "id": "c0_1",
+   "order": 9,
+   "pointerdown": 13.5,
+   "pointerup": 21.79999999993015
+  },
+  {
+   "n": 37,
+   "id": "c0_2",
+   "order": 10,
+   "pointerdown": 13.300000000046566,
+   "pointerup": 27.599999999976717
+  },
+  {
+   "n": 37,
+   "id": "c1_2",
+   "order": 11,
+   "pointerdown": 8.099999999976717,
+   "pointerup": 99.80000000004657
+  },
+  {
+   "n": 37,
+   "id": "c3_2",
+   "order": 12,
+   "pointerdown": 14.300000000046566,
+   "pointerup": 34.199999999953434
+  },
+  {
+   "n": 80,
+   "id": "c3_0",
+   "order": 1,
+   "pointerdown": 144.80000000004657,
+   "pointerup": 77.5
+  },
+  {
+   "n": 80,
+   "id": "c3_1",
+   "order": 2,
+   "pointerdown": 20.099999999976717,
+   "pointerup": 37
+  },
+  {
+   "n": 80,
+   "id": "c2_0",
+   "order": 3,
+   "pointerdown": 14.5,
+   "pointerup": 21.900000000023283
+  },
+  {
+   "n": 80,
+   "id": "c3_2",
+   "order": 4,
+   "pointerdown": 13.199999999953434,
+   "pointerup": 13.900000000023283
+  },
+  {
+   "n": 80,
+   "id": "c2_2",
+   "order": 5,
+   "pointerdown": 10.099999999976717,
+   "pointerup": 49.60000000009313
+  },
+  {
+   "n": 80,
+   "id": "c0_0",
+   "order": 6,
+   "pointerdown": 2.699999999953434,
+   "pointerup": 4.400000000023283
+  },
+  {
+   "n": 80,
+   "id": "c0_1",
+   "order": 7,
+   "pointerdown": 7,
+   "pointerup": 8
+  },
+  {
+   "n": 80,
+   "id": "c0_2",
+   "order": 8,
+   "pointerdown": 12,
+   "pointerup": 17.70000000006985
+  },
+  {
+   "n": 80,
+   "id": "c1_2",
+   "order": 9,
+   "pointerdown": 15.600000000093132,
+   "pointerup": 20.5
+  },
+  {
+   "n": 80,
+   "id": "c1_0",
+   "order": 10,
+   "pointerdown": 11.800000000046566,
+   "pointerup": 35
+  },
+  {
+   "n": 80,
+   "id": "c1_1",
+   "order": 11,
+   "pointerdown": 7.599999999976717,
+   "pointerup": 39
+  },
+  {
+   "n": 80,
+   "id": "c2_1",
+   "order": 12,
+   "pointerdown": 12.599999999976717,
+   "pointerup": 42.89999999990687
+  }
+ ],
+ "errors": [],
+ "browser": "151.0.7922.34",
+ "pass": true,
+ "pointerdown": {
+  "count": 42,
+  "median": 12.799999999988358,
+  "p95": 115.30000000004657,
+  "max": 213.30000000004657
+ },
+ "pointerup": {
+  "count": 42,
+  "median": 34.199999999953434,
+  "p95": 69.69999999995343,
+  "max": 99.80000000004657
+ }
+}

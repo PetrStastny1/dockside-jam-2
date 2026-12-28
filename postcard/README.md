@@ -59,3 +59,7 @@ First 20 crossings: continuously checked concurrent road reservations, safe anti
 
 ## 0.4.5 — united traffic across all 100 crossings
 One forward-only traffic engine for the entire campaign, including the two paid assists and restoration/undo. Original waiting glyphs are moved to staggered physical bays; level data, rules, prices, rewards and scene style remain unchanged. Safe simultaneous ship passage, real anticipatory driving/coasting and bounded forward staging. See [QA-0.4.5.md](QA-0.4.5.md) and [matched comparison](evidence/campaign045/metrics-comparison.md) for all measured targets and the terminal-berth exception.
+
+## 0.4.6 — painted quay and lossless route acceleration
+
+A narrowly scoped follow-up to 0.4.5: the original painting supplies the asphalt under the existing outer waiting bays and reachable swept routes. The forward-only runtime uses a lossless certificate bank and exact geometry scheduling optimizations. No changes to the campaign, rules, car/ship assets, camera or intended traffic. See [QA-0.4.6.md](QA-0.4.6.md) for measurements and limitations.

@@ -1,0 +1,33 @@
+{
+  "chromium": "151.0.7922.34 / ANGLE SwiftShader; local, not physical hardware",
+  "source": "0.4.5 original photograph SHA-256 5f1b57275f351898cbbf3ee363d0ff03a5936b9a2e773d1c96e502f4935d5b71",
+  "finalShaderSHA256": "7d0370d97ce8a5c4838807cc25e7eb12436eff1b9ed2509763418991ffbffb0f",
+  "method": "Actual 1080 × 1920 Three.js framebuffer at t=0.5, same renderer/camera, isolated ground plate. Before: bypass photo UV repair only. No recoloring of other assets. Compare RGB bytes, not a rescaled website screenshot. Where the source picture depicts an obstruction, only its visible paint is removed/repositioned. Nominal off-frame parts are not part of this test.",
+  "pixelsCompared": 2073600,
+  "pixelsWithAnyRGBChange": 635034,
+  "unchangedRegions": {
+    "upper panorama (all x, first 560 rows)": {
+      "compared": 604800,
+      "anyDifference": 0,
+      "maxRGBError": 0
+    },
+    "central road xy=(220:860,860:1550)": {
+      "compared": 441600,
+      "anyDifference": 0,
+      "maxRGBError": 0
+    },
+    "outside all edits upper sides building x<65 for y580:662": {
+      "compared": 5330,
+      "anyDifference": 0,
+      "maxRGBError": 0
+    },
+    "open water center x=350:850, y=565:740": {
+      "compared": 87500,
+      "anyDifference": 0,
+      "maxRGBError": 0
+    }
+  },
+  "sweepPixels": 1169911,
+  "minimumRenderedRGBOnGeometricFootprintWithIndependentAsphaltLabel": 253,
+  "notes": "The semantically labeled photograph rendered through the full original shimmer/8-bit framebuffer has a minimum graded channel 253/255 on the route footprint. Three independent floating-point runs of the isolated sampling function measured minimum 1.0, zero unsafe donors (sweeps-shader.json). Physical iPhone/GPU/display color check was not done."
+}

@@ -21,11 +21,13 @@ export function ferryPose044(elapsed, outgoing){
 }
 
 const apronCache=new WeakMap(),carR=Math.hypot(.247,.531);
-function apronGap(w,p,d){
- // The sea routes never move sideways by >.05; .01 covers buoyancy angle.
- // Include the full ramp sweep, the tiny dry-apron overlap, and a 2 mm pad.
+function apronGeometry(w,d){
+ // The same original conservative swept ramp envelope; computed once per berth.
  const hx=.69+.06+.002,zmin=d.z+w.STERN-.02,zmax=(w.RAMP_FOOT??(w.EDGE+.12))+.002,hz=(zmax-zmin)/2;
- const dx=(p.x??p.p.x)-d.x,dz=(p.z??p.p.z)-(zmax+zmin)/2,c=Math.cos(p.yaw),s=Math.sin(p.yaw),A=.247,B=.531;
+ return {x:d.x,z:(zmax+zmin)/2,hx,hz};
+}
+function apronGap(p,d){
+ const dx=p.x-d.x,dz=p.z-d.z,c=p.c,s=p.s,A=.247,B=.531,hx=d.hx,hz=d.hz;
  return Math.max(Math.abs(dx)-hx-A*Math.abs(c)-B*Math.abs(s),Math.abs(dz)-hz-A*Math.abs(s)-B*Math.abs(c),Math.abs(dx*c-dz*s)-A-hx*Math.abs(c)-hz*Math.abs(s),Math.abs(dx*s+dz*c)-B-hx*Math.abs(s)-hz*Math.abs(c));
 }
 /**
@@ -39,12 +41,16 @@ export function apronIntervals044(w,drive){
  const known=apronCache.get(drive);if(known?.w===w)return known.intervals;
  const T=drive.duration??drive.T;
  if(!Number.isFinite(T)||T<=0)throw Error('Missing duration for ramp reservation');
- const bound=drive.maxLinear+carR*drive.maxAngular,sample=drive.sample??drive.pose;
+ const bound=drive.maxLinear+carR*drive.maxAngular,sample=drive.sampleFootprint??drive.sample??drive.pose;
+ // Both berth sweeps request identical midpoint times near the root. Reuse
+ // the exact pose/trig result, never approximate or quantize the sample time.
+ const samples=new Map();const at=t=>{let q=samples.get(t);if(q===undefined){const p=sample.call(drive,t);q={x:p.x??p.p.x,z:p.z??p.p.z,c:Math.cos(p.yaw),s:Math.sin(p.yaw)};samples.set(t,q)}return q};
  const intervals=[w.A,w.B].map(d=>{
   if(!Number.isFinite(bound)||typeof sample!=='function')return {first:0,last:T};
+  const envelope=apronGeometry(w,d);
   function edge(lo,hi,first){
-   const t=(lo+hi)*.5,p=sample.call(drive,t);
-   if(apronGap(w,p,d)>(t-lo)*bound+1e-6)return null;
+   const t=(lo+hi)*.5,p=at(t);
+   if(apronGap(p,envelope)>(t-lo)*bound+1e-6)return null;
    if(hi-lo<.012)return first?lo:hi;
    return first?(edge(lo,t,first)??edge(t,hi,first)):(edge(t,hi,first)??edge(lo,t,first));
   }

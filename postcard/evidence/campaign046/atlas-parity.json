@@ -1,0 +1,23 @@
+{
+  "method": "Lossless re-encode every ordered key, mask and original signed integer. Check all profile constants and sample every path over its complete duration at 120 Hz (including endpoints). Also compare the two planners on each route mask complement, empty mask and reproducible mixed occupancies. Local CPU replay, not device or visual tests.",
+  "files": {
+    "three-atlas.json": "577b96b3447f267ef1def1338162646e5825892ed8d726fc9690401647abe511",
+    "three-paths.mjs": "a65a7cfbe5b4ca3d2b6dbe06af1d8b4324f05caa256f54beeda58232beb7efd4",
+    "three-forward-atlas.json": "408f70ce444917844f4d8ee892adbca36477ad8515bc69c0859a672e007ef350",
+    "forward-bank046.json": "300ef6cb694eb5cf3c3739e79b9542ea3f70552ca922964665f4b8ebb028eece",
+    "forward-paths046.mjs": "b603b03d1172e0d62b78959ca22b5accbc3685725048100929103e81ab176c7d",
+    "motion044.mjs": "e4ac0a2311bf8be9df77bb4e4f4d76e6776cb09eba07da0ab8082dd1611c8ba1"
+  },
+  "keys": 498,
+  "records": 2963,
+  "legacyReferences": 422,
+  "points": 438796,
+  "timedSamples": 1074185,
+  "plannerComparisons": 13421,
+  "direct": 4945,
+  "spliced": 310,
+  "unavailable": 8166,
+  "packedRawBytes": 1914304,
+  "packedGzipBytes": 568262,
+  "pass": true
+}
