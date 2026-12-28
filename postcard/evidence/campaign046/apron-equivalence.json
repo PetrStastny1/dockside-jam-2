@@ -1,0 +1,8 @@
+{
+  "method": "All retained 0.4.5 certified raw tracks. Strict deep equality of original and candidate ramp reservation intervals, Object.is equality for 65 footprint samples each. Timings unthrottled node; not actual browser input latency.",
+  "count": 2963,
+  "samples": 192595,
+  "referenceMS": 92.1452380000062,
+  "candidateMS": 91.98562800000047,
+  "pass": true
+}

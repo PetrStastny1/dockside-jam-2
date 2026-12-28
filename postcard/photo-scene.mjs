@@ -4,7 +4,7 @@
  * never an object's current/displayed position. */
 import {canLift} from './three-tow-policy.mjs';
 import {createWorld} from './three-world.mjs';
-import {gridPoint,waitPoint,planDrive} from './three-paths.mjs';
+import {gridPoint,waitPoint,planDrive} from './forward-paths046.mjs';
 import {usesForwardBays,openWaitingSlots,chooseWaitingSlot,restoreWaitingSlots} from './waiting-slots.mjs';
 import {scheduleVoyage045,renderVoyage045,apronIntervals044} from './voyage044.mjs';
 import {reserveDrive044} from './traffic044.mjs';
@@ -257,7 +257,16 @@ export class HarborScene {
      for(const j of this.boatJobs)if(j.dock===d)windows.push({d,start:j.start-.02,end:j.end+.02});
      for(const [key,f] of this.ferries)if(f.userData.dock===d){const p=f.userData.spec?.releaseBy,opens=p?this.pilotBoardAt.get(p):null;if(opens!=null&&opens+RAMP_OPEN>this.clock)windows.push({d,start:opens-.02,end:opens+RAMP_OPEN+.02});}
     }
-    function blocked(profile,start){if(!windows.length)return null;const swept=apronIntervals044(w,profile);for(const v of windows){const a=swept[v.d];if(!a)continue;const lo=start+a.first,hi=start+a.last;if(lo<v.end&&hi>v.start)return {time:Math.max(lo,v.start),lo:Math.max(lo,v.start),hi:Math.min(hi,v.end),active:true};}return null;}
+    function blocked(profile,start){
+     if(!windows.length)return null;
+     // A ramp interval is contained in the drive's entire lifetime. When no
+     // ship window intersects that lifetime the exact old answer is null;
+     // don't construct the retimed swept certificate unnecessarily.
+     const end=start+(profile.duration??profile.T);
+     if(!windows.some(v=>start<v.end&&end>v.start))return null;
+     const swept=apronIntervals044(w,profile);
+     for(const v of windows){const a=swept[v.d];if(!a)continue;const lo=start+a.first,hi=start+a.last;if(lo<v.end&&hi>v.start)return {time:Math.max(lo,v.start),lo:Math.max(lo,v.start),hi:Math.min(hi,v.end),active:true,until:v.end-a.first};}return null;
+    }
     const booking=reserveDrive044({jobs:this.jobs,id:e.id,drive,now:this.clock,earliest,minEnd,gateTime:aboard?gateTime:-Infinity,gateOffset:aboard?Math.min(drive.rampEntryTime??0,apron[e.dock]?.first??Infinity):duration,
       blocked,extraUntil:Math.max(this.clock,...windows.map(v=>v.end)),releaseAt:j=>j.f?this.boatJobs.find(b=>b.key===j.boatKey&&b.kind==='depart')?.end??Infinity:Infinity});
     if(!booking)throw Error('No safe temporal road reservation for '+e.id);

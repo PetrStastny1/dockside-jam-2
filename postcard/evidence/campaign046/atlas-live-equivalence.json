@@ -1,0 +1,15 @@
+{
+  "source": "tests/campaign045/aid-masks.mjs; all 100 campaign levels including legal extra-bay/crane states",
+  "levels": 100,
+  "states": 435438,
+  "legalTransitions": 1028008,
+  "perLevelTicketSets": 208884,
+  "distinctTickets": 201312,
+  "direct": 195395,
+  "spliced": 5917,
+  "profileChecks": 19378369,
+  "missing": 0,
+  "differences": 0,
+  "selectionDigest": "2dc50c2545d7052b1a6b02644d8534a771a0635c95b7f9d9ae260aa4d6c21211",
+  "pass": true
+}

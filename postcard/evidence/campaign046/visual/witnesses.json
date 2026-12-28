@@ -1,0 +1,289 @@
+{
+  "1": [
+    {
+      "aid": false,
+      "states": 27,
+      "both": 0,
+      "occ": {
+        "left": 0,
+        "right": 0
+      },
+      "max": 0,
+      "best": {
+        "path": [],
+        "slots": [],
+        "left": false,
+        "right": false
+      },
+      "samples": {}
+    },
+    {
+      "aid": true,
+      "states": 160,
+      "both": 0,
+      "occ": {
+        "left": 0,
+        "right": 0
+      },
+      "max": 0,
+      "best": {
+        "path": [],
+        "slots": [],
+        "left": false,
+        "right": false
+      },
+      "samples": {}
+    }
+  ],
+  "10": [
+    {
+      "aid": false,
+      "states": 276,
+      "both": 0,
+      "occ": {
+        "left": 20,
+        "right": 0
+      },
+      "max": 3,
+      "best": {
+        "path": [
+          {
+            "kind": "drive",
+            "id": "c1_0"
+          }
+        ],
+        "slots": [
+          [
+            "c1_0",
+            0
+          ]
+        ],
+        "left": true,
+        "right": false
+      },
+      "samples": {
+        "left": {
+          "path": [
+            {
+              "kind": "drive",
+              "id": "c1_0"
+            }
+          ],
+          "slots": [
+            [
+              "c1_0",
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "aid": true,
+      "states": 2011,
+      "both": 0,
+      "occ": {
+        "left": 329,
+        "right": 0
+      },
+      "max": 4,
+      "best": {
+        "path": [
+          {
+            "kind": "drive",
+            "id": "c1_0"
+          }
+        ],
+        "slots": [
+          [
+            "c1_0",
+            0
+          ]
+        ],
+        "left": true,
+        "right": false
+      },
+      "samples": {
+        "left": {
+          "path": [
+            {
+              "kind": "tow",
+              "id": "c1_0"
+            }
+          ],
+          "slots": [
+            [
+              "c1_0",
+              0
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "80": [
+    {
+      "aid": false,
+      "states": 108,
+      "both": 0,
+      "occ": {
+        "left": 87,
+        "right": 3
+      },
+      "max": 2,
+      "best": {
+        "path": [
+          {
+            "kind": "drive",
+            "id": "c0_0"
+          }
+        ],
+        "slots": [
+          [
+            "c0_0",
+            0
+          ]
+        ],
+        "left": true,
+        "right": false
+      },
+      "samples": {
+        "left": {
+          "path": [
+            {
+              "kind": "drive",
+              "id": "c0_0"
+            }
+          ],
+          "slots": [
+            [
+              "c0_0",
+              0
+            ]
+          ]
+        },
+        "right": {
+          "path": [
+            {
+              "kind": "drive",
+              "id": "c3_0"
+            },
+            {
+              "kind": "drive",
+              "id": "c3_1"
+            },
+            {
+              "kind": "drive",
+              "id": "c3_2"
+            },
+            {
+              "kind": "drive",
+              "id": "c2_0"
+            }
+          ],
+          "slots": [
+            [
+              "c3_2",
+              3
+            ],
+            [
+              "c2_0",
+              4
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "aid": true,
+      "states": 4825,
+      "both": 984,
+      "occ": {
+        "left": 4275,
+        "right": 1200
+      },
+      "max": 3,
+      "best": {
+        "path": [
+          {
+            "kind": "drive",
+            "id": "c3_0"
+          },
+          {
+            "kind": "drive",
+            "id": "c3_1"
+          },
+          {
+            "kind": "drive",
+            "id": "c3_2"
+          },
+          {
+            "kind": "drive",
+            "id": "c2_0"
+          },
+          {
+            "kind": "bay"
+          },
+          {
+            "kind": "drive",
+            "id": "c1_0"
+          }
+        ],
+        "slots": [
+          [
+            "c3_2",
+            3
+          ],
+          [
+            "c2_0",
+            4
+          ],
+          [
+            "c1_0",
+            0
+          ]
+        ],
+        "left": true,
+        "right": true
+      },
+      "samples": {
+        "left": {
+          "path": [
+            {
+              "kind": "tow",
+              "id": "c1_2"
+            }
+          ],
+          "slots": [
+            [
+              "c1_2",
+              0
+            ]
+          ]
+        },
+        "right": {
+          "path": [
+            {
+              "kind": "tow",
+              "id": "c3_2"
+            },
+            {
+              "kind": "drive",
+              "id": "c2_0"
+            }
+          ],
+          "slots": [
+            [
+              "c3_2",
+              3
+            ],
+            [
+              "c2_0",
+              4
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

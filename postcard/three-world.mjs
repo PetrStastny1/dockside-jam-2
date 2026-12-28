@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import { QUAY_PAINT_046, paintWaitingFrames046 } from './quay-paint046.mjs'
 import { WAIT_X_045, WAIT_LINE_045 } from './three-paths.mjs'
 
 export async function createWorld(canvas) {
@@ -44,9 +45,11 @@ const animated = []
   // ---------- the painting; its sea sways and glitters
   const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { map: { value: plate }, sea: { value: sea }, t: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 1., 1.); }',
     fragmentShader: `uniform sampler2D map, sea; uniform float t; varying vec2 u; ${NOISE}
+    ${QUAY_PAINT_046}
     void main(){ float m = texture2D(sea, u).r; float depth = mix(1., .55, smoothstep(.6, 1., u.y)); vec2 q = vec2(u.x * 26., u.y * 90.) / depth;
       vec2 w = vec2(fbm(q * .5 + vec2(t * .55, t * .3)) - .5, fbm(q * .5 + vec2(9. - t * .4, t * .65)) - .5);
-      vec3 c = texture2D(map, u + w * vec2(.013, .0075) * depth * m).rgb;
+      vec2 wave = w * vec2(.013, .0075) * depth * m;
+      vec3 c = paintApron(u, wave, texture2D(map, u + wave).rgb);
       float a = fbm(q * vec2(1.1, 1.3) + vec2(t * .8, -t * .5)), b = fbm(q * vec2(1.4, 1.1) - vec2(t * .7, t * .6) + 31.);
       float g = smoothstep(.62, .80, a) * smoothstep(.56, .74, b); c += vec3(1., .98, .9) * g * m * .75; c *= 1. + (a - .5) * .16 * m;
       gl_FragColor = vec4(c, 1.);
@@ -58,15 +61,12 @@ const animated = []
   flat(16, 12, new THREE.MeshBasicMaterial({ colorWrite: false }), 0, -0.004, EDGE + 6, -9)
   const shade = (o) => new THREE.ShadowMaterial({ color: 0x1c1420, opacity: o, transparent: true, depthWrite: false })
 
-  // Keep the five original worn white parking glyphs pixel-for-pixel. Center
-  // them between the grid exit lanes so parked vehicles cannot block the nose
-  // of a car that has a legal exit. Other markings and the donor artwork stay
-  // unchanged. The texture covers six metres (300 texture px per metre).
+  // Original worn glyphs (outer straight rails shortened at the same fixed
+  // centre to leave a few screen pixels on both sides, even on a phone).
   const repainted = document.createElement('canvas');
   repainted.width = repainted.height = 1800;
   const ctx = repainted.getContext('2d'), ink = lines.image;
-  const bayInkX=[300,540,828,1059,1293],bayW=223,bayH=301;
-  for(let i=0;i<5;i++)ctx.drawImage(ink,bayInkX[i],153,bayW,bayH,Math.round((WAIT_X_045[i]+3)*300-bayW/2),Math.round((WAIT_LINE_045+1.5)*300-bayH/2),bayW,bayH);
+  paintWaitingFrames046(ctx, ink, WAIT_X_045, WAIT_LINE_045);
   const xMark=[180,540,900,1260,1620], yMark=[564,936,1308,1680];
   for(let j=0;j<yMark.length;j++) {
     for(let i=0;i<4;i++) {

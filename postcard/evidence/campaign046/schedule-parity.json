@@ -1,0 +1,20 @@
+{
+  "scope": "real 0.4.5 Chrome reservation inputs on all 100 campaign winning paths, .4s and .8s tap intervals, then direct same-Node A/B of booking and pose fields",
+  "baseline": "c984cc69d9ecf6d9de63ec1cace186c020da5e6e",
+  "fixtureSha256": "add3e7f93542e25bacb0f9794e81b6f0920e774b5391faa3525c40eb51b1c722",
+  "games": 200,
+  "reservations": 2546,
+  "samplesPerReservation": 61,
+  "samples": 155306,
+  "beforeDigest": "c20bde52e3131477790f52c26e4eb6ea1a65011ed1267fd3f4df33294822cbde",
+  "afterDigest": "c20bde52e3131477790f52c26e4eb6ea1a65011ed1267fd3f4df33294822cbde",
+  "hashMethod": "SHA-256 of JSON.stringify of booking arrays and x,z,yaw,turn,speed,acc,acceleration per sample; no rounding",
+  "referenceComparison": "all 2546 captures also matched Chromium chosen variant and wall times within 1e-7 s",
+  "tested": "Node replay + synthetic regression; not a CDP/physical phone latency claim",
+  "hashes": {
+    "traffic044.mjs": "e621a52e849ed9798cdbb8693952a7b523b0f484edf77a4d94ee5ec11db266d8",
+    "traffic-bounds046.mjs": "c2525b20bbd3607d68444fd5f4186d6b2f29caeecb3c82159bb18b60e711dcb6",
+    "motion044.mjs": "e4ac0a2311bf8be9df77bb4e4f4d76e6776cb09eba07da0ab8082dd1611c8ba1",
+    "voyage044.mjs": "a0baa0a3abaa1738ee5f550de4164b7ddbf95672cf868012f39d093b9b1359a4"
+  }
+}

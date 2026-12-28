@@ -65,6 +65,6 @@ export function forwardMotion044(w,input,dock=null){
   return {...o,p:v(x,z),a:v(x+fx,z+fz),b:v(x-fx,z-fz)};};
  let rampS=len;if(dock)for(let i=1;i<S.length;i++){if(Math.min(pts[i-1].z,pts[i].z)-R-EASE<=(w.RAMP_FOOT??(w.EDGE+.12))){rampS=S[i-1];break;}}
  return {traffic044:true,T,duration:T,len,sampled:input,method:'forward-atlas',verified:true,clearance:.0015-maxDeviation,searched:0,maxLinear:MAX_V,maxAngular:MAX_W,maxDeviation,minNose,
- rampEntryTime:dock?timeAtDistance(rampS):T,distanceAtTime,timeAtDistance,sample,arc,atDistance:d=>addVec(arc(d)),pose:t=>addVec(sample(t)),
+ rampEntryTime:dock?timeAtDistance(rampS):T,distanceAtTime,timeAtDistance,sample,arc,sampleFootprint:t=>arc(distanceAtTime(t)),atDistance:d=>addVec(arc(d)),pose:t=>addVec(sample(t)),
  curve:{getPointAt:u=>{const p=arc(u*len);return new w.THREE.Vector3(p.x,0,p.z);}}};
 }

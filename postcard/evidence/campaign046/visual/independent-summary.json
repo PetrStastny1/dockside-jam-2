@@ -1,0 +1,175 @@
+{
+  "qa-random": {
+    "unchangedRows": 100,
+    "summary": {
+      "levels": 100,
+      "randomGames": 400,
+      "wins": 86,
+      "frameSamples": 195947,
+      "failedGames": 0,
+      "refused": 0,
+      "permittedDecisions": 2545,
+      "carCenterHitTests": 2545,
+      "carCenterMisses": 0,
+      "contacts": 0,
+      "meshedContacts": 0,
+      "maxBackstroke": 0.000048599917612079935,
+      "backstrokesOver0001": 0,
+      "backstrokesOver005": 0,
+      "backstrokesAboardTransition": 0,
+      "maxYaw": 319.99994000006103,
+      "hullOverhangs": 0,
+      "rampNotReady": 0,
+      "peakConcurrentRoad": 10,
+      "airborneUpperClearPairs": 0,
+      "projectedButVerticallyClearCrane": 0,
+      "maxAirborneRearward": 0,
+      "grantedBays": 0,
+      "usedCranes": 0,
+      "undos": 0,
+      "restarts": 0,
+      "noMooredWithWaiting": 4273,
+      "noHullNearRampWithWaiting": 3647,
+      "maxNoMooredWithWaitingSeconds": 2.499999999999996,
+      "overlappingSameBerthFrames": 12639,
+      "noMooredCauses": {
+        "terminalGone": 2585,
+        "terminalDeparting": 1688,
+        "other": 0
+      }
+    }
+  },
+  "qa-aids": {
+    "unchangedRows": 100,
+    "summary": {
+      "levels": 100,
+      "randomGames": 300,
+      "wins": 86,
+      "frameSamples": 173498,
+      "failedGames": 0,
+      "refused": 0,
+      "permittedDecisions": 2617,
+      "carCenterHitTests": 2617,
+      "carCenterMisses": 0,
+      "contacts": 0,
+      "meshedContacts": 0,
+      "maxBackstroke": 0.00004834974135548009,
+      "backstrokesOver0001": 0,
+      "backstrokesOver005": 0,
+      "backstrokesAboardTransition": 0,
+      "maxYaw": 319.99994000006103,
+      "hullOverhangs": 0,
+      "rampNotReady": 0,
+      "peakConcurrentRoad": 10,
+      "airborneUpperClearPairs": 27487,
+      "projectedButVerticallyClearCrane": 974,
+      "maxAirborneRearward": 0,
+      "grantedBays": 188,
+      "usedCranes": 200,
+      "undos": 199,
+      "restarts": 85,
+      "noMooredWithWaiting": 3913,
+      "noHullNearRampWithWaiting": 3321,
+      "maxNoMooredWithWaitingSeconds": 2.4833333333333294,
+      "overlappingSameBerthFrames": 10560,
+      "noMooredCauses": {
+        "terminalGone": 2065,
+        "terminalDeparting": 1848,
+        "other": 0
+      }
+    }
+  },
+  "rulesAndScope": {
+    "states": 21120,
+    "edges": 43581,
+    "bayAdded": 0,
+    "bayWithdrawn": 0,
+    "towAdded": 0,
+    "towWithdrawn": 0,
+    "helperBayOld": 20225,
+    "helperBayNew": 20225,
+    "helperTowOld": 67269,
+    "helperTowNew": 67269,
+    "unchangedSolverLevels": 100,
+    "changed": [],
+    "reviewedExceptions": [
+      {
+        "file": "three-world.mjs",
+        "before": "4f37ab08600a841f444d510128784fa8d3c8b7eabec979bd5b479d67c3c4c7e4",
+        "after": "bf9e9f36b9ea4ade822a060f0416fd72fb03b3e15d01f097e35cded906b77c8c",
+        "reason": "Original outer-bay decal drawing replaced by local painter; map sample locally composites donor asphalt. All other renderer/shader code, including lights, GLBs, camera, scale, frame centers and sea motion, verified unchanged."
+      }
+    ]
+  },
+  "visual": {
+    "sameInputMatchedFrames": 17,
+    "baseline": "c984cc69d9ecf6d9de63ec1cace186c020da5e6e",
+    "newMargins": [
+      {
+        "width": 390,
+        "inkMarginsCSSpx": [
+          6.841000795302526,
+          6.61055499101019
+        ]
+      },
+      {
+        "width": 375,
+        "inkMarginsCSSpx": [
+          6.577885380098583,
+          6.35630287597138
+        ]
+      },
+      {
+        "width": 1280,
+        "inkMarginsCSSpx": [
+          7.104116210506447,
+          6.8648071060490565
+        ]
+      }
+    ],
+    "physicalIphoneTested": false
+  },
+  "shipping": {
+    "unchangedMinifiedBundle": {
+      "index-DzalnMTx.js": "17dd1cb57d681b1ffe8fa65814167f9c0e70e267be4c777cf21b5ddac9866951"
+    },
+    "gameScreenCaptures": 9,
+    "gameplayTouchRuns": [
+      {
+        "n": 10,
+        "tapCount": 14,
+        "checks": [
+          "Queued touches, undo, reload and restart preserved same level and wallet.",
+          "Entire level won through native taps; archived record and awarded coins."
+        ]
+      },
+      {
+        "n": 30,
+        "tapCount": 14,
+        "checks": [
+          "Queued touches, undo, reload and restart preserved same level and wallet.",
+          "Entire level won through native taps; archived record and awarded coins."
+        ]
+      },
+      {
+        "n": 80,
+        "tapCount": 14,
+        "checks": [
+          "Queued touches, undo, reload and restart preserved same level and wallet.",
+          "Entire level won through native taps; archived record and awarded coins."
+        ]
+      }
+    ],
+    "errors": [],
+    "external": []
+  },
+  "productionHashes": {
+    "quay-paint046.mjs": "7d0370d97ce8a5c4838807cc25e7eb12436eff1b9ed2509763418991ffbffb0f",
+    "three-world.mjs": "bf9e9f36b9ea4ade822a060f0416fd72fb03b3e15d01f097e35cded906b77c8c",
+    "traffic044.mjs": "e621a52e849ed9798cdbb8693952a7b523b0f484edf77a4d94ee5ec11db266d8",
+    "traffic-bounds046.mjs": "c2525b20bbd3607d68444fd5f4186d6b2f29caeecb3c82159bb18b60e711dcb6",
+    "photo-scene.mjs": "4d83301ee3b3c84122b0dfa6dd5e31bc96a4cf555e6c0f08ced3fa8f33713c0a",
+    "forward-bank046.json": "300ef6cb694eb5cf3c3739e79b9542ea3f70552ca922964665f4b8ebb028eece",
+    "forward-paths046.mjs": "b603b03d1172e0d62b78959ca22b5accbc3685725048100929103e81ab176c7d"
+  }
+}

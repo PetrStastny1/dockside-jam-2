@@ -1,0 +1,297 @@
+{
+  "method": "Unmodified minified shipping build in a nested directory; real browser, real clock. Each level restores a legal save history; no QA scene hooks. Native PNG files at DPR 1.",
+  "roots": {
+    "index-DzalnMTx.js": "17dd1cb57d681b1ffe8fa65814167f9c0e70e267be4c777cf21b5ddac9866951"
+  },
+  "rows": [
+    {
+      "name": "L01-390x844-GAME.png",
+      "n": 1,
+      "width": 390,
+      "height": 844,
+      "waiting": [],
+      "moves": [],
+      "level": 1,
+      "hasDevHook": false,
+      "canvas": [
+        0,
+        75.328125,
+        390,
+        693.328125
+      ]
+    },
+    {
+      "name": "L01-375x667-GAME.png",
+      "n": 1,
+      "width": 375,
+      "height": 667,
+      "waiting": [],
+      "moves": [],
+      "level": 1,
+      "hasDevHook": false,
+      "canvas": [
+        0,
+        0.171875,
+        375,
+        666.65625
+      ]
+    },
+    {
+      "name": "L01-1280x720-GAME.png",
+      "n": 1,
+      "width": 1280,
+      "height": 720,
+      "waiting": [],
+      "moves": [],
+      "level": 1,
+      "hasDevHook": false,
+      "canvas": [
+        437.5,
+        0,
+        405,
+        720
+      ]
+    },
+    {
+      "name": "L10-390x844-GAME.png",
+      "n": 10,
+      "width": 390,
+      "height": 844,
+      "waiting": [
+        [
+          "c1_0",
+          0
+        ]
+      ],
+      "moves": [
+        {
+          "kind": "drive",
+          "id": "c1_0"
+        }
+      ],
+      "level": 10,
+      "hasDevHook": false,
+      "canvas": [
+        0,
+        75.328125,
+        390,
+        693.328125
+      ]
+    },
+    {
+      "name": "L10-375x667-GAME.png",
+      "n": 10,
+      "width": 375,
+      "height": 667,
+      "waiting": [
+        [
+          "c1_0",
+          0
+        ]
+      ],
+      "moves": [
+        {
+          "kind": "drive",
+          "id": "c1_0"
+        }
+      ],
+      "level": 10,
+      "hasDevHook": false,
+      "canvas": [
+        0,
+        0.171875,
+        375,
+        666.65625
+      ]
+    },
+    {
+      "name": "L10-1280x720-GAME.png",
+      "n": 10,
+      "width": 1280,
+      "height": 720,
+      "waiting": [
+        [
+          "c1_0",
+          0
+        ]
+      ],
+      "moves": [
+        {
+          "kind": "drive",
+          "id": "c1_0"
+        }
+      ],
+      "level": 10,
+      "hasDevHook": false,
+      "canvas": [
+        437.5,
+        0,
+        405,
+        720
+      ]
+    },
+    {
+      "name": "L80-390x844-GAME.png",
+      "n": 80,
+      "width": 390,
+      "height": 844,
+      "waiting": [
+        [
+          "c3_2",
+          3
+        ],
+        [
+          "c2_0",
+          4
+        ],
+        [
+          "c1_0",
+          0
+        ]
+      ],
+      "moves": [
+        {
+          "kind": "drive",
+          "id": "c3_0"
+        },
+        {
+          "kind": "drive",
+          "id": "c3_1"
+        },
+        {
+          "kind": "drive",
+          "id": "c3_2"
+        },
+        {
+          "kind": "drive",
+          "id": "c2_0"
+        },
+        {
+          "kind": "bay"
+        },
+        {
+          "kind": "drive",
+          "id": "c1_0"
+        }
+      ],
+      "level": 80,
+      "hasDevHook": false,
+      "canvas": [
+        0,
+        75.328125,
+        390,
+        693.328125
+      ]
+    },
+    {
+      "name": "L80-375x667-GAME.png",
+      "n": 80,
+      "width": 375,
+      "height": 667,
+      "waiting": [
+        [
+          "c3_2",
+          3
+        ],
+        [
+          "c2_0",
+          4
+        ],
+        [
+          "c1_0",
+          0
+        ]
+      ],
+      "moves": [
+        {
+          "kind": "drive",
+          "id": "c3_0"
+        },
+        {
+          "kind": "drive",
+          "id": "c3_1"
+        },
+        {
+          "kind": "drive",
+          "id": "c3_2"
+        },
+        {
+          "kind": "drive",
+          "id": "c2_0"
+        },
+        {
+          "kind": "bay"
+        },
+        {
+          "kind": "drive",
+          "id": "c1_0"
+        }
+      ],
+      "level": 80,
+      "hasDevHook": false,
+      "canvas": [
+        0,
+        0.171875,
+        375,
+        666.65625
+      ]
+    },
+    {
+      "name": "L80-1280x720-GAME.png",
+      "n": 80,
+      "width": 1280,
+      "height": 720,
+      "waiting": [
+        [
+          "c3_2",
+          3
+        ],
+        [
+          "c2_0",
+          4
+        ],
+        [
+          "c1_0",
+          0
+        ]
+      ],
+      "moves": [
+        {
+          "kind": "drive",
+          "id": "c3_0"
+        },
+        {
+          "kind": "drive",
+          "id": "c3_1"
+        },
+        {
+          "kind": "drive",
+          "id": "c3_2"
+        },
+        {
+          "kind": "drive",
+          "id": "c2_0"
+        },
+        {
+          "kind": "bay"
+        },
+        {
+          "kind": "drive",
+          "id": "c1_0"
+        }
+      ],
+      "level": 80,
+      "hasDevHook": false,
+      "canvas": [
+        437.5,
+        0,
+        405,
+        720
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "browser": "151.0.7922.34",
+  "pass": true
+}

@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "wave": [
+        0,
+        0
+      ],
+      "checked": 1169911,
+      "min": 1,
+      "bad": 0,
+      "by": {},
+      "rows": [],
+      "badpts": []
+    },
+    {
+      "wave": [
+        -0.0065,
+        -0.00375
+      ],
+      "checked": 1169911,
+      "min": 1,
+      "bad": 0,
+      "by": {},
+      "rows": [],
+      "badpts": []
+    },
+    {
+      "wave": [
+        0.0065,
+        0.00375
+      ],
+      "checked": 1169911,
+      "min": 1,
+      "bad": 0,
+      "by": {},
+      "rows": [],
+      "badpts": []
+    }
+  ],
+  "glError": 0,
+  "renderer": "WebKit WebGL",
+  "bays": [
+    [
+      17.375534063529358,
+      153.99529633133744,
+      862.8698799647415,
+      1009.5277783066122,
+      20580
+    ],
+    [
+      239.4430727032019,
+      385.59811853253495,
+      862.8698799647415,
+      1009.5277783066122,
+      21231
+    ],
+    [
+      469.16811267527686,
+      611.4700124357566,
+      862.8698799647415,
+      1009.5277783066122,
+      21373
+    ],
+    [
+      695.0244696991887,
+      841.1950524078316,
+      862.8698799647415,
+      1009.5277783066122,
+      21373
+    ],
+    [
+      926.6272919003864,
+      1063.262591047504,
+      862.8698799647415,
+      1009.5277783066122,
+      20529
+    ]
+  ],
+  "frameMarginsNative": [
+    17.375534063529358,
+    16.737408952496025
+  ],
+  "pass": true,
+  "browser": "151.0.7922.34",
+  "hashes": {
+    "evidence/campaign046/sweeps-mask.png": "69b85962f380a87f99c71d334c55a010c997ce3f374cd095d3768ffecdd96d1c",
+    "evidence/campaign046/sweeps-source-asphalt.png": "1448dd97f670c93f8291d15d20e167279bfd9e9385ba720dda1e1dba69961159",
+    "quay-paint046.mjs": "7d0370d97ce8a5c4838807cc25e7eb12436eff1b9ed2509763418991ffbffb0f"
+  },
+  "method": "Full 1080×1920 production paintApron shader in real WebGL2, directly reading RGBA32F. Every conservative on-screen vehicle ground pixel must receive ≥0.99999 from positively identified source asphalt at zero / two extremal diagonal sea offsets. Source mask labels an inset of real asphalt; unknown = black, not typical roadway colors. Bilinear level-zero texture; possible display mip filtering is separate."
+}

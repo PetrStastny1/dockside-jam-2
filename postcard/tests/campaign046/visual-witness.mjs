@@ -1,0 +1,10 @@
+import {levels} from '../../rework-levels.mjs';
+import {initial,dispatch,legalMoves,extraBay,tow} from '../../rework-core.mjs';
+import {chooseWaitingSlot} from '../../waiting-slots.mjs';
+import {canBuyBay,canLift} from '../../three-tow-policy.mjs';
+import fs from 'node:fs';
+const out={};for(const n of [1,10,80]){const L=levels[n-1];const ev=[];
+for(const aid of [false,true]){const stack=[[initial(L),new Map(),[],false]],seen=new Set();let best=-1,b=null,states=0,both=0,occ={left:0,right:0},max=0,samples={};while(stack.length){let [s,m,path,towed]=stack.pop();const id=JSON.stringify([s.cars.map(c=>c.id),s.waiting.map(c=>[c.id,m.get(c.id)]),s.boats,s.extraSlotUsed,s.relays,towed]);if(seen.has(id))continue;seen.add(id);states++;const vals=new Set(m.values()),left=vals.has(0),right=vals.has(4);occ.left+=+left;occ.right+=+right;both+=+(left&&right);max=Math.max(max,m.size);const v=(+left + +right)*200 - (towed?4:0) - path.length;if(s.status==='playing'&&v>best){best=v;b={path,slots:[...m],left,right};}const witness={path,slots:[...m]};if(left&&(!samples.left||path.length<samples.left.path.length))samples.left=witness;if(right&&(!samples.right||path.length<samples.right.path.length))samples.right=witness;
+const drive=legalMoves(s).map(([id])=>({kind:'drive',id}));if(aid&&!s.extraSlotUsed&&canBuyBay(s))stack.push([extraBay(s),new Map(m),[...path,{kind:'bay'}],towed]);if(aid&&!towed)for(const c of s.cars)if(canLift(s,c.id))drive.push({kind:'tow',id:c.id});
+for(const cmd of drive){const r=cmd.kind==='drive'?dispatch(s,cmd.id):tow(s,cmd.id);if(!r.ok)continue;const mm=new Map(m);for(const e of r.events){if(e.type==='wait'){const i=chooseWaitingSlot(s,e,mm);if(i<0)throw Error('undefined bay');mm.set(e.id,i);}else if(e.type==='board')mm.delete(e.id);}stack.push([r.after,mm,[...path,cmd],towed||cmd.kind==='tow']);}}
+ev.push({aid,states,both,occ,max,best:b,samples});}out[n]=ev;}fs.writeFileSync(process.env.QA_OUT||'evidence/campaign046/visual/witnesses.json',JSON.stringify(out,null,2));for(const [n,rows]of Object.entries(out))for(const r of rows)console.log(n,{aids:r.aid,states:r.states,both:r.both,max:r.max,sides:r.occ,best:r.best});

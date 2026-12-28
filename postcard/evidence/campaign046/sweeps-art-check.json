@@ -1,0 +1,129 @@
+{
+  "sourcePlate": "5f1b57275f351898cbbf3ee363d0ff03a5936b9a2e773d1c96e502f4935d5b71",
+  "baselineRenderedOrSource": "209330c504980f4919f0fd0233c28101241fa7c6020bb39d0abea095cb2babbe",
+  "finalRenderedPlate": "e993b6ee9ec80d331d50549cd857c72252d6eed3c5811fa1c4f12078ceaf29eb",
+  "method": "Camera-projected GLB ground sweep \u00d7 hand-marked object interiors in the native 1080\u00d71920 photograph. Pixel change identifies whether original material is still visible, not the semantic category of new material. See independent final-surface inspection.",
+  "baselineLabels": {
+    "left bollard (P row)": {
+      "labeledOriginalPixels": 2542,
+      "fullEnvelopePixels": 2542,
+      "selectedEnvelopePixels": 2542,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    },
+    "right mooring coil": {
+      "labeledOriginalPixels": 4595,
+      "fullEnvelopePixels": 4595,
+      "selectedEnvelopePixels": 4595,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    },
+    "right striped bollard": {
+      "labeledOriginalPixels": 2538,
+      "fullEnvelopePixels": 2538,
+      "selectedEnvelopePixels": 2538,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    },
+    "left side stone": {
+      "labeledOriginalPixels": 4610,
+      "fullEnvelopePixels": 4610,
+      "selectedEnvelopePixels": 4610,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    },
+    "right side stone": {
+      "labeledOriginalPixels": 8816,
+      "fullEnvelopePixels": 8816,
+      "selectedEnvelopePixels": 8816,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    },
+    "bottom stone face": {
+      "labeledOriginalPixels": 26294,
+      "fullEnvelopePixels": 13828,
+      "selectedEnvelopePixels": 7841,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    },
+    "left flower petals": {
+      "labeledOriginalPixels": 927,
+      "fullEnvelopePixels": 927,
+      "selectedEnvelopePixels": 927,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    },
+    "right shrub leaves": {
+      "labeledOriginalPixels": 989,
+      "fullEnvelopePixels": 989,
+      "selectedEnvelopePixels": 989,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    },
+    "right waterline bollard": {
+      "labeledOriginalPixels": 377,
+      "fullEnvelopePixels": 377,
+      "selectedEnvelopePixels": 377,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    },
+    "left waterline bollard": {
+      "labeledOriginalPixels": 500,
+      "fullEnvelopePixels": 500,
+      "selectedEnvelopePixels": 500,
+      "originalRgbUnchangedAtFullEnvelopePixels": 0
+    }
+  },
+  "unchangedOriginalBays": [
+    {
+      "bay": 1,
+      "visibleTexturePixels": 22283,
+      "xmin": 9.718032731126868,
+      "xmax": 161.46635511202123,
+      "ymin": 862.8698799647415,
+      "ymax": 1012.0812782814705,
+      "marginLeft": 9.718032731126868,
+      "marginRight": 918.5336448879788
+    },
+    {
+      "bay": 2,
+      "visibleTexturePixels": 22087,
+      "xmin": 239.4430727032019,
+      "xmax": 385.59811853253495,
+      "ymin": 862.8698799647415,
+      "ymax": 1012.0812782814705,
+      "marginLeft": 239.4430727032019,
+      "marginRight": 694.401881467465
+    },
+    {
+      "bay": 3,
+      "visibleTexturePixels": 22262,
+      "xmin": 469.16811267527686,
+      "xmax": 611.4700124357566,
+      "ymin": 862.8698799647415,
+      "ymax": 1012.0812782814705,
+      "marginLeft": 469.16811267527686,
+      "marginRight": 468.52998756424336
+    },
+    {
+      "bay": 4,
+      "visibleTexturePixels": 22260,
+      "xmin": 694.401881467465,
+      "xmax": 840.5569272967982,
+      "ymin": 862.8698799647415,
+      "ymax": 1012.0812782814705,
+      "marginLeft": 694.401881467465,
+      "marginRight": 239.44307270320178
+    },
+    {
+      "bay": 5,
+      "visibleTexturePixels": 22226,
+      "xmin": 919.1562331197025,
+      "xmax": 1070.9200923799067,
+      "ymin": 862.8698799647415,
+      "ymax": 1012.0812782814705,
+      "marginLeft": 919.1562331197025,
+      "marginRight": 9.079907620093309
+    }
+  ],
+  "changedRgbPixels": 635034,
+  "boundsOfChangedPixels": [
+    0,
+    565,
+    1080,
+    1920
+  ],
+  "actualSelectedPixels": 1163068,
+  "allBankPixels": 1169911
+}
