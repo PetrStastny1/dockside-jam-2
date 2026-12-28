@@ -1,5 +1,5 @@
-import fs from 'node:fs';import{initial,legalMoves,dispatch,tow,extraBay}from'../../rework-core.mjs';import{levels}from'../../rework-levels.mjs';import{chooseWaitingSlot,restoreWaitingSlots}from'../../waiting-slots.mjs';import{canLift,canBuyBay,assistKey043}from'../../three-tow-policy.mjs';
-const arg=process.argv.slice(2),bit=Array.from({length:48},(_,i)=>1n<<BigInt(i)),DIR={N:0,W:1,S:2,E:3},out=[];
+import fs from 'node:fs';import{initial,legalMoves,dispatch,tow,extraBay}from'../../rework-core.mjs';import{levels as campaign}from'../../rework-levels.mjs';import{dailyLevels}from'../../daily-levels.mjs';import{chooseWaitingSlot,restoreWaitingSlots}from'../../waiting-slots.mjs';import{canLift,canBuyBay,assistKey043}from'../../three-tow-policy.mjs';
+const levels=process.env.QA_DAILY?dailyLevels:campaign,arg=process.argv.slice(2),bit=Array.from({length:48},(_,i)=>1n<<BigInt(i)),DIR={N:0,W:1,S:2,E:3},out=[];
 for(const l of levels.slice(+(arg[0]||1)-1,+(arg[1]||100))){
  const code=new Map(l.cars.map(c=>{const d=DIR[c.dir],t=4*c.y+c.x;return[c.id,{p:'g'+c.x+c.y+(d%2)+'/'+d,i:t,bit:bit[2*t+d%2]}]})),seen=new Set,pending=[[initial(l),new Map(),false]],req={},keys={},covered={};
  let es=0,invalid=0,bays=0,cranes=0,reloads=0,win=0,fails=[];const key=(s,p,used)=>assistKey043(s)+';'+s.waiting.map(c=>p.get(c.id)??'x').join('')+';'+Number(used);

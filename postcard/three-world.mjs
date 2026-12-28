@@ -6,7 +6,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { QUAY_PAINT_046, paintWaitingFrames046 } from './quay-paint046.mjs'
 import { WAIT_X_045, WAIT_LINE_045 } from './three-paths.mjs'
 
-export async function createWorld(canvas) {
+export async function createWorld(canvas,{harbour='home'}={}) {
 const W = 1080, H = 1920, PITCH = 52.1972 * Math.PI / 180, CAM = [0, 15.97, 12.38885], WATER = -0.2, EDGE = -1.42
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha:false });
@@ -41,15 +41,26 @@ const animated = []
 
 
   const asset = (name) => './scene3d/'+name;
-  const [plate,sea,lines,carFile,ferryFile] = await Promise.all([load(asset('plate.webp')),load(asset('sea.png'), false),load(asset('lines.png')),glb(asset('car.glb')),glb(asset('ferry.glb'))]);
+  // ---------- 25 harbours: one painting and its own sea mask at a time, the next one ahead
+  const harbourFiles=id=>id==='home'?[asset('plate.webp'),asset('sea.png')]:['./harbours/'+id+'.webp','./harbours/'+id+'-sea.png'];
+  const harbourTextures=new Map();
+  const fetchHarbour=id=>{
+    if(!harbourTextures.has(id)){
+      const [a,b]=harbourFiles(id),job=Promise.all([load(a),load(b,false)]).then(([plate,sea])=>({plate,sea}));
+      job.catch(()=>harbourTextures.delete(id));harbourTextures.set(id,job);
+    }return harbourTextures.get(id);
+  };
+  let harbourId=harbour;
+  const [first,lines,carFile,ferryFile] = await Promise.all([fetchHarbour(harbour).catch(()=>{harbourId='home';return fetchHarbour('home')}),load(asset('lines.png')),glb(asset('car.glb')),glb(asset('ferry.glb'))]);
+  const plate=first.plate,seaUniform={value:first.sea},apron={value:harbourId==='home'?1:0};
   // ---------- the painting; its sea sways and glitters
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { map: { value: plate }, sea: { value: sea }, t: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 1., 1.); }',
-    fragmentShader: `uniform sampler2D map, sea; uniform float t; varying vec2 u; ${NOISE}
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { map: { value: plate }, sea: seaUniform, apron, t: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 1., 1.); }',
+    fragmentShader: `uniform sampler2D map, sea; uniform float t, apron; varying vec2 u; ${NOISE}
     ${QUAY_PAINT_046}
     void main(){ float m = texture2D(sea, u).r; float depth = mix(1., .55, smoothstep(.6, 1., u.y)); vec2 q = vec2(u.x * 26., u.y * 90.) / depth;
       vec2 w = vec2(fbm(q * .5 + vec2(t * .55, t * .3)) - .5, fbm(q * .5 + vec2(9. - t * .4, t * .65)) - .5);
       vec2 wave = w * vec2(.013, .0075) * depth * m;
-      vec3 c = paintApron(u, wave, texture2D(map, u + wave).rgb);
+      vec3 c = texture2D(map, u + wave).rgb; if (apron > .5) c = paintApron(u, wave, c); // the repainted asphalt belongs to the first quay only
       float a = fbm(q * vec2(1.1, 1.3) + vec2(t * .8, -t * .5)), b = fbm(q * vec2(1.4, 1.1) - vec2(t * .7, t * .6) + 31.);
       float g = smoothstep(.62, .80, a) * smoothstep(.56, .74, b); c += vec3(1., .98, .9) * g * m * .75; c *= 1. + (a - .5) * .16 * m;
       gl_FragColor = vec4(c, 1.);
@@ -82,7 +93,17 @@ const animated = []
   arrowInk.getContext('2d').drawImage(ink,860,656,81,142,0,0,81,142);
   const arrowMap=new THREE.CanvasTexture(arrowInk);arrowMap.colorSpace=THREE.SRGBColorSpace;arrowMap.anisotropy=8;
   const marking=new THREE.CanvasTexture(repainted);marking.colorSpace=THREE.SRGBColorSpace;marking.anisotropy=8;lines.dispose();
-  flat(6, 6, new THREE.MeshBasicMaterial({ map: marking, transparent: true, depthWrite: false, toneMapped: false }), 0, 0, 1.5, 1)
+  // On pale stone the worn white paint disappears. Away from the first quay it gets a dark rim and full strength.
+  const rimmed=(source,rim,alpha)=>{
+    const w=source.width,h=source.height,dark=document.createElement('canvas'),out=document.createElement('canvas');dark.width=out.width=w;dark.height=out.height=h;
+    const d=dark.getContext('2d'),o=out.getContext('2d');d.drawImage(source,0,0);d.globalCompositeOperation='source-in';d.fillStyle='#1d2630';d.fillRect(0,0,w,h);
+    o.globalAlpha=alpha;for(let i=0;i<8;i++)o.drawImage(dark,Math.cos(i*Math.PI/4)*rim,Math.sin(i*Math.PI/4)*rim);
+    o.globalAlpha=1;o.drawImage(source,0,0);o.drawImage(source,0,0);
+    const t=new THREE.CanvasTexture(out);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;
+  };
+  let rimMarking=null,rimArrow=null;
+  const markingPaint=new THREE.MeshBasicMaterial({ map: marking, transparent: true, depthWrite: false, toneMapped: false });
+  flat(6, 6, markingPaint, 0, 0, 1.5, 1)
   flat(16, 12, shade(0.56), 0, 0.002, EDGE + 6, 2).receiveShadow = true
   flat(16, 14, new THREE.ShadowMaterial({ color: 0x02283a, opacity: 0.42, transparent: true, depthWrite: false }), 0, WATER, EDGE - 7, 2).receiveShadow = true
 
@@ -109,10 +130,11 @@ const animated = []
   const cached = (key, fn, map=mats) => { if(!map.has(key))map.set(key,fn());return map.get(key) };
   const sharedGeo = (key,fn)=>cached(key,fn,geometries);
 
+  const arrowPaint=new THREE.MeshBasicMaterial({map:arrowMap,transparent:true,depthWrite:false,toneMapped:false});
   const car = (color) => { const o = new THREE.Group(), body = new THREE.Mesh(C.g, cached("carPaint"+color,()=>tint(C.m,color))); body.castShadow = body.receiveShadow = true
     const under = new THREE.Mesh(sharedGeo("shadow",()=>new THREE.PlaneGeometry(0.74, 1.24).rotateX(-Math.PI / 2)), blob); under.position.y = 0.006; under.renderOrder = 3
     const glow = new THREE.Group(); for (const [k, c] of [[1.5, 0x4db4ff], [0.8, 0xf2fbff]]) { const g = new THREE.Mesh(glowG[k], cached("outline"+k,()=>new THREE.MeshBasicMaterial({ color: c, side: THREE.BackSide, toneMapped: false, depthWrite: false }))); g.renderOrder = k > 1 ? -6 : -5; glow.add(g) } glow.visible = false
-    const tilt = new THREE.Group(); tilt.add(body, glow); const arrow=new THREE.Mesh(sharedGeo("arrow",()=>new THREE.PlaneGeometry(.18,.28).rotateX(-Math.PI/2)),cached("arrowPaint",()=>new THREE.MeshBasicMaterial({map:arrowMap,transparent:true,depthWrite:false,toneMapped:false})));
+    const tilt = new THREE.Group(); tilt.add(body, glow); const arrow=new THREE.Mesh(sharedGeo("arrow",()=>new THREE.PlaneGeometry(.18,.28).rotateX(-Math.PI/2)),arrowPaint);
     arrow.position.set(0,.011,-.698);arrow.visible=false;arrow.name="painted-direction";arrow.renderOrder=4;
     o.add(under, tilt,arrow); scene.add(o); body.name="car-body"; return Object.assign(o, { tilt, glow, body, arrow,color }) }
 
@@ -140,7 +162,7 @@ const animated = []
     const plate = new THREE.Mesh(sharedGeo("ramp",()=>new THREE.BoxGeometry(1.38, 0.05, RAMP)), [side, side, top, under, side, side]); plate.position.set(0, -0.012, RAMP / 2); plate.castShadow = plate.receiveShadow = true
     const ramp = new THREE.Group(); ramp.add(plate); ramp.position.set(0, DECK, STERN)
     // Foam and the dark water along the hull, and the wake behind it.
-    const foam = new THREE.Mesh(sharedGeo("wake",()=>new THREE.PlaneGeometry(4.6, 12).rotateX(-Math.PI / 2).translate(0,0,3)), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, viewport: {value:viewport}, wake: { value: 0 }, lag: { value: 0 }, sea: { value: sea } }, vertexShader: 'varying vec2 p; void main(){ p = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    const foam = new THREE.Mesh(sharedGeo("wake",()=>new THREE.PlaneGeometry(4.6, 12).rotateX(-Math.PI / 2).translate(0,0,3)), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, viewport: {value:viewport}, wake: { value: 0 }, lag: { value: 0 }, sea: seaUniform }, vertexShader: 'varying vec2 p; void main(){ p = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
       fragmentShader: `varying vec2 p; uniform vec2 viewport; uniform float t, wake, lag; uniform sampler2D sea; ${NOISE}
       float box(vec2 q, vec2 b, float r){ q = abs(q) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
       void main(){ vec2 q = p; float taper = smoothstep(${(-LEN / 2).toFixed(2)}, ${(-LEN / 2 + 1.1).toFixed(2)}, q.y); float d = box(q, vec2(mix(.58, .92, taper), ${(LEN / 2).toFixed(2)}), .25);
@@ -174,7 +196,7 @@ const animated = []
   // The key and its lock share an enamel color, but different silhouettes.
   // The notched boarding pass is never used for a pilot. These sprites are
   // signage on the original donor meshes, not replacement vehicles.
-  const enamel={blue:'#2870ad',red:'#bd4146',green:'#477e55',yellow:'#a56b13',violet:'#82588f',turquoise:'#228680'};
+  const enamel={blue:'#2870ad',red:'#bd4146',green:'#477e55',yellow:'#a56b13',violet:'#82588f',turquoise:'#228680',alarm:'#d32f2a'};
   const symbolMaterial=(kind,color)=>cached('quay041/'+kind+'/'+color,()=>{
     const a=document.createElement('canvas');a.width=a.height=160;const g=a.getContext('2d');const fill=enamel[color]||enamel.blue;
     g.lineJoin=g.lineCap='round';g.shadowColor='rgba(12,30,40,.44)';g.shadowBlur=5;g.shadowOffsetY=3;
@@ -189,6 +211,8 @@ const animated = []
       if(kind==='key'){
         g.save();g.translate(78,75);g.rotate(-.64);g.beginPath();g.arc(-20,0,17,0,Math.PI*2);g.stroke();
         g.beginPath();g.moveTo(-2,0);g.lineTo(36,0);g.lineTo(36,15);g.moveTo(20,1);g.lineTo(20,12);g.stroke();g.restore();
+      }else if(kind==='alert'){
+        g.beginPath();g.roundRect(71,37,18,50,9);g.fill();g.beginPath();g.arc(80,107,10.5,0,Math.PI*2);g.fill();
       }else if(kind==='lock'||kind==='open'){
         g.beginPath();g.moveTo(62,70);g.lineTo(62,58);g.arc(80,58,18,Math.PI,0);g.lineTo(98,kind==='open'?55:70);g.stroke();
         g.beginPath();g.roundRect(51,67,58,43,9);g.fill();g.fillStyle=fill;g.beginPath();g.arc(80,82,6,0,Math.PI*2);g.fill();g.fillRect(77,82,6,13);
@@ -197,16 +221,22 @@ const animated = []
     const m=new THREE.CanvasTexture(a);m.colorSpace=THREE.SRGBColorSpace;
     return new THREE.SpriteMaterial({map:m,transparent:true,depthTest:false,depthWrite:false,toneMapped:false})
   });
-  const symbol=(o,mark,boat)=>{
-    if(!mark||!mark.kind){if(o.badge)o.badge.visible=false;return}
-    const mat=symbolMaterial(mark.kind,mark.color);
-    if(!o.badge){o.badge=new THREE.Sprite(mat);(boat?o.swim:o.tilt).add(o.badge);o.badge.renderOrder=10}
-    o.badge.name='harbor-sign-'+mark.kind;o.badge.userData.markerKind=mark.kind;o.badge.userData.markerColor=mark.color;
-    o.badge.visible=true;o.badge.material=mat;
-    if(boat&&mark.kind==='ticket')o.badge.position.copy(SLOTS[Math.max(0,Math.min(3,mark.slot||0))]).add(new THREE.Vector3(0,.15,0));
-    else if(boat)o.badge.position.set(0,DECK+.99,STERN+.02);
-    else o.badge.position.set(-.12,.52,-.04);
-    o.badge.scale.setScalar(boat?.61:.51);
+  // `marks` lists every sign at once: a lock and all reserved seats on a ferry, a key and a ticket on a car.
+  const symbol=(o,marks,boat)=>{
+    marks=(marks||[]).filter(m=>m&&m.kind);o.signs??=[];
+    for(let i=0;i<Math.max(marks.length,o.signs.length);i++){
+      const mark=marks[i];let b=o.signs[i];
+      if(!mark){b.visible=false;b.userData.id=null;continue}
+      const mat=symbolMaterial(mark.kind,mark.color);
+      if(!b){b=o.signs[i]=new THREE.Sprite(mat);(boat?o.swim:o.tilt).add(b);b.renderOrder=10}
+      b.name='harbor-sign-'+mark.kind;Object.assign(b.userData,{markerKind:mark.kind,markerColor:mark.color,id:mark.id??null,size:boat?(mark.kind==='ticket'?.55:.61):marks.length>1?.44:.51});
+      b.visible=true;b.material=mat;
+      if(boat&&mark.kind==='ticket')b.position.copy(SLOTS[Math.max(0,Math.min(3,mark.slot||0))]).add(new THREE.Vector3(0,.15,0));
+      else if(boat)b.position.set(0,DECK+.99,STERN+.02);
+      else b.position.set(marks.length>1?(i?.19:-.23):-.12,.52,-.04);
+      b.scale.setScalar(b.userData.size);
+    }
+    o.badge=o.signs[0]?.visible?o.signs[0]:null;
   };
   // Ferry forecast pennants: no HUD laid across a real hull or the lighthouse.
   // The hull is a miniature painted side view on a mooring sign.
@@ -278,7 +308,27 @@ const animated = []
   };
   const markCar=(c,n,styles)=>{symbol(c,n,false);accent(c,styles?.car,'livery')};
   const markBoat=(b,n,styles)=>{symbol(b,n,true);accent(b,styles?.ferry,'cabinBand');accent(b,styles?.flag,'mastflag')};
-  const setHeadingArrow=(c,on)=>{c.arrow.visible=!!on};
-  return {symbolMaterial,forecast,setClosedCells,previews,hatches,setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
-    seaMask:sea.image, viewport, resize, render(t){for(const update of animated)update(t);renderer.render(scene,camera)}};
+  // With a neighbour right in front, the arrow is drawn over both cars instead of being hidden between them.
+  const arrowOver=new THREE.MeshBasicMaterial({map:rimmed(arrowInk,5,.5),transparent:true,depthWrite:false,depthTest:false,toneMapped:false});
+  const setHeadingArrow=(c,on,covered=false)=>{const a=c.arrow;a.visible=!!on;a.material=covered?arrowOver:arrowPaint;a.position.set(0,covered?.16:.011,covered?-.6:-.698);a.renderOrder=covered?6:4};
+  /** Shows another harbour. The old one stays until the new painting has arrived, so the quay is never empty. */
+  const setHarbour=async id=>{
+    const shown=harbourId;harbourId=id;let t;
+    try{t=await fetchHarbour(id)}catch{if(harbourId===id)harbourId=shown;return false}
+    if(harbourId!==id)return false;
+    back.material.uniforms.map.value=t.plate;seaUniform.value=t.sea;apron.value=id==='home'?1:0;dressPaint();return true;
+  };
+  function dressPaint(){
+    const home=apron.value===1;if(!home){rimMarking??=rimmed(repainted,4,.30);rimArrow??=rimmed(arrowInk,3,.34)}
+    markingPaint.map=home?marking:rimMarking;arrowPaint.map=home?arrowMap:rimArrow;hatchMat.color.set(home?0xffffff:0x2a333c);hatchMat.opacity=home?1:.9;
+  }
+  /** Loads one harbour ahead and lets go of the ones that are neither shown nor next. */
+  const preloadHarbour=async id=>{
+    try{await fetchHarbour(id)}catch{return false}
+    for(const [k,job] of [...harbourTextures])if(k!==id&&k!==harbourId){harbourTextures.delete(k);job.then(t=>{if(back.material.uniforms.map.value===t.plate)return;t.plate.dispose();t.sea.dispose()},()=>{})}
+    return true;
+  };
+  dressPaint();
+  return {setHarbour,preloadHarbour,get harbour(){return harbourId},symbolMaterial,forecast,setClosedCells,previews,hatches,setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
+    get seaMask(){return seaUniform.value.image}, viewport, resize, render(t){for(const update of animated)update(t);renderer.render(scene,camera)}};
 }

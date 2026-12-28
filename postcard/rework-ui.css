@@ -171,7 +171,7 @@
 #game .dj2-howto{display:none!important}
 #game .dj2-toast{top:48.2%;left:50%;transform:translate(-50%,-50%);max-width:90%;font-size:clamp(11px,2.7cqw,16px);}
 @media(max-height:500px) and (orientation:landscape){
- #game .dj2-shade{width:min(104vw,390px);left:50%;right:auto;translate:-50% 0;}
+
 }
 /* Captain's log, 0.4. The background, typography, ticket, painted undo wheel
    and wallet keep the original camera plate's coordinate system. */
@@ -241,3 +241,58 @@
 #game .dj41-listen{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:0 6px 6px 0;padding:4px 12px;border:1px solid #b69b6b;border-radius:20px;background:#fff2cf;color:#214f62;font:700 13px/1.1 Georgia,serif;}
 #game .dj41-listen svg{width:17px;height:17px;}
 #game .dj41-sample{position:relative;}#game .dj41-sample>i{position:absolute;right:1px;bottom:1px;width:21px;height:21px;display:grid;place-items:center;background:#28617a;color:#fff4d8;border:1px solid #f4dfab;border-radius:50%}#game .dj41-sample>i svg{width:13px;height:13px}
+
+/* Portal frames down to 800x450: nothing on the board is smaller than 11 px (CrazyGames gameplay requirements). */
+#game .dj4-map small{font-size:11px}
+@container(max-width:330px){#game .dj2-ticket .dj2-level,#game .dj2-purse strong{font-size:11.5px}}
+
+/* 0.5.0: 25 harbours, arrivals, a chest that opens and a loss that shows its reason. */
+#game .dj5-card{display:block;width:100%;height:auto;object-fit:cover;background:#c9d8d6}
+#game .dj5-ports{display:grid;gap:6px;margin:8px 0}
+#game .dj5-port{display:grid;grid-template-columns:clamp(64px,24%,96px) minmax(0,1fr);gap:9px;align-items:center;padding:5px;border:1px solid #c3a878;border-radius:12px;background:#fffaedb8;text-align:left}
+#game .dj5-port .dj5-card{aspect-ratio:3/2;border-radius:8px;border:1px solid #a98c5c}
+#game .dj5-port h3{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:700 15px/1.1 Georgia,serif;color:#14455b}
+#game .dj5-port h3 svg{width:13px;height:13px;color:#7b6a4a}
+#game .dj5-port.shut{background:#e9dcbf9c}
+#game .dj5-port.shut .dj5-card{filter:saturate(.45) brightness(.92)}
+#game .dj5-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#game .dj5-levels button{min-width:0;min-height:44px;padding:2px 0;border:1px solid #7e9f9e;border-radius:8px;box-shadow:0 2px 0 #668b8e;background:linear-gradient(140deg,#dce8df,#bccfc5);color:#174859;display:grid;align-content:center;justify-items:center;gap:1px;font:700 14px/1 Georgia,serif}
+#game .dj5-levels button.cleared{background:linear-gradient(140deg,#fff1ad,#e7b65f);border-color:#a47f43;box-shadow:0 2px 0 #aa8952}
+#game .dj5-levels button.exam{border-width:2px;border-color:#b5863c}
+#game .dj5-levels button.now{background:linear-gradient(160deg,#33768a,#17566a);color:#fff5da;border-color:#1d5565}
+#game .dj5-levels button:disabled{box-shadow:none;background:#ddd0b3;border-color:#c3b28e;color:#8a7d64}
+#game .dj5-levels small{font-size:11px;line-height:1;min-height:11px;white-space:nowrap;letter-spacing:-.02em}
+#game .dj5-levels small svg{width:12px;height:12px}
+#game .dj5-postcard{width:min(100%,300px);aspect-ratio:3/2;margin:8px auto 0;border:7px solid #fffdf5;border-radius:3px;box-shadow:0 0 0 1px #cbb487,0 7px 14px #17354355;transform:rotate(-1.6deg);animation:dj5-post .5s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes dj5-post{from{transform:translateY(-26px) rotate(5deg) scale(.9);opacity:0}to{transform:rotate(-1.6deg);opacity:1}}
+#game .dj2-shade[data-screen=arrival]{cursor:pointer;background:radial-gradient(ellipse at 50% 45%,#e2c27038,#16496277 70%,#082d42a6)}
+#game .dj5-today{display:grid;grid-template-columns:92px 1fr;gap:11px;align-items:center;text-align:left;margin:10px 0 4px;color:#48616b;font-size:13px}
+#game .dj5-today .dj5-card{aspect-ratio:3/2;border-radius:9px;border:1px solid #a98c5c}
+#game .dj5-today b{display:block;margin-top:3px;font:700 19px/1.1 Georgia,serif;color:#14455b}
+/* The card sits over the sea, so the marked car on the quay stays in sight. */
+#game .dj2-shade[data-screen=lost]{place-items:start center;background:linear-gradient(#0c3241b0,#0c324166 45%,#0c32411a 62%)}
+#game .dj2-shade[data-screen=lost] .dj2-stamp,#game .dj2-shade[data-screen=lost] .dj2-flourish{display:none}
+#game .dj2-shade[data-screen=lost]>.dj2-card{padding-block:12px 14px}
+#game .dj5-why{margin:7px auto 6px;font-size:clamp(13px,3.5cqw,15px);line-height:1.35;color:#2f4b56;text-wrap:pretty}
+#game .dj5-marked{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 8px;font-size:13px;color:#7c2a22;font-weight:700}
+#game .dj5-marked i{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#d32f2a;color:#fff;font:800 13px/1 system-ui,sans-serif;border:1.5px solid #fff5ce;box-shadow:0 1px 2px #0005}
+#game .dj5-pair{grid-template-columns:1fr 1fr;margin-top:4px}
+#game .dj5-pair .dj2-cta{padding-inline:7px;gap:7px;font-size:14px}
+#game .dj5-chest{display:grid;justify-items:center;margin:2px auto 4px;color:#7a4c16;font:700 15px/1.2 Georgia,serif}
+#game .dj5-chest svg{width:112px;height:86px;overflow:visible}
+#game .dj5-chest b{color:#155774;font-size:19px}
+.dj5-chest .box,.dj5-chest .lid>path:first-child{fill:#9a5a2b;stroke:#5b3214;stroke-width:2.5}
+.dj5-chest .band{fill:#e3ad43;stroke:#8d5e17;stroke-width:1}.dj5-chest .rim{fill:#f0c25c;stroke:#8d5e17;stroke-width:1.2}
+.dj5-chest .latch{fill:#f7d47c;stroke:#7d5215;stroke-width:1.5}.dj5-chest .hole{fill:#5b3214}.dj5-chest .inside{fill:#4a2811}
+.dj5-chest .glow{fill:#ffe48a;opacity:.38;animation:dj5-glow 1.5s .55s ease-out both}
+.dj5-chest .loot circle{transform:translateY(-3px);fill:#ffcf4a;stroke:#a86a12;stroke-width:2;animation:dj5-loot .62s calc(.6s + var(--k,0s)) cubic-bezier(.2,.8,.4,1) both}
+.dj5-chest .loot circle:nth-child(2){--k:.05s}.dj5-chest .loot circle:nth-child(3){--k:.1s}.dj5-chest .loot circle:nth-child(4){--k:.05s}
+.dj5-chest .lid{transform-box:view-box;transform-origin:60px 44px;transform:translateY(-27px) scaleY(.52);animation:dj5-lid .55s .35s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes dj5-lid{0%{transform:none}25%{transform:translateY(2px)}100%{transform:translateY(-27px) scaleY(.52)}}
+@keyframes dj5-loot{0%{transform:translateY(16px);opacity:0}45%{transform:translateY(-17px);opacity:1}100%{transform:translateY(-3px);opacity:1}}
+@keyframes dj5-glow{0%{opacity:0}35%{opacity:.75}100%{opacity:.38}}
+#game .dj5-chest span{animation:dj2-coin-in .4s .95s both}
+@media(max-height:500px) and (orientation:landscape){#game .dj5-ports{grid-template-columns:1fr;gap:4px}#game .dj5-levels button{min-height:36px}#game .dj5-chest svg{width:78px;height:60px}#game .dj5-postcard{width:min(60%,190px)}}
+@container(max-width:330px){#game .dj5-port{grid-template-columns:52px minmax(0,1fr);gap:6px}}
+#game .dj5-pair .dj2-cta{line-height:1.12}
+@container(max-width:300px){#game .dj5-pair .dj2-cta{font-size:13px;padding-inline:5px;gap:5px}}

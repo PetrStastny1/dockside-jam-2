@@ -1,19 +1,18 @@
 import {starGoals} from './star-goals.mjs';
+import {seas} from './harbours.mjs';
 // Port ledger: virtual coins only. All dates in UTC. All inputs to rewards are
 // logical boarding events (not animation timing, real time or device speed).
 export const BACKUP_040='dockside.jam.campaign.v4.pre041';
 export const SAVE_KEY='dockside.jam.campaign.v4',OLD_KEY='dockside.jam.sunny.v1',ANCIENT_KEY='dockside.jam.showcase.v1';
 export const integer=(n,max=1e7)=>Number.isFinite(n)?Math.min(max,Math.max(0,Math.floor(n))):0;
-export const chapterNames=[
- ['Lemon Quay','Citronové nábřeží'],['Bellwater','Zvonová zátoka'],['Copper Basin','Měděný přístav'],['Moon Gate','Měsíční brána'],['Cape Aurora','Mys Aurora']
-];
+export const chapterNames=seas;
 export const chapterPaint=['Citrus','Terracotta','Copper','Moonstone','Aurora'];
 const items=[];
 function item(id,type,en,cs,price,gate=0,style=id){items.push({id,type,en,cs,price,gate,style})}
 item('car-stripe','car','Racing stripe','Závodní pruh',42,2,'stripe');
 item('lookout','upgrade','Lookout: see two ferries ahead','Vyhlídka: uvidíš dvě další lodě',72,4);
 item('flag-sun','flag','Sun pennant','Sluneční vlajka',100,7,'sun');
-item('quay-permit','upgrade','Quay permit: extra bay costs 4 instead of 6','čekací místo levněji: 4 mince místo 6',58,8);
+item('quay-permit','upgrade','Quay permit: extra bay costs 4 instead of 6','Čekací místo levněji: 4 mince místo 6',58,8);
 item('harbor','horn','Harbour bell','Přístavní zvon',100,10,'harbor');
 item('chest-seal','upgrade','Brass seal: +4 coins in each unassisted chest','Mosazná pečeť: +4 mince v každé truhle bez pomoci',82,13);
 item('ferry-cream','ferry','Ivory cabin trim','Slonovinový lem kajuty',110,14,'cream');
@@ -76,7 +75,7 @@ export function restoreProfile(raw,old,fallback=null,reduced=false,locale='en'){
   for(const type of ['car','ferry','horn','flag']){const id=v.equipped?.[type];if(p.owned.includes(id)&&catalogue.find(i=>i.id===id)?.type===type||type==='ferry'&&p.paints.some(c=>id==='chapter-'+c))p.equipped[type]=id}
   p.attempts=Object.fromEntries(Object.entries(plain(v.attempts)).filter(([k,a])=>(/^c:[1-9]\d{0,2}$/.test(k)||/^d:\d{4}-\d\d-\d\d$/.test(k))&&Array.isArray(a?.commands)&&a.commands.length<=128));
   // Keep the most recent 14 calendar visits; daily record cannot balloon indefinitely.
-  for(const d of Object.keys(plain(v.daily)).filter(validDay).sort().slice(-14)){const a=plain(v.daily[d]);p.daily[d]={wins:integer(a.wins),clean:integer(a.clean),boats:integer(a.boats),cars:integer(a.cars),stars:integer(a.stars),chain:integer(a.chain),flow:integer(a.flow??a.chain),claims:Array.isArray(a.claims)?a.claims.filter(c=>typeof c==='string'):[],challenge:integer(a.challenge),challengeLevel:integer(a.challengeLevel,100),best:integer(a.best)}}
+  for(const d of Object.keys(plain(v.daily)).filter(validDay).sort().slice(-14)){const a=plain(v.daily[d]);p.daily[d]={wins:integer(a.wins),clean:integer(a.clean),boats:integer(a.boats),cars:integer(a.cars),stars:integer(a.stars),chain:integer(a.chain),flow:integer(a.flow??a.chain),claims:Array.isArray(a.claims)?a.claims.filter(c=>typeof c==='string'):[],challenge:integer(a.challenge),puzzle:integer(a.puzzle,1e4),best:integer(a.best)}}
   if(validDay(v.streak?.last))p.streak={last:v.streak.last,days:integer(v.streak.days)};
  }else if(src===o&&Object.keys(o).length){
   const r=plain(o.records?.[1]);p.legacy={stars:integer(r.stars,3),score:integer(r.score),moves:integer(r.moves),unfinished:!!o.attempt?.moves?.length&&!o.attempt?.committed};
@@ -95,8 +94,11 @@ export function buy(p,id){
  if(p.owned.includes(id)){if(i.type==='upgrade')return false;if(p.equipped[i.type]===id)delete p.equipped[i.type];else p.equipped[i.type]=id;return true}
  if(p.coins<i.price||cleared(p)<i.gate)return false;p.coins-=i.price;p.owned.push(id);if(i.type!=='upgrade')p.equipped[i.type]=id;return true;
 }
-export function dailyLevel(d,count,pinned=0){if(Number.isInteger(pinned)&&pinned>=1&&pinned<=count)return pinned;const pool=d<'2027-01-01'?Math.min(10,count):count;return ((Math.imul(epochDay(d),31)+17)>>>0)%Math.max(1,pool)+1}
-export function pinDaily(p,d,level){const a=daily(p,d);if(!a.challengeLevel)a.challengeLevel=level;return a.challengeLevel}
+// 60 daily puzzles of their own. 37 and 60 share no factor: sixty days in a row never repeat one.
+// The day's puzzle is pinned in the save, so an update cannot swap it under a player.
+export const DAILY_OPENS_AFTER=5;
+export function dailyPuzzle(d,count,pinned=0){if(Number.isInteger(pinned)&&pinned>=1&&pinned<=count)return pinned;const m=Math.max(1,count);return (((epochDay(d)*37+11)%m)+m)%m+1}
+export function pinDaily(p,d,puzzle){const a=daily(p,d);if(!a.puzzle)a.puzzle=puzzle;return a.puzzle}
 // About one short, five-crossing shift. 'flow' is the sum of each crossing’s
 // longest direct boarding chain; a peak from a single easy crossing no longer pays.
 export const missionPool=[['cars',40,6],['boats',15,5],['clean',5,5],['stars',13,5],['wins',5,5],['flow',32,6]];

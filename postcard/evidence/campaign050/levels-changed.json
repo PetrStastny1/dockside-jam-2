@@ -1,0 +1,706 @@
+[
+ {
+  "level": 51,
+  "name": "Ticket for two",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 16.1,
+  "beforeCareful": 91.1,
+  "beforeTraps": 2,
+  "beforeGoal": 1,
+  "afterCapacity": 3,
+  "afterRandom": 14.8,
+  "afterCareful": 97,
+  "afterTraps": 2,
+  "afterGoal": 2,
+  "changes": [
+   "c2_1 N→E"
+  ]
+ },
+ {
+  "level": 52,
+  "name": "Between bookends",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 6.5,
+  "beforeCareful": 76.9,
+  "beforeTraps": 2,
+  "beforeGoal": 2,
+  "afterCapacity": 3,
+  "afterRandom": 8.1,
+  "afterCareful": 81.4,
+  "afterTraps": 3,
+  "afterGoal": 3,
+  "changes": [
+   "swap c1_2/c1_0"
+  ]
+ },
+ {
+  "level": 53,
+  "name": "Side street",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 12.5,
+  "beforeCareful": 83.2,
+  "beforeTraps": 4,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 12.5,
+  "afterCareful": 80.3,
+  "afterTraps": 4,
+  "afterGoal": 2,
+  "changes": [
+   "swap c1_1/c1_2",
+   "swap c2_0/c0_2"
+  ]
+ },
+ {
+  "level": 54,
+  "name": "Twin receipts",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 9.7,
+  "beforeCareful": 80.1,
+  "beforeTraps": 4,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 10.2,
+  "afterCareful": 80,
+  "afterTraps": 4,
+  "afterGoal": 2,
+  "changes": [
+   "swap c2_1/c0_0"
+  ]
+ },
+ {
+  "level": 55,
+  "name": "Wind chimes",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 4.7,
+  "beforeCareful": 70.6,
+  "beforeTraps": 6,
+  "beforeGoal": 3,
+  "afterCapacity": 2,
+  "afterRandom": 4.1,
+  "afterCareful": 73.7,
+  "afterTraps": 5,
+  "afterGoal": 2,
+  "changes": [
+   "swap c3_0/c0_0",
+   "swap c2_2/c1_2",
+   "c2_1 S→E",
+   "swap c3_0/c2_0",
+   "c2_1 E→S"
+  ]
+ },
+ {
+  "level": 56,
+  "name": "Copper safes",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 11.7,
+  "beforeCareful": 76.5,
+  "beforeTraps": 5,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 11.1,
+  "afterCareful": 79.3,
+  "afterTraps": 5,
+  "afterGoal": 2,
+  "changes": [
+   "swap c2_2/c1_0",
+   "lodivod c0_1",
+   "swap c2_1/c1_1",
+   "c3_2 N→W"
+  ]
+ },
+ {
+  "level": 57,
+  "name": "Lockstep",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 7.8,
+  "beforeCareful": 66.3,
+  "beforeTraps": 3,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 8.6,
+  "afterCareful": 65.9,
+  "afterTraps": 4,
+  "afterGoal": 2,
+  "changes": [
+   "lodivod c0_2",
+   "c2_0 W→E",
+   "swap c3_0/c2_0"
+  ]
+ },
+ {
+  "level": 58,
+  "name": "Second fiddle",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 15.1,
+  "beforeCareful": 84.2,
+  "beforeTraps": 3,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 13.2,
+  "afterCareful": 83.5,
+  "afterTraps": 2,
+  "afterGoal": 2,
+  "changes": []
+ },
+ {
+  "level": 59,
+  "name": "The green awning",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 11,
+  "beforeCareful": 87.8,
+  "beforeTraps": 8,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 10.2,
+  "afterCareful": 82.9,
+  "afterTraps": 7,
+  "afterGoal": 2,
+  "changes": [
+   "swap c2_2/c3_0",
+   "swap c3_1/c1_2"
+  ]
+ },
+ {
+  "level": 60,
+  "name": "Customs ledger",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 2.8,
+  "beforeCareful": 38.7,
+  "beforeTraps": 6,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 2.8,
+  "afterCareful": 37.3,
+  "afterTraps": 6,
+  "afterGoal": 1,
+  "changes": [
+   "c3_0 N→S"
+  ]
+ },
+ {
+  "level": 61,
+  "name": "Return signal",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 16.7,
+  "beforeCareful": 82.9,
+  "beforeTraps": 5,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 16.7,
+  "afterCareful": 81.4,
+  "afterTraps": 5,
+  "afterGoal": 2,
+  "changes": [
+   "c0_0 E→S",
+   "c3_1 N→S",
+   "swap c0_2/c0_0"
+  ]
+ },
+ {
+  "level": 62,
+  "name": "Night watchman",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 10.6,
+  "beforeCareful": 77,
+  "beforeTraps": 5,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 11.7,
+  "afterCareful": 74.4,
+  "afterTraps": 3,
+  "afterGoal": 2,
+  "changes": [
+   "swap c3_0/c1_1",
+   "swap c2_2/c3_0",
+   "c1_0 E→W"
+  ]
+ },
+ {
+  "level": 64,
+  "name": "One light left",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 13,
+  "beforeCareful": 80.7,
+  "beforeTraps": 6,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 15,
+  "afterCareful": 81.6,
+  "afterTraps": 7,
+  "afterGoal": 2,
+  "changes": [
+   "swap c0_1/c0_0"
+  ]
+ },
+ {
+  "level": 65,
+  "name": "Glass market",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 10.4,
+  "beforeCareful": 79.6,
+  "beforeTraps": 6,
+  "beforeGoal": 1,
+  "afterCapacity": 2,
+  "afterRandom": 9.7,
+  "afterCareful": 77.2,
+  "afterTraps": 7,
+  "afterGoal": 2,
+  "changes": [
+   "swap c1_1/c3_1",
+   "c3_0 W→N",
+   "swap c1_0/c3_1"
+  ]
+ },
+ {
+  "level": 67,
+  "name": "A lamp for later",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 13,
+  "beforeCareful": 83.6,
+  "beforeTraps": 6,
+  "beforeGoal": 3,
+  "afterCapacity": 3,
+  "afterRandom": 17.6,
+  "afterCareful": 84.7,
+  "afterTraps": 6,
+  "afterGoal": 3,
+  "changes": [
+   "swap c0_0/c0_1"
+  ]
+ },
+ {
+  "level": 68,
+  "name": "Shadow crossing",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 7.8,
+  "beforeCareful": 80.9,
+  "beforeTraps": 5,
+  "beforeGoal": 4,
+  "afterCapacity": 2,
+  "afterRandom": 7.4,
+  "afterCareful": 78.7,
+  "afterTraps": 4,
+  "afterGoal": 3,
+  "changes": [
+   "swap c0_0/c1_1",
+   "c0_0 N→E",
+   "swap c3_1/c2_2"
+  ]
+ },
+ {
+  "level": 70,
+  "name": "Midnight bells",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 2.7,
+  "beforeCareful": 41,
+  "beforeTraps": 6,
+  "beforeGoal": 3,
+  "afterCapacity": 2,
+  "afterRandom": 2.7,
+  "afterCareful": 44.3,
+  "afterTraps": 6,
+  "afterGoal": 3,
+  "changes": [
+   "c1_2 N→E"
+  ]
+ },
+ {
+  "level": 71,
+  "name": "The middle seat",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 17.1,
+  "beforeCareful": 77.8,
+  "beforeTraps": 6,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 16.7,
+  "afterCareful": 80.7,
+  "afterTraps": 5,
+  "afterGoal": 1,
+  "changes": [
+   "swap c3_1/c2_0",
+   "c2_0 N→E",
+   "c1_2 N→E"
+  ]
+ },
+ {
+  "level": 72,
+  "name": "After the singer",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 14.2,
+  "beforeCareful": 58.1,
+  "beforeTraps": 6,
+  "beforeGoal": 2,
+  "afterCapacity": 3,
+  "afterRandom": 12.8,
+  "afterCareful": 59.2,
+  "afterTraps": 6,
+  "afterGoal": 2,
+  "changes": [
+   "swap c3_2/c3_0",
+   "swap c1_0/c2_0",
+   "c0_2 E→N",
+   "swap c2_2/c3_1"
+  ]
+ },
+ {
+  "level": 74,
+  "name": "Two different keys",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 7,
+  "beforeCareful": 85.1,
+  "beforeTraps": 6,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 7.2,
+  "afterCareful": 80.8,
+  "afterTraps": 4,
+  "afterGoal": 1,
+  "changes": [
+   "swap c0_0/c2_2",
+   "swap c3_2/c2_2"
+  ]
+ },
+ {
+  "level": 75,
+  "name": "Watch the stair",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 13.3,
+  "beforeCareful": 78.7,
+  "beforeTraps": 7,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 14.8,
+  "afterCareful": 78.5,
+  "afterTraps": 7,
+  "afterGoal": 1,
+  "changes": [
+   "lodivod c1_0"
+  ]
+ },
+ {
+  "level": 77,
+  "name": "Blue hour",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 6.4,
+  "beforeCareful": 85.8,
+  "beforeTraps": 9,
+  "beforeGoal": 1,
+  "afterCapacity": 2,
+  "afterRandom": 5.9,
+  "afterCareful": 87.1,
+  "afterTraps": 6,
+  "afterGoal": 1,
+  "changes": [
+   "swap c0_0/c3_1"
+  ]
+ },
+ {
+  "level": 78,
+  "name": "Last tram",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 12.2,
+  "beforeCareful": 80.4,
+  "beforeTraps": 6,
+  "beforeGoal": 1,
+  "afterCapacity": 2,
+  "afterRandom": 10.9,
+  "afterCareful": 82,
+  "afterTraps": 6,
+  "afterGoal": 2,
+  "changes": [
+   "swap c3_2/c3_1"
+  ]
+ },
+ {
+  "level": 80,
+  "name": "The lantern dance",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 3.3,
+  "beforeCareful": 42.8,
+  "beforeTraps": 4,
+  "beforeGoal": 2,
+  "afterCapacity": 1,
+  "afterRandom": 3.7,
+  "afterCareful": 42.1,
+  "afterTraps": 3,
+  "afterGoal": 2,
+  "changes": [
+   "c1_0 N→S"
+  ]
+ },
+ {
+  "level": 81,
+  "name": "Paint returns",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 17,
+  "beforeCareful": 88.7,
+  "beforeTraps": 6,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 16.9,
+  "afterCareful": 86.6,
+  "afterTraps": 5,
+  "afterGoal": 1,
+  "changes": [
+   "swap c3_2/c2_1",
+   "swap c3_2/c0_1"
+  ]
+ },
+ {
+  "level": 82,
+  "name": "The pennant",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 7.8,
+  "beforeCareful": 83,
+  "beforeTraps": 5,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 7.6,
+  "afterCareful": 85.2,
+  "afterTraps": 4,
+  "afterGoal": 2,
+  "changes": [
+   "swap c0_2/c3_0"
+  ]
+ },
+ {
+  "level": 84,
+  "name": "Salt warehouse",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 9.9,
+  "beforeCareful": 69.8,
+  "beforeTraps": 9,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 10.2,
+  "afterCareful": 71.7,
+  "afterTraps": 8,
+  "afterGoal": 2,
+  "changes": [
+   "swap c3_2/c1_2"
+  ]
+ },
+ {
+  "level": 85,
+  "name": "Two tides",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 7.4,
+  "beforeCareful": 81.4,
+  "beforeTraps": 4,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 8.6,
+  "afterCareful": 81.7,
+  "afterTraps": 4,
+  "afterGoal": 1,
+  "changes": [
+   "lodivod c0_0"
+  ]
+ },
+ {
+  "level": 87,
+  "name": "Old sea chart",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 9.3,
+  "beforeCareful": 79.1,
+  "beforeTraps": 6,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 8.3,
+  "afterCareful": 79.1,
+  "afterTraps": 4,
+  "afterGoal": 1,
+  "changes": []
+ },
+ {
+  "level": 88,
+  "name": "Compass rose",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 9.3,
+  "beforeCareful": 75.2,
+  "beforeTraps": 7,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 10.6,
+  "afterCareful": 77.6,
+  "afterTraps": 7,
+  "afterGoal": 2,
+  "changes": [
+   "swap c0_0/c3_0"
+  ]
+ },
+ {
+  "level": 90,
+  "name": "Twin wakes",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 3.1,
+  "beforeCareful": 39.2,
+  "beforeTraps": 4,
+  "beforeGoal": 3,
+  "afterCapacity": 2,
+  "afterRandom": 4,
+  "afterCareful": 41.1,
+  "afterTraps": 5,
+  "afterGoal": 3,
+  "changes": [
+   "swap c3_1/c0_2"
+  ]
+ },
+ {
+  "level": 91,
+  "name": "Exchange of flags",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 15.1,
+  "beforeCareful": 83.5,
+  "beforeTraps": 2,
+  "beforeGoal": 2,
+  "afterCapacity": 1,
+  "afterRandom": 16.7,
+  "afterCareful": 88.7,
+  "afterTraps": 2,
+  "afterGoal": 2,
+  "changes": []
+ },
+ {
+  "level": 92,
+  "name": "The deputy",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 10.5,
+  "beforeCareful": 80.2,
+  "beforeTraps": 6,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 9.7,
+  "afterCareful": 81.5,
+  "afterTraps": 5,
+  "afterGoal": 2,
+  "changes": [
+   "swap c0_2/c2_1"
+  ]
+ },
+ {
+  "level": 94,
+  "name": "Across the bows",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 14.3,
+  "beforeCareful": 84.4,
+  "beforeTraps": 5,
+  "beforeGoal": 1,
+  "afterCapacity": 2,
+  "afterRandom": 13.5,
+  "afterCareful": 80.6,
+  "afterTraps": 6,
+  "afterGoal": 2,
+  "changes": [
+   "swap c0_1/c0_2"
+  ]
+ },
+ {
+  "level": 95,
+  "name": "Brass sextant",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 10.5,
+  "beforeCareful": 82.2,
+  "beforeTraps": 9,
+  "beforeGoal": 2,
+  "afterCapacity": 1,
+  "afterRandom": 10.8,
+  "afterCareful": 75,
+  "afterTraps": 8,
+  "afterGoal": 2,
+  "changes": [
+   "c3_0 W→N"
+  ]
+ },
+ {
+  "level": 97,
+  "name": "Pilot’s promise",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 13.3,
+  "beforeCareful": 81.4,
+  "beforeTraps": 9,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 15.5,
+  "afterCareful": 81.1,
+  "afterTraps": 7,
+  "afterGoal": 2,
+  "changes": [
+   "swap c2_1/c1_1"
+  ]
+ },
+ {
+  "level": 98,
+  "name": "Admiral’s reserve",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 3,
+  "beforeRandom": 9,
+  "beforeCareful": 90,
+  "beforeTraps": 7,
+  "beforeGoal": 1,
+  "afterCapacity": 1,
+  "afterRandom": 8.6,
+  "afterCareful": 86.5,
+  "afterTraps": 5,
+  "afterGoal": 1,
+  "changes": []
+ },
+ {
+  "level": 100,
+  "name": "Master of the harbour",
+  "beforePolicy": "fifo",
+  "beforeCapacity": 2,
+  "beforeRandom": 2.4,
+  "beforeCareful": 41.7,
+  "beforeTraps": 5,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 2.8,
+  "afterCareful": 39.7,
+  "afterTraps": 4,
+  "afterGoal": 3,
+  "changes": [
+   "swap c1_1/c2_0",
+   "c1_0 W→N",
+   "swap c0_2/c2_1"
+  ]
+ }
+]

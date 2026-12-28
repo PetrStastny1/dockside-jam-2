@@ -1,0 +1,59 @@
+"""Turns the owner's 24 harbour paintings (repo PetrStastny1/dockside-jam, src/content/ports) into game assets.
+Usage: python3 tools/harbours/build.py <path to src/content/ports> [id ...]
+Writes postcard/public/harbours/<id>.webp (1080x1920, quay edge on y=745), -sea.png (mask), -side.webp (desktop), -card.webp (postcard).
+"""
+import json, sys, os
+import numpy as np, cv2
+from PIL import Image
+SRC=sys.argv[1]; ONLY=sys.argv[2:]
+OUT=os.path.join(os.path.dirname(__file__),'../../postcard/public/harbours'); os.makedirs(OUT,exist_ok=True)
+EDGE=dict(amsterdam=615,athinios=611,barcelona=615,copenhagen=615,dover=616,dublin=617,gdansk=617,geiranger=618,gibraltar=617,hamburg=626,helsinki=616,honfleur=622,istanbul=614,kotor=619,lisbon=615,marseille=616,naples=618,porto=615,rovinj=594,split=615,stockholm=615,tallinn=569,valletta=615,venice=597)
+WIDE=dict(rovinj=521,split=517,kotor=522,venice=526,athinios=520,istanbul=506,geiranger=523,hamburg=511,copenhagen=520,stockholm=519,helsinki=506,tallinn=528,gdansk=521,amsterdam=528,dover=505,dublin=506,honfleur=509,porto=521,lisbon=525,gibraltar=523,barcelona=524,marseille=524,naples=506,valletta=522)
+# Paving only: (saturation, brightness). Red bricks and yellow stone step back so that cars and paint stay readable.
+TONE=dict(amsterdam=(.52,.80),gdansk=(.60,.90),stockholm=(.75,.95),porto=(.72,.95),barcelona=(.58,.84),valletta=(.58,.84),gibraltar=(.70,.88),marseille=(.72,.84),rovinj=(.66,.86),split=(.80,.80),lisbon=(.85,.76),venice=(.78,.90))
+Q=745
+# Approximate waterline of the painted town: (game picture 1080x1920, wide original); refined to the exact row below.
+SHORE=dict(rovinj=(219,130),split=(120,151),kotor=(140,115),venice=(180,101),athinios=(212,119),istanbul=(173,115),geiranger=(186,115),hamburg=(173,133),copenhagen=(173,112),stockholm=(166,130),helsinki=(153,119),tallinn=(252,122),gdansk=(219,105),amsterdam=(193,108),dover=(166,119),dublin=(186,122),honfleur=(100,105),porto=(193,108),lisbon=(153,122),gibraltar=(120,105),barcelona=(180,137),marseille=(180,126),naples=(126,130),valletta=(199,133))
+def read(p): return cv2.cvtColor(np.asarray(Image.open(p).convert('RGB')),cv2.COLOR_RGB2BGR)
+def save(img,p,q): Image.fromarray(cv2.cvtColor(img,cv2.COLOR_BGR2RGB)).save(p,quality=q,method=6)
+def horizon(img,guess,reach,x0,x1):
+    """Waterline of the painted town: the strongest horizontal edge near the measured height."""
+    g=cv2.GaussianBlur(cv2.cvtColor(img,cv2.COLOR_BGR2LAB),(0,0),1.2).astype(np.float32)[:,x0:x1]
+    d=np.abs(g[4:]-g[:-4]).sum(axis=2); score=np.percentile(d,40,axis=1); lo=max(6,guess-reach)
+    return lo+2+int(np.argmax(score[lo:guess+reach]))
+def water(img,e,hz):
+    """Own mask for every harbour: the connected blue or green field between the horizon and the quay."""
+    h,w=img.shape[:2]; b,g,r=[c.astype(np.int16) for c in cv2.split(cv2.GaussianBlur(img,(0,0),2.2))]
+    m=((np.maximum(b,g)>r+12)&(b>r-4)).astype(np.uint8); m[:hz+26]=0; m[e-7:]=0
+    m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(61,61)))
+    n,lab,st,_=cv2.connectedComponentsWithStats(m); k=1+int(np.argmax(st[1:,4])); m=(lab==k).astype(np.uint8)
+    c,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); m=np.zeros_like(m); cv2.drawContours(m,c,-1,1,-1)
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(41,41)))
+    m=cv2.erode(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17)))
+    return cv2.GaussianBlur(cv2.resize(m*255,(540,960),interpolation=cv2.INTER_AREA),(0,0),3)
+def tone(img,e,cfg):
+    if not cfg: return img
+    h,w=img.shape[:2]; lab=cv2.cvtColor(cv2.GaussianBlur(img,(0,0),7),cv2.COLOR_BGR2LAB).astype(np.float32)
+    ref=np.median(lab[int(e+(h-e)*.25):int(e+(h-e)*.7),int(w*.25):int(w*.75)].reshape(-1,3),axis=0)
+    d=np.sqrt(((lab-ref)*np.array([.45,1,1],np.float32))**2).sum(axis=2)
+    m=np.clip((30-d)/12,0,1); m[:e+int(h*.012)]=0
+    core=np.zeros((h,w),np.uint8); core[e+int(h*.014):]=1
+    m=cv2.GaussianBlur((m*core).astype(np.float32),(0,0),5)[...,None]
+    grey=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)[...,None].astype(np.float32); s,b=cfg
+    t=(grey+(img.astype(np.float32)-grey)*s)*b
+    return np.clip(img*(1-m)+t*m,0,255).astype(np.uint8)
+report={}
+for n in ONLY or sorted(EDGE):
+    e=EDGE[n]; im=read(f'{SRC}/{n}/bg-portrait.webp'); h0,w0=im.shape[:2]
+    im=tone(im,e,TONE.get(n)); k=max(Q/e,(1920-Q)/(h0-e),1.25); W,H=round(w0*k),round(h0*k)
+    big=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); x=(W-1080)//2; y=min(max(0,round(e*k-Q)),H-1920); p=big[y:y+1920,x:x+1080]
+    hz=horizon(p,SHORE[n][0],24,330,750); save(p,f'{OUT}/{n}.webp',84); Image.fromarray(water(p,Q,hz)).save(f'{OUT}/{n}-sea.png')
+    # Desktop sides: the same quay height and the same horizon as the game. The spare rows of open water are blended out.
+    wide=tone(read(f'{SRC}/{n}/bg-landscape.webp'),WIDE[n],TONE.get(n)); we=WIDE[n]; hs=min(we/(Q/1920),(1024-we)/(1-Q/1920)); hs=int(hs); edge=int(round(hs*Q/1920))
+    wh=horizon(wide,SHORE[n][1],16,240,740); rh=max(8,int(hz/1920*hs)); a=wide[:, 150:760].astype(np.float32); rows=np.arange(hs)
+    top=np.clip(rows+(wh-rh),0,1023); bot=np.clip(rows+(we-edge),0,1023); t=np.clip((rows-(rh+22))/110,0,1); t=(t*t*(3-2*t))[:,None,None]
+    s=a[top]*(1-t)+a[bot]*t; save(np.clip(s,0,255).astype(np.uint8),f'{OUT}/{n}-side.webp',78)
+    card=p[max(0,hz-285):max(0,hz-285)+440,210:870]; save(cv2.resize(card,(360,240),interpolation=cv2.INTER_AREA),f'{OUT}/{n}-card.webp',80)
+    report[n]=dict(scale=round(k,3),cutTop=int(y),horizon=int(hz),wideHorizon=int(wh),sideRows=hs)
+    print(n,report[n])
+home=read(os.path.join(OUT,'../scene3d/plate.webp')); save(cv2.resize(home[40:440,0:600],(360,240),interpolation=cv2.INTER_AREA),f'{OUT}/home-card.webp',80)
