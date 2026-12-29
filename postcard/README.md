@@ -116,3 +116,7 @@ Answers to the second independent review (0.7.2):
 - Keys and tickets sit on the roof of their own car and have its colour. Two of a kind and colour differ by the dots under the picture.
 - After a loss one button goes back to the last position that can still be won.
 - An extra bay costs 10 coins (6 with the permit), the daily puzzle pays 20. The chest counts 0–5, the sea chart opens at the current level, the name in the game is the one from the covers, a tap leaves a ring.
+
+## 0.8.1 — houses at both sides of a wide window
+
+The owner missed the houses of the original paintings on computers. In a window of 3:2 or wider the houses, cafés, lamps and flower pots from both edges of each harbour's portrait painting stand at the edges of the window (`<id>-left.webp`, `<id>-right.webp`, cut out by `tools/harbours/frames.py`). Phones neither load nor show them.

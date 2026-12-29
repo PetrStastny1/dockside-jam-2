@@ -119,7 +119,7 @@ def first_quay(hz=226):
     ax=x+1087; w=150; y0,y1=96,392; light=big[y0:y1,ax-w:ax].astype(np.float32); light=np.hstack([light,light[:,::-1]]); b_,g_,r_=[light[...,i] for i in range(3)]
     m=((r_>b_*.92)|((r_>150)&(g_>140))).astype(np.uint8); m[:, :70]=m[:,-70:]=0; m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)); c,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); m=np.zeros_like(m); cv2.drawContours(m,[max(c,key=cv2.contourArea)],-1,1,-1); m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)))
     m=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.1); yy,xx=np.mgrid[0:y1-y0,0:2*w]; foot=ease(np.clip(1.5-np.hypot((xx-w)/(w*.62),(yy-(y1-y0)*.80)/((y1-y0)*.15)),0,1))*(yy+y0>hz+14); m=np.maximum(m,foot)[...,None]
-    X=SIDE+1080+300; part=g[y0:y1,X:X+2*w]; g[y0:y1,X:X+2*w]=part*(1-m)+light*m
+    X=SIDE+1080-70; part=g[y0:y1,X:X+2*w]; g[y0:y1,X:X+2*w]=part*(1-m)+light*m
     sea=np.zeros((1920,1080),np.uint8); sea[hz+22:Q-12]=255
     return np.clip(g,0,255).astype(np.uint8),cv2.GaussianBlur(cv2.resize(sea,(540,960),interpolation=cv2.INTER_AREA),(0,0),3)
 if not os.environ.get('FULL'):
