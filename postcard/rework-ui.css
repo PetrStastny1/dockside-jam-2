@@ -296,3 +296,9 @@
 @container(max-width:330px){#game .dj5-port{grid-template-columns:52px minmax(0,1fr);gap:6px}}
 #game .dj5-pair .dj2-cta{line-height:1.12}
 @container(max-width:300px){#game .dj5-pair .dj2-cta{font-size:13px;padding-inline:5px;gap:5px}}
+/* 0.5.2: the same bar in every browser; Safari would draw its own grey one. */
+#game progress{-webkit-appearance:none;appearance:none;display:block;border:0;border-radius:99px;background:#cdbd98;overflow:hidden}
+#game progress::-webkit-progress-bar{background:#cdbd98;border-radius:99px}
+#game progress::-webkit-progress-value{background:linear-gradient(90deg,#2f8b9b,#1d6b80);border-radius:99px}
+#game progress::-moz-progress-bar{background:#278290;border-radius:99px}
+#game .dj2-shade:is([data-screen=won],[data-screen=lost]) .dj2-close{z-index:2}

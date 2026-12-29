@@ -75,3 +75,7 @@ The 24 painted harbours of the first project return, four levels each. All level
 ## 0.5.1 — two clearer loss sentences
 
 "Both waiting bays are taken" instead of "All 2 …", and "Another yellow car is in its way" when the stuck car has the same colour as the one blocking it. Text only; everything measured for 0.5.0 still holds. See [QA-0.5.0.md](QA-0.5.0.md).
+
+## 0.5.2 — a way to the menu after a win or a loss
+
+A cross (and Esc) on both cards leads to the harbour office. The postcard of a new harbour also appears when the player gets there from the menu or the sea chart. The chest bar looks the same in Safari as elsewhere (found on a real iPhone).

@@ -123,6 +123,11 @@ function act(id){if(screen!=='play'||(!towPick&&state.status!=='playing')||state
  if(towing){profile.coins-=cost;assists++;tows++;towPick=false}
  profile.tutorialSeen=true;guideKey='';ui.guide(null);audio.effect('drive');save();update();if(state.status!=='playing')settle();return true;
 }
+/** Opens a campaign level; the first visit to a new harbour starts with its postcard. */
+function sail(n){
+ const arrival=opensHarbour(n)&&!profile.records[n]&&!profile.attempts?.['c:'+n]&&(mode==='daily'||n!==number);
+ if(open(n)&&arrival){change('arrival');audio.effect('chest')}
+}
 function changePage(s){if(s==='map')subPage=Math.floor((number-1)/20);change(s)}
 function onAction(action,value){
  if(!state)return;audio.unlock();if(!['toggleSfx','buy','previewHorn'].includes(action))audio.effect('tap');
@@ -135,10 +140,10 @@ function onAction(action,value){
  case 'back':change(screen==='settings'?returnScreen:screen==='helpers'?'play':'home');break;
  case 'mapPage':subPage=Math.min(Math.ceil(levels.length/20)-1,Math.max(0,Number(value)||0));update();break;
  case 'shopTab':shopTab=value==='style'?'style':'upgrade';update();break;
- case 'level':if(+value>=1&&+value<=unlocked(profile,levels.length))open(+value);break;
- case 'continue':open(unlocked(profile,levels.length));break;
+ case 'level':if(+value>=1&&+value<=unlocked(profile,levels.length))sail(+value);break;
+ case 'continue':sail(unlocked(profile,levels.length));break;
  case 'daily':if(dailyOpen())open(dailyNumber(),'daily');break;
- case 'next':if(mode==='daily'||number>=levels.length)changePage('home');else{const arrival=opensHarbour(number+1)&&!profile.records[number+1];if(open(number+1)&&arrival){change('arrival');audio.effect('chest')}}break;
+ case 'next':if(mode==='daily'||number>=levels.length)changePage('home');else sail(number+1);break;
  case 'restart':open(number,mode,false);break;
  case 'undo':if(snapshots.length&&!committed){token++;loss=null;state=snapshots.pop();commands.pop();observed.pop();undos++;screen='play';towPick=false;sync();save();update();}break;
  case 'tow':if(!committed&&tows===0&&profile.coins>=assistCost(profile,'tow',tows)){token++;screen='play';towPick=true;ui.guide(null);update();ui.toast(t('Tap the car to lift. The cross cancels.','Klepni na auto, které chceš odtáhnout. Křížkem to zrušíš.'));}break;
@@ -157,7 +162,7 @@ function clearPress(){const p=press;press=null;if(p){try{canvas.releasePointerCa
 canvas.addEventListener('pointerdown',e=>{if(screen!=='play'||!state||state.status==='won'||(state.status==='lost'&&!towPick)||document.hidden||press||e.button>0)return;if(!towPick&&scene.inspectLockedShip?.(e.clientX,e.clientY)){e.preventDefault();audio.unlock();return}const id=scene.pick(e.clientX,e.clientY);if(id==null)return;audio.unlock();e.preventDefault();press={id,pointer:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);scene.highlight([id]);ui.guide(null);guideKey=''});
 canvas.addEventListener('pointerup',e=>{if(press?.pointer!==e.pointerId)return;const p=press;clearPress();if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<20)act(p.id)});
 for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(press?.pointer===e.pointerId)clearPress()});
-window.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(towPick)onAction('cancelTow');else if(screen==='play')onAction('pause');else if(['pause','home','arrival'].includes(screen))onAction('resume');else if(!['won','lost'].includes(screen))onAction('back');return}if(screen==='arrival'&&[' ','Enter'].includes(e.key)&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();onAction('resume');return}if(e.target instanceof HTMLButtonElement||screen!=='play'||!state||!['playing','lost'].includes(state.status))return;
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(towPick)onAction('cancelTow');else if(screen==='play')onAction('pause');else if(['pause','home','arrival'].includes(screen))onAction('resume');else onAction(['won','lost'].includes(screen)?'home':'back');return}if(screen==='arrival'&&[' ','Enter'].includes(e.key)&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();onAction('resume');return}if(e.target instanceof HTMLButtonElement||screen!=='play'||!state||!['playing','lost'].includes(state.status))return;
  if(e.key.toLowerCase()==='z')return onAction('undo');if(e.key.toLowerCase()==='r')return onAction('restart');
  if(['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();const ids=state.cars.map(c=>c.id),i=ids.indexOf(keyboardId),step=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;keyboardId=ids[i<0?step===1?0:ids.length-1:(i+step+ids.length)%ids.length];if(keyboardId)scene.highlight([keyboardId])}
  else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(keyboardId)act(keyboardId);keyboardId=null;scene.highlight([])}});
