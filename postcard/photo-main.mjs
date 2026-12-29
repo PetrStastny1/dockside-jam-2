@@ -103,6 +103,8 @@ function score(){return Math.max(0,physical.delivered*100+physical.bonuses*80)}
 function upcoming(){
  return state.boats.map((b,d)=>b?state.ferries[d].slice(b.index+1,b.index+4).map(f=>({color:f.color,capacity:f.capacity,relay:!!f.releaseBy})):[]);
 }
+/** Takes the last command back. A tool that is taken back is paid back, and a tow can be used again. */
+function stepBack(){state=snapshots.pop();observed.pop();const c=commands.pop();if(c?.paid)profile.coins+=Math.min(20,Math.max(0,Math.floor(c.paid)||0));if(c?.kind==='tow')tows=Math.max(0,tows-1)}
 /** How many moves back the crossing could still be won: a loss often begins long before the last car. */
 let rewindSteps=0;
 function lastGood(){for(let k=1;k<=snapshots.length;k++)if(solve(snapshots[snapshots.length-k]).solved===true)return k;return 0}
@@ -160,7 +162,7 @@ function act(id){if(screen!=='play'||(!towPick&&state.status!=='playing')||state
  if(!r.ok)return reject(id,r);
  const cost=towing?assistCost(profile,'tow',tows):0;if(profile.coins<cost)return false;
  if(scene.animate(r)===false){rendererFailures++;return reject(id,r)}
- recordCommand({kind:towing?'tow':'drive',id},r.after,r);
+ recordCommand({kind:towing?'tow':'drive',id,...(cost?{paid:cost}:{})},r.after,r);ui.toast(null);
  if(towing){profile.coins-=cost;assists++;tows++;towPick=false}
  profile.tutorialSeen=true;guideKey='';ui.guide(null);audio.effect('drive');save();update();if(state.status!=='playing')settle();
  else{const why=heldBy(r);scene.hold?.(why);if(why)ui.toast(heldText(why.kind,profile.lang),3600)}
@@ -189,12 +191,12 @@ function onAction(action,value){
  case 'daily':if(dailyOpen())open(dailyNumber(),'daily');break;
  case 'next':if(mode==='daily'||number>=levels.length)changePage('home');else sail(number+1);break;
  case 'restart':open(number,mode,false,false,mode==='daily'?date:dayUTC());break;
- case 'rewind':if(rewindSteps&&!committed){token++;loss=null;for(let k=0;k<rewindSteps;k++){state=snapshots.pop();commands.pop();observed.pop()}undos++;rewindSteps=0;screen='play';towPick=false;sync();save();update();}break;
- case 'undo':if(snapshots.length&&!committed){token++;loss=null;state=snapshots.pop();commands.pop();observed.pop();undos++;screen='play';towPick=false;sync();save();update();}break;
- case 'goal':{const {waits,waitGoal}=starLine();ui.toast(t(`For 3 stars, at most ${waitGoal} cars may wait in P. So far: ${waits}.`,`Na 3 hvězdy smí na P čekat nejvýš aut: ${waitGoal}. Zatím: ${waits}.`),4200);break}
+ case 'rewind':if(rewindSteps&&!committed){token++;loss=null;for(let k=0;k<rewindSteps;k++)stepBack();undos++;ui.toast(null);rewindSteps=0;screen='play';towPick=false;sync();save();update();}break;
+ case 'undo':if(snapshots.length&&!committed){token++;loss=null;stepBack();undos++;ui.toast(null);screen='play';towPick=false;sync();save();update();}break;
+ case 'goal':{const {waits,waitGoal}=starLine();ui.toast(t(`For 3 stars, ${waitGoal===0?'no car':waitGoal===1?'only 1 car':'at most '+waitGoal+' cars'} may wait in P. So far: ${waits}.`,`Na 3 hvězdy ${waitGoal===0?'nesmí na P čekat žádné auto':waitGoal===1?'smí na P čekat jen 1 auto':waitGoal<5?'smí na P čekat nejvýš '+waitGoal+' auta':'smí na P čekat nejvýš '+waitGoal+' aut'}. Zatím: ${waits}.`),4200);break}
  case 'tow':if(!committed&&tows===0&&profile.coins>=assistCost(profile,'tow',tows)){token++;screen='play';towPick=true;ui.guide(null);update();ui.toast(t('Tap the car to lift. The cross cancels.','Klepni na auto, které chceš odtáhnout. Křížkem to zrušíš.'),6000);}break;
- case 'cancelTow':towPick=false;scene.highlight([]);update();if(state.status==='lost')settle();break;
- case 'bay':if(!committed&&!state.extraSlotUsed&&canUseExtraBay()&&profile.coins>=assistCost(profile,'bay')){const a=extraBay(state);if(a!==state){profile.coins-=assistCost(profile,'bay');recordCommand({kind:'bay'},a);assists++;token++;screen='play';save();update();if(a.status!=='playing')settle()}}break;
+ case 'cancelTow':towPick=false;ui.toast(null);scene.highlight([]);update();if(state.status==='lost')settle();break;
+ case 'bay':if(!committed&&!state.extraSlotUsed&&canUseExtraBay()&&profile.coins>=assistCost(profile,'bay')){const a=extraBay(state);if(a!==state){const cost=assistCost(profile,'bay');profile.coins-=cost;recordCommand({kind:'bay',paid:cost},a);assists++;token++;screen='play';save();update();if(a.status!=='playing')settle()}}break;
  case 'previewHorn':{const item=catalogue.find(i=>i.id===value&&i.type==='horn');if(item){if(profile.settings.sfx)audio.previewHorn?.(item.style);else ui.toast(t('Sound effects are off in Pause.','Zvukové efekty jsou v pauze vypnuté.'))}break;}
  case 'buy':if(buy(profile,String(value))){persist();scene.setCosmetics?.(cosmetics(profile));update();audio.effect(catalogue.find(i=>i.id===value)?.type==='horn'?'horn':'purchase')}break;
  case 'setLanguage':profile.lang=value==='cs'?'cs':'en';save();update();break;

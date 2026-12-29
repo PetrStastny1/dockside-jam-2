@@ -39,3 +39,6 @@ Kritik (hrál 0.9.0): šance 75–80 %, dva závažné nálezy. Opraveno:
 Menší: zablokované auto ukáže červenou cestu k překážce, text u klíče i lístku je přesnější, prohra v úrovni 3 zmíní uvízlý klíč, expres má blesk místo šipky, odtah má lano až nahoru a žádný useknutý stín, Split nemá zbytky vody u domu, klepnutí na „★ P“ vysvětlí třetí hvězdu, denní zakázky jsou zhruba dvojnásobné (i odměny), první vzhledy v obchodě jsou levnější a dřív, angličtina je všude americká.
 
 1 600 her s odtahem a místem navíc po úpravě jeřábu: 0 odmítnutých tahů, 0 dotyků.
+
+# 0.9.2 – po druhém kole
+Tentýž kritik znovu odehrál 0.9.1: oba závažné nálezy opravené, verdikt ODESLAT, šance asi 85 %. Podle jeho drobností: hlášky mají 13–18 px a zmizí při dalším tahu i při zrušení odtahu, věta o třetí hvězdě správně skloňuje, vrácený odtah nebo místo navíc vrátí mince (a odtah jde použít znovu).

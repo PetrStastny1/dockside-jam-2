@@ -320,7 +320,7 @@
 #game .dj6-goal.lost{background:#4b5a60cc;color:#d5d9d6}
 #game .dj6-goal.lost i{color:#a9b0ad;animation:dj6-drop .5s ease-in}
 @keyframes dj6-drop{0%{transform:none;color:#ffd257}45%{transform:translateY(-5px) rotate(-18deg);color:#ffd257}100%{transform:none}}
-#game .dj2-toast{top:20.5%;left:50%;max-width:86%;transform:translate(-50%,-50%)}
+#game .dj2-toast{top:20.5%;left:50%;max-width:88%;transform:translate(-50%,-50%);padding:6px 13px 7px;border-width:1.5px;border-radius:15px;font:750 clamp(13px,3.5cqw,18px)/1.24 system-ui,sans-serif;letter-spacing:0;text-wrap:pretty}
 #game .dj6-tile{display:grid;place-items:center;width:100%;height:100%;min-height:56px;border-radius:9px;background:linear-gradient(160deg,#2f7385,#174f63);color:#ffe9b4}
 #game .dj6-tile svg{width:34px;height:34px}
 /* Only the keyboard needs a ring around the focused button. */
@@ -355,7 +355,7 @@
  #game .dj2-shell .dj2-foot>.dj4-office{left:117%;bottom:max(6px,2.6vh)}
  #game .dj2-shell .dj2-foot>.dj4-tools{left:calc(117% + max(56px,13.4vh));bottom:max(6px,2.6vh)}
  #game .dj2-shell .dj2-foot>.dj4-office>.dj2-icon,#game .dj2-shell .dj2-foot>.dj4-tools>.dj2-icon{width:max(18px,4vh);height:max(18px,4vh)}
- #game .dj2-toast{top:24%}
+ #game .dj2-toast{top:19%;max-width:150%}
 }
 /* The first meeting with a rule: its signs and one sentence, until the first move. */
 #game .dj7-hint{position:absolute;top:21%;left:50%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:8px;width:max-content;max-width:88%;padding:7px 13px 8px;border:1.5px solid #ffe3a5;border-radius:15px;background:linear-gradient(180deg,#245e76f7,#123a53f7);box-shadow:0 3px 9px #10304566;color:#fff6de;font:750 clamp(13px,3.7cqw,18px)/1.24 system-ui,sans-serif;text-align:left;text-wrap:pretty;pointer-events:none}
