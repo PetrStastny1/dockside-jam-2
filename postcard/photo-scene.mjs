@@ -51,7 +51,7 @@ export class HarborScene {
   });
  }
  /** Another harbour behind the same quay. Resolves when its painting is on screen. */
- async setHarbour(id){if(!this.world)return false;const same=this.world.harbour===id;if(same)return true;const shown=await this.world.setHarbour(id).catch(()=>false);if(shown)this.setCapacity(this.state?.waitingCapacity);return shown}
+ async setHarbour(id){if(!this.world)return false;if(this.world.shows(id))return true;const shown=await this.world.setHarbour(id).catch(()=>false);if(shown)this.setCapacity(this.state?.waitingCapacity);return shown}
  preloadHarbour(id){return this.world?.preloadHarbour(id)}
  get busy(){return this.events.length>0||this.clock+1e-6<this.tail}
  emit(name){this.onSound?.(name)}

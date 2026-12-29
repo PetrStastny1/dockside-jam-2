@@ -27,11 +27,12 @@ const dailyNumber=()=>{const d=dayUTC();return dailyPuzzle(d,dailyLevels.length,
 const dailyOpen=()=>cleared(profile)>=DAILY_OPENS_AFTER;
 const list=()=>mode==='daily'?dailyLevels:levels;
 const harbourHere=()=>mode==='daily'?harbourOfDay(epochDay(date)):harbourOf(number);
-/** The page around the game belongs to the same harbour: its quay continues left and right on a wide screen. */
+/** The page around the game belongs to the same harbour: town, sea and quay continue left and right on a wide screen. */
+let dressedWide=null;const wideWindow=()=>window.innerWidth>window.innerHeight*.6;
 function dress(){
  const h=harbourHere(),url=f=>`url("${new URL(f,document.baseURI).href}")`,css=document.documentElement.style;
- css.setProperty('--plate',url(h.id==='home'?'./scene3d/plate.webp':`./harbours/${h.id}.webp`));
- css.setProperty('--side',url(`./harbours/${h.id}-side.webp`));document.documentElement.dataset.harbour=h.id;if(h.id==='home')css.setProperty('--side2',url('./harbours/home-side2.webp')); // no wide painting there: two pictures, one house, one lighthouse
+ const wide=wideWindow();dressedWide=wide;css.setProperty('--plate',url(h.id==='home'?'./scene3d/plate.webp':`./harbours/${h.id}${wide?'-wide':''}.webp`));
+ for(const side of ['side','side2'])css.setProperty('--'+side,wide?url(`./harbours/${h.id}-${side}.webp`):'none');document.documentElement.dataset.harbour=h.id;
  scene.setHarbour(h.id).then(()=>{if(harbourHere().id!==h.id)return;if(outside(screen))scene.advance(0,true);
   // One harbour ahead, once this one is on screen.
   const next=mode==='daily'?harbourOf(profile.lastLevel):harbours[Math.min(harbours.length-1,harbours.indexOf(h)+1)];setTimeout(()=>{if(harbourHere().id===h.id)scene.preloadHarbour(next.id)},1500)});
@@ -177,7 +178,7 @@ function raf(now){requestAnimationFrame(raf);if(document.hidden||!scene)return;i
 async function bootGame(){try{
  await portal.init();load();const first=Math.min(unlocked(profile,levels.length),profile.lastLevel);scene=new HarborScene(canvas,{harbour:harbourOf(first).id});scene.onProgress=physicalBoard;scene.onSound=n=>{if(!document.hidden&&(screen==='play'||screen==='won'))audio.effect(n)};await scene.ready;
  open(first,'campaign',true);
- const resize=()=>{scene.resize();guideKey='';guide()};window.addEventListener('resize',resize);new ResizeObserver(resize).observe(canvas);resize();boot.hidden=true;portal.loaded();requestAnimationFrame(raf);
+ const resize=()=>{scene.resize();if(dressedWide!==null&&dressedWide!==wideWindow())dress();guideKey='';guide()};window.addEventListener('resize',resize);new ResizeObserver(resize).observe(canvas);resize();boot.hidden=true;portal.loaded();requestAnimationFrame(raf);
  if(import.meta.env.DEV||import.meta.env.VITE_REVIEW_QA==='1')window.__dockReview=Object.freeze({getState:()=>structuredClone(state),getProfile:()=>structuredClone(profile),pointForCar:id=>scene.pointForCar(id),solve:()=>solve(state),legalMoves:()=>legalMoves(state),level:()=>number,levelCount:()=>levels.length,dailyCount:()=>dailyLevels.length,act:id=>act(id),action:(a,v)=>onAction(a,v),openLevel:(n,m='campaign')=>open(n,m,false,true),loss:()=>loss&&structuredClone(loss),harbour:()=>scene.world.harbour,mode:()=>mode,visual:()=>({...physical,score:score(),rendererFailures,busy:!!scene.busy,screen}),audit:()=>scene.audit?.(),viewport:()=>({width:scene.width,height:scene.height,canvasWidth:canvas.width,canvasHeight:canvas.height})});
  }catch(e){boot.innerHTML='<div>Dockside Jam<small>'+t('The 3D harbour could not load. Enable WebGL and reload.','3D přístav se nenačetl. Povol WebGL a obnov stránku.')+'</small></div>';console.error(e)}}
 bootGame();

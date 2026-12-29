@@ -96,3 +96,7 @@ Answers to an independent review of 0.5.2:
 - Pause leads to the harbour office and switches music; P pauses and Esc only closes windows, because Esc leaves the portal's full screen.
 
 Rules, routes and saves are unchanged. The generators of the new levels are in `tests/campaign070/made-with/`.
+
+## 0.7.1 — one panorama on computers
+
+In a window wider than the game the town is one panorama over the whole width, and sea and quay go on left and right without a visible edge (`<id>-wide.webp`, `-side.webp`, `-side2.webp`, all from `tools/harbours/build.py`). Phones load and show the same pictures as before.
