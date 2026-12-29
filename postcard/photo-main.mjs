@@ -30,8 +30,8 @@ const harbourHere=()=>mode==='daily'?harbourOfDay(epochDay(date)):harbourOf(numb
 function dress(){
  const h=harbourHere(),url=f=>`url("${new URL(f,document.baseURI).href}")`,css=document.documentElement.style;
  css.setProperty('--plate',url(h.id==='home'?'./scene3d/plate.webp':`./harbours/${h.id}.webp`));
- // The first quay has no wide painting: its sides mirror the picture itself.
- css.setProperty('--side',url(h.id==='home'?'./scene3d/plate.webp':`./harbours/${h.id}-side.webp`));document.documentElement.dataset.harbour=h.id;
+ // The first quay has no wide painting: its side picture is the painting itself, mirrored by the style sheet.
+ css.setProperty('--side',url(`./harbours/${h.id}-side.webp`));document.documentElement.dataset.harbour=h.id;
  scene.setHarbour(h.id).then(()=>{if(harbourHere().id!==h.id)return;if(outside(screen))scene.advance(0,true);
   // One harbour ahead, once this one is on screen.
   const next=mode==='daily'?harbourOf(profile.lastLevel):harbours[Math.min(harbours.length-1,harbours.indexOf(h)+1)];setTimeout(()=>{if(harbourHere().id===h.id)scene.preloadHarbour(next.id)},1500)});

@@ -74,9 +74,21 @@ export function ferryPose045(berth,dock,t,out){
  const yaw=-hand*Math.atan(slope)*Math.min(1,dx*.26);
  return {x:berth.x+hand*dx,z,yaw,fold:ease((out?t:FERRY_LEG_045-t)/FERRY_RAMP_045),fraction:distance};
 }
+/**
+ * Where the player sees a hull that sails at `p`. The painted horizon is much nearer than the camera's own, so beyond
+ * the harbour mouth a ferry shrinks to a dot under the town and stays inside the picture. The planned course, its times
+ * and the lanes do not change; only what is drawn does.
+ */
+export const HARBOUR_MOUTH=-5.6;
+export function seenVoyage(berth,p,far=-12){
+ const L=HARBOUR_MOUTH-far,D=HARBOUR_MOUTH-(berth.z-9.75),d=clamp((HARBOUR_MOUTH-p.z)/D);
+ if(!d)return {x:p.x,z:p.z,yaw:p.yaw,scale:1};
+ const a=D/L,e=.45,h=((a+e-2)*d+(3-2*a-e))*d*d+a*d; // starts at the hull's real speed, slows towards the horizon
+ return {x:berth.x+(p.x-berth.x)*(1-.68*ease(Math.min(1,d*1.6))),z:HARBOUR_MOUTH-L*h,yaw:p.yaw*.6,scale:1-.94*d*d*(3-2*d)};
+}
 export function renderVoyage045(w,j,t){
- const out=j.kind==='depart',p=ferryPose045(j.dock?w.B:w.A,j.dock,t-j.start,out),f=j.b;
- f.position.set(p.x,0,p.z);f.rotation.y=p.yaw;
+ const out=j.kind==='depart',berth=j.dock?w.B:w.A,p=ferryPose045(berth,j.dock,t-j.start,out),f=j.b,seen=seenVoyage(berth,p,w.far);
+ f.position.set(seen.x,0,seen.z);f.rotation.y=seen.yaw;f.scale?.setScalar(seen.scale);
  const fo=f.foam.material.uniforms;
  fo.wake.value=out?ease(Math.min((t-j.start)/.58,1)):.5*p.fraction;fo.lag.value=out?p.fraction*7:0;
  return p;
@@ -131,7 +143,7 @@ export function scheduleVoyage045(s,key,dock,out,cursor,opts={}){
  s.boatJobs.push(j);
  s.schedule(start,()=>{hull.visible=true;hull.userData.status=out?'departing':'arriving';if(out){s.emit('depart')}else{s.emit('splash')}});
  s.schedule(end,()=>{const h=hull.userData;h.status=out?'offstage':'moored';hull.visible=!out;hull.foam.material.uniforms.wake.value=0;hull.foam.material.uniforms.lag.value=0;
-   if(!out){hull.position.copy(dock?w.B:w.A);hull.rotation.y=0;h.fold=s.rampFloor(hull,end);w.lift(hull,h.fold);s.visualIndex[dock]=h.spec.index;s.refreshForecast()}else h.fold=1;});
+   if(!out){hull.position.copy(dock?w.B:w.A);hull.rotation.y=0;hull.scale?.setScalar(1);h.fold=s.rampFloor(hull,end);w.lift(hull,h.fold);s.visualIndex[dock]=h.spec.index;s.refreshForecast()}else h.fold=1;});
  lane[dock]=end+FPAD;s.seaTail=Math.max(s.seaTail,end+FPAD);
  if(!out){
    s.arrivals.set(key,j);s.berthReady.set(key,end+FPAD);

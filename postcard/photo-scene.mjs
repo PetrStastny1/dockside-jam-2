@@ -153,7 +153,7 @@ export class HarborScene {
  ferry(b){
   if(b.capacity>4)throw Error('The physical deck has only four berths.');
   let f=this.ferries.get(b.key);if(!f||f.color!==b.color){if(f)this.world.scene.remove(f);f=this.world.ferry(b.color);this.ferries.set(b.key,f)}
-  f.position.copy(b.dock?this.world.B:this.world.A);f.rotation.set(0,0,0);
+  f.position.copy(b.dock?this.world.B:this.world.A);f.rotation.set(0,0,0);f.scale.setScalar(1);
   f.userData.spec=b;this.world.setCapacity?.(f,b.capacity);Object.assign(f.userData,{id:b.key,dock:b.dock,capacity:b.capacity,fold:0,status:'moored',load:0,depth:0});f.visible=true;
   f.swim.position.y=0;f.swim.rotation.set(0,0,0);f.foam.material.uniforms.wake.value=0;f.foam.material.uniforms.lag.value=0;f.userData.fold=this.rampFloor(f,this.clock);this.world.lift(f,f.userData.fold);this.markBoat(f);return f;
  }

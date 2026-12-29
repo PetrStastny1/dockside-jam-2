@@ -72,6 +72,8 @@ window.pos=await import('/three-paths.mjs');window.helpers=await import('/three-
    }
    for(let j=0;j<i;j++){const q=a[j];if(Math.abs(p.x-q.x)>1.65||Math.abs(p.z-q.z)>1.65)continue;
     if(p.lift>.03||q.lift>.03){function yr(v){const o=v.obj.body;o.updateWorldMatrix(true,false);const e=o.matrixWorld.elements;let min=Infinity,max=-Infinity;for(let i=0;i<hullCloud.length;i+=3){const y=e[1]*hullCloud[i]+e[5]*hullCloud[i+1]+e[9]*hullCloud[i+2]+e[13];min=Math.min(min,y);max=Math.max(max,y)}return [min,max];}const y=yr(p),y2=yr(q);if(y[1]<y2[0]-1e-6||y2[1]<y[0]-1e-6){row.airborneUpperClearPairs++;if(!separatePoly(meshPoly(p),meshPoly(q)))row.physicalProjectedCraneOverlaps++;continue;}}
+    // Far out a ferry is drawn smaller together with its parked cars; full-size footprints do not apply there (hulls: tests/campaign060/voyage.test.mjs).
+    const far=v=>v.status==='aboard'&&v.obj.parent?.parent?.scale.x<1;if(far(p)&&far(q))continue;
     const gap=sep(p,q);row.allPairs++;if(drive||q.status==='driving')row.roadPairs++;
     if(hullCloud.length&&gap<.5&&(drive||q.status==='driving')){
      const bound=c=>{const rot=c.obj.tilt.rotation;return .50*(Math.abs(Math.sin(rot.x))+Math.abs(Math.sin(rot.z)))+.003+(c.status==='aboard'?.085:0)};

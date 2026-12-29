@@ -1,6 +1,6 @@
 """Turns the owner's 24 harbour paintings (repo PetrStastny1/dockside-jam, src/content/ports) into game assets.
 Usage: python3 tools/harbours/build.py <path to src/content/ports> [id ...]
-Writes postcard/public/harbours/<id>.webp (1080x1920, quay edge on y=745), -sea.png (mask), -side.webp (desktop), -card.webp (postcard).
+Writes postcard/public/harbours/<id>.webp (1080x1920, quay edge on y=913), -sea.png (mask), -side.webp (desktop), -card.webp (postcard).
 """
 import json, sys, os
 import numpy as np, cv2
@@ -11,7 +11,8 @@ EDGE=dict(amsterdam=615,athinios=611,barcelona=615,copenhagen=615,dover=616,dubl
 WIDE=dict(rovinj=521,split=517,kotor=522,venice=526,athinios=520,istanbul=506,geiranger=523,hamburg=511,copenhagen=520,stockholm=519,helsinki=506,tallinn=528,gdansk=521,amsterdam=528,dover=505,dublin=506,honfleur=509,porto=521,lisbon=525,gibraltar=523,barcelona=524,marseille=524,naples=506,valletta=522)
 # Paving only: (saturation, brightness). Red bricks and yellow stone step back so that cars and paint stay readable.
 TONE=dict(amsterdam=(.52,.80),gdansk=(.60,.90),stockholm=(.75,.95),porto=(.72,.95),barcelona=(.58,.84),valletta=(.58,.84),gibraltar=(.70,.88),marseille=(.72,.84),rovinj=(.66,.86),split=(.80,.80),lisbon=(.85,.76),venice=(.78,.90))
-Q=745
+Q=913          # row of the quay edge under the game's camera (0.6.0); the paintings were first measured with the edge on 745
+OLD=745
 # Approximate waterline of the painted town: (game picture 1080x1920, wide original); refined to the exact row below.
 SHORE=dict(rovinj=(219,130),split=(120,151),kotor=(140,115),venice=(180,101),athinios=(212,119),istanbul=(173,115),geiranger=(186,115),hamburg=(173,133),copenhagen=(173,112),stockholm=(166,130),helsinki=(153,119),tallinn=(252,122),gdansk=(219,105),amsterdam=(193,108),dover=(166,119),dublin=(186,122),honfleur=(100,105),porto=(193,108),lisbon=(153,122),gibraltar=(120,105),barcelona=(180,137),marseille=(180,126),naples=(126,130),valletta=(199,133))
 def read(p): return cv2.cvtColor(np.asarray(Image.open(p).convert('RGB')),cv2.COLOR_RGB2BGR)
@@ -45,15 +46,22 @@ def tone(img,e,cfg):
 report={}
 for n in ONLY or sorted(EDGE):
     e=EDGE[n]; im=read(f'{SRC}/{n}/bg-portrait.webp'); h0,w0=im.shape[:2]
-    im=tone(im,e,TONE.get(n)); k=max(Q/e,(1920-Q)/(h0-e),1.25); W,H=round(w0*k),round(h0*k)
-    big=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); x=(W-1080)//2; y=min(max(0,round(e*k-Q)),H-1920); p=big[y:y+1920,x:x+1080]
-    hz=horizon(p,SHORE[n][0],24,330,750); save(p,f'{OUT}/{n}.webp',84); Image.fromarray(water(p,Q,hz)).save(f'{OUT}/{n}-sea.png')
+    im=tone(im,e,TONE.get(n)); k0=max(OLD/e,(1920-OLD)/(h0-e),1.25); W,H=round(w0*k0),round(h0*k0)
+    big=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); x=(W-1080)//2; y0=min(max(0,round(e*k0-OLD)),H-1920); old=big[y0:y0+1920,x:x+1080]
+    # The whole sky, the town and the sea fill the picture down to the quay (9 % taller than wide); the wall at the bottom keeps its place.
+    k=Q/e; W,H=round(w0*k*.915),round(h0*k); big=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); x=(W-1080)//2; p=big[:1920,x:x+1080].astype(np.float32)
+    if p.shape[0]<1920: p=np.vstack([p,np.repeat(p[-1:],1920-p.shape[0],0)])
+    t=np.clip((np.arange(1920)-1612)/40,0,1); t=(t*t*(3-2*t))[:,None,None]; p=np.clip(p*(1-t)+old.astype(np.float32)*t,0,255).astype(np.uint8)
+    hz=horizon(p,round((SHORE[n][0]+y0)/k0*k),28,330,750); save(p,f'{OUT}/{n}.webp',84); Image.fromarray(water(p,Q,hz)).save(f'{OUT}/{n}-sea.png'); h1=horizon(old,SHORE[n][0],24,330,750)
     # Desktop sides: the same quay height and the same horizon as the game. The spare rows of open water are blended out.
     wide=tone(read(f'{SRC}/{n}/bg-landscape.webp'),WIDE[n],TONE.get(n)); we=WIDE[n]; hs=min(we/(Q/1920),(1024-we)/(1-Q/1920)); hs=int(hs); edge=int(round(hs*Q/1920))
     wh=horizon(wide,SHORE[n][1],16,240,740); rh=max(8,int(hz/1920*hs)); a=wide[:, 150:760].astype(np.float32); rows=np.arange(hs)
-    top=np.clip(rows+(wh-rh),0,1023); bot=np.clip(rows+(we-edge),0,1023); t=np.clip((rows-(rh+22))/110,0,1); t=(t*t*(3-2*t))[:,None,None]
+    top=np.clip(np.where(rows<rh,rows*wh/rh,rows+(wh-rh)) if rh>wh else rows+(wh-rh),0,1023).round().astype(int); bot=np.clip(rows+(we-edge),0,1023); t=np.clip((rows-(rh+22))/110,0,1); t=(t*t*(3-2*t))[:,None,None]
     s=a[top]*(1-t)+a[bot]*t; save(np.clip(s,0,255).astype(np.uint8),f'{OUT}/{n}-side.webp',78)
-    card=p[max(0,hz-285):max(0,hz-285)+440,210:870]; save(cv2.resize(card,(360,240),interpolation=cv2.INTER_AREA),f'{OUT}/{n}-card.webp',80)
-    report[n]=dict(scale=round(k,3),cutTop=int(y),horizon=int(hz),wideHorizon=int(wh),sideRows=hs)
+    card=old[max(0,h1-285):max(0,h1-285)+440,210:870]; save(cv2.resize(card,(360,240),interpolation=cv2.INTER_AREA),f'{OUT}/{n}-card.webp',80)
+    report[n]=dict(scale=round(k,3),cutTop=0,horizon=int(hz),wideHorizon=int(wh),sideRows=hs)
     print(n,report[n])
 home=read(os.path.join(OUT,'../scene3d/plate.webp')); save(cv2.resize(home[40:440,0:600],(360,240),interpolation=cv2.INTER_AREA),f'{OUT}/home-card.webp',80)
+# The first quay beside the game on wide screens: the same enlargement as `enlarged` and `wall` in three-world.mjs.
+Z=1.225; big=cv2.resize(home,None,fx=Z*.9,fy=Z,interpolation=cv2.INTER_LANCZOS4); x=(big.shape[1]-1080)//2; p=big[:1920,x:x+1080].astype(np.float32)
+t=np.clip((np.arange(1920)-1612)/40,0,1); t=(t*t*(3-2*t))[:,None,None]; save(np.clip(p*(1-t)+home.astype(np.float32)*t,0,255).astype(np.uint8),f'{OUT}/home-side.webp',80)

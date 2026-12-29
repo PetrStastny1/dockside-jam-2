@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { QUAY_PAINT_046, paintWaitingFrames046 } from './quay-paint046.mjs'
 import { WAIT_X_045, WAIT_LINE_045 } from './three-paths.mjs'
+import { HORIZON } from './harbours.mjs'
 
 export async function createWorld(canvas,{harbour='home'}={}) {
 const W = 1080, H = 1920, PITCH = 52.1972 * Math.PI / 180, CAM = [0, 15.97, 12.38885], WATER = -0.2, EDGE = -1.42
@@ -17,12 +18,20 @@ function resize(w, h, dpr = window.devicePixelRatio || 1) {
 }
 resize(canvas.clientWidth || 360, canvas.clientHeight || 640);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.02
-const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28.0725, W / H, 1, 60)
-camera.position.set(...CAM); camera.rotation.x = -PITCH; camera.updateMatrixWorld()
+const scene = new THREE.Scene(), plan = new THREE.PerspectiveCamera(28.0725, W / H, 1, 60)
+plan.position.set(...CAM); plan.rotation.x = -PITCH; plan.updateMatrixWorld()
+// The player's camera (0.6.0) sits lower than the one the quay was laid out with, so ferries stand in the water and the town stays free.
+const VIEW = globalThis.__VIEW ?? { pitch: 36, fov: 36, y: 10.71, z: 13.69, zoom: 1.225 }
+const camera = new THREE.PerspectiveCamera(VIEW.fov, W / H, 1, 80); camera.position.set(0, VIEW.y, VIEW.z); camera.rotation.x = -VIEW.pitch * Math.PI / 180; camera.updateMatrixWorld()
+/** Where a point of the screen lies in the painting. The 24 harbours are painted for this camera (tools/harbours/build.py); the first quay is
+    enlarged here so that its edge meets the camera's, and the wall at the bottom stays as painted. */
+const PAINTING = `vec2 enlarged(vec2 u){ return vec2(.5 + (u.x - .5) / ${(VIEW.zoom * .9).toFixed(4)}, 1. - (1. - u.y) / ${VIEW.zoom.toFixed(4)}); }
+float wall(vec2 u){ return smoothstep(1612., 1652., (1. - u.y) * 1920.); }
+vec2 painted(vec2 u, float first){ return first > .5 ? enlarged(u) : u; }`
 const load = (u, c = true) => new Promise((ok, no) => new THREE.TextureLoader().load(u, (t) => { if (c) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t) }, undefined, no))
 const glb = (u) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(u)
 /** A pixel of the reference on the ground. */
-const P = (px, py, y = 0) => { const v = new THREE.Vector3(px / 450 - 1, 1 - py / 800, 0.5).unproject(camera).sub(camera.position); const k = (y - CAM[1]) / v.y; return new THREE.Vector3(k * v.x, y, CAM[2] + k * v.z) }
+const P = (px, py, y = 0) => { const v = new THREE.Vector3(px / 450 - 1, 1 - py / 800, 0.5).unproject(plan).sub(plan.position); const k = (y - CAM[1]) / v.y; return new THREE.Vector3(k * v.x, y, CAM[2] + k * v.z) }
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x) }
 
 // ---------- light: a low warm sun from the right and behind, as in the painting
@@ -55,12 +64,12 @@ const animated = []
   const plate=first.plate,seaUniform={value:first.sea},apron={value:harbourId==='home'?1:0};
   // ---------- the painting; its sea sways and glitters
   const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { map: { value: plate }, sea: seaUniform, apron, t: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 1., 1.); }',
-    fragmentShader: `uniform sampler2D map, sea; uniform float t, apron; varying vec2 u; ${NOISE}
+    fragmentShader: `uniform sampler2D map, sea; uniform float t, apron; varying vec2 u; ${NOISE} ${PAINTING}
     ${QUAY_PAINT_046}
-    void main(){ float m = texture2D(sea, u).r; float depth = mix(1., .55, smoothstep(.6, 1., u.y)); vec2 q = vec2(u.x * 26., u.y * 90.) / depth;
+    void main(){ vec2 e = painted(u, apron); float m = texture2D(sea, e).r * (1. - wall(u)); float depth = mix(1., .55, smoothstep(.6, 1., u.y)); vec2 q = vec2(u.x * 26., u.y * 90.) / depth;
       vec2 w = vec2(fbm(q * .5 + vec2(t * .55, t * .3)) - .5, fbm(q * .5 + vec2(9. - t * .4, t * .65)) - .5);
       vec2 wave = w * vec2(.013, .0075) * depth * m;
-      vec3 c = texture2D(map, u + wave).rgb; if (apron > .5) c = paintApron(u, wave, c); // the repainted asphalt belongs to the first quay only
+      vec3 c = texture2D(map, e + wave).rgb; if (apron > .5) c = mix(paintApron(e, wave, c), texture2D(map, u).rgb, wall(u)); // the repainted asphalt belongs to the first quay only
       float a = fbm(q * vec2(1.1, 1.3) + vec2(t * .8, -t * .5)), b = fbm(q * vec2(1.4, 1.1) - vec2(t * .7, t * .6) + 31.);
       float g = smoothstep(.62, .80, a) * smoothstep(.56, .74, b); c += vec3(1., .98, .9) * g * m * .75; c *= 1. + (a - .5) * .16 * m;
       gl_FragColor = vec4(c, 1.);
@@ -162,15 +171,15 @@ const animated = []
     const plate = new THREE.Mesh(sharedGeo("ramp",()=>new THREE.BoxGeometry(1.38, 0.05, RAMP)), [side, side, top, under, side, side]); plate.position.set(0, -0.012, RAMP / 2); plate.castShadow = plate.receiveShadow = true
     const ramp = new THREE.Group(); ramp.add(plate); ramp.position.set(0, DECK, STERN)
     // Foam and the dark water along the hull, and the wake behind it.
-    const foam = new THREE.Mesh(sharedGeo("wake",()=>new THREE.PlaneGeometry(4.6, 12).rotateX(-Math.PI / 2).translate(0,0,3)), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, viewport: {value:viewport}, wake: { value: 0 }, lag: { value: 0 }, sea: seaUniform }, vertexShader: 'varying vec2 p; void main(){ p = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-      fragmentShader: `varying vec2 p; uniform vec2 viewport; uniform float t, wake, lag; uniform sampler2D sea; ${NOISE}
+    const foam = new THREE.Mesh(sharedGeo("wake",()=>new THREE.PlaneGeometry(4.6, 12).rotateX(-Math.PI / 2).translate(0,0,3)), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, viewport: {value:viewport}, wake: { value: 0 }, lag: { value: 0 }, sea: seaUniform, apron }, vertexShader: 'varying vec2 p; void main(){ p = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `varying vec2 p; uniform vec2 viewport; uniform float t, wake, lag; uniform sampler2D sea; uniform float apron; ${NOISE} ${PAINTING}
       float box(vec2 q, vec2 b, float r){ q = abs(q) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
       void main(){ vec2 q = p; float taper = smoothstep(${(-LEN / 2).toFixed(2)}, ${(-LEN / 2 + 1.1).toFixed(2)}, q.y); float d = box(q, vec2(mix(.58, .92, taper), ${(LEN / 2).toFixed(2)}), .25);
         float n = fbm(q * 5. + vec2(t * .35, -t * .5 - lag * 2.)), n2 = fbm(q * 11. + vec2(-t * .6, t * .4 - lag * 4.));
         float a = smoothstep(.09 + .16 * wake, -.02, d + (n - .5) * .22) * smoothstep(.40 - .10 * wake, .64, n2 + .06);
         float s = q.y - ${(LEN / 2).toFixed(2)}; float w = (.72 + s * .16); float v = smoothstep(-.1, .12, s) * smoothstep(6.4, .8, s) * smoothstep(w + .15, w - .25, abs(q.x) + (n - .5) * .5); float churn = smoothstep(1.6, 0., s);
         a = max(a, wake * v * smoothstep(.46 - .22 * churn, .64 - .1 * churn, n * .5 + n2 * .6)); float arm = smoothstep(.16, 0., abs(abs(q.x) - (.92 + (q.y + ${(LEN / 2).toFixed(2)}) * .20)) + (n2 - .5) * .22) * smoothstep(-1.9, -1., q.y) * smoothstep(3.6, .4, q.y); a = max(a, wake * arm * .8 * smoothstep(.35, .6, n2));
-        float dark = smoothstep(.34, -.05, d) * .5; vec3 c = mix(vec3(.01, .10, .15), vec3(.93, .985, 1.), clamp(a, 0., 1.)); gl_FragColor = vec4(c, max(dark * (1. - a), a * .92) * smoothstep(.45, .85, texture2D(sea, gl_FragCoord.xy / viewport).r)); }` }))
+        float dark = smoothstep(.34, -.05, d) * .5; vec3 c = mix(vec3(.01, .10, .15), vec3(.93, .985, 1.), clamp(a, 0., 1.)); gl_FragColor = vec4(c, max(dark * (1. - a), a * .92) * smoothstep(.45, .85, texture2D(sea, painted(gl_FragCoord.xy / viewport, apron)).r)); }` }))
     foam.position.set(0, WATER + 0.004, 0); foam.renderOrder = 3
     const swim = new THREE.Group(); swim.add(hull, deck, ramp); o.add(foam, swim); scene.add(o); hull.name="ferry-hull"; return Object.assign(o, { swim, ramp, foam, hull, deck, color, load: 0 }) }
   const berth = (px) => new THREE.Vector3(P(px, 560).x, 0, EDGE - 0.93 - STERN), A = berth(334), B = berth(668)
@@ -232,8 +241,9 @@ const animated = []
       b.name='harbor-sign-'+mark.kind;Object.assign(b.userData,{markerKind:mark.kind,markerColor:mark.color,id:mark.id??null,size:boat?(mark.kind==='ticket'?.55:.61):marks.length>1?.44:.51});
       b.visible=true;b.material=mat;
       if(boat&&mark.kind==='ticket')b.position.copy(SLOTS[Math.max(0,Math.min(3,mark.slot||0))]).add(new THREE.Vector3(0,.15,0));
-      else if(boat)b.position.set(0,DECK+.99,STERN+.02);
-      else b.position.set(marks.length>1?(i?.19:-.23):-.12,.52,-.04);
+      else if(boat)b.position.set(0,DECK+.52,STERN+.34);
+      else if(marks.length>1){b.position.set(0,.52,-.04);b.center.set(i?-.02:1.02,.5)} // side by side on the screen, whichever way the car points
+      else {b.position.set(-.12,.52,-.04);b.center.set(.5,.5)}
       b.scale.setScalar(b.userData.size);
     }
     o.badge=o.signs[0]?.visible?o.signs[0]:null;
@@ -329,6 +339,8 @@ const animated = []
     return true;
   };
   dressPaint();
-  return {setHarbour,preloadHarbour,get harbour(){return harbourId},symbolMaterial,forecast,setClosedCells,previews,hatches,setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
+  // The point on the water under the painted horizon, where ferries appear and vanish.
+  const farOf=id=>{const y=(HORIZON[id]??40)+16,v=new THREE.Vector3(0,1-2*y/H,.5).unproject(camera).sub(camera.position);return camera.position.z+(WATER-camera.position.y)/v.y*v.z};
+  return {get far(){return farOf(harbourId)},setHarbour,preloadHarbour,get harbour(){return harbourId},symbolMaterial,forecast,setClosedCells,previews,hatches,setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
     get seaMask(){return seaUniform.value.image}, viewport, resize, render(t){for(const update of animated)update(t);renderer.render(scene,camera)}};
 }

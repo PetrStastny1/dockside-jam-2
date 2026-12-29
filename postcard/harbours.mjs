@@ -33,3 +33,6 @@ export const harbourOf=number=>harbours[harbourIndex(number)];
 export const opensHarbour=number=>number>1&&number<=harbours.length*LEVELS_PER_HARBOUR&&(number-1)%LEVELS_PER_HARBOUR===0;
 /** Daily puzzles visit another harbour every day; 7 and 25 share no factor, so all 25 come before one repeats. */
 export const harbourOfDay=epochDay=>harbours[(((epochDay*7)%harbours.length)+harbours.length)%harbours.length];
+
+/** Row of the painted waterline in the 1080x1920 game picture (printed by tools/harbours/build.py). The first quay has open sea. */
+export const HORIZON={amsterdam:246,athinios:283,barcelona:267,copenhagen:224,dover:223,dublin:242,gdansk:327,geiranger:246,gibraltar:172,hamburg:241,helsinki:234,honfleur:181,istanbul:242,kotor:221,lisbon:221,marseille:268,naples:222,porto:258,rovinj:275,split:186,stockholm:233,tallinn:290,valletta:262,venice:197};

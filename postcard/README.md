@@ -79,3 +79,7 @@ The 24 painted harbours of the first project return, four levels each. All level
 ## 0.5.2 — a way to the menu after a win or a loss
 
 A cross (and Esc) on both cards leads to the harbour office. The postcard of a new harbour also appears when the player gets there from the menu or the sea chart. The chest bar looks the same in Safari as elsewhere (found on a real iPhone).
+
+## 0.6.0 — a lower camera
+
+The owner found the ferries flat and in the way of the towns. The camera is lower (36° instead of 52°): ferries stand in the water, the whole town stays visible and a ferry sails to the painted horizon until it is a dot. Paintings, sea masks and desktop sides are rebuilt for the new view (`tools/harbours/build.py`). The planned courses, times, routes and rules are unchanged; only what is drawn is (`seenVoyage` in `voyage044.mjs`, checked by `tests/campaign060/voyage.test.mjs`).
