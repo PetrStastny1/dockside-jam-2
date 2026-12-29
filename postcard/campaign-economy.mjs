@@ -1,9 +1,10 @@
 import {starGoals} from './star-goals.mjs';
 import {seas} from './harbours.mjs';
+import {profileNamespace} from './preview-profile.mjs';
 // Port ledger: virtual coins only. All dates in UTC. All inputs to rewards are
 // logical boarding events (not animation timing, real time or device speed).
-export const BACKUP_040='dockside.jam.campaign.v4.pre041';
-export const SAVE_KEY='dockside.jam.campaign.v4',OLD_KEY='dockside.jam.sunny.v1',ANCIENT_KEY='dockside.jam.showcase.v1';
+export const saveScope=profileNamespace(globalThis.location?.pathname);
+export const BACKUP_040=saveScope.backup040,SAVE_KEY=saveScope.current,OLD_KEY=saveScope.old,ANCIENT_KEY=saveScope.ancient;
 export const integer=(n,max=1e7)=>Number.isFinite(n)?Math.min(max,Math.max(0,Math.floor(n))):0;
 export const chapterNames=seas;
 export const chapterPaint=['Citrus','Terracotta','Copper','Moonstone','Aurora'];
@@ -52,12 +53,12 @@ export function browserLocale(platform,nav=globalThis.navigator){
 }
 // Only inputs that affect a dispatch. No-parking markings prohibit parking,
  // not driving through an empty lane; demos, names and paint are presentation.
-export const boardStamp=l=>JSON.stringify([l.width,l.height,l.cars.map(c=>[c.id,c.x,c.y,c.dir,c.color]),l.ferries,l.waitingPolicy||'eligible',l.waitingCapacity]);
+export const boardStamp=l=>JSON.stringify([l.width,l.height,l.cars.map(c=>[c.id,c.x,c.y,c.dir,c.color]),l.ferries,l.waitingPolicy||'eligible',l.waitingCapacity,...(l.rules?.length?[l.rules]:[])]);
 const stamp040='yefheb,1lsgjpb,1qbzzsc,167ymf1,2m394y,1uwpz9a,1pp3icc,pfk0no,6ecoof,bejyv5,e3pe4o,jfnfsq,1xohu2d,sjexwm,1984082,v3vvu,uub4t,1fqitdh,5h4xp8,c8qs09'.split(',');
 function shortStamp(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(36)}
 export function compatibleAttempt(l,a){
  if(!a||l.id!==a.id)return false;
- const board=boardStamp(l);return a.board?a.board===board:l.number>20||stamp040[l.number-1]===shortStamp(board);
+ const board=boardStamp(l);return a.board?a.board===board:!l.rules?.length&&(l.number>20||stamp040[l.number-1]===shortStamp(board));
 }
 export const dayUTC=(date=new Date())=>date.toISOString().slice(0,10);
 export const epochDay=d=>Math.floor(Date.parse(d+'T00:00:00Z')/864e5);
@@ -76,7 +77,7 @@ export function restoreProfile(raw,old,fallback=null,reduced=false,locale='en'){
   for(const type of ['car','ferry','horn','flag']){const id=v.equipped?.[type];if(p.owned.includes(id)&&catalogue.find(i=>i.id===id)?.type===type||type==='ferry'&&p.paints.some(c=>id==='chapter-'+c))p.equipped[type]=id}
   p.attempts=Object.fromEntries(Object.entries(plain(v.attempts)).filter(([k,a])=>(/^c:[1-9]\d{0,2}$/.test(k)||/^d:\d{4}-\d\d-\d\d$/.test(k))&&Array.isArray(a?.commands)&&a.commands.length<=128));
   // Keep the most recent 14 calendar visits; daily record cannot balloon indefinitely.
-  for(const d of Object.keys(plain(v.daily)).filter(validDay).sort().slice(-14)){const a=plain(v.daily[d]);p.daily[d]={wins:integer(a.wins),clean:integer(a.clean),boats:integer(a.boats),cars:integer(a.cars),stars:integer(a.stars),chain:integer(a.chain),flow:integer(a.flow??a.chain),claims:Array.isArray(a.claims)?a.claims.filter(c=>typeof c==='string'):[],challenge:integer(a.challenge),puzzle:integer(a.puzzle,1e4),best:integer(a.best)}}
+  for(const d of Object.keys(plain(v.daily)).filter(validDay).sort().slice(-14)){const a=plain(v.daily[d]);p.daily[d]={wins:integer(a.wins),clean:integer(a.clean),boats:integer(a.boats),cars:integer(a.cars),stars:integer(a.stars),chain:integer(a.chain),flow:integer(a.flow??a.chain),claims:Array.isArray(a.claims)?a.claims.filter(c=>typeof c==='string'):[],challenge:integer(a.challenge),puzzle:integer(a.puzzle,1e4),...(Number.isInteger(a.ruleTier)?{ruleTier:integer(a.ruleTier,100)}:{}),best:integer(a.best)}}
   if(validDay(v.streak?.last))p.streak={last:v.streak.last,days:integer(v.streak.days)};
  }else if(src===o&&Object.keys(o).length){
   const r=plain(o.records?.[1]);p.legacy={stars:integer(r.stars,3),score:integer(r.score),moves:integer(r.moves),unfinished:!!o.attempt?.moves?.length&&!o.attempt?.committed};
@@ -105,11 +106,11 @@ export function pinDaily(p,d,puzzle){const a=daily(p,d);if(!a.puzzle)a.puzzle=pu
 export const missionPool=[['cars',40,6],['boats',15,5],['clean',5,5],['stars',13,5],['wins',5,5],['flow',32,6]];
 export function missions(d){const a=Math.abs(epochDay(d))%missionPool.length;return [a,(a+1)%6,(a+3)%6].map(i=>{const [key,goal,reward]=missionPool[i];return {key,goal,reward}})}
 function daily(p,d){return p.daily[d]??={cars:0,boats:0,clean:0,stars:0,wins:0,chain:0,flow:0,claims:[],challenge:0,best:0}}
-export function observation(state,commands,assists,undos){
+export function observation(state,commands,assists,undos,goalOverride){
  const cars=state.totalCars,boats=state.departed?.reduce((a,b)=>a+b,0)||0;
  const streak=integer(commands.reduce((acc,r)=>{acc.n=r.direct?acc.n+1:0;acc.max=Math.max(acc.max,acc.n);return acc},{n:0,max:0}).max);
  const perfect=integer(state.bonuses||0);
- const waits=commands.filter(r=>!r.direct).length,waitGoal=starGoals[state.levelId]??0;
+ const waits=commands.filter(r=>!r.direct).length,waitGoal=goalOverride??starGoals[state.levelId]??0;
  const stars=assists||undos?2:waits<=waitGoal?3:2;
  return {stars:Math.min(stars,assists>1?1:3),score:Math.max(0,cars*100+perfect*80+streak*15-assists*70-undos*35),moves:state.moves,cars,boats,perfect,streak,assists,waits,waitGoal};
 }

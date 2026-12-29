@@ -1,0 +1,49 @@
+{
+ "ferries": [
+  [
+   {
+    "color": "green",
+    "capacity": 1
+   },
+   {
+    "color": "red",
+    "capacity": 2
+   },
+   {
+    "color": "green",
+    "capacity": 1
+   }
+  ],
+  [
+   {
+    "color": "blue",
+    "capacity": 2
+   },
+   {
+    "color": "yellow",
+    "capacity": 3
+   },
+   {
+    "color": "green",
+    "capacity": 1
+   }
+  ]
+ ],
+ "rules": [
+  {
+   "type": "express",
+   "car": "c2_2"
+  }
+ ],
+ "open": [
+  0,
+  3
+ ],
+ "spare": 2,
+ "random": 0.17314814814814816,
+ "careful": 0.8579643377051797,
+ "forks": 20,
+ "relayCount": 0,
+ "ticketCount": 0,
+ "sample": 71
+}

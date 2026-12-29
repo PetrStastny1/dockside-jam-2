@@ -3,11 +3,14 @@
  * events in order. The plan map describes the END of the reservation queue,
  * never an object's current/displayed position. */
 import {canLift} from './three-tow-policy.mjs';
+import {ruleBlock} from './rework-core.mjs';
 import {createWorld} from './three-world.mjs';
 import {gridPoint,waitPoint,planDrive} from './forward-paths046.mjs';
 import {usesForwardBays,openWaitingSlots,chooseWaitingSlot,restoreWaitingSlots} from './waiting-slots.mjs';
 import {scheduleVoyage045,renderVoyage045,apronIntervals044} from './voyage044.mjs';
 import {reserveDrive044} from './traffic044.mjs';
+import {ruleRoofMarks} from './quay-rule-art.mjs';
+import {drawDispatchLesson,updateDispatchSigns,ruleLessonAt,firstLessonCar} from './quay-rule-guides.mjs';
 
 
 const clamp=(a,b=0,c=1)=>Math.max(b,Math.min(c,a));
@@ -88,7 +91,7 @@ export class HarborScene {
   const open=new Set(usesForwardBays(this.state)?openWaitingSlots({...this.state,waitingCapacity:n},new Map([...this.plan].filter(([,q])=>q.type==='wait').map(([id,q])=>[id,q.slot]))):Array.from({length:n},(_,i)=>i));
   for(const [i,o] of this.closedBays.entries()){o.visible=!open.has(i);for(const r of o.children)if(r.name==='rim')r.visible=w.harbour!=='home'}
  }
- canTow(s,id){return canLift(s,id)}
+ canTow(s,id){return canLift(s,id)&&(!s.rules?.length||!ruleBlock(s,id))}
  setReducedMotion(on){this.reduced=!!on}
  setReachable(ids){
   this.reach=ids||[];
@@ -118,7 +121,8 @@ export class HarborScene {
  carMarks(id){
   const sign=this.signs?.get(id),marks=[];
   if(this.alert?.id===id)return [{kind:'alert',color:'alarm',id}];
-  if(sign?.key)marks.push({kind:'key',color:sign.color,id});if(sign?.ticket)marks.push({kind:'ticket',color:sign.color,id});return marks;
+  if(sign?.key)marks.push({kind:'key',color:sign.color,id});if(sign?.ticket)marks.push({kind:'ticket',color:sign.color,id});
+  if(this.state?.rules?.length)marks.push(...ruleRoofMarks(this.state.rules,id,this.state));return marks;
  }
  /** All reserved seats of this ferry are visible from the moment it moors, not one after another. */
  markBoat(f){
@@ -130,6 +134,12 @@ export class HarborScene {
  /** After a loss: a red sign on the car in the way, and the car it holds back glows. */
  markLoss(loss){
   const before=this.alert?.id;this.alert=loss?.blockerId?{id:loss.blockerId}:null;this.lossGlow=loss?.carId??null;
+  if(loss?.ruleIssue&&this.world.symbolMaterial){
+   const w=this.world,d=loss.dock,base=d===0?w.A:d===1?w.B:null;
+   if(!this.quayAlert){this.quayAlert=new w.THREE.Sprite(w.symbolMaterial('alert','alarm'));this.quayAlert.name='dispatch-loss-quay';this.quayAlert.renderOrder=13;w.scene.add(this.quayAlert)}
+   this.quayAlert.visible=true;this.quayAlert.scale.setScalar(.52);
+   this.quayAlert.position.set(base?base.x:(w.A.x+w.B.x)*.5-.61,.5,w.RAMP_FOOT+.04);
+  }else if(this.quayAlert)this.quayAlert.visible=false;
   for(const id of [before,this.alert?.id])if(id&&this.cars.get(id))this.world.markCar?.(this.cars.get(id),this.carMarks(id),this.cosmetics);
  }
  // Badge/hull tap is inspection, independent of logical reservations from rapid
@@ -160,7 +170,7 @@ export class HarborScene {
  seat(dock,slot){const a=dock?this.world.B:this.world.A,s=this.world.SLOTS[slot];return {x:a.x+s.x,z:a.z+s.z,yaw:0}}
  setState(s,level=null,physicalSlots=null){
   const w=this.world;this.yieldJobs=[];this.jobs=[];this.boatJobs=[];this.events=[];this.arrivals=new Map();this.roadBarrier=this.clock;this.tail=this.roadTail=this.seaTail=this.clock;this.lanes=[this.clock,this.clock];this.apronUse=[this.clock,this.clock];this.berthReady.clear();this.lastUse.clear();this.plan.clear();this.select=[];this.reach=[];this.state=s;this.bump=null;this.markIds=[...new Set([...(s.pilots||[]),...(s.tickets||[])])];this.visualRelays=new Set(s.relays||[]);this.introAt=this.clock;this.headId=s.waitingPolicy==='fifo'?s.waiting[0]?.id:null;
-  w.chapter041=true;w.forward043=true;this.unlockAt=new Map();this.pilotBoardAt=new Map();this.focusPilot=null;this.alert=null;this.lossGlow=null;
+  w.chapter041=true;w.forward043=true;this.unlockAt=new Map();this.pilotBoardAt=new Map();this.focusPilot=null;this.alert=null;this.lossGlow=null;if(this.quayAlert)this.quayAlert.visible=false;
   this.visualIndex=s.boats.map(b=>b?.index??null);this.signs=new Map();const same=new Map();
   for(const id of this.markIds){let color=(level?.cars||s.cars).find(c=>c.id===id)?.color||s.waiting.find(c=>c.id===id)?.color;
    // A sign has the colour of the car that carries it. Two of a kind and colour differ by the dots under the picture (color:1, color:2).
@@ -168,6 +178,8 @@ export class HarborScene {
    this.signs.set(id,{key:!!s.pilots?.includes(id),ticket:!!s.tickets?.includes(id),color});
   }
   this.demo=s.moves===0?(level?.demo??s.demo):null;this.demoCar=level?.demoCar??s.demoCar??(this.demo==='lock'?s.pilots[0]:this.demo==='ticket'?s.tickets[0]:null);
+  this.ruleLesson=ruleLessonAt(s,level);if(this.ruleLesson){this.demo=this.ruleLesson.type;this.demoCar=firstLessonCar(this.ruleLesson,level)}
+  if(s.rules?.length||this.quaySignals?.length)updateDispatchSigns(this);
   w.setClosedCells?.(level?.closedCells??s.closedCells??[]);this.refreshForecast();
   for(const c of this.cars.values()){w.scene.add(c);c.visible=false;c.glow.visible=false;c.userData.status='inactive'}
   for(const f of this.ferries.values()){f.visible=false;f.userData.status='inactive'}
@@ -318,7 +330,14 @@ export class HarborScene {
    t=Math.max(t,end+.08);
    if(yields.length){for(const y of yields)this.reserveYield(y,t,yieldTime,true);t+=yieldTime+.06;this.roadBarrier=t;convoy=[];}
   }
-  this.roadTail=t;this.tail=Math.max(t,this.seaTail);this.state=r.after;this.headId=this.state.waitingPolicy==='fifo'?this.state.waiting[0]?.id:null;this.events.sort((a,b)=>a.at-b.at);this.select=[];
+  this.roadTail=t;this.tail=Math.max(t,this.seaTail);this.state=r.after;this.headId=this.state.waitingPolicy==='fifo'?this.state.waiting[0]?.id:null;
+  if(this.state.rules?.length){
+   updateDispatchSigns(this);
+   // Only the just-dispatched car has changed its roof pennants. Ferry keys and
+   // tickets keep following actual boarding as before. No all-fleet redraw here.
+   const id=r.carIds?.[0],car=this.cars.get(id);if(car)this.world.markCar?.(car,this.carMarks(id),this.cosmetics);
+  }
+  this.events.sort((a,b)=>a.at-b.at);this.select=[];
  }
  reserveYield(y,start,dur,reverse){
   const c=this.cars.get(y.id);if(!c)throw Error('Missing waiting bay '+y.id);
@@ -417,6 +436,7 @@ export class HarborScene {
      else{token.scale.setScalar(.5+.12*Math.sin(Math.PI*k));token.material=from.material}
     }
    }
+   if(this.ruleLesson)drawDispatchLesson(this,t);
    this.updateGuides(t);w.render(t)}else w.scene.updateMatrixWorld(true);
  }
  frame(ms){let dt=this.last===null?0:clamp((ms-this.last)*.001,0,.5);this.last=ms;

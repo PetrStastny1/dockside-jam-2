@@ -6,6 +6,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { QUAY_PAINT_046, paintWaitingFrames046 } from './quay-paint046.mjs'
 import { WAIT_X_045, WAIT_LINE_045 } from './three-paths.mjs'
 import { HORIZON } from './harbours.mjs'
+import { drawQuayEmblem, isQuayEmblem } from './quay-rule-art.mjs'
 
 export async function createWorld(canvas,{harbour='home'}={}) {
 const W = 1080, H = 1920, PITCH = 52.1972 * Math.PI / 180, CAM = [0, 15.97, 12.38885], WATER = -0.2, EDGE = -1.42
@@ -212,7 +213,7 @@ const animated = []
     const a=document.createElement('canvas');a.width=a.height=160;const g=a.getContext('2d');const [tint,twin=0]=color.split(':'),fill=enamel[tint]||enamel.blue;
     g.lineJoin=g.lineCap='round';g.shadowColor='rgba(12,30,40,.44)';g.shadowBlur=5;g.shadowOffsetY=3;
     g.fillStyle=fill;g.strokeStyle='#fff5ce';g.lineWidth=7;
-    if(kind==='ticket'){
+    if(drawQuayEmblem(g,kind)){ /* a dispatch pennant has its own outline and ink */ }else if(kind==='ticket'){
       g.beginPath();g.moveTo(20,36);g.lineTo(140,36);g.lineTo(140,65);g.bezierCurveTo(119,65,119,95,140,95);g.lineTo(140,123);g.lineTo(20,123);g.lineTo(20,95);g.bezierCurveTo(41,95,41,65,20,65);g.closePath();g.fill();g.stroke();
       g.shadowBlur=g.shadowOffsetY=0;g.strokeStyle='#fff9de';g.lineWidth=4;g.setLineDash([6,7]);g.beginPath();g.moveTo(104,45);g.lineTo(104,113);g.stroke();g.setLineDash([]);
       g.lineWidth=8;g.beginPath();g.moveTo(50,81);g.lineTo(62,93);g.lineTo(84,67);g.stroke();
@@ -246,6 +247,13 @@ const animated = []
       b.visible=true;b.material=mat;
       if(boat&&mark.kind==='ticket')b.position.copy(SLOTS[Math.max(0,Math.min(3,mark.slot||0))]).add(new THREE.Vector3(0,.15,0));
       else if(boat)b.position.set(0,DECK+.52,STERN+.34);
+      else if(marks.some(v=>isQuayEmblem(v.kind))){
+        // Stack a second row over the roof if a ticket, a key and a dispatch sign coincide.
+        // Screen-aligned centres do not reverse the tandem order on west-facing cars.
+        const row=Math.floor(i/2),n=Math.min(2,marks.length-row*2);
+        b.userData.size=marks.length===1?.59:marks.length===2?.51:.43;
+        b.position.set(0,.38,-.02);b.center.set(.5-(i%2-(n-1)/2)*.94,.5-row*.82);
+      }
       else if(marks.length>1){b.position.set(0,.36,-.02);b.center.set(i?-.02:1.02,.5)} // side by side on the screen, whichever way the car points
       else {b.position.set(0,.36,-.02);b.center.set(.5,.5)}
       b.scale.setScalar(b.userData.size);

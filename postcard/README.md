@@ -120,3 +120,17 @@ Answers to the second independent review (0.7.2):
 ## 0.8.1 — houses at both sides of a wide window
 
 The owner missed the houses of the original paintings on computers. In a window of 3:2 or wider the houses, cafés, lamps and flower pots from both edges of each harbour's portrait painting stand at the edges of the window (`<id>-left.webp`, `<id>-right.webp`, cut out by `tools/harbours/frames.py`). Phones neither load nor show them.
+
+## 0.9.0 — nová pravidla / New dispatch rules (separate preview; not merged)
+
+Four layers introduce new decisions in chapters starting with 21, 41, 61
+and 81: express (direct ferry only), tandem (consecutive ordered departures),
+move-budget cargo and alternating cargo groups. These are deterministic
+filters on standard dispatch, not new physical roads or real-time waits.
+The first twenty crossings, original houses, harbours, camera and pricing
+are preserved. The alternate preview opens at L21 and uses its own
+local/SDK ledger; `?level=N` selects a crossing for a playtest only.
+See [NOVA-PRAVIDLA.md](NOVA-PRAVIDLA.md), the reproducible tables in
+`evidence/nova-pravidla/` and [PROGRESS.md](PROGRESS.md). The historic test
+suite retains an exact 0.8.1 fixture; new live rules, solvers and forward
+geometry checks run in addition. This is not a portal-approved product.

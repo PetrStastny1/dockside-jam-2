@@ -1,0 +1,56 @@
+[
+ {
+  "level": 21,
+  "open": [
+   1,
+   3
+  ],
+  "spare": 2,
+  "states": 429,
+  "edges": 927,
+  "cranes": 399,
+  "additionalBays": 178,
+  "geometricallyUnavailableAssistOptions": 0,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 41,
+  "open": [
+   3
+  ],
+  "spare": 2,
+  "states": 1288,
+  "edges": 2348,
+  "cranes": 872,
+  "additionalBays": 281,
+  "geometricallyUnavailableAssistOptions": 38,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 61,
+  "open": [
+   0,
+   3
+  ],
+  "spare": 2,
+  "states": 1801,
+  "edges": 3504,
+  "cranes": 774,
+  "additionalBays": 471,
+  "geometricallyUnavailableAssistOptions": 53,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 81,
+  "open": [
+   1
+  ],
+  "spare": 2,
+  "states": 866,
+  "edges": 1919,
+  "cranes": 795,
+  "additionalBays": 199,
+  "geometricallyUnavailableAssistOptions": 0,
+  "missingPermittedDrives": 0
+ }
+]
