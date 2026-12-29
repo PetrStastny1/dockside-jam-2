@@ -102,3 +102,7 @@ Rules, routes and saves are unchanged. The generators of the new levels are in `
 In a window wider than the game the town is one panorama over the whole width, and sea and quay go on left and right without a visible edge (`<id>-wide.webp`, `-side.webp`, `-side2.webp`, all from `tools/harbours/build.py`). Phones load and show the same pictures as before.
 
 0.7.2: no text on screen is smaller than 11 px in an 800×450 window (portal rule) and page text cannot be selected by accident.
+
+## 0.7.3 — a real first harbour on computers
+
+The owner saw at once that the first quay was mirrored on a wide screen. It has its own wide picture now: open sea to the horizon, a quiet coast, the lighthouse out at sea and asphalt without an edge around the game (`home-wide.webp`). Sea and quay of all 25 harbours are laid from unmirrored pieces cut where they differ least. Phones are unchanged.

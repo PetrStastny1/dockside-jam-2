@@ -31,7 +31,7 @@ const harbourHere=()=>mode==='daily'?harbourOfDay(epochDay(date)):harbourOf(numb
 let dressedWide=null;const wideWindow=()=>window.innerWidth>window.innerHeight*.6;
 function dress(){
  const h=harbourHere(),url=f=>`url("${new URL(f,document.baseURI).href}")`,css=document.documentElement.style;
- const wide=wideWindow();dressedWide=wide;css.setProperty('--plate',url(h.id==='home'?'./scene3d/plate.webp':`./harbours/${h.id}${wide?'-wide':''}.webp`));
+ const wide=wideWindow();dressedWide=wide;css.setProperty('--plate',url(h.id==='home'&&!wide?'./scene3d/plate.webp':`./harbours/${h.id}${wide?'-wide':''}.webp`));
  for(const side of ['side','side2'])css.setProperty('--'+side,wide?url(`./harbours/${h.id}-${side}.webp`):'none');document.documentElement.dataset.harbour=h.id;
  scene.setHarbour(h.id).then(()=>{if(harbourHere().id!==h.id)return;if(outside(screen))scene.advance(0,true);
   // One harbour ahead, once this one is on screen.

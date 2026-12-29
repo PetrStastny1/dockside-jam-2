@@ -35,4 +35,4 @@ export const opensHarbour=number=>number>1&&number<=harbours.length*LEVELS_PER_H
 export const harbourOfDay=epochDay=>harbours[(((epochDay*7)%harbours.length)+harbours.length)%harbours.length];
 
 /** Row of the painted waterline in the 1080x1920 game picture (printed by tools/harbours/build.py). The first quay has open sea. */
-export const HORIZON={amsterdam:246,athinios:283,barcelona:267,copenhagen:224,dover:223,dublin:242,gdansk:327,geiranger:246,gibraltar:172,hamburg:241,helsinki:234,honfleur:181,istanbul:242,kotor:221,lisbon:221,marseille:268,naples:222,porto:258,rovinj:275,split:186,stockholm:233,tallinn:290,valletta:262,venice:197};
+export const HORIZON={'home+wide':226,amsterdam:246,athinios:283,barcelona:267,copenhagen:224,dover:223,dublin:242,gdansk:327,geiranger:246,gibraltar:172,hamburg:241,helsinki:234,honfleur:181,istanbul:242,kotor:221,lisbon:221,marseille:268,naples:222,porto:258,rovinj:275,split:186,stockholm:233,tallinn:290,valletta:262,venice:197};

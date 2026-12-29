@@ -51,9 +51,9 @@ const animated = []
 
   const asset = (name) => './scene3d/'+name;
   // ---------- 25 harbours: one painting and its own sea mask at a time, the next one ahead
-  const harbourFiles=key=>{const [id,part]=key.split('+');return id==='home'?[asset('plate.webp'),asset('sea.png')]:['./harbours/'+id+(part?'-wide':'')+'.webp','./harbours/'+id+'-sea.png']};
+  const harbourFiles=key=>{const [id,part]=key.split('+');return key==='home'?[asset('plate.webp'),asset('sea.png')]:['./harbours/'+id+(part?'-wide':'')+'.webp','./harbours/'+id+(id==='home'?'-wide':'')+'-sea.png']};
   // A window wider than the game shows the harbour as one panorama: its middle part belongs into the game.
-  const keyOf=id=>id!=='home'&&window.innerWidth>window.innerHeight*.6?id+'+wide':id;let harbourKey=null;
+  const keyOf=id=>window.innerWidth>window.innerHeight*.6?id+'+wide':id;let harbourKey=null;
   const harbourTextures=new Map();
   const fetchHarbour=id=>{
     if(!harbourTextures.has(id)){
@@ -63,7 +63,7 @@ const animated = []
   };
   let harbourId=harbour;
   const [first,lines,carFile,ferryFile] = await Promise.all([fetchHarbour(harbourKey=keyOf(harbour)).catch(()=>{harbourKey=harbourId='home';return fetchHarbour('home')}),load(asset('lines.png')),glb(asset('car.glb')),glb(asset('ferry.glb'))]);
-  const plate=first.plate,seaUniform={value:first.sea},apron={value:harbourId==='home'?1:0};
+  const plate=first.plate,seaUniform={value:first.sea},apron={value:harbourKey==='home'?1:0};
   // ---------- the painting; its sea sways and glitters
   const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { map: { value: plate }, sea: seaUniform, apron, t: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 1., 1.); }',
     fragmentShader: `uniform sampler2D map, sea; uniform float t, apron; varying vec2 u; ${NOISE} ${PAINTING}
@@ -334,10 +334,10 @@ const animated = []
     const shown=harbourId,key=keyOf(id);harbourId=id;let t;
     try{t=await fetchHarbour(key)}catch{if(harbourId===id)harbourId=shown;return false}
     if(harbourId!==id||keyOf(id)!==key)return false;harbourKey=key;
-    back.material.uniforms.map.value=t.plate;seaUniform.value=t.sea;apron.value=id==='home'?1:0;dressPaint();return true;
+    back.material.uniforms.map.value=t.plate;seaUniform.value=t.sea;apron.value=key==='home'?1:0;dressPaint();return true;
   };
   function dressPaint(){
-    const home=apron.value===1;if(!home){rimMarking??=rimmed(repainted,4,.30);rimArrow??=rimmed(arrowInk,3,.34)}
+    const home=harbourId==='home';if(!home){rimMarking??=rimmed(repainted,4,.30);rimArrow??=rimmed(arrowInk,3,.34)}
     markingPaint.map=home?marking:rimMarking;arrowPaint.map=home?arrowMap:rimArrow;hatchMat.color.set(home?0xffffff:0x2a333c);hatchMat.opacity=home?1:.9;
   }
   /** Loads one harbour ahead and lets go of the ones that are neither shown nor next. */
@@ -348,7 +348,7 @@ const animated = []
   };
   dressPaint();
   // The point on the water under the painted horizon, where ferries appear and vanish.
-  const farOf=id=>{const y=(HORIZON[id]??40)+16,v=new THREE.Vector3(0,1-2*y/H,.5).unproject(camera).sub(camera.position);return camera.position.z+(WATER-camera.position.y)/v.y*v.z};
+  const farOf=id=>{const y=(HORIZON[harbourKey]??HORIZON[id]??40)+16,v=new THREE.Vector3(0,1-2*y/H,.5).unproject(camera).sub(camera.position);return camera.position.z+(WATER-camera.position.y)/v.y*v.z};
   return {get far(){return farOf(harbourId)},setHarbour,preloadHarbour,get harbour(){return harbourId},shows:id=>harbourId===id&&harbourKey===keyOf(id),symbolMaterial,dotMaterial,forecast,setClosedCells,previews,hatches,setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
     get seaMask(){return seaUniform.value.image}, viewport, resize, render(t){for(const update of animated)update(t);renderer.render(scene,camera)}};
 }
