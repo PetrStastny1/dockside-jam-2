@@ -1,0 +1,400 @@
+{
+  "browser": "151.0.7922.34",
+  "method": "Production UI via public menu with a new preview save, real, full native WebGL frame readback; direct Page.captureScreenshot of unaltered page after a completed native render, with RAF paused to preserve the same frame; CSS viewport sizes (not physical iPhone).",
+  "rows": [
+    {
+      "n": 21,
+      "rule": "express",
+      "cars": 7,
+      "port": "athinios",
+      "level": "Level 21",
+      "size": [
+        390,
+        844
+      ],
+      "canvas": [
+        390,
+        693
+      ],
+      "liveKey": false,
+      "reviewAPI": false,
+      "bounds": [
+        [
+          0,
+          75,
+          390,
+          693,
+          "16px"
+        ],
+        [
+          313,
+          88,
+          66,
+          22,
+          "17px"
+        ],
+        [
+          117,
+          695,
+          65,
+          69,
+          "14px"
+        ],
+        [
+          34,
+          117,
+          52,
+          15,
+          "14.82px"
+        ]
+      ],
+      "name": "L21-390x844.jpg",
+      "imageSHA256": "d68d7ba4469282cf797463ed09cd3033ed1a09a548e7010396943fc66953780a"
+    },
+    {
+      "n": 21,
+      "rule": "express",
+      "cars": 7,
+      "port": "athinios",
+      "level": "Level 21",
+      "size": [
+        1366,
+        768
+      ],
+      "canvas": [
+        553,
+        983
+      ],
+      "liveKey": false,
+      "reviewAPI": false,
+      "bounds": [
+        [
+          407,
+          -56,
+          553,
+          983,
+          "16px"
+        ],
+        [
+          1189,
+          15,
+          108,
+          37,
+          "28px"
+        ],
+        [
+          972,
+          561,
+          88,
+          88,
+          "14px"
+        ],
+        [
+          99,
+          71,
+          73,
+          21,
+          "20.736px"
+        ]
+      ],
+      "name": "L21-1366x768.jpg",
+      "imageSHA256": "2032571780ab0f823a97e9eec9b700affeb6fff7cc53209ff977527fe2306b0b"
+    },
+    {
+      "n": 41,
+      "rule": "tandem",
+      "cars": 11,
+      "port": "stockholm",
+      "level": "Level 41",
+      "size": [
+        390,
+        844
+      ],
+      "canvas": [
+        390,
+        693
+      ],
+      "liveKey": false,
+      "reviewAPI": false,
+      "bounds": [
+        [
+          0,
+          75,
+          390,
+          693,
+          "16px"
+        ],
+        [
+          313,
+          88,
+          66,
+          22,
+          "17px"
+        ],
+        [
+          117,
+          695,
+          65,
+          69,
+          "14px"
+        ],
+        [
+          34,
+          117,
+          52,
+          15,
+          "14.82px"
+        ]
+      ],
+      "name": "L41-390x844.jpg",
+      "imageSHA256": "d245dfe9ba5b64ab35aab65810344c62574fb9996546424cc14a52eef82c60aa"
+    },
+    {
+      "n": 41,
+      "rule": "tandem",
+      "cars": 11,
+      "port": "stockholm",
+      "level": "Level 41",
+      "size": [
+        1366,
+        768
+      ],
+      "canvas": [
+        553,
+        983
+      ],
+      "liveKey": false,
+      "reviewAPI": false,
+      "bounds": [
+        [
+          407,
+          -56,
+          553,
+          983,
+          "16px"
+        ],
+        [
+          1189,
+          15,
+          108,
+          37,
+          "28px"
+        ],
+        [
+          972,
+          561,
+          88,
+          88,
+          "14px"
+        ],
+        [
+          99,
+          71,
+          73,
+          21,
+          "20.736px"
+        ]
+      ],
+      "name": "L41-1366x768.jpg",
+      "imageSHA256": "a10f249158235a8d092bc8cd9972054dffb0b03850bf9ae98338fe6dbd259c64"
+    },
+    {
+      "n": 61,
+      "rule": "deadline",
+      "cars": 10,
+      "port": "dover",
+      "level": "Level 61",
+      "size": [
+        390,
+        844
+      ],
+      "canvas": [
+        390,
+        693
+      ],
+      "liveKey": false,
+      "reviewAPI": false,
+      "bounds": [
+        [
+          0,
+          75,
+          390,
+          693,
+          "16px"
+        ],
+        [
+          313,
+          88,
+          66,
+          22,
+          "17px"
+        ],
+        [
+          117,
+          695,
+          65,
+          69,
+          "14px"
+        ],
+        [
+          34,
+          117,
+          52,
+          15,
+          "14.82px"
+        ]
+      ],
+      "name": "L61-390x844.jpg",
+      "imageSHA256": "52dc14caf59f6d72c27bab8d755327af89676205e2ea742066ad80d71cda72c3"
+    },
+    {
+      "n": 61,
+      "rule": "deadline",
+      "cars": 10,
+      "port": "dover",
+      "level": "Level 61",
+      "size": [
+        1366,
+        768
+      ],
+      "canvas": [
+        553,
+        983
+      ],
+      "liveKey": false,
+      "reviewAPI": false,
+      "bounds": [
+        [
+          407,
+          -56,
+          553,
+          983,
+          "16px"
+        ],
+        [
+          1189,
+          15,
+          108,
+          37,
+          "28px"
+        ],
+        [
+          972,
+          561,
+          88,
+          88,
+          "14px"
+        ],
+        [
+          99,
+          71,
+          73,
+          21,
+          "20.736px"
+        ]
+      ],
+      "name": "L61-1366x768.jpg",
+      "imageSHA256": "ce8ed9efee4638e2d46d0e111be8fabf99858c022ea4092290e6f6bd5880e39f"
+    },
+    {
+      "n": 81,
+      "rule": "balance",
+      "cars": 10,
+      "port": "gibraltar",
+      "level": "Level 81",
+      "size": [
+        390,
+        844
+      ],
+      "canvas": [
+        390,
+        693
+      ],
+      "liveKey": false,
+      "reviewAPI": false,
+      "bounds": [
+        [
+          0,
+          75,
+          390,
+          693,
+          "16px"
+        ],
+        [
+          313,
+          88,
+          66,
+          22,
+          "17px"
+        ],
+        [
+          117,
+          695,
+          65,
+          69,
+          "14px"
+        ],
+        [
+          34,
+          117,
+          52,
+          15,
+          "14.82px"
+        ]
+      ],
+      "name": "L81-390x844.jpg",
+      "imageSHA256": "a0d2bbe2971906ab553647919c3ca2bccc821ba93fac323b5303d1c2cf040cc7"
+    },
+    {
+      "n": 81,
+      "rule": "balance",
+      "cars": 10,
+      "port": "gibraltar",
+      "level": "Level 81",
+      "size": [
+        1366,
+        768
+      ],
+      "canvas": [
+        553,
+        983
+      ],
+      "liveKey": false,
+      "reviewAPI": false,
+      "bounds": [
+        [
+          407,
+          -56,
+          553,
+          983,
+          "16px"
+        ],
+        [
+          1189,
+          15,
+          108,
+          37,
+          "28px"
+        ],
+        [
+          972,
+          561,
+          88,
+          88,
+          "14px"
+        ],
+        [
+          99,
+          71,
+          73,
+          21,
+          "20.736px"
+        ]
+      ],
+      "name": "L81-1366x768.jpg",
+      "imageSHA256": "e7a476835a31074bd6134d06a5f3fe00639aab553bb54a2a840353915353cb90"
+    }
+  ],
+  "errors": [],
+  "gameBundleSHA256": "93f13109446528f1c534e0b9aa7c36df29f08075dd3a27360f79f416431b7f93"
+}

@@ -1,0 +1,1 @@
+Před/po jedním skutečným dotykem, výřez živého WebGL canvasu bez HUD z finálního buildu (Chromium mobile emulace 390×844; ne fyzický iPhone). Nezávislý kritik po změnách pozoroval pokles čítače 3→2 u L61 a zvýrazněnou opačnou misku u L81. Obrazové dvojice jsou pouze spojeny vedle sebe z původních snímků.

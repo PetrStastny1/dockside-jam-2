@@ -33,12 +33,30 @@ export function validate(l){
    }
   }
  }
+ if(l.rules!=null){
+  need(Array.isArray(l.rules),'rules');
+  for(const r of l.rules){
+   need(r && typeof r==='object','rule record');
+   switch(r.type){
+    case 'express': need(ids.has(r.car),'express car');break;
+    case 'tandem': need(r.first!==r.second&&ids.has(r.first)&&ids.has(r.second),'tandem pair');break;
+    case 'deadline': need(ids.has(r.car)&&Number.isInteger(r.by)&&r.by>=1&&r.by<=cars.length,'departure turn');break;
+    case 'balance': {
+     need(Array.isArray(r.left)&&Array.isArray(r.right)&&r.left.length===r.right.length&&r.left.length>=2,'balance groups');
+     const marks=r.left.concat(r.right);
+     need(new Set(marks).size===marks.length&&marks.every(id=>ids.has(id)),'balance marks');break;
+    }
+    default: need(false,'unknown dispatch rule');
+   }
+  }
+ }
  need([...net.values()].every(n=>n===0),'car and seat counts');return true;
 }
 function live(s,d,i){const f=s.ferries[d][i];return f?{...f,key:d+':'+i,dock:d,index:i,loaded:0,clean:true}:null}
 export function initial(l){
  validate(l);const ferries=l.ferries.map(d=>d.map(f=>({...f,...(f.manifest?{manifest:f.manifest.slice()}:{})})));
  const s={levelId:l.id,width:l.width,height:l.height,closedCells:[...(l.closedCells??[])],cars:l.cars.map(c=>({...c,dir:c.dir??'N'})),ferries,boats:[],waiting:[],waitingPolicy:l.waitingPolicy??'eligible',waitingCapacity:l.waitingCapacity??5,status:'playing',moves:0,bonuses:0,delivered:0,totalCars:l.cars.length,departed:[0,0],extraSlotUsed:false,relays:[],pilots:[],tickets:[]};
+ if(l.rules?.length)s.rules=l.rules.map(r=>r.type==='balance'?{...r,left:[...r.left],right:[...r.right]}:{...r});
  for(const d of ferries)for(const f of d){if(f.releaseBy&&!s.pilots.includes(f.releaseBy))s.pilots.push(f.releaseBy);for(const id of f.manifest||[])if(id)s.tickets.push(id)}
  s.boats=ferries.map((_,d)=>live(s,d,0));s.status=hasMove(s)?'playing':'lost';return s;
 }
@@ -90,10 +108,83 @@ export function destination(s,c){if(typeof c==='string')c=ctx(s).items.get(c)||s
  });
 }
 export function reachable(s,id){return s.status==='playing'&&ctx(s).paths.has(id)}
-function hasMove(s){const c=ctx(s);for(const id of c.paths.keys())if(s.waiting.length<s.waitingCapacity||destination(s,c.items.get(id))>=0)return true;return false}
+/** These rules restrict when a car can leave the lot, never its physical
+ * route, boarding slot or ferry order. Everything is visible and derived
+ * from parked IDs and the dispatch count; undo / replay needs no extra
+ * sequence or timer. Rejected taps consume no turn or capacity. */
+function gate(s,car,details){
+ if(!s.rules?.length)return null;
+ const parked=ctx(s).items,id=car.id;
+ for(const rule of s.rules){
+  let code,other;
+  switch(rule.type){
+   case 'express':
+    if(id===rule.car&&destination(s,car)<0)code='express';
+    break;
+   case 'tandem':
+    if(parked.has(rule.first)){
+     if(id===rule.second){code='tandem-first';other=rule.first}
+    }else if(parked.has(rule.second)&&id!==rule.second){code='tandem-next';other=rule.second}
+    break;
+   case 'deadline':
+    if(id!==rule.car&&parked.has(rule.car)&&s.moves>=rule.by-1){code='deadline';other=rule.car}
+    break;
+   case 'balance': {
+    const left=rule.left.includes(id),right=rule.right.includes(id);
+    if(!left&&!right)break;
+    // Equal-sized groups: the smaller remaining group already leads.
+    const mine=left?rule.left:rule.right,theirs=left?rule.right:rule.left;
+    let delta=0;
+    for(const i of mine)if(parked.has(i))delta++;
+    for(const i of theirs)if(parked.has(i))delta--;
+    if(delta<0){
+     code='balance';
+     if(details)other=theirs.find(i=>parked.has(i)&&ctx(s).paths.has(i))??theirs.find(i=>parked.has(i));
+    }
+    break;
+   }
+  }
+  if(code){
+   if(!details)return true;
+   // For an express car show its current/next suitable berth, even when
+   // another car has to release a lock or fill the previous ship first.
+   let dock=null;
+   if(code==='express'){
+    let nearest=Infinity;
+    for(let d=0;d<s.ferries.length;d++){
+     const start=s.boats[d]?.index;if(start==null)continue;
+     for(let i=start;i<s.ferries[d].length;i++){
+      const ship=s.ferries[d][i];if(ship.color!==car.color)continue;
+      const seats=Array.from({length:ship.capacity},(_,j)=>ship.manifest?.[j]??null).slice(i===start?s.boats[d].loaded:0);
+      if(!seats.some(ticket=>ticket===id||(!ticket&&!s.tickets?.includes(id))))continue;
+      if(i-start<nearest){nearest=i-start;dock=d}break;
+     }
+    }
+   }
+   return {code,carId:id,blockingCarId:other??null,dock,rule,...(rule.type==='deadline'?{remaining:Math.max(0,rule.by-s.moves)}:{})};
+  }
+ }
+ return null;
+}
+export function ruleBlock(s,car){
+ if(!s.rules?.length)return null;
+ const c=ctx(s).items.get(typeof car==='string'?car:car?.id);
+ return c?gate(s,c,true):null;
+}
+const canFit=(s,c)=>s.waiting.length<s.waitingCapacity||destination(s,c)>=0;
+const canLeave=(s,c)=>canFit(s,c)&&(!s.rules?.length||!gate(s,c,false));
+function hasMove(s){const c=ctx(s);for(const id of c.paths.keys())if(canLeave(s,c.items.get(id)))return true;return false}
+export function ruleIssue(s){
+ if(s.status!=='lost'||!s.rules?.length)return null;
+ const q=ctx(s);
+ for(const id of q.paths.keys()){
+  const c=q.items.get(id);if(canFit(s,c)){const issue=gate(s,c,true);if(issue)return issue}
+ }
+ return null;
+}
 export function legalMoves(s){
  if(s.status!=='playing')return [];
- const c=ctx(s);if(!c.legal)c.legal=[...c.paths.keys()].filter(id=>s.waiting.length<s.waitingCapacity||destination(s,c.items.get(id))>=0);
+ const c=ctx(s);if(!c.legal)c.legal=[...c.paths.keys()].filter(id=>canLeave(s,c.items.get(id)));
  return c.legal.map(id=>[id]);
 }
 function inspect(s,action,tow=false){
@@ -102,12 +193,13 @@ function inspect(s,action,tow=false){
  const id=Array.isArray(action)?action[0]:action,c=ctx(s),car=c.items.get(id);
  if(!car)return {reason:'missing'};
  if(!tow&&!c.paths.has(id))return {reason:'blocked',blocker:obstruction(s,car)};
- if(s.waiting.length>=s.waitingCapacity&&destination(s,car)<0)return {reason:'full'};
+ if(s.rules?.length){const issue=gate(s,car,true);if(issue)return {reason:issue.code,blocker:issue.blockingCarId,ruleIssue:issue}}
+ if(!canFit(s,car))return {reason:'full'};
  return {id,car,path:c.paths.get(id)||[p(car)]};
 }
 export function autoChain(s,id){return inspect(s,id).car?[id]:[]}
 export function preview(s,action){const v=inspect(s,action);
- return v.car?{ok:true,reason:null,carIds:[v.id],paths:{[v.id]:v.path.map(p)}}:{ok:false,reason:v.reason,blockerId:v.blocker??null,blocker:v.blocker??null,carIds:[],paths:{}};
+ return v.car?{ok:true,reason:null,carIds:[v.id],paths:{[v.id]:v.path.map(p)}}:{ok:false,reason:v.reason,...(v.ruleIssue?{ruleIssue:v.ruleIssue}:{}),blockerId:v.blocker??null,blocker:v.blocker??null,carIds:[],paths:{}};
 }
 function begin(s){return {...s,boats:s.boats.map(b=>b&&{...b}),waiting:s.waiting.slice(),relays:(s.relays||[]).slice(),departed:s.departed.slice()}}
 function board(s,d,c,record,source){
@@ -135,7 +227,7 @@ function evolve(s,v,r){
  a.status=(!a.cars.length&&!a.waiting.length&&a.boats.every(b=>!b))?'won':hasMove(a)?'playing':'lost';return a;
 }
 function transact(s,action,tow=false){
- const v=inspect(s,action,tow);const r={ok:!!v.car,reason:v.reason??null,blockerId:v.blocker??null,blocker:v.blocker??null,before:s,after:s,carIds:v.car?[v.id]:[],destinations:[],departures:[],arrivals:[],autoBoards:[],events:[],paths:v.car?{[v.id]:v.path.map(p)}:{},bonus:0};
+ const v=inspect(s,action,tow);const r={ok:!!v.car,reason:v.reason??null,...(v.ruleIssue?{ruleIssue:v.ruleIssue}:{}),blockerId:v.blocker??null,blocker:v.blocker??null,before:s,after:s,carIds:v.car?[v.id]:[],destinations:[],departures:[],arrivals:[],autoBoards:[],events:[],paths:v.car?{[v.id]:v.path.map(p)}:{},bonus:0};
  if(v.car){r.after=evolve(s,v,r);if(tow)r.towed=true}return r;
 }
 export const dispatch=(s,a)=>transact(s,a),tow=(s,a)=>transact(s,a,true);

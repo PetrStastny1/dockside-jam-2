@@ -10,7 +10,7 @@ const once=(k,m)=>at[k]?.some(u=>(u&m)===0n),rc=new Map
 export function has(k,m){let a=rc.get(k);if(!a)rc.set(k,a=new Map);let v=a.get(m);if(v!==undefined)return v;v=!!once(k,m);if(!v){const[f,h,d]=k.split('/');v=f[0]==='g'&&d[0]==='d'&&[0,1,2,3,4].some(i=>!(m&bit[24+i])&&once(f+'/'+h+'/w'+i,m)&&once('w'+i+'/0/'+d,m))}a.set(m,v);if(a.size>200000)a.clear();return v}
 export const prefer=(s,c)=>preferredDock(s,c)===1?[3,4,0,1,2]:[0,1,3,4,2]
 /** `open`: the only bays the level may use (always the same ones), `spare`: the bay an extra permit opens. Without them any free bay will do. */
-export function certify(l,{helpers=true,limit=400000,open=null,spare=null}={}){
+export function certify(l,{helpers=true,limit=400000,open=null,spare=null,completeAidClosure=false}={}){
  const may=(s,id)=>open?prefer(s,id).filter(i=>open.includes(i)||s.extraSlotUsed&&i===spare):prefer(s,id)
  const code=new Map(l.cars.map(c=>{const d=DIR[c.dir],t=4*c.y+c.x;return[c.id,{p:'g'+c.x+c.y+(d%2)+'/'+d,t,bit:bit[2*t+d%2]}]}))
  const good=new Map(),pick=new Map(),miss=new Map();let visited=0,over=false
@@ -41,7 +41,7 @@ export function certify(l,{helpers=true,limit=400000,open=null,spare=null}={}){
    if(!used)for(const c of s.cars){const r=tow(s,c.id);if(!r.ok)continue;tows++;const wait=r.events.some(e=>e.type==='wait'),f=1<<code.get(c.id).t;let done=false
     for(const n of wait?(legal.has(c.id)?[pick.get(k+';'+code.get(c.id).t.toString(16))]:may(s,c.id).filter(i=>!taken.has(i))):[null]){const q=run(r,s,p,n);if(q&&ok(r.after,q)){done=true;if(wait)setPick(c.id,n);todo.push([r.after,q,true]);break}}
     if(!done)flag(s,f)}
-   if(!s.extraSlotUsed){bays++;const a=extraBay(s);if(a.status!=='won'&&(a.status==='lost'||ok(a,p))){if(a.status!=='lost')todo.push([a,p,used])}else if(a.status!=='won')flag(s,4096)}}
+   if(!s.extraSlotUsed){bays++;const a=extraBay(s);if(a.status!=='won'&&(a.status==='lost'||ok(a,p))){if(a.status!=='lost'||completeAidClosure)todo.push([a,p,used])}else if(a.status!=='won')flag(s,4096)}}
  }
  return {ok:true,over,visited,states:seen.size,edges,tows,bays,denied,overrides,deny}
 }

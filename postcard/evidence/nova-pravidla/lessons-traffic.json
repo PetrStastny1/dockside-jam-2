@@ -1,0 +1,337 @@
+[
+ {
+  "level": 21,
+  "open": [
+   1,
+   3
+  ],
+  "spare": 2,
+  "states": 429,
+  "edges": 927,
+  "cranes": 399,
+  "additionalBays": 178,
+  "geometricallyUnavailableAssistOptions": 0,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 22,
+  "open": [
+   0
+  ],
+  "spare": 2,
+  "states": 648,
+  "edges": 1375,
+  "cranes": 322,
+  "additionalBays": 192,
+  "geometricallyUnavailableAssistOptions": 28,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 23,
+  "open": [
+   0,
+   3
+  ],
+  "spare": 2,
+  "states": 4086,
+  "edges": 9299,
+  "cranes": 3136,
+  "additionalBays": 854,
+  "geometricallyUnavailableAssistOptions": 42,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 24,
+  "open": [
+   3
+  ],
+  "spare": 2,
+  "states": 1595,
+  "edges": 4135,
+  "cranes": 1360,
+  "additionalBays": 500,
+  "geometricallyUnavailableAssistOptions": 55,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 25,
+  "open": [
+   0,
+   4
+  ],
+  "spare": 2,
+  "states": 3490,
+  "edges": 7886,
+  "cranes": 2152,
+  "additionalBays": 1076,
+  "geometricallyUnavailableAssistOptions": 125,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 26,
+  "open": [
+   0
+  ],
+  "spare": 2,
+  "states": 1628,
+  "edges": 3963,
+  "cranes": 1416,
+  "additionalBays": 527,
+  "geometricallyUnavailableAssistOptions": 20,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 27,
+  "open": [
+   0
+  ],
+  "spare": 2,
+  "states": 1448,
+  "edges": 2707,
+  "cranes": 699,
+  "additionalBays": 350,
+  "geometricallyUnavailableAssistOptions": 56,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 28,
+  "open": [
+   0,
+   4
+  ],
+  "spare": 2,
+  "states": 7452,
+  "edges": 19931,
+  "cranes": 5220,
+  "additionalBays": 1684,
+  "geometricallyUnavailableAssistOptions": 125,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 29,
+  "open": [
+   0,
+   4
+  ],
+  "spare": 2,
+  "states": 1656,
+  "edges": 2895,
+  "cranes": 1041,
+  "additionalBays": 546,
+  "geometricallyUnavailableAssistOptions": 74,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 30,
+  "open": [
+   3
+  ],
+  "spare": 2,
+  "states": 1645,
+  "edges": 2997,
+  "cranes": 1013,
+  "additionalBays": 421,
+  "geometricallyUnavailableAssistOptions": 63,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 31,
+  "open": [
+   0,
+   4
+  ],
+  "spare": 2,
+  "states": 959,
+  "edges": 1859,
+  "cranes": 538,
+  "additionalBays": 421,
+  "geometricallyUnavailableAssistOptions": 33,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 32,
+  "open": [
+   3
+  ],
+  "spare": 2,
+  "states": 1243,
+  "edges": 2961,
+  "cranes": 1223,
+  "additionalBays": 414,
+  "geometricallyUnavailableAssistOptions": 0,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 33,
+  "open": [
+   0
+  ],
+  "spare": 2,
+  "states": 2265,
+  "edges": 5775,
+  "cranes": 1705,
+  "additionalBays": 721,
+  "geometricallyUnavailableAssistOptions": 43,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 34,
+  "open": [
+   0
+  ],
+  "spare": 2,
+  "states": 596,
+  "edges": 1112,
+  "cranes": 402,
+  "additionalBays": 183,
+  "geometricallyUnavailableAssistOptions": 14,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 35,
+  "open": [
+   0
+  ],
+  "spare": 2,
+  "states": 871,
+  "edges": 1529,
+  "cranes": 635,
+  "additionalBays": 235,
+  "geometricallyUnavailableAssistOptions": 0,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 36,
+  "open": [
+   0,
+   4
+  ],
+  "spare": 2,
+  "states": 1131,
+  "edges": 2145,
+  "cranes": 632,
+  "additionalBays": 385,
+  "geometricallyUnavailableAssistOptions": 21,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 37,
+  "open": [
+   0
+  ],
+  "spare": 2,
+  "states": 808,
+  "edges": 1590,
+  "cranes": 425,
+  "additionalBays": 237,
+  "geometricallyUnavailableAssistOptions": 39,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 38,
+  "open": [
+   1,
+   3
+  ],
+  "spare": 2,
+  "states": 865,
+  "edges": 1781,
+  "cranes": 444,
+  "additionalBays": 415,
+  "geometricallyUnavailableAssistOptions": 54,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 39,
+  "open": [
+   0,
+   3
+  ],
+  "spare": 2,
+  "states": 3832,
+  "edges": 8418,
+  "cranes": 1914,
+  "additionalBays": 1295,
+  "geometricallyUnavailableAssistOptions": 227,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 40,
+  "open": [
+   4
+  ],
+  "spare": 2,
+  "states": 1089,
+  "edges": 2212,
+  "cranes": 800,
+  "additionalBays": 254,
+  "geometricallyUnavailableAssistOptions": 46,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 41,
+  "open": [
+   3
+  ],
+  "spare": 2,
+  "states": 1288,
+  "edges": 2348,
+  "cranes": 872,
+  "additionalBays": 281,
+  "geometricallyUnavailableAssistOptions": 38,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 61,
+  "open": [
+   1,
+   3
+  ],
+  "spare": 0,
+  "states": 2237,
+  "edges": 4184,
+  "cranes": 972,
+  "additionalBays": 471,
+  "geometricallyUnavailableAssistOptions": 0,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 80,
+  "open": [
+   0
+  ],
+  "spare": 2,
+  "states": 645,
+  "edges": 843,
+  "cranes": 440,
+  "additionalBays": 213,
+  "geometricallyUnavailableAssistOptions": 40,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 81,
+  "open": [
+   1
+  ],
+  "spare": 2,
+  "states": 866,
+  "edges": 1919,
+  "cranes": 795,
+  "additionalBays": 199,
+  "geometricallyUnavailableAssistOptions": 0,
+  "missingPermittedDrives": 0
+ },
+ {
+  "level": 91,
+  "open": [
+   1
+  ],
+  "spare": 2,
+  "states": 374,
+  "edges": 479,
+  "cranes": 197,
+  "additionalBays": 100,
+  "geometricallyUnavailableAssistOptions": 16,
+  "missingPermittedDrives": 0
+ }
+]

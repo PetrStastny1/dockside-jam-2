@@ -1,0 +1,42 @@
+[
+  {
+    "file": "L21-390x844.jpg",
+    "sameFrameMeanRGBError": 3.701,
+    "sourceSpatialDeviation": 62.807
+  },
+  {
+    "file": "L21-1366x768.jpg",
+    "sameFrameMeanRGBError": 2.929,
+    "sourceSpatialDeviation": 64.947
+  },
+  {
+    "file": "L41-390x844.jpg",
+    "sameFrameMeanRGBError": 4.126,
+    "sourceSpatialDeviation": 55.731
+  },
+  {
+    "file": "L41-1366x768.jpg",
+    "sameFrameMeanRGBError": 3.157,
+    "sourceSpatialDeviation": 58.217
+  },
+  {
+    "file": "L61-390x844.jpg",
+    "sameFrameMeanRGBError": 4.262,
+    "sourceSpatialDeviation": 63.976
+  },
+  {
+    "file": "L61-1366x768.jpg",
+    "sameFrameMeanRGBError": 3.208,
+    "sourceSpatialDeviation": 66.336
+  },
+  {
+    "file": "L81-390x844.jpg",
+    "sameFrameMeanRGBError": 3.675,
+    "sourceSpatialDeviation": 59.907
+  },
+  {
+    "file": "L81-1366x768.jpg",
+    "sameFrameMeanRGBError": 3.021,
+    "sourceSpatialDeviation": 61.936
+  }
+]
