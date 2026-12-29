@@ -122,9 +122,14 @@ function update(){if(!state)return;
 const demoId=()=>scene?.demoCar||level.demoCar;
 const pointing=()=>number===1?!profile.tutorialSeen:(!!level.demoRule||!!level.demo&&number<=5)&&!profile.records[number]&&!!demoId()&&preview(state,demoId()).ok;
 function guide(){
- if(!state||screen!=='play'||press||commands.length||mode==='daily'||!pointing()){if(guideKey){ui.guide(null);guideKey=''}return}
- const a=legalMoves(state)[0],id=number>1?demoId():level.tutorialCar&&preview(state,level.tutorialCar).ok?level.tutorialCar:Array.isArray(a)?a[0]:a;if(!id)return;const p=scene.pointForCar(id);
- if(p){const k=Math.round(p.x)+':'+Math.round(p.y);if(k!==guideKey){guideKey=k;ui.guide(p)}}
+ // Once the first linked car leaves, its partner is the only next dispatch.
+ // This remains a spatial cue in practice, mixed boards, and advanced dailies.
+ const partner=state?.status==='playing'&&scene?.nextTandem?.car;
+ if(!state||screen!=='play'||press||towPick||(!partner&&(commands.length||mode==='daily'||!pointing()))){if(guideKey){ui.guide(null);guideKey=''}return}
+ let id=partner||demoId();
+ if(!partner&&number===1){const a=legalMoves(state)[0];id=level.tutorialCar&&preview(state,level.tutorialCar).ok?level.tutorialCar:Array.isArray(a)?a[0]:a}
+ if(!id)return;const p=scene.pointForCar(id);
+ if(p){const k=id+':'+Math.round(p.x)+':'+Math.round(p.y);if(k!==guideKey){guideKey=k;ui.guide(p)}}else if(guideKey){guideKey='';ui.guide(null)}
 }
 function settle(immediate=false){if(state.status==='playing')return;const mine=++token;
  function finish(){if(mine!==token)return;if(state.status==='won'){if(!committed){earned=award(profile,{number,mode,day:mode==='daily'?date:dayUTC(),stats:observation(state,observed,assists,undos,level.starGoal)});committed=true;if(mode==='campaign')profile.lastLevel=saveScope.preview?Math.min(number+1,levels.length):unlocked(profile,levels.length);save();audio.effect(earned.chest?'chest':'success')}screen='won'}else{screen='lost';rewindSteps=lastGood()}

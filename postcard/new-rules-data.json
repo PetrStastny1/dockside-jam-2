@@ -106,36 +106,126 @@
    "starGoal": 1
   },
   "22": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "yellow",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 1,
+   "sourceQuay": 25,
    "ferries": [
     [
      {
-      "color": "red",
-      "capacity": 2
-     },
-     {
-      "color": "yellow",
+      "color": "blue",
       "capacity": 1
      },
      {
       "color": "green",
-      "capacity": 1
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 2
      }
     ],
     [
      {
-      "color": "yellow",
+      "color": "blue",
       "capacity": 2
      },
      {
-      "color": "green",
+      "color": "blue",
       "capacity": 1
      },
      {
-      "color": "blue",
-      "capacity": 2
-     },
-     {
-      "color": "blue",
+      "color": "red",
       "capacity": 1
      }
     ]
@@ -153,37 +243,390 @@
    "starGoal": 1
   },
   "23": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "E"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "blue",
+     "dir": "W"
+    }
+   ],
+   "closedCells": [],
+   "par": 10,
+   "waitingCapacity": 2,
+   "sourceQuay": 29,
    "ferries": [
     [
      {
       "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "red",
       "capacity": 2
      },
      {
-      "color": "yellow",
-      "capacity": 2
+      "color": "green",
+      "capacity": 1
      }
     ],
     [
      {
       "color": "blue",
-      "capacity": 4
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 1
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c2_2"
+    }
+   ],
+   "starGoal": 1
+  },
+  "24": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "green",
+     "dir": "W"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "yellow",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 1,
+   "sourceQuay": 39,
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 1
      },
      {
       "color": "red",
       "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 3
      },
+     {
+      "color": "blue",
+      "capacity": 3,
+      "manifest": [
+       null,
+       null,
+       "c2_2"
+      ]
+     },
+     {
+      "color": "yellow",
+      "capacity": 1,
+      "releaseBy": "c1_2"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c3_2"
+    }
+   ],
+   "starGoal": 0
+  },
+  "25": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "yellow",
+     "dir": "E"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 2,
+   "sourceQuay": 28,
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 1
+     },
+     {
+      "color": "green",
+      "capacity": 2,
+      "releaseBy": "c0_2"
+     },
+     {
+      "color": "yellow",
+      "capacity": 1
+     }
+    ],
+    [
      {
       "color": "green",
       "capacity": 1
      },
      {
-      "color": "red",
+      "color": "yellow",
       "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 4
+     },
+     {
+      "color": "blue",
+      "capacity": 1
      }
     ]
    ],
-   "relayCount": 0,
+   "relayCount": 1,
    "ticketCount": 0,
    "tutorialCar": "c2_0",
    "newQuay": true,
@@ -191,25 +634,248 @@
     {
      "type": "express",
      "car": "c1_1"
+    },
+    {
+     "type": "express",
+     "car": "c3_2"
     }
    ],
-   "starGoal": 0
+   "starGoal": 1
   },
-  "24": {
+  "26": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "yellow",
+     "dir": "W"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 1,
+   "sourceQuay": 26,
    "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 2,
+      "releaseBy": "c2_2"
+     }
+    ],
     [
      {
       "color": "blue",
       "capacity": 2
      },
      {
-      "color": "red",
-      "capacity": 3,
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c1_0"
+    }
+   ],
+   "starGoal": 1
+  },
+  "27": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "yellow",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 11,
+   "waitingCapacity": 1,
+   "sourceQuay": 27,
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 1
+     },
+     {
+      "color": "blue",
+      "capacity": 1,
       "manifest": [
-       "c1_2",
-       null,
-       null
+       "c2_2"
       ]
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
      },
      {
       "color": "green",
@@ -218,17 +884,149 @@
     ],
     [
      {
-      "color": "yellow",
+      "color": "green",
       "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 2
      },
      {
       "color": "yellow",
       "capacity": 1,
-      "releaseBy": "c1_1"
+      "releaseBy": "c0_0"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c3_0"
+    }
+   ],
+   "starGoal": 1
+  },
+  "28": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "green",
+     "dir": "W"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "green",
+     "dir": "E"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "yellow",
+     "dir": "W"
+    }
+   ],
+   "closedCells": [],
+   "par": 11,
+   "waitingCapacity": 2,
+   "sourceQuay": 24,
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 3,
+      "manifest": [
+       null,
+       "c1_0",
+       null
+      ]
      },
+     {
+      "color": "red",
+      "capacity": 1
+     }
+    ],
+    [
      {
       "color": "blue",
       "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 2,
+      "releaseBy": "c1_2"
      }
     ]
    ],
@@ -239,94 +1037,489 @@
    "rules": [
     {
      "type": "express",
-     "car": "c2_2"
-    },
-    {
-     "type": "express",
-     "car": "c0_1"
+     "car": "c2_1"
     }
    ],
-   "starGoal": 1
-  },
-  "25": {
-   "tutorialCar": "c1_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c0_1"
-    }
-   ],
-   "starGoal": 1
-  },
-  "26": {
-   "tutorialCar": "c0_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c3_0"
-    }
-   ],
-   "starGoal": 1
-  },
-  "27": {
-   "tutorialCar": "c3_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c2_0"
-    }
-   ],
-   "starGoal": 1
-  },
-  "28": {
-   "tutorialCar": "c2_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c0_0"
-    },
-    {
-     "type": "express",
-     "car": "c3_2"
-    }
-   ],
-   "starGoal": 3
+   "starGoal": 2
   },
   "29": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "blue",
+     "dir": "W"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "yellow",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 11,
+   "waitingCapacity": 2,
+   "sourceQuay": 34,
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "green",
+      "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "blue",
+      "capacity": 3,
+      "releaseBy": "c0_2"
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
    "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
-     "car": "c3_1"
-    },
-    {
-     "type": "express",
-     "car": "c0_1"
+     "car": "c2_1"
     }
    ],
    "starGoal": 2
   },
   "30": {
-   "tutorialCar": "c0_0",
-   "rules": [
+   "cars": [
     {
-     "type": "express",
-     "car": "c1_0"
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "green",
+     "dir": "S"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
     }
    ],
-   "starGoal": 3
-  },
-  "31": {
-   "tutorialCar": "c1_0",
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 1,
+   "sourceQuay": 30,
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 1,
+      "releaseBy": "c0_1"
+     },
+     {
+      "color": "green",
+      "capacity": 3,
+      "manifest": [
+       "c1_1",
+       null,
+       null
+      ]
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c2_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
-     "car": "c3_1"
+     "car": "c0_0"
     }
    ],
    "starGoal": 2
   },
+  "31": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "green",
+     "dir": "W"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "green",
+     "dir": "W"
+    }
+   ],
+   "closedCells": [],
+   "par": 10,
+   "waitingCapacity": 2,
+   "sourceQuay": 31,
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 1
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 2,
+      "releaseBy": "c1_1"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c1_2"
+    }
+   ],
+   "starGoal": 0
+  },
   "32": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "green",
+     "dir": "W"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "red",
+     "dir": "W"
+    }
+   ],
+   "closedCells": [],
+   "par": 11,
+   "waitingCapacity": 1,
+   "sourceQuay": 32,
    "ferries": [
     [
      {
@@ -375,6 +1568,89 @@
    "starGoal": 0
   },
   "33": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "green",
+     "dir": "E"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "yellow",
+     "dir": "E"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 11,
+   "waitingCapacity": 1,
+   "sourceQuay": 33,
    "ferries": [
     [
      {
@@ -420,54 +1696,89 @@
    "starGoal": 0
   },
   "34": {
-   "ferries": [
-    [
-     {
-      "color": "red",
-      "capacity": 2
-     },
-     {
-      "color": "green",
-      "capacity": 1
-     },
-     {
-      "color": "green",
-      "capacity": 1
-     }
-    ],
-    [
-     {
-      "color": "green",
-      "capacity": 1
-     },
-     {
-      "color": "blue",
-      "capacity": 3,
-      "releaseBy": "c0_2"
-     },
-     {
-      "color": "yellow",
-      "capacity": 2
-     },
-     {
-      "color": "blue",
-      "capacity": 1
-     }
-    ]
-   ],
-   "relayCount": 1,
-   "ticketCount": 0,
-   "tutorialCar": "c0_0",
-   "newQuay": true,
-   "rules": [
+   "cars": [
     {
-     "type": "express",
-     "car": "c2_1"
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "green",
+     "dir": "W"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "blue",
+     "dir": "W"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "green",
+     "dir": "E"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
     }
    ],
-   "starGoal": 2
-  },
-  "35": {
+   "closedCells": [],
+   "par": 11,
+   "waitingCapacity": 1,
+   "sourceQuay": 35,
    "ferries": [
     [
      {
@@ -507,7 +1818,97 @@
    ],
    "starGoal": 2
   },
-  "36": {
+  "35": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "green",
+     "dir": "W"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 1,
+   "sourceQuay": 36,
    "ferries": [
     [
      {
@@ -555,19 +1956,109 @@
    ],
    "starGoal": 2
   },
-  "37": {
+  "36": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "green",
+     "dir": "S"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "green",
+     "dir": "S"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "yellow",
+     "dir": "W"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 2,
+   "sourceQuay": 38,
    "ferries": [
     [
      {
+      "color": "red",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 1
+     },
+     {
       "color": "green",
-      "capacity": 1
-     },
-     {
-      "color": "red",
-      "capacity": 1
-     },
-     {
-      "color": "red",
       "capacity": 1
      }
     ],
@@ -577,16 +2068,269 @@
       "capacity": 2
      },
      {
-      "color": "green",
+      "color": "yellow",
       "capacity": 4
+     },
+     {
+      "color": "green",
+      "capacity": 3,
+      "releaseBy": "c2_2"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c0_1"
+    }
+   ],
+   "starGoal": 0
+  },
+  "37": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "green",
+     "dir": "E"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "red",
+     "dir": "S"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "green",
+     "dir": "W"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 1,
+   "sourceQuay": 23,
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 3
      },
      {
       "color": "blue",
       "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c2_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c0_1"
+    }
+   ],
+   "starGoal": 1
+  },
+  "38": {
+   "cars": [
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "S"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "blue",
+     "dir": "E"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 10,
+   "waitingCapacity": 2,
+   "sourceQuay": 22,
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2
      },
      {
       "color": "yellow",
+      "capacity": 1
+     },
+     {
+      "color": "green",
+      "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "yellow",
       "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 1
      }
     ]
    ],
@@ -597,41 +2341,278 @@
    "rules": [
     {
      "type": "express",
-     "car": "c3_0"
-    }
-   ],
-   "starGoal": 2
-  },
-  "38": {
-   "tutorialCar": "c0_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c2_0"
-    }
-   ],
-   "starGoal": 3
-  },
-  "39": {
-   "tutorialCar": "c1_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c1_2"
+     "car": "c2_1"
     }
    ],
    "starGoal": 1
   },
-  "40": {
-   "tutorialCar": "c3_0",
+  "39": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "green",
+     "dir": "E"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "green",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 2,
+   "sourceQuay": 37,
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 4
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
-     "car": "c3_2"
+     "car": "c0_1"
+    }
+   ],
+   "starGoal": 2
+  },
+  "40": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "yellow",
+     "dir": "E"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "green",
+     "dir": "E"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "green",
+     "dir": "E"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "red",
+     "dir": "E"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "yellow",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 1,
+   "sourceQuay": 40,
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 3,
+      "releaseBy": "c2_1"
+     },
+     {
+      "color": "red",
+      "capacity": 2,
+      "manifest": [
+       "c2_2",
+       null
+      ]
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c3_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c1_2"
     },
     {
      "type": "express",
-     "car": "c2_2"
+     "car": "c2_0"
     }
    ],
    "starGoal": 2
@@ -1422,65 +3403,152 @@
    "starGoal": 1
   },
   "80": {
+   "cars": [
+    {
+     "id": "c0_0",
+     "x": 0,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c1_0",
+     "x": 1,
+     "y": 0,
+     "color": "yellow",
+     "dir": "S"
+    },
+    {
+     "id": "c2_0",
+     "x": 2,
+     "y": 0,
+     "color": "green",
+     "dir": "N"
+    },
+    {
+     "id": "c3_0",
+     "x": 3,
+     "y": 0,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c0_1",
+     "x": 0,
+     "y": 1,
+     "color": "blue",
+     "dir": "N"
+    },
+    {
+     "id": "c1_1",
+     "x": 1,
+     "y": 1,
+     "color": "yellow",
+     "dir": "W"
+    },
+    {
+     "id": "c2_1",
+     "x": 2,
+     "y": 1,
+     "color": "red",
+     "dir": "W"
+    },
+    {
+     "id": "c3_1",
+     "x": 3,
+     "y": 1,
+     "color": "yellow",
+     "dir": "N"
+    },
+    {
+     "id": "c0_2",
+     "x": 0,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    },
+    {
+     "id": "c1_2",
+     "x": 1,
+     "y": 2,
+     "color": "blue",
+     "dir": "W"
+    },
+    {
+     "id": "c2_2",
+     "x": 2,
+     "y": 2,
+     "color": "green",
+     "dir": "E"
+    },
+    {
+     "id": "c3_2",
+     "x": 3,
+     "y": 2,
+     "color": "red",
+     "dir": "N"
+    }
+   ],
+   "closedCells": [],
+   "par": 12,
+   "waitingCapacity": 1,
+   "sourceQuay": 80,
    "ferries": [
     [
      {
-      "color": "yellow",
-      "capacity": 2
-     },
-     {
       "color": "blue",
       "capacity": 2
-     },
+     }
+    ],
+    [
      {
       "color": "yellow",
       "capacity": 3,
-      "releaseBy": "c3_2",
       "manifest": [
        null,
        "c0_0",
        null
       ]
-     }
-    ],
-    [
-     {
-      "color": "red",
-      "capacity": 3,
-      "releaseBy": "c3_1"
      },
      {
       "color": "green",
       "capacity": 2,
-      "releaseBy": "c3_0",
       "manifest": [
        null,
        "c2_0"
       ]
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
      }
     ]
    ],
-   "relayCount": 3,
+   "relayCount": 0,
    "ticketCount": 2,
-   "tutorialCar": "c0_0",
+   "tutorialCar": "c3_0",
    "newQuay": true,
    "rules": [
     {
-     "type": "express",
-     "car": "c2_2"
-    },
-    {
      "type": "tandem",
      "first": "c1_2",
-     "second": "c1_1"
+     "second": "c2_1"
     },
     {
      "type": "deadline",
-     "car": "c0_2",
-     "by": 5
+     "car": "c2_2",
+     "by": 6
+    },
+    {
+     "type": "express",
+     "car": "c3_1"
     }
    ],
-   "starGoal": 1
+   "starGoal": 2
   },
   "81": {
    "name": {

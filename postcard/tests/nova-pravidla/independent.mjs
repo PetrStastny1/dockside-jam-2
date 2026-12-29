@@ -20,6 +20,23 @@ import {fresh,award,observation,restoreProfile,compatibleAttempt,boardStamp} fro
 
 const helpers=process.argv.includes('--helpers');
 const inputSHA=createHash('sha256').update(fs.readFileSync(new URL('../../new-rules-data.json',import.meta.url))).digest('hex');
+// Optional private checkpoint for long --helpers runs while authoring. Default
+// CI and reproduction always execute every board. Invalidate per board when
+// its effective definition, goal, oracle or rule/score implementation changes.
+const ci=process.argv.indexOf('--cache'),cacheDir=ci>=0?process.argv[ci+1]:null;
+const sourceHash=createHash('sha256');
+for(const f of ['./independent.mjs','../../rework-core.mjs','../fixtures/v0.8.1/rework-core.mjs','../../campaign-economy.mjs','../../preview-profile.mjs','../../star-goals.mjs'])sourceHash.update(fs.readFileSync(new URL(f,import.meta.url)));
+const logicSHA=sourceHash.digest('hex');
+if(cacheDir)fs.mkdirSync(cacheDir,{recursive:true,mode:0o700});
+function certified(l,g){
+ const k=createHash('sha256').update(JSON.stringify([logicSHA,helpers,l,g])).digest('hex');
+ const file=cacheDir&&cacheDir+'/'+k+'.json';
+ if(file&&fs.existsSync(file))return JSON.parse(fs.readFileSync(file,'utf8'));
+ const result=check(l,g);
+ if(file){const tmp=file+'.'+process.pid;fs.writeFileSync(tmp,JSON.stringify(result));fs.renameSync(tmp,file)}
+ return result;
+}
+
 function check(l, expectedWaits=starGoals[l.id]){
  const {width:w,height:h,cars}=l;
  assert.equal(w,4);assert.equal(h,3);
@@ -125,7 +142,7 @@ const p=fresh(),rows=[],summary={boards:0,states:0,edges:0,physical:0,losing:0,l
 const veteran=dailyLevels.map(l=>dailyForProgress(l,100));
 assert(veteran.every((l,i)=>l.rules?.length&&!dailyForProgress(dailyLevels[i],0).rules?.length),'novice and veteran daily variants differ');
 for(const [i,l] of [...levels,...dailyLevels,...veteran].entries()){
- const r=check(l,l.starGoal??starGoals[l.id]);r.variant=i<levels.length?'campaign':i<levels.length+dailyLevels.length?'daily-novice':'daily-veteran';rows.push(r);if(process.argv.includes('--progress')&&(i+1)%10===0)console.log('Verified',i+1,'boards, latest',l.id);summary.boards++;for(const k of ['states','edges','physical','losing','lifts','expanded'])summary[k]+=r[k];
+ const r=certified(l,l.starGoal??starGoals[l.id]);r.variant=i<levels.length?'campaign':i<levels.length+dailyLevels.length?'daily-novice':'daily-veteran';rows.push(r);if(process.argv.includes('--progress')&&(i+1)%10===0)console.log('Verified',i+1,'boards, latest',l.id);summary.boards++;for(const k of ['states','edges','physical','losing','lifts','expanded'])summary[k]+=r[k];
  if(i<levels.length){
   if(l.rules?.length){const record=table.find(v=>v.n===l.number);assert(record,l.id+' missing design evidence');
    assert(Math.abs(record.random-100*r.random)<.000051,l.id+' author/random oracle mismatch');assert.equal(record.minWaits,r.waits,l.id+' author minimum waits')}
@@ -136,5 +153,5 @@ for(const [i,l] of [...levels,...dailyLevels,...veteran].entries()){
  }
 }
 assert.equal(summary.won,100);assert.equal(Object.keys(p.records).length,100);assert(Object.values(p.records).every(r=>r.stars===3));
-const file=process.argv.indexOf('--report');if(file>=0)fs.writeFileSync(process.argv[file+1],JSON.stringify({inputSHA,helpers,baseline:'80636c9',method:'Independent nose-first bitboard search and flattened seat/queue graph. Uniform legal dispatches, no aids for win probability and minimum-wait witnesses. Optional graph includes one tow and one extra bay in either order. Compares every accepted movement payload with the legacy runtime on the same board state. No human, physical-device or continuous collision measurement in this report.',summary,levels:rows.map(({stats,...r})=>r)},null,2)+'\n');
+const file=process.argv.indexOf('--report');if(file>=0)fs.writeFileSync(process.argv[file+1],JSON.stringify({inputSHA,logicSHA,helpers,baseline:'80636c9',method:'Independent nose-first bitboard search and flattened seat/queue graph. Uniform legal dispatches, no aids for win probability and minimum-wait witnesses. Optional graph includes one tow and one extra bay in either order. Compares every accepted movement payload with the legacy runtime on the same board state. No human, physical-device or continuous collision measurement in this report.',summary,levels:rows.map(({stats,...r})=>r)},null,2)+'\n');
 console.log('PASS independent 4×3 occupancy + flattened-seat oracle, v0.8.1 physical projection, min-wait witnesses & 100 profile roundtrips:',JSON.stringify(summary));

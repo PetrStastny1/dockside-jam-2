@@ -178,7 +178,7 @@ export class HarborScene {
    this.signs.set(id,{key:!!s.pilots?.includes(id),ticket:!!s.tickets?.includes(id),color});
   }
   this.demo=s.moves===0?(level?.demo??s.demo):null;this.demoCar=level?.demoCar??s.demoCar??(this.demo==='lock'?s.pilots[0]:this.demo==='ticket'?s.tickets[0]:null);
-  this.ruleLesson=ruleLessonAt(s,level);if(this.ruleLesson){this.demo=this.ruleLesson.type;this.demoCar=firstLessonCar(this.ruleLesson,level)}
+  this.authoredSignsLayout=level?.cars||s.cars;this.nextTandem=null;this.catchupCars=[];this.ruleLesson=ruleLessonAt(s,level);if(this.ruleLesson){this.demo=this.ruleLesson.type;this.demoCar=firstLessonCar(this.ruleLesson,level)}
   if(s.rules?.length||this.quaySignals?.length)updateDispatchSigns(this);
   w.setClosedCells?.(level?.closedCells??s.closedCells??[]);this.refreshForecast();
   for(const c of this.cars.values()){w.scene.add(c);c.visible=false;c.glow.visible=false;c.userData.status='inactive'}
@@ -413,10 +413,10 @@ export class HarborScene {
    if(this.focusPilot&&this.focusPilot.until<t)this.focusPilot=null;
    for(const [id,c] of this.cars){if(!c.visible)continue;
     const teach=demo&&id===this.demoCar,focus=id===this.focusPilot?.id,teachingCar=teach&&(stage<1||stage>1.82);
-    const alarm=this.alert?.id===id;for(const b of c.signs||[])if(b.visible)b.scale.setScalar(b.userData.size*(alarm?(this.reduced?1.35:1.35+.14*Math.sin(5*t)):(teachingCar||focus)&&!this.reduced?1.18+.12*Math.sin(6*t):1));
+    const catchup=this.catchupCars?.includes(id),alarm=this.alert?.id===id;for(const b of c.signs||[])if(b.visible)b.scale.setScalar(b.userData.size*(alarm?(this.reduced?1.35:1.35+.14*Math.sin(5*t)):catchup&&['panL','panR'].includes(b.userData.markerKind)?(this.reduced?1.13:1.16+.10*Math.sin(5*t)):(teachingCar||focus)&&!this.reduced?1.18+.12*Math.sin(6*t):1));
     if(['parked','waiting','driving','yielding'].includes(c.userData.status)){
      const bump=this.bump?.blocker===c;
-     if(!bump)c.glow.visible=(c.userData.status==='parked'&&c.userData.queuedAt!=null)||focus||teachingCar||id===this.lossGlow||(c.userData.status==='parked'&&this.select.includes(id))||(c.userData.status==='waiting'&&id===this.headId);
+     if(!bump)c.glow.visible=(c.userData.status==='parked'&&c.userData.queuedAt!=null)||focus||teachingCar||catchup||id===this.lossGlow||(c.userData.status==='parked'&&this.select.includes(id))||(c.userData.status==='waiting'&&id===this.headId);
     }
    }
    for(const f of this.ferries.values()){if(!f.visible)continue;const teach=demo&&stage>=1&&stage<=1.82;
@@ -436,7 +436,7 @@ export class HarborScene {
      else{token.scale.setScalar(.5+.12*Math.sin(Math.PI*k));token.material=from.material}
     }
    }
-   if(this.ruleLesson)drawDispatchLesson(this,t);
+   if(this.ruleLesson||this.nextTandem)drawDispatchLesson(this,t);
    this.updateGuides(t);w.render(t)}else w.scene.updateMatrixWorld(true);
  }
  frame(ms){let dt=this.last===null?0:clamp((ms-this.last)*.001,0,.5);this.last=ms;

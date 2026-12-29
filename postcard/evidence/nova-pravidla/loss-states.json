@@ -1,0 +1,74 @@
+{
+  "boards": 220,
+  "states": 166663,
+  "lost": 12227,
+  "markedRules": 5645,
+  "kinds": {
+    "color": 2466,
+    "key": 2549,
+    "ticket": 1567,
+    "express": 235,
+    "tandem-next": 2514,
+    "tandem-first": 276,
+    "deadline": 2214,
+    "balance": 406
+  },
+  "examples": {
+    "color": {
+      "id": "harbor04-003",
+      "car": "c3_1",
+      "dock": 1,
+      "en": "All 3 waiting bays are taken. The green ferry needs a green car. The yellow car is in its way.",
+      "cs": "Všechna čekací místa jsou obsazená (3 z 3). Zelený trajekt čeká na zelené auto. V cestě mu stojí žluté auto."
+    },
+    "key": {
+      "id": "harbor04-004",
+      "car": "c2_0",
+      "dock": 0,
+      "en": "All 4 waiting bays are taken. The red ferry is locked and the car with its key has not boarded. The red car is in its way.",
+      "cs": "Všechna čekací místa jsou obsazená (4 z 4). Červený trajekt je zamčený a auto s klíčem ještě nenastoupilo. V cestě mu stojí červené auto."
+    },
+    "ticket": {
+      "id": "harbor04-006",
+      "car": "c0_0",
+      "dock": 0,
+      "en": "All 3 waiting bays are taken. The next seat on the yellow ferry is reserved for the car with the ticket. Another yellow car is in its way.",
+      "cs": "Všechna čekací místa jsou obsazená (3 z 3). Další místo na žlutém trajektu je rezervované pro auto s lístkem. V cestě mu stojí jiné žluté auto."
+    },
+    "express": {
+      "id": "harbor04-021",
+      "car": "c0_0",
+      "dock": 0,
+      "en": "The express car can’t wait, and no ferry can take it now.",
+      "cs": "Expres nesmí čekat a žádná loď ho teď nevezme."
+    },
+    "tandem-next": {
+      "id": "harbor04-041",
+      "car": "c0_1",
+      "dock": null,
+      "en": "Car 1 has left, but its partner can’t follow on this turn.",
+      "cs": "Jednička vyjela, ale její dvojka teď nemůže za ní."
+    },
+    "tandem-first": {
+      "id": "harbor04-045",
+      "car": "c3_2",
+      "dock": null,
+      "en": "Car 2 cannot leave yet, because its partner must go first.",
+      "cs": "Dvojka teď nesmí vyjet, protože nejdřív musí vyjet její jednička."
+    },
+    "deadline": {
+      "id": "harbor04-061",
+      "car": "c0_1",
+      "dock": null,
+      "en": "The flagged car has to leave now, but you can’t send it on this turn.",
+      "cs": "Auto s vlajkou musí vyjet hned, ale v tomhle tahu ho už poslat nejde."
+    },
+    "balance": {
+      "id": "harbor04-082",
+      "car": "c3_0",
+      "dock": null,
+      "en": "One side of the scale is ahead, and none of the other side’s cars can leave.",
+      "cs": "Jedna strana vah už vede a z druhé teď nemůže vyjet žádné auto."
+    }
+  }
+}

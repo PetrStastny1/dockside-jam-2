@@ -1,0 +1,12 @@
+{
+  "level": 61,
+  "states": 2241,
+  "moves": 5156,
+  "bays": 471,
+  "cranes": 972,
+  "invalid": 0,
+  "obligations": 1568,
+  "direct": 1558,
+  "joined": 10,
+  "missing": []
+}

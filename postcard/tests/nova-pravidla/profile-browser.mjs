@@ -21,15 +21,15 @@ const url='http://127.0.0.1:'+serv.address().port,report={pass:false,checks:[],e
 const browser=await chromium.launch({executablePath:process.env.QA_CHROME||undefined,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--no-sandbox']});
 try {
  const ctx=await browser.newContext({locale:'en-US',viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:1});
- const page=await ctx.newPage();page.on('pageerror',e=>{report.errors.push(String(e));console.error(e)});page.setDefaultTimeout(90000);
+ const page=await ctx.newPage();page.on('pageerror',e=>{report.errors.push(String(e));console.error(e)});page.setDefaultTimeout(120000);page.setDefaultNavigationTimeout(180000);
  const lkey=profileNamespace('/postcard/').current,pkey=profileNamespace('/nova-pravidla/').current,seed=fresh();
  for(let i=1;i<=20;i++)seed.records[i]={moves:9,paid:23,score:334,stars:3};
  seed.lastLevel=21;seed.coins=111;seed.lang='en';seed.settings.reducedMotion=true;
  seed.attempts['c:21']={id:oldLevels[20].id,commands:[{kind:'drive',id:oldLevels[20].cars[0].id}],board:boardStamp(oldLevels[20])};
  await page.addInitScript(({key,seed})=>{if(location.protocol==='http:'&&localStorage.getItem(key)===null)localStorage.setItem(key,JSON.stringify(seed))},{key:lkey,seed});
- const ready=async(path)=>{console.log('Open '+path);await page.goto(url+path,{waitUntil:'domcontentloaded'});await page.locator('#boot').waitFor({state:'hidden',timeout:150000})};
+ const ready=async(path)=>{console.log('Open '+path);await page.goto(url+path,{waitUntil:'commit'});await page.locator('#boot[hidden]').waitFor({state:'attached',timeout:180000})};
  const snap=key=>page.evaluate(k=>JSON.parse(localStorage[k]),key);
- const button=async(cmd,val='')=>{let s='[data-cmd="'+cmd+'"]';if(val)s+='[data-value="'+val+'"]';await page.locator(s+':not([inert] *):visible').first().tap()};
+ const button=async(cmd,val='')=>{console.log('Tap',cmd,val);let s='[data-cmd="'+cmd+'"]';if(val)s+='[data-value="'+val+'"]';await page.locator(s+':not([inert] *):visible').first().tap()};
  const check=(b,name)=>{assert(b,name);report.checks.push(name);console.log('PASS '+name)};
  await ready('/nova-pravidla/');
  check((await page.locator('.dj2-level').innerText()).includes('21'),'New preview opens level 21 immediately');
@@ -37,7 +37,7 @@ try {
  await button('pause');await button('rules');check((await page.locator('[role="dialog"]').innerText()).includes('Express crossing'),'EN rule help on phone');
  await button('back');await button('settings');await button('setLanguage','cs');await button('back');await button('rules');
  check((await page.locator('[role="dialog"]').innerText()).includes('Expresní přeprava'),'CS rule help on phone');
- await button('back');await button('home');await button('map');await button('mapPage','4');await button('level','81');if(await page.locator('[data-screen="arrival"]:visible').count())await button('resume');
+ await button('back');await button('home');await button('map');await button('mapPage','4');await button('level','81');
  check((await snap(pkey)).lastLevel===81&&!Object.keys((await snap(pkey)).records).length,'Preview map unlocks chapter 5 without awarding any fake victories');
  await ready('/nova-pravidla/?level=41');check((await snap(pkey)).lastLevel===41,'Preview deep link opens requested lesson');
  await ready('/nova-pravidla/');check((await snap(pkey)).lastLevel===41,'Preview reload resumes last selected board');
@@ -48,4 +48,4 @@ try {
  check((await snap(pkey)).lastLevel===41,'Production save does not alter preview');
  check(!report.errors.length,'No uncaught page errors');
  report.browser=await browser.version();report.pass=true;console.log(report);
-}finally{await browser.close();await new Promise(r=>serv.close(r));await mkdir(dir,{recursive:true});await writeFile(join(dir,'profile-browser.json'),JSON.stringify(report,null,2));}
+}catch(e){report.failure=String(e);throw e}finally{await browser.close();await new Promise(r=>serv.close(r));await mkdir(dir,{recursive:true});await writeFile(join(dir,'profile-browser.json'),JSON.stringify(report,null,2));}

@@ -41,6 +41,7 @@ Reproduce from `postcard/` (Node 22+):
 # Selected fixed tables are already in source; search again only if desired:
 node tests/nova-pravidla/express-berths.mjs 22 40
 for n in 23 30 40; do NOVA_SALT=7843 node tests/nova-pravidla/express-berths.mjs "$n" "$n"; done
+node tests/nova-pravidla/exam80.mjs
 # Regenerate shipped campaign/daily overlays and their finite-graph evidence:
 node tests/nova-pravidla/author.mjs
 node tests/nova-pravidla/lesson-traffic.mjs
@@ -56,3 +57,45 @@ npm run test:forward
 These proofs cover logical attention policies, forward paths and reproducible
 traffic controls. They do not measure human motivation, D1 retention, on-device
 frame rate or comprehension time.
+
+## What the shipped boards actually did
+
+| Levels | Random: first → last | Random: chapter mean | Attentive: chapter mean |
+|---|---:|---:|---:|
+| 21–40 | 25.00% → 11.11% | 17.09% | 86.60% |
+| 41–60 | 11.46% → 5.21% | 9.82% | 83.18% |
+| 61–80 | 9.11% → 4.38% | 5.81% | 80.71% |
+| 81–100 | 4.17% → 1.97% | 3.30% | 76.84% |
+
+These are measured curves, not a monotone level-by-level guarantee or a human
+playtest. Level 60 is below the requested 7% random target; its following
+tide-window lesson is above 7%. L81 barely decreases random success relative
+to L80 (4.38% → 4.17%); it offers relief to the attentive policy
+(73.35% → 82.02%). Across individual boards its lowest result is 69.21% on L99.
+78/80 levels include a legal losing branch attributable to the new constraints,
+including **all 19 express practices/exams 22–40**; the two exceptions are the
+single-rule demonstrations 41 and 81. Here a branch is counted only if the
+same position still had a winning alternative; merely refusing an illegal tap
+is not a new decision. An opportunity may be counted in several distinct
+reachable states; counts should not be read as a number of discrete challenges
+a human will necessarily notice during one run.
+
+### Assisted deadline regression (L61)
+
+The legacy road authoring certificate stopped exploring an extra-bay action
+which left the board logically lost. A crane can still rescue that state.
+Full shipping aid traversal exposed this on L61 with drives c3_0, c2_0;
+buy bay; crane c0_1; drive c0_0, c1_2. The normal route to physical bay 2
+was missing. The final physical slots are [1,3] plus purchased spare 0,
+and its certificate explores both lost and playing intermediate extra-bay
+states. This changes neither logical capacity, deadline, cars, sailings
+nor difficulty. The isolated regression traverses the actual policy files:
+
+```sh
+node tests/nova-pravidla/lesson-traffic.mjs --check --level=61
+QA_61_PROOF_OUT=evidence/nova-pravidla/aid-closure61.json node tests/nova-pravidla/aid-closure61.mjs
+```
+
+Actual result: 2,241 states, 5,156 legal transitions, 471 extra-bay actions,
+972 crane options, 1,568 route obligations (1,558 direct, 10 joined),
+zero invalid allocations and zero missing paths.

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "test": "node tests/nova-pravidla/historical.mjs && node --test tests/rules-v04.test.mjs tests/nova-pravidla/*.test.mjs && node tests/nova-pravidla/independent.mjs",
+    "test": "node tests/nova-pravidla/historical.mjs && node --test tests/rules-v04.test.mjs tests/nova-pravidla/*.test.mjs && node tests/nova-pravidla/independent.mjs && node tests/nova-pravidla/verify-live.mjs",
     "test:forward": "node tests/campaign045/verify-forward.mjs && node tests/campaign046/pack-forward.mjs --check && node tests/campaign046/verify-packed.mjs"
   },
   "devDependencies": {
