@@ -1,5 +1,5 @@
 import fs from 'node:fs';import{dirname}from'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
-import {w,spec} from '../campaign043/geometry-masks.mjs';import {geometryCertificate} from '../campaign043/geometry-proof.mjs';import {forwardMotion044} from '../../motion044.mjs';
+import {w,spec} from '../campaign043/geometry-masks.mjs';import {geometryCertificate} from '../campaign043/geometry-proof.mjs';import {forwardMotion044,TEMPO} from '../../motion044.mjs';
 const a=JSON.parse(fs.readFileSync('three-forward-atlas.json')),legacy=JSON.parse(fs.readFileSync('three-atlas.json'));
 const report={method:'Recompute original continuous OBB certificate for every record, including obstacles à mask and quay/ramp/deck. Rounding is bounded by the OBB displacement budget; run each rebuilt timed route at 120 Hz, measuring yaw, speed and nose displacement. Not physical-phone or visual-tilt testing.',routes:0,samples:0,negativeSamples:0,earlyRampSamples:0,minForward:1,maxReverse:0,maxDeviation:0,maxAngularDeg:0,maxLinear:0,errors:[],hashes:{}};
 for(const name of ['motion044.mjs','three-paths.mjs','three-forward-atlas.json'])report.hashes[name]=createHash('sha256').update(fs.readFileSync(name)).digest('hex');
@@ -14,7 +14,7 @@ for(const [k,recs] of Object.entries(a)){const {from,end,dest}=spec(k,0n),dock=d
   report.minForward=Math.min(report.minForward,q.minNose);report.maxDeviation=Math.max(report.maxDeviation,q.maxDeviation);report.routes++;
   let prev=null;const N=Math.max(2,Math.ceil(q.T*120));
   for(let i=0;i<=N;i++){const t=i*q.T/N,p=q.sample(t),omega=Math.abs(p.turn)*180/Math.PI;
-   if(omega>320.0001||p.speed>4.50001||!Number.isFinite(p.speed+omega+p.z)){report.errors.push({k,idx,t,omega,v:p.speed});break;}
+   if(omega>320.0001||p.speed>4.5*TEMPO+1e-5||!Number.isFinite(p.speed+omega+p.z)){report.errors.push({k,idx,t,omega,v:p.speed});break;}
    if(p.speed>.10&&omega<4)lin.push(p.speed);if(omega>75&&omega<175)curve.push(p.speed);
    report.maxAngularDeg=Math.max(report.maxAngularDeg,omega);report.maxLinear=Math.max(report.maxLinear,p.speed);report.samples++;
    if(prev){const yaw=prev.yaw+wrap(p.yaw-prev.yaw)/2,n=-(p.x-prev.x)*Math.sin(yaw)-(p.z-prev.z)*Math.cos(yaw);

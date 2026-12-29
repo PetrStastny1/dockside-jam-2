@@ -10,7 +10,9 @@ const file=k=>fs.readFileSync(k),json=k=>JSON.parse(file(k)),sha=b=>createHash('
 const src=json('three-forward-atlas.json'),legacy=json('three-atlas.json'),packed=json('forward-bank046.json');
 const report={method:'Lossless re-encode every ordered key, mask and original signed integer. Check all profile constants and sample every path over its complete duration at 120 Hz (including endpoints). Also compare the two planners on each route mask complement, empty mask and reproducible mixed occupancies. Local CPU replay, not device or visual tests.',files:Object.fromEntries(['three-atlas.json','three-paths.mjs','three-forward-atlas.json','forward-bank046.json','forward-paths046.mjs','motion044.mjs'].map(k=>[k,sha(file(k))])),keys:0,records:0,legacyReferences:0,points:0,timedSamples:0,plannerComparisons:0,direct:0,spliced:0,unavailable:0}; 
 // The comparison represents c984cc6 (0.4.5), not two arbitrary copies of newer code.
-const originalMotion=String(file('motion044.mjs')).replace(',sampleFootprint:t=>arc(distanceAtTime(t))','');
+// 0.9.3 drives the same roads faster on purpose. Put the original limits back: nothing else in the motion may differ.
+const originalMotion=String(file('motion044.mjs')).replace(',sampleFootprint:t=>arc(distanceAtTime(t))','')
+ .replace(/EASE=\.00052;\n[\s\S]*?const BRAKE=ACC;/,'EASE=.00052,MAX_V=4.5,MAX_W=319.99994*Math.PI/180,ACC=17,BRAKE=17;').replace('MAX_V-2*TEMPO*bend','MAX_V-2*bend');
 assert.equal(sha(originalMotion),'1b0864790ea82a65c89123f6656e58437d945d644b5f3a2ae3ec24775adc2333');
 assert.equal(report.files['three-paths.mjs'],'a65a7cfbe5b4ca3d2b6dbe06af1d8b4324f05caa256f54beeda58232beb7efd4');
 assert.equal(report.files['three-forward-atlas.json'],'408f70ce444917844f4d8ee892adbca36477ad8515bc69c0859a672e007ef350');
