@@ -4,7 +4,7 @@ import {canBuyBay,canLift} from './three-tow-policy.mjs';
 import {levels as fullCampaign} from './rework-levels.mjs';
 import {dailyLevels,dailyForProgress} from './daily-levels.mjs';
 import {previewStart} from './preview-profile.mjs';
-import {ruleHelp,blockedRuleText} from './rule-copy.mjs';
+import {ruleHelp,blockedRuleText,firstHint} from './rule-copy.mjs';
 import {starGoals} from './star-goals.mjs';
 import {harbours,seas,harbourOf,harbourOfDay,opensHarbour} from './harbours.mjs';
 import {lossReason,lossText} from './loss-reason.mjs';
@@ -115,8 +115,16 @@ function canUseExtraBay(){
 function update(){if(!state)return;
  const legal=legalMoves(state),towTargets=(towPick||screen==='helpers')?state.cars.filter(c=>scene?.canTow?.(state,c.id)!==false&&tow(state,c.id).ok).map(c=>c.id):null;
  if(towPick)scene?.highlight?.(towTargets||[]);scene?.setCapacity?.(state.waitingCapacity);scene?.setReachable?.(legal.map(a=>Array.isArray(a)?a[0]:a));const d=dayUTC();modalDay=d;
- ui.update({lang:profile.lang,level:number,total:levels.length,boardWon:committed,recordCount:cleared(profile),available:nextCampaign(),mapLimit:maxSelectable(),preview:saveScope.preview,ruleHelp:ruleHelp(level.rules,profile.lang),mode,day:d,harbour:harbourHere(),lossText:screen==='lost'&&loss?lossText(loss,state,profile.lang):null,lossMarked:!!(loss?.blockerId||loss?.ruleMarkId),rewindSteps:screen==='lost'?rewindSteps:0,dailyOpen:dailyOpen(),dailyAfter:DAILY_OPENS_AFTER,dailyHarbour:harbourOfDay(epochDay(d)),waitingPolicy:state.waitingPolicy,chapterLabels:seas.map(n=>n[profile.lang==='cs'?1:0]),levelTitle:level.name?.[profile.lang]||'',score:screen==='won'?earned.score:score(),delivered:physical.delivered,totalCars:state.totalCars,waiting:state.waiting.length,capacity:state.waitingCapacity,stars:earned?.stars||0,earned,coins:profile.coins,records:profile.records,settings:profile.settings,screen,canUndo:!!snapshots.length&&!committed,canTow:!committed&&tows===0&&(!towTargets||towTargets.length>0)&&profile.coins>=assistCost(profile,'tow',tows),bayUnsafe:usesForwardBays(state)&&!state.extraSlotUsed&&!canUseExtraBay(),ruleBayBlocked:state.status==='lost'&&!!state.rules?.length&&canBuyBay(state)&&!canUseExtraBay(),towUnsafe:usesForwardBays(state)&&tows===0&&!!towTargets&&!towTargets.length,canBay:!committed&&!state.extraSlotUsed&&canUseExtraBay()&&profile.coins>=assistCost(profile,'bay'),towPrice:assistCost(profile,'tow',tows),bayPrice:assistCost(profile,'bay'),bayUsed:!!state.extraSlotUsed,towUsed:tows>0,...starLine(),towPick,shopTab,subPage,owned:profile.owned,equipped:profile.equipped,paints:profile.paints,legacy:profile.legacy,streak:profile.streak.days,daily:profile.daily[d]||{},missions:missions(d),dailyN:dailyNumber(),next:nextReward(profile),upcoming:upcoming(),moves:state.moves,best:mode==='daily'?(profile.daily[date]?.best||0):(profile.records[number]?.score||0),tutorial:mode==='campaign'&&number===1&&!profile.tutorialSeen&&!commands.length,pilots:state.pilots||[],relays:state.relays||[]});
+ ui.update({lang:profile.lang,level:number,total:levels.length,boardWon:committed,recordCount:cleared(profile),available:nextCampaign(),mapLimit:maxSelectable(),preview:saveScope.preview,ruleHelp:ruleHelp(level.rules,profile.lang),mode,day:d,harbour:harbourHere(),lossText:screen==='lost'&&loss?lossText(loss,state,profile.lang):null,lossMarked:!!(loss?.blockerId||loss?.ruleMarkId),rewindSteps:screen==='lost'?rewindSteps:0,dailyOpen:dailyOpen(),dailyAfter:DAILY_OPENS_AFTER,dailyHarbour:harbourOfDay(epochDay(d)),waitingPolicy:state.waitingPolicy,chapterLabels:seas.map(n=>n[profile.lang==='cs'?1:0]),levelTitle:level.name?.[profile.lang]||'',score:screen==='won'?earned.score:score(),delivered:physical.delivered,totalCars:state.totalCars,waiting:state.waiting.length,capacity:state.waitingCapacity,stars:earned?.stars||0,earned,coins:profile.coins,records:profile.records,settings:profile.settings,screen,hint:hint(),canUndo:!!snapshots.length&&!committed,canTow:!committed&&tows===0&&(!towTargets||towTargets.length>0)&&profile.coins>=assistCost(profile,'tow',tows),bayUnsafe:usesForwardBays(state)&&!state.extraSlotUsed&&!canUseExtraBay(),ruleBayBlocked:state.status==='lost'&&!!state.rules?.length&&canBuyBay(state)&&!canUseExtraBay(),towUnsafe:usesForwardBays(state)&&tows===0&&!!towTargets&&!towTargets.length,canBay:!committed&&!state.extraSlotUsed&&canUseExtraBay()&&profile.coins>=assistCost(profile,'bay'),towPrice:assistCost(profile,'tow',tows),bayPrice:assistCost(profile,'bay'),bayUsed:!!state.extraSlotUsed,towUsed:tows>0,...starLine(),towPick,shopTab,subPage,owned:profile.owned,equipped:profile.equipped,paints:profile.paints,legacy:profile.legacy,streak:profile.streak.days,daily:profile.daily[d]||{},missions:missions(d),dailyN:dailyNumber(),next:nextReward(profile),upcoming:upcoming(),moves:state.moves,best:mode==='daily'?(profile.daily[date]?.best||0):(profile.records[number]?.score||0),tutorial:mode==='campaign'&&number===1&&!profile.tutorialSeen&&!commands.length,pilots:state.pilots||[],relays:state.relays||[]});
  document.documentElement.lang=profile.lang;canvas.setAttribute('aria-label',t('Tap one car with space ahead. Arrow keys select; Enter sends it.','Klepni na auto, které má před sebou volno. Šipky vybírají, Enter ho pošle.'));lifecycle();
+}
+/** One sentence with its signs, until the first move, the first time a player meets a rule. */
+const signImages=new Map();
+function signImage(kind){if(!signImages.has(kind)){const c=scene?.world?.symbolMaterial?.(kind,'green')?.map?.image;if(!c?.toDataURL)return '';signImages.set(kind,c.toDataURL())}return signImages.get(kind)}
+function hint(){
+ if(screen!=='play'||commands.length||towPick||state.status!=='playing')return null;const fresh=mode==='campaign'&&!profile.records[number];
+ const kind=fresh&&number===1?'colors':fresh&&number<=5&&({lock:'key',ticket:'ticket'})[level.demo]||(level.rules||[]).find(r=>!profile.rulesMet.includes(r.type))?.type||mode==='campaign'&&level.demoRule,h=kind&&firstHint(kind,profile.lang);
+ return h?{text:h.text,signs:h.signs.map(signImage).filter(Boolean)}:null;
 }
 /** A finger shows the very first tap and, once each, the first car with a key and the first car with a ticket. */
 const demoId=()=>scene?.demoCar||level.demoCar;
@@ -132,7 +140,7 @@ function guide(){
  if(p){const k=id+':'+Math.round(p.x)+':'+Math.round(p.y);if(k!==guideKey){guideKey=k;ui.guide(p)}}else if(guideKey){guideKey='';ui.guide(null)}
 }
 function settle(immediate=false){if(state.status==='playing')return;const mine=++token;
- function finish(){if(mine!==token)return;if(state.status==='won'){if(!committed){earned=award(profile,{number,mode,day:mode==='daily'?date:dayUTC(),stats:observation(state,observed,assists,undos,level.starGoal)});committed=true;if(mode==='campaign')profile.lastLevel=saveScope.preview?Math.min(number+1,levels.length):unlocked(profile,levels.length);save();audio.effect(earned.chest?'chest':'success')}screen='won'}else{screen='lost';rewindSteps=lastGood()}
+ function finish(){if(mine!==token)return;if(state.status==='won'){if(!committed){earned=award(profile,{number,mode,day:mode==='daily'?date:dayUTC(),stats:observation(state,observed,assists,undos,level.starGoal)});committed=true;for(const r of level.rules||[])if(!profile.rulesMet.includes(r.type))profile.rulesMet.push(r.type);if(mode==='campaign')profile.lastLevel=saveScope.preview?Math.min(number+1,levels.length):unlocked(profile,levels.length);save();audio.effect(earned.chest?'chest':'success')}screen='won'}else{screen='lost';rewindSteps=lastGood()}
  update();if(earned?.coins&&!profile.settings.reducedMotion)ui.flyCoins?.();}
  // Wait for the final car to board, not the boat's long cinematic departure.
  // A loss points at the quay first: the car in the way gets a red sign, then the card explains it.
@@ -143,7 +151,7 @@ function settle(immediate=false){if(state.status==='playing')return;const mine=+
 }
 function explain(){loss=lossReason(state);scene.markLoss?.(loss.ruleMarkId?{...loss,blockerId:loss.ruleMarkId}:loss)}
 function reject(id,r){const blocker=r.ruleIssue?.blockingCarId??r.blockerId;if(typeof scene.blocked==='function')scene.blocked(id,blocker);else{audio.effect('blocked');scene.highlight([id,blocker].filter(Boolean));setTimeout(()=>scene.highlight([]),300)}
- const note=blockedRuleText(r.reason,profile.lang);if(note)ui.toast(note,3200);
+ const note=blockedRuleText(r.reason,profile.lang,r.ruleIssue);if(note)ui.toast(note,3200);
  else if(r.reason==='capacity'||r.reason==='full')ui.toast(t('The quay is full. Board a ferry first.','Řada je plná. Pošli auto na trajekt.'));return false}
 function act(id){if(screen!=='play'||(!towPick&&state.status!=='playing')||state.status==='won'||!id)return false;
  audio.unlock();started=true;

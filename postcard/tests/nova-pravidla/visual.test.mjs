@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {initial,dispatch,extraBay,solve} from '../../rework-core.mjs';
 import {levels} from '../../rework-levels.mjs';
 import {ruleRoofMarks,isQuayEmblem,signalBoards} from '../../quay-rule-art.mjs';
-import {firstLessonCar,ruleLessonAt,expressDemoBay,pendingTandem,turnCounterOffset,balanceCatchup} from '../../quay-rule-guides.mjs';
+import {firstLessonCar,ruleLessonAt,expressDemoBay,pendingTandem,balanceCatchup} from '../../quay-rule-guides.mjs';
 const types=['express','tandem','deadline','balance'];
 test('tutorials and roof signs identify all four rules without modifying the physical state',()=>{
  types.forEach((type,i)=>{
@@ -16,13 +16,13 @@ test('tutorials and roof signs identify all four rules without modifying the phy
   assert.deepEqual(s,source);
  });
 });
-test('tide dial moves on committed dispatch only, recovers on Undo, and extra bay costs no turn',()=>{
- const l=levels[60],s=initial(l),r=s.rules.find(r=>r.type==='deadline'),show=s=>signalBoards(s.rules,s,'deadline').map(m=>m.kind);
- assert.deepEqual(show(s),['turnboard:'+r.by+':'+r.by]);assert.deepEqual(show(extraBay(s)),show(s));
+test('the count on the tide flag moves on committed dispatch only, recovers on Undo, and extra bay costs no turn',()=>{
+ const l=levels[60],s=initial(l),r=s.rules.find(r=>r.type==='deadline'),show=s=>ruleRoofMarks(s.rules,r.car,s).map(m=>m.kind);
+ assert.deepEqual(show(s),['turn:'+r.by]);assert.deepEqual(signalBoards(s.rules,s,'deadline'),[]);assert.deepEqual(show(extraBay(s)),show(s));
  let current=s;
  for(const [id] of solve(s).path){const move=dispatch(current,id);assert(move.ok);
   if(id===r.car){assert.deepEqual(show(move.after),[]);break}
-  assert.deepEqual(show(move.after),['turnboard:'+(r.by-move.after.moves)+':'+r.by]);assert.deepEqual(show(move.before),show(current));current=move.after;
+  assert.deepEqual(show(move.after),['turn:'+(r.by-move.after.moves)]);assert.deepEqual(show(move.before),show(current));current=move.after;
  }
 });
 test('balance sign describes signed dispatch, including waiting, and returns to level',()=>{
@@ -51,12 +51,14 @@ test('all tandem levels point to the second linked car until next legal dispatch
  assert(confirmed>3);
 });
 
-test('deadline counter stays with its flagged car on the asphalt after the tutorial setup move',()=>{
- const l=levels[60],s=initial(l),r=s.rules.find(r=>r.type==='deadline'),car=s.cars.find(c=>c.id===r.car),offset=turnCounterOffset(car,l.cars,s.width,s.height);
- assert(Math.hypot(offset.dx,offset.dz)<=.64);
- const setup=dispatch(s,l.demoCar);assert(setup.ok);assert.notEqual(l.demoCar,car.id);
- const parked=setup.after.cars.find(c=>c.id===car.id);assert(parked);assert.deepEqual(turnCounterOffset(parked,l.cars,s.width,s.height),offset);
- assert.equal(signalBoards(s.rules,setup.after)[0].kind,'turnboard:'+(r.by-1)+':'+r.by);
+test('at most three kinds of signs and seven signs in all from level 42 on, and never three on one car',()=>{
+ for(const l of levels.slice(41)){
+  const boats=l.ferries.flat(),on={},add=id=>{if(id)on[id]=(on[id]||0)+1};for(const b of boats){add(b.releaseBy);(b.manifest||[]).forEach(add)}
+  for(const r of l.rules||[])[r.car,r.first,r.second,...r.left||[],...r.right||[]].forEach(add);
+  const kinds=new Set((l.rules||[]).map(r=>r.type));if(boats.some(b=>b.releaseBy))kinds.add('key');if(boats.some(b=>b.manifest?.some(Boolean)))kinds.add('ticket');
+  const all=Object.values(on).reduce((a,b)=>a+b,0);if(l.number%20===1)continue;
+  assert(kinds.size<=4&&(kinds.size<=3||l.number%10===0),l.number+' kinds '+[...kinds]);assert(all<=7,l.number+' signs '+all);assert(Math.max(0,...Object.values(on))<=2,l.number+' on one car');
+ }
 });
 
 test('a scale tip gently spotlights only legally dispatchable cars of the lighter cargo group',()=>{

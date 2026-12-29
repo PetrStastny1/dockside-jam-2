@@ -449,47 +449,50 @@
       "rules": [
         "tandem"
       ],
-      "choices": 25,
-      "newTrapPositions": 2,
-      "losingByRule": 2,
+      "choices": 46,
+      "newTrapPositions": 34,
+      "losingByRule": 34,
       "firstWitness": {
         "after": [
           "c0_0",
           "c3_0",
           "c3_1",
           "c2_1",
+          "c2_2",
+          "c1_0",
           "c1_1",
-          "c3_2",
-          "c0_2",
-          "c2_0"
+          "c0_2"
         ],
-        "try": "c0_1",
-        "winningAlternative": "c1_0"
+        "try": "c2_0",
+        "winningAlternative": "c3_2"
       },
       "solved": true,
-      "positions": 46
+      "positions": 97
     },
     {
       "level": 43,
       "rules": [
         "tandem"
       ],
-      "choices": 78,
-      "newTrapPositions": 6,
-      "losingByRule": 10,
+      "choices": 99,
+      "newTrapPositions": 42,
+      "losingByRule": 42,
       "firstWitness": {
         "after": [
+          "c0_0",
           "c1_0",
           "c1_1",
           "c0_1",
           "c2_1",
-          "c3_1"
+          "c3_1",
+          "c2_2",
+          "c3_2"
         ],
-        "try": "c3_2",
-        "winningAlternative": "c0_0"
+        "try": "c2_0",
+        "winningAlternative": "c1_2"
       },
       "solved": true,
-      "positions": 133
+      "positions": 181
     },
     {
       "level": 44,
@@ -497,64 +500,60 @@
         "express",
         "tandem"
       ],
-      "choices": 26,
-      "newTrapPositions": 6,
-      "losingByRule": 2,
+      "choices": 37,
+      "newTrapPositions": 10,
+      "losingByRule": 16,
       "firstWitness": {
         "after": [
           "c0_0",
           "c3_0",
-          "c0_1"
+          "c0_1",
+          "c1_1",
+          "c0_2",
+          "c1_2"
         ],
-        "try": "c1_1",
+        "try": "c2_0",
         "winningAlternative": "c3_1"
       },
       "solved": true,
-      "positions": 58
+      "positions": 75
     },
     {
       "level": 45,
       "rules": [
-        "express",
-        "tandem"
-      ],
-      "choices": 20,
-      "newTrapPositions": 4,
-      "losingByRule": 2,
-      "firstWitness": {
-        "after": [
-          "c2_0",
-          "c2_1",
-          "c2_2",
-          "c3_0",
-          "c1_2"
-        ],
-        "try": "c0_0",
-        "winningAlternative": "c3_2"
-      },
-      "solved": true,
-      "positions": 36
-    },
-    {
-      "level": 46,
-      "rules": [
-        "express",
         "tandem"
       ],
       "choices": 26,
       "newTrapPositions": 9,
-      "losingByRule": 10,
+      "losingByRule": 9,
       "firstWitness": {
         "after": [
+          "c0_0",
+          "c2_0",
           "c1_0",
           "c1_1",
-          "c0_1",
-          "c0_0",
-          "c3_0",
           "c2_1"
         ],
-        "try": "c2_0",
+        "try": "c3_2",
         "winningAlternative": "c2_2"
+      },
+      "solved": true,
+      "positions": 48
+    },
+    {
+      "level": 46,
+      "rules": [
+        "tandem"
+      ],
+      "choices": 29,
+      "newTrapPositions": 2,
+      "losingByRule": 5,
+      "firstWitness": {
+        "after": [
+          "c1_0"
+        ],
+        "try": "c2_0",
+        "winningAlternative": "c0_0"
       },
       "solved": true,
       "positions": 60
@@ -565,9 +564,9 @@
         "express",
         "tandem"
       ],
-      "choices": 29,
-      "newTrapPositions": 2,
-      "losingByRule": 4,
+      "choices": 43,
+      "newTrapPositions": 14,
+      "losingByRule": 15,
       "firstWitness": {
         "after": [
           "c1_0",
@@ -576,53 +575,62 @@
           "c1_1",
           "c0_1",
           "c0_2",
-          "c0_0"
+          "c3_1",
+          "c1_2",
+          "c3_2"
         ],
-        "try": "c2_1",
-        "winningAlternative": "c3_1"
+        "try": "c0_0",
+        "winningAlternative": "c2_1"
       },
       "solved": true,
-      "positions": 53
+      "positions": 76
     },
     {
       "level": 48,
       "rules": [
+        "express",
         "tandem"
       ],
-      "choices": 20,
-      "newTrapPositions": 1,
-      "losingByRule": 1,
+      "choices": 38,
+      "newTrapPositions": 8,
+      "losingByRule": 10,
       "firstWitness": {
         "after": [
-          "c2_0"
+          "c2_0",
+          "c2_1",
+          "c1_1",
+          "c1_0",
+          "c3_1",
+          "c2_2"
         ],
-        "try": "c2_1",
-        "winningAlternative": "c3_0"
+        "try": "c3_0",
+        "winningAlternative": "c0_1"
       },
       "solved": true,
-      "positions": 38
+      "positions": 69
     },
     {
       "level": 49,
       "rules": [
-        "express",
         "tandem"
       ],
-      "choices": 14,
-      "newTrapPositions": 1,
-      "losingByRule": 1,
+      "choices": 51,
+      "newTrapPositions": 10,
+      "losingByRule": 10,
       "firstWitness": {
         "after": [
-          "c1_0",
-          "c0_1",
+          "c0_0",
           "c2_0",
-          "c2_1"
+          "c2_1",
+          "c0_1",
+          "c3_2",
+          "c0_2"
         ],
-        "try": "c3_2",
+        "try": "c1_0",
         "winningAlternative": "c1_2"
       },
       "solved": true,
-      "positions": 32
+      "positions": 92
     },
     {
       "level": 50,
@@ -630,38 +638,43 @@
         "express",
         "tandem"
       ],
-      "choices": 34,
-      "newTrapPositions": 4,
-      "losingByRule": 10,
+      "choices": 32,
+      "newTrapPositions": 17,
+      "losingByRule": 17,
       "firstWitness": {
         "after": [
-          "c1_0",
+          "c0_0",
           "c2_0",
-          "c2_1"
+          "c3_0",
+          "c2_1",
+          "c3_1"
         ],
-        "try": "c3_0",
+        "try": "c1_0",
         "winningAlternative": "c2_2"
       },
       "solved": true,
-      "positions": 57
+      "positions": 71
     },
     {
       "level": 51,
       "rules": [
         "tandem"
       ],
-      "choices": 29,
-      "newTrapPositions": 3,
-      "losingByRule": 5,
+      "choices": 37,
+      "newTrapPositions": 4,
+      "losingByRule": 6,
       "firstWitness": {
         "after": [
-          "c1_1"
+          "c2_0",
+          "c3_0",
+          "c3_1",
+          "c2_1"
         ],
-        "try": "c2_0",
-        "winningAlternative": "c3_0"
+        "try": "c3_2",
+        "winningAlternative": "c1_1"
       },
       "solved": true,
-      "positions": 64
+      "positions": 65
     },
     {
       "level": 52,
@@ -669,59 +682,68 @@
         "express",
         "tandem"
       ],
-      "choices": 24,
-      "newTrapPositions": 1,
-      "losingByRule": 0,
+      "choices": 35,
+      "newTrapPositions": 9,
+      "losingByRule": 12,
       "firstWitness": {
-        "after": [],
-        "try": "c0_0",
+        "after": [
+          "c0_0",
+          "c2_0",
+          "c2_1"
+        ],
+        "try": "c3_0",
         "winningAlternative": "c1_0"
       },
       "solved": true,
-      "positions": 44
+      "positions": 70
     },
     {
       "level": 53,
       "rules": [
         "tandem"
       ],
-      "choices": 22,
-      "newTrapPositions": 2,
-      "losingByRule": 2,
+      "choices": 18,
+      "newTrapPositions": 3,
+      "losingByRule": 6,
       "firstWitness": {
         "after": [
           "c1_0",
-          "c0_1",
+          "c2_0",
           "c1_1",
           "c2_1",
-          "c0_2",
-          "c2_2"
+          "c2_2",
+          "c1_2"
         ],
-        "try": "c1_2",
+        "try": "c0_1",
         "winningAlternative": "c3_1"
       },
       "solved": true,
-      "positions": 40
+      "positions": 35
     },
     {
       "level": 54,
       "rules": [
-        "express",
         "tandem"
       ],
-      "choices": 19,
-      "newTrapPositions": 2,
-      "losingByRule": 2,
+      "choices": 34,
+      "newTrapPositions": 6,
+      "losingByRule": 10,
       "firstWitness": {
         "after": [
           "c0_0",
-          "c3_0"
+          "c1_0",
+          "c1_1",
+          "c2_1",
+          "c2_2",
+          "c1_2",
+          "c0_2",
+          "c3_2"
         ],
-        "try": "c1_0",
-        "winningAlternative": "c2_0"
+        "try": "c0_1",
+        "winningAlternative": "c3_0"
       },
       "solved": true,
-      "positions": 37
+      "positions": 70
     },
     {
       "level": 55,
@@ -729,19 +751,21 @@
         "express",
         "tandem"
       ],
-      "choices": 14,
-      "newTrapPositions": 1,
-      "losingByRule": 3,
+      "choices": 24,
+      "newTrapPositions": 10,
+      "losingByRule": 10,
       "firstWitness": {
         "after": [
-          "c2_0",
-          "c3_0"
+          "c0_0",
+          "c1_1",
+          "c1_2",
+          "c0_1"
         ],
-        "try": "c3_1",
-        "winningAlternative": "c1_1"
+        "try": "c2_0",
+        "winningAlternative": "c2_2"
       },
       "solved": true,
-      "positions": 31
+      "positions": 47
     },
     {
       "level": 56,
@@ -749,73 +773,75 @@
         "express",
         "tandem"
       ],
-      "choices": 32,
-      "newTrapPositions": 10,
-      "losingByRule": 10,
-      "firstWitness": {
-        "after": [
-          "c0_0",
-          "c3_0",
-          "c0_1",
-          "c2_0",
-          "c1_1",
-          "c2_1",
-          "c3_1",
-          "c1_0"
-        ],
-        "try": "c1_2",
-        "winningAlternative": "c0_2"
-      },
-      "solved": true,
-      "positions": 73
-    },
-    {
-      "level": 57,
-      "rules": [
-        "express",
-        "tandem"
-      ],
-      "choices": 17,
-      "newTrapPositions": 3,
+      "choices": 67,
+      "newTrapPositions": 4,
       "losingByRule": 4,
       "firstWitness": {
         "after": [
           "c0_0",
           "c3_0",
           "c0_1",
-          "c0_2",
-          "c3_1",
           "c1_1",
-          "c1_0"
+          "c2_1",
+          "c1_0",
+          "c3_1",
+          "c0_2",
+          "c2_2"
         ],
-        "try": "c2_0",
-        "winningAlternative": "c2_1"
+        "try": "c3_2",
+        "winningAlternative": "c2_0"
       },
       "solved": true,
-      "positions": 41
+      "positions": 116
+    },
+    {
+      "level": 57,
+      "rules": [
+        "tandem"
+      ],
+      "choices": 36,
+      "newTrapPositions": 10,
+      "losingByRule": 11,
+      "firstWitness": {
+        "after": [
+          "c0_0",
+          "c0_1",
+          "c1_1",
+          "c0_2",
+          "c2_1",
+          "c1_2",
+          "c3_2"
+        ],
+        "try": "c1_0",
+        "winningAlternative": "c3_0"
+      },
+      "solved": true,
+      "positions": 74
     },
     {
       "level": 58,
       "rules": [
         "tandem"
       ],
-      "choices": 33,
-      "newTrapPositions": 4,
-      "losingByRule": 5,
+      "choices": 72,
+      "newTrapPositions": 20,
+      "losingByRule": 17,
       "firstWitness": {
         "after": [
           "c0_0",
+          "c1_0",
           "c2_0",
+          "c0_1",
           "c2_1",
           "c1_1",
-          "c3_1",
-          "c2_2"
+          "c2_2",
+          "c1_2"
         ],
         "try": "c3_0",
-        "winningAlternative": "c1_0"
+        "winningAlternative": "c3_1"
       },
       "solved": true,
-      "positions": 63
+      "positions": 121
     },
     {
       "level": 59,
@@ -823,20 +849,26 @@
         "express",
         "tandem"
       ],
-      "choices": 26,
-      "newTrapPositions": 4,
+      "choices": 35,
+      "newTrapPositions": 6,
       "losingByRule": 6,
       "firstWitness": {
         "after": [
-          "c1_0",
           "c2_0",
-          "c3_0"
+          "c2_1",
+          "c3_1",
+          "c2_2",
+          "c3_2",
+          "c0_0",
+          "c3_0",
+          "c0_1",
+          "c0_2"
         ],
-        "try": "c2_1",
-        "winningAlternative": "c0_0"
+        "try": "c1_2",
+        "winningAlternative": "c1_0"
       },
       "solved": true,
-      "positions": 55
+      "positions": 57
     },
     {
       "level": 60,
@@ -844,21 +876,23 @@
         "express",
         "tandem"
       ],
-      "choices": 12,
-      "newTrapPositions": 2,
-      "losingByRule": 2,
+      "choices": 44,
+      "newTrapPositions": 9,
+      "losingByRule": 8,
       "firstWitness": {
         "after": [
+          "c0_0",
           "c2_0",
           "c2_1",
           "c1_1",
-          "c3_1"
+          "c1_0",
+          "c1_2"
         ],
-        "try": "c1_2",
-        "winningAlternative": "c3_2"
+        "try": "c0_1",
+        "winningAlternative": "c3_1"
       },
       "solved": true,
-      "positions": 30
+      "positions": 83
     },
     {
       "level": 61,
@@ -883,122 +917,100 @@
       "rules": [
         "deadline"
       ],
-      "choices": 28,
-      "newTrapPositions": 5,
-      "losingByRule": 3,
+      "choices": 46,
+      "newTrapPositions": 6,
+      "losingByRule": 14,
       "firstWitness": {
         "after": [
           "c0_0",
-          "c1_0",
-          "c0_1",
           "c2_0",
-          "c1_1"
+          "c2_1"
         ],
-        "try": "c2_1",
-        "winningAlternative": "c3_0"
+        "try": "c1_0",
+        "winningAlternative": "c2_2"
       },
       "solved": true,
-      "positions": 52
+      "positions": 70
     },
     {
       "level": 63,
       "rules": [
         "deadline"
       ],
-      "choices": 38,
-      "newTrapPositions": 2,
-      "losingByRule": 2,
+      "choices": 68,
+      "newTrapPositions": 7,
+      "losingByRule": 7,
       "firstWitness": {
         "after": [
-          "c3_0",
-          "c3_1",
-          "c2_1",
           "c0_0",
-          "c2_0",
-          "c0_1"
+          "c3_0"
         ],
-        "try": "c0_2",
-        "winningAlternative": "c1_0"
+        "try": "c1_0",
+        "winningAlternative": "c3_1"
       },
       "solved": true,
-      "positions": 64
+      "positions": 88
     },
     {
       "level": 64,
       "rules": [
-        "tandem",
+        "express",
         "deadline"
       ],
-      "choices": 22,
+      "choices": 42,
+      "newTrapPositions": 4,
+      "losingByRule": 7,
+      "firstWitness": {
+        "after": [
+          "c0_0",
+          "c1_0",
+          "c2_0",
+          "c0_1",
+          "c2_1"
+        ],
+        "try": "c1_1",
+        "winningAlternative": "c2_2"
+      },
+      "solved": true,
+      "positions": 68
+    },
+    {
+      "level": 65,
+      "rules": [
+        "deadline"
+      ],
+      "choices": 49,
       "newTrapPositions": 7,
       "losingByRule": 7,
       "firstWitness": {
         "after": [
           "c0_0",
           "c1_0",
-          "c2_0",
-          "c2_1",
-          "c1_1",
-          "c2_2",
-          "c3_2",
-          "c3_1"
+          "c2_0"
         ],
-        "try": "c1_2",
+        "try": "c2_1",
         "winningAlternative": "c0_1"
       },
       "solved": true,
-      "positions": 54
-    },
-    {
-      "level": 65,
-      "rules": [
-        "tandem",
-        "express",
-        "deadline"
-      ],
-      "choices": 18,
-      "newTrapPositions": 2,
-      "losingByRule": 5,
-      "firstWitness": {
-        "after": [
-          "c0_0",
-          "c0_1",
-          "c1_0",
-          "c2_0",
-          "c2_1"
-        ],
-        "try": "c3_1",
-        "winningAlternative": "c1_1"
-      },
-      "solved": true,
-      "positions": 54
+      "positions": 88
     },
     {
       "level": 66,
       "rules": [
-        "tandem",
         "deadline"
       ],
-      "choices": 20,
-      "newTrapPositions": 6,
-      "losingByRule": 7,
+      "choices": 15,
+      "newTrapPositions": 3,
+      "losingByRule": 2,
       "firstWitness": {
         "after": [
-          "c1_0",
-          "c2_0",
-          "c2_1",
-          "c2_2",
-          "c1_2",
-          "c1_1",
-          "c3_1",
-          "c3_0",
-          "c0_2"
+          "c0_0"
         ],
-        "try": "c3_2",
-        "winningAlternative": "c0_0"
+        "try": "c1_0",
+        "winningAlternative": "c2_0"
       },
       "solved": true,
-      "positions": 40
+      "positions": 32
     },
     {
       "level": 67,
@@ -1006,180 +1018,176 @@
         "express",
         "deadline"
       ],
-      "choices": 11,
-      "newTrapPositions": 2,
+      "choices": 41,
+      "newTrapPositions": 10,
       "losingByRule": 3,
       "firstWitness": {
         "after": [
-          "c2_0"
+          "c0_0",
+          "c2_0",
+          "c3_1",
+          "c2_1",
+          "c3_2",
+          "c2_2"
         ],
-        "try": "c3_1",
-        "winningAlternative": "c0_0"
+        "try": "c0_1",
+        "winningAlternative": "c1_2"
       },
       "solved": true,
-      "positions": 23
+      "positions": 55
     },
     {
       "level": 68,
       "rules": [
-        "deadline"
-      ],
-      "choices": 28,
-      "newTrapPositions": 3,
-      "losingByRule": 1,
-      "firstWitness": {
-        "after": [
-          "c1_0",
-          "c3_0",
-          "c3_1",
-          "c2_1",
-          "c1_1",
-          "c0_0",
-          "c2_0"
-        ],
-        "try": "c2_2",
-        "winningAlternative": "c0_1"
-      },
-      "solved": true,
-      "positions": 49
-    },
-    {
-      "level": 69,
-      "rules": [
         "express",
         "deadline"
       ],
-      "choices": 79,
-      "newTrapPositions": 19,
-      "losingByRule": 18,
-      "firstWitness": {
-        "after": [
-          "c0_0",
-          "c1_0",
-          "c3_0",
-          "c3_1",
-          "c2_1"
-        ],
-        "try": "c0_1",
-        "winningAlternative": "c2_2"
-      },
-      "solved": true,
-      "positions": 145
-    },
-    {
-      "level": 70,
-      "rules": [
-        "express",
-        "tandem",
-        "deadline"
-      ],
-      "choices": 11,
-      "newTrapPositions": 2,
+      "choices": 26,
+      "newTrapPositions": 9,
       "losingByRule": 3,
       "firstWitness": {
         "after": [
           "c1_0",
-          "c2_0",
-          "c2_1",
-          "c1_1"
+          "c0_0",
+          "c3_0",
+          "c3_1",
+          "c2_1"
         ],
-        "try": "c0_1",
-        "winningAlternative": "c3_1"
+        "try": "c2_0",
+        "winningAlternative": "c1_1"
       },
       "solved": true,
-      "positions": 36
+      "positions": 41
+    },
+    {
+      "level": 69,
+      "rules": [
+        "deadline"
+      ],
+      "choices": 73,
+      "newTrapPositions": 12,
+      "losingByRule": 5,
+      "firstWitness": {
+        "after": [
+          "c0_0",
+          "c2_0",
+          "c3_0",
+          "c0_1",
+          "c3_1",
+          "c2_1"
+        ],
+        "try": "c1_0",
+        "winningAlternative": "c2_2"
+      },
+      "solved": true,
+      "positions": 114
+    },
+    {
+      "level": 70,
+      "rules": [
+        "tandem",
+        "deadline"
+      ],
+      "choices": 15,
+      "newTrapPositions": 4,
+      "losingByRule": 4,
+      "firstWitness": {
+        "after": [
+          "c1_0",
+          "c2_0",
+          "c1_1",
+          "c2_1",
+          "c3_1"
+        ],
+        "try": "c3_0",
+        "winningAlternative": "c0_1"
+      },
+      "solved": true,
+      "positions": 39
     },
     {
       "level": 71,
       "rules": [
         "deadline"
       ],
-      "choices": 13,
-      "newTrapPositions": 2,
+      "choices": 15,
+      "newTrapPositions": 3,
       "losingByRule": 3,
       "firstWitness": {
         "after": [
           "c3_0",
           "c2_0",
-          "c3_1",
-          "c2_2"
+          "c2_1",
+          "c1_0",
+          "c3_1"
         ],
-        "try": "c1_2",
-        "winningAlternative": "c1_0"
+        "try": "c1_1",
+        "winningAlternative": "c0_1"
       },
       "solved": true,
-      "positions": 26
+      "positions": 31
     },
     {
       "level": 72,
       "rules": [
-        "tandem",
+        "express",
         "deadline"
       ],
-      "choices": 42,
-      "newTrapPositions": 5,
-      "losingByRule": 7,
+      "choices": 90,
+      "newTrapPositions": 4,
+      "losingByRule": 6,
       "firstWitness": {
         "after": [
           "c1_0",
           "c0_0",
-          "c2_0",
-          "c3_0",
-          "c0_1"
+          "c3_0"
         ],
-        "try": "c0_2",
-        "winningAlternative": "c2_1"
+        "try": "c0_1",
+        "winningAlternative": "c2_0"
       },
       "solved": true,
-      "positions": 113
+      "positions": 125
     },
     {
       "level": 73,
       "rules": [
         "deadline"
       ],
-      "choices": 37,
-      "newTrapPositions": 1,
-      "losingByRule": 1,
+      "choices": 26,
+      "newTrapPositions": 4,
+      "losingByRule": 7,
       "firstWitness": {
         "after": [
           "c0_0",
-          "c1_0",
-          "c0_1",
-          "c1_1",
-          "c0_2",
-          "c1_2"
+          "c1_0"
         ],
-        "try": "c2_1",
-        "winningAlternative": "c3_0"
+        "try": "c3_0",
+        "winningAlternative": "c0_1"
       },
       "solved": true,
-      "positions": 66
+      "positions": 49
     },
     {
       "level": 74,
       "rules": [
-        "tandem",
         "deadline"
       ],
-      "choices": 10,
-      "newTrapPositions": 2,
-      "losingByRule": 3,
+      "choices": 11,
+      "newTrapPositions": 4,
+      "losingByRule": 5,
       "firstWitness": {
         "after": [
-          "c0_0",
           "c3_0",
           "c3_1",
           "c2_1",
-          "c1_1",
-          "c2_0",
-          "c0_1"
+          "c1_0",
+          "c0_0"
         ],
-        "try": "c0_2",
-        "winningAlternative": "c3_2"
+        "try": "c3_2",
+        "winningAlternative": "c2_0"
       },
       "solved": true,
-      "positions": 28
+      "positions": 29
     },
     {
       "level": 75,
@@ -1187,83 +1195,84 @@
         "express",
         "deadline"
       ],
-      "choices": 16,
+      "choices": 21,
       "newTrapPositions": 2,
-      "losingByRule": 2,
+      "losingByRule": 4,
       "firstWitness": {
         "after": [
-          "c1_0"
+          "c3_0"
         ],
-        "try": "c3_0",
-        "winningAlternative": "c1_1"
+        "try": "c1_0",
+        "winningAlternative": "c3_2"
       },
       "solved": true,
-      "positions": 30
+      "positions": 34
     },
     {
       "level": 76,
       "rules": [
-        "tandem",
+        "express",
         "deadline"
       ],
-      "choices": 31,
-      "newTrapPositions": 7,
-      "losingByRule": 9,
+      "choices": 124,
+      "newTrapPositions": 17,
+      "losingByRule": 15,
       "firstWitness": {
         "after": [
           "c0_0",
+          "c1_0",
           "c3_0",
-          "c3_1"
+          "c0_1",
+          "c3_1",
+          "c2_1"
         ],
-        "try": "c0_1",
-        "winningAlternative": "c2_1"
+        "try": "c2_2",
+        "winningAlternative": "c1_1"
       },
       "solved": true,
-      "positions": 83
+      "positions": 192
     },
     {
       "level": 77,
       "rules": [
-        "tandem",
-        "express",
         "deadline"
       ],
-      "choices": 50,
-      "newTrapPositions": 3,
-      "losingByRule": 9,
+      "choices": 73,
+      "newTrapPositions": 23,
+      "losingByRule": 17,
       "firstWitness": {
         "after": [
+          "c0_0",
           "c2_0",
           "c3_0",
-          "c2_1",
-          "c1_0"
+          "c0_1"
         ],
-        "try": "c0_0",
-        "winningAlternative": "c1_1"
+        "try": "c1_0",
+        "winningAlternative": "c2_1"
       },
       "solved": true,
-      "positions": 138
+      "positions": 128
     },
     {
       "level": 78,
       "rules": [
         "deadline"
       ],
-      "choices": 47,
-      "newTrapPositions": 10,
-      "losingByRule": 5,
+      "choices": 28,
+      "newTrapPositions": 12,
+      "losingByRule": 7,
       "firstWitness": {
         "after": [
+          "c0_0",
           "c1_0",
           "c2_0",
-          "c2_1",
-          "c1_1"
+          "c0_1"
         ],
         "try": "c3_0",
-        "winningAlternative": "c1_2"
+        "winningAlternative": "c2_1"
       },
       "solved": true,
-      "positions": 92
+      "positions": 55
     },
     {
       "level": 79,
@@ -1271,18 +1280,19 @@
         "express",
         "deadline"
       ],
-      "choices": 16,
-      "newTrapPositions": 3,
+      "choices": 18,
+      "newTrapPositions": 4,
       "losingByRule": 1,
       "firstWitness": {
         "after": [
-          "c1_0",
+          "c2_0",
           "c3_1",
           "c2_1",
-          "c2_2"
+          "c2_2",
+          "c3_2"
         ],
-        "try": "c1_1",
-        "winningAlternative": "c1_2"
+        "try": "c1_2",
+        "winningAlternative": "c1_0"
       },
       "solved": true,
       "positions": 31
@@ -1290,29 +1300,21 @@
     {
       "level": 80,
       "rules": [
-        "tandem",
-        "deadline",
-        "express"
+        "express",
+        "deadline"
       ],
-      "choices": 20,
-      "newTrapPositions": 1,
-      "losingByRule": 6,
+      "choices": 12,
+      "newTrapPositions": 2,
+      "losingByRule": 3,
       "firstWitness": {
         "after": [
-          "c0_0",
-          "c3_0",
-          "c0_1",
-          "c3_1",
-          "c3_2",
-          "c2_2",
-          "c2_0",
-          "c0_2"
+          "c3_0"
         ],
-        "try": "c1_2",
-        "winningAlternative": "c1_1"
+        "try": "c2_0",
+        "winningAlternative": "c0_0"
       },
       "solved": true,
-      "positions": 41
+      "positions": 31
     },
     {
       "level": 81,
@@ -1331,107 +1333,117 @@
       "rules": [
         "balance"
       ],
-      "choices": 49,
-      "newTrapPositions": 11,
-      "losingByRule": 6,
+      "choices": 65,
+      "newTrapPositions": 10,
+      "losingByRule": 1,
       "firstWitness": {
         "after": [
-          "c1_0",
+          "c3_0",
           "c0_1",
           "c1_1",
           "c2_1",
-          "c1_2",
-          "c0_2"
+          "c2_2",
+          "c3_2"
         ],
-        "try": "c2_2",
-        "winningAlternative": "c3_2"
+        "try": "c2_0",
+        "winningAlternative": "c1_0"
       },
       "solved": true,
-      "positions": 113
+      "positions": 97
     },
     {
       "level": 83,
       "rules": [
         "balance"
       ],
-      "choices": 42,
-      "newTrapPositions": 6,
-      "losingByRule": 2,
+      "choices": 73,
+      "newTrapPositions": 12,
+      "losingByRule": 4,
       "firstWitness": {
         "after": [
+          "c1_0",
           "c0_1",
           "c1_1",
           "c2_1",
-          "c1_2"
+          "c2_2"
         ],
         "try": "c2_0",
-        "winningAlternative": "c1_0"
+        "winningAlternative": "c3_2"
       },
       "solved": true,
-      "positions": 69
+      "positions": 93
     },
     {
       "level": 84,
       "rules": [
-        "express",
+        "tandem",
         "balance"
       ],
-      "choices": 9,
-      "newTrapPositions": 2,
-      "losingByRule": 1,
+      "choices": 59,
+      "newTrapPositions": 13,
+      "losingByRule": 9,
       "firstWitness": {
         "after": [
-          "c2_0"
+          "c1_0",
+          "c1_1",
+          "c2_0",
+          "c0_1",
+          "c1_2",
+          "c3_2",
+          "c0_2"
         ],
-        "try": "c1_0",
-        "winningAlternative": "c3_0"
+        "try": "c3_0",
+        "winningAlternative": "c2_1"
       },
       "solved": true,
-      "positions": 23
+      "positions": 104
     },
     {
       "level": 85,
       "rules": [
-        "deadline",
-        "tandem",
         "balance"
       ],
-      "choices": 23,
-      "newTrapPositions": 3,
-      "losingByRule": 3,
+      "choices": 58,
+      "newTrapPositions": 4,
+      "losingByRule": 1,
       "firstWitness": {
         "after": [
-          "c2_0",
           "c0_0",
+          "c2_0",
           "c3_0",
           "c3_1",
-          "c2_1"
+          "c3_2"
         ],
         "try": "c1_0",
         "winningAlternative": "c0_1"
       },
       "solved": true,
-      "positions": 42
+      "positions": 79
     },
     {
       "level": 86,
       "rules": [
-        "deadline",
         "balance"
       ],
-      "choices": 12,
-      "newTrapPositions": 4,
-      "losingByRule": 8,
+      "choices": 58,
+      "newTrapPositions": 6,
+      "losingByRule": 1,
       "firstWitness": {
         "after": [
+          "c0_0",
           "c2_0",
-          "c3_0"
+          "c3_0",
+          "c0_1",
+          "c3_1",
+          "c0_2",
+          "c1_2",
+          "c1_1"
         ],
-        "try": "c0_0",
-        "winningAlternative": "c3_1"
+        "try": "c3_2",
+        "winningAlternative": "c2_1"
       },
       "solved": true,
-      "positions": 37
+      "positions": 98
     },
     {
       "level": 87,
@@ -1439,164 +1451,171 @@
         "express",
         "balance"
       ],
-      "choices": 20,
-      "newTrapPositions": 2,
-      "losingByRule": 0,
-      "firstWitness": {
-        "after": [
-          "c2_0",
-          "c3_0",
-          "c0_1"
-        ],
-        "try": "c0_2",
-        "winningAlternative": "c1_1"
-      },
-      "solved": true,
-      "positions": 38
-    },
-    {
-      "level": 88,
-      "rules": [
-        "balance"
-      ],
-      "choices": 20,
-      "newTrapPositions": 1,
-      "losingByRule": 1,
-      "firstWitness": {
-        "after": [
-          "c2_0"
-        ],
-        "try": "c2_1",
-        "winningAlternative": "c1_0"
-      },
-      "solved": true,
-      "positions": 38
-    },
-    {
-      "level": 89,
-      "rules": [
-        "deadline",
-        "balance"
-      ],
-      "choices": 24,
-      "newTrapPositions": 2,
+      "choices": 19,
+      "newTrapPositions": 6,
       "losingByRule": 3,
       "firstWitness": {
         "after": [
-          "c2_0"
-        ],
-        "try": "c3_0",
-        "winningAlternative": "c0_0"
-      },
-      "solved": true,
-      "positions": 50
-    },
-    {
-      "level": 90,
-      "rules": [
-        "tandem",
-        "deadline",
-        "balance"
-      ],
-      "choices": 14,
-      "newTrapPositions": 2,
-      "losingByRule": 2,
-      "firstWitness": {
-        "after": [
-          "c0_0",
+          "c2_0",
           "c0_1",
           "c0_2"
         ],
         "try": "c1_0",
-        "winningAlternative": "c3_0"
+        "winningAlternative": "c2_1"
       },
       "solved": true,
-      "positions": 32
+      "positions": 37
     },
     {
-      "level": 91,
-      "rules": [
-        "tandem",
-        "balance"
-      ],
-      "choices": 9,
-      "newTrapPositions": 4,
-      "losingByRule": 5,
-      "firstWitness": {
-        "after": [
-          "c0_1",
-          "c1_0",
-          "c2_1"
-        ],
-        "try": "c2_0",
-        "winningAlternative": "c3_0"
-      },
-      "solved": true,
-      "positions": 29
-    },
-    {
-      "level": 92,
+      "level": 88,
       "rules": [
         "deadline",
         "balance"
       ],
-      "choices": 17,
+      "choices": 46,
+      "newTrapPositions": 3,
+      "losingByRule": 5,
+      "firstWitness": {
+        "after": [
+          "c1_0",
+          "c2_0",
+          "c3_0",
+          "c2_1",
+          "c2_2",
+          "c1_1"
+        ],
+        "try": "c1_2",
+        "winningAlternative": "c0_0"
+      },
+      "solved": true,
+      "positions": 69
+    },
+    {
+      "level": 89,
+      "rules": [
+        "balance"
+      ],
+      "choices": 96,
+      "newTrapPositions": 4,
+      "losingByRule": 1,
+      "firstWitness": {
+        "after": [
+          "c1_0",
+          "c3_0"
+        ],
+        "try": "c0_0",
+        "winningAlternative": "c2_0"
+      },
+      "solved": true,
+      "positions": 136
+    },
+    {
+      "level": 90,
+      "rules": [
+        "deadline",
+        "balance"
+      ],
+      "choices": 33,
+      "newTrapPositions": 3,
+      "losingByRule": 4,
+      "firstWitness": {
+        "after": [
+          "c0_0",
+          "c1_0",
+          "c3_0"
+        ],
+        "try": "c1_1",
+        "winningAlternative": "c0_1"
+      },
+      "solved": true,
+      "positions": 52
+    },
+    {
+      "level": 91,
+      "rules": [
+        "balance"
+      ],
+      "choices": 57,
       "newTrapPositions": 2,
-      "losingByRule": 3,
+      "losingByRule": 1,
+      "firstWitness": {
+        "after": [
+          "c0_1",
+          "c2_1",
+          "c0_2",
+          "c2_0"
+        ],
+        "try": "c3_2",
+        "winningAlternative": "c2_2"
+      },
+      "solved": true,
+      "positions": 73
+    },
+    {
+      "level": 92,
+      "rules": [
+        "express",
+        "balance"
+      ],
+      "choices": 50,
+      "newTrapPositions": 4,
+      "losingByRule": 1,
       "firstWitness": {
         "after": [
           "c0_0",
           "c2_0",
-          "c3_0",
           "c0_1",
           "c1_1",
-          "c1_2",
-          "c0_2"
+          "c2_1"
         ],
-        "try": "c2_1",
-        "winningAlternative": "c2_2"
+        "try": "c1_2",
+        "winningAlternative": "c3_0"
       },
       "solved": true,
-      "positions": 45
+      "positions": 73
     },
     {
       "level": 93,
       "rules": [
         "balance"
       ],
-      "choices": 29,
-      "newTrapPositions": 4,
+      "choices": 95,
+      "newTrapPositions": 8,
       "losingByRule": 2,
       "firstWitness": {
         "after": [
+          "c1_0",
           "c2_0",
-          "c3_0"
+          "c3_0",
+          "c2_1",
+          "c1_1",
+          "c3_1"
         ],
-        "try": "c1_0",
-        "winningAlternative": "c2_1"
+        "try": "c0_2",
+        "winningAlternative": "c1_2"
       },
       "solved": true,
-      "positions": 51
+      "positions": 127
     },
     {
       "level": 94,
       "rules": [
-        "tandem",
         "balance"
       ],
-      "choices": 20,
-      "newTrapPositions": 6,
-      "losingByRule": 17,
+      "choices": 47,
+      "newTrapPositions": 4,
+      "losingByRule": 0,
       "firstWitness": {
         "after": [
+          "c3_0",
           "c1_1",
           "c0_1"
         ],
-        "try": "c2_0",
-        "winningAlternative": "c3_0"
+        "try": "c0_0",
+        "winningAlternative": "c1_2"
       },
       "solved": true,
-      "positions": 72
+      "positions": 92
     },
     {
       "level": 95,
@@ -1604,85 +1623,86 @@
         "deadline",
         "balance"
       ],
-      "choices": 17,
-      "newTrapPositions": 2,
-      "losingByRule": 2,
-      "firstWitness": {
-        "after": [
-          "c1_0",
-          "c2_0",
-          "c3_0"
-        ],
-        "try": "c3_1",
-        "winningAlternative": "c1_1"
-      },
-      "solved": true,
-      "positions": 37
-    },
-    {
-      "level": 96,
-      "rules": [
-        "express",
-        "balance"
-      ],
-      "choices": 73,
+      "choices": 56,
       "newTrapPositions": 6,
       "losingByRule": 7,
       "firstWitness": {
         "after": [
-          "c2_0",
-          "c2_1",
-          "c3_1",
-          "c3_0",
-          "c1_1",
-          "c0_1"
+          "c0_0",
+          "c1_0"
         ],
-        "try": "c1_0",
-        "winningAlternative": "c0_0"
+        "try": "c2_0",
+        "winningAlternative": "c1_1"
       },
       "solved": true,
-      "positions": 108
+      "positions": 92
+    },
+    {
+      "level": 96,
+      "rules": [
+        "tandem",
+        "balance"
+      ],
+      "choices": 161,
+      "newTrapPositions": 101,
+      "losingByRule": 101,
+      "firstWitness": {
+        "after": [
+          "c0_0",
+          "c2_0",
+          "c1_0",
+          "c2_1",
+          "c1_1",
+          "c0_1",
+          "c3_1",
+          "c1_2",
+          "c2_2"
+        ],
+        "try": "c3_0",
+        "winningAlternative": "c3_2"
+      },
+      "solved": true,
+      "positions": 309
     },
     {
       "level": 97,
       "rules": [
-        "deadline",
-        "tandem",
         "balance"
       ],
-      "choices": 16,
-      "newTrapPositions": 5,
-      "losingByRule": 10,
+      "choices": 82,
+      "newTrapPositions": 4,
+      "losingByRule": 3,
       "firstWitness": {
         "after": [
-          "c2_0",
-          "c3_0",
           "c0_0",
-          "c0_1"
+          "c1_0",
+          "c2_0"
         ],
-        "try": "c1_0",
-        "winningAlternative": "c0_2"
+        "try": "c0_1",
+        "winningAlternative": "c3_0"
       },
       "solved": true,
-      "positions": 45
+      "positions": 115
     },
     {
       "level": 98,
       "rules": [
         "balance"
       ],
-      "choices": 27,
-      "newTrapPositions": 2,
-      "losingByRule": 1,
+      "choices": 78,
+      "newTrapPositions": 6,
+      "losingByRule": 0,
       "firstWitness": {
         "after": [
-          "c1_0"
+          "c1_0",
+          "c0_0",
+          "c1_1"
         ],
-        "try": "c3_0",
-        "winningAlternative": "c0_0"
+        "try": "c2_0",
+        "winningAlternative": "c1_2"
       },
       "solved": true,
-      "positions": 47
+      "positions": 102
     },
     {
       "level": 99,
@@ -1690,46 +1710,45 @@
         "express",
         "balance"
       ],
-      "choices": 19,
-      "newTrapPositions": 2,
-      "losingByRule": 1,
+      "choices": 39,
+      "newTrapPositions": 3,
+      "losingByRule": 3,
       "firstWitness": {
         "after": [
           "c1_0",
-          "c3_0",
-          "c1_1",
-          "c0_1",
-          "c0_2"
+          "c2_0",
+          "c3_0"
         ],
         "try": "c3_1",
-        "winningAlternative": "c2_0"
+        "winningAlternative": "c0_0"
       },
       "solved": true,
-      "positions": 43
+      "positions": 69
     },
     {
       "level": 100,
       "rules": [
-        "tandem",
+        "express",
         "deadline",
-        "balance",
-        "express"
+        "balance"
       ],
-      "choices": 14,
-      "newTrapPositions": 2,
-      "losingByRule": 1,
+      "choices": 44,
+      "newTrapPositions": 9,
+      "losingByRule": 10,
       "firstWitness": {
         "after": [
           "c0_0",
           "c3_0",
           "c2_0",
-          "c2_1"
+          "c2_1",
+          "c1_0",
+          "c1_1"
         ],
-        "try": "c2_2",
-        "winningAlternative": "c1_0"
+        "try": "c3_1",
+        "winningAlternative": "c0_1"
       },
       "solved": true,
-      "positions": 40
+      "positions": 78
     }
   ],
   "withNewTrap": 78,

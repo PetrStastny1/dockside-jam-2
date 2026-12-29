@@ -10,7 +10,7 @@ import {usesForwardBays,openWaitingSlots,chooseWaitingSlot,restoreWaitingSlots} 
 import {scheduleVoyage045,renderVoyage045,apronIntervals044} from './voyage044.mjs';
 import {reserveDrive044} from './traffic044.mjs';
 import {ruleRoofMarks} from './quay-rule-art.mjs';
-import {drawDispatchLesson,updateDispatchSigns,ruleLessonAt,firstLessonCar} from './quay-rule-guides.mjs';
+import {drawChain,drawDispatchLesson,updateDispatchSigns,ruleLessonAt,firstLessonCar} from './quay-rule-guides.mjs';
 
 
 const clamp=(a,b=0,c=1)=>Math.max(b,Math.min(c,a));
@@ -178,7 +178,7 @@ export class HarborScene {
    this.signs.set(id,{key:!!s.pilots?.includes(id),ticket:!!s.tickets?.includes(id),color});
   }
   this.demo=s.moves===0?(level?.demo??s.demo):null;this.demoCar=level?.demoCar??s.demoCar??(this.demo==='lock'?s.pilots[0]:this.demo==='ticket'?s.tickets[0]:null);
-  this.authoredSignsLayout=level?.cars||s.cars;this.nextTandem=null;this.catchupCars=[];this.ruleLesson=ruleLessonAt(s,level);if(this.ruleLesson){this.demo=this.ruleLesson.type;this.demoCar=firstLessonCar(this.ruleLesson,level)}
+  this.nextTandem=null;this.catchupCars=[];this.ruleLesson=ruleLessonAt(s,level);if(this.ruleLesson){this.demo=this.ruleLesson.type;this.demoCar=firstLessonCar(this.ruleLesson,level)}
   if(s.rules?.length||this.quaySignals?.length)updateDispatchSigns(this);
   w.setClosedCells?.(level?.closedCells??s.closedCells??[]);this.refreshForecast();
   for(const c of this.cars.values()){w.scene.add(c);c.visible=false;c.glow.visible=false;c.userData.status='inactive'}
@@ -335,7 +335,8 @@ export class HarborScene {
    updateDispatchSigns(this);
    // Only the just-dispatched car has changed its roof pennants. Ferry keys and
    // tickets keep following actual boarding as before. No all-fleet redraw here.
-   const id=r.carIds?.[0],car=this.cars.get(id);if(car)this.world.markCar?.(car,this.carMarks(id),this.cosmetics);
+   // The tide flag shows how many cars may still leave, so it changes with every car sent.
+   for(const id of new Set([r.carIds?.[0],...this.state.rules.filter(q=>q.type==='deadline').map(q=>q.car)])){const car=this.cars.get(id);if(car)this.world.markCar?.(car,this.carMarks(id),this.cosmetics)}
   }
   this.events.sort((a,b)=>a.at-b.at);this.select=[];
  }
@@ -437,6 +438,7 @@ export class HarborScene {
     }
    }
    if(this.ruleLesson||this.nextTandem)drawDispatchLesson(this,t);
+   if(this.state.rules?.length||this.chainLinks?.length)drawChain(this);
    this.updateGuides(t);w.render(t)}else w.scene.updateMatrixWorld(true);
  }
  frame(ms){let dt=this.last===null?0:clamp((ms-this.last)*.001,0,.5);this.last=ms;

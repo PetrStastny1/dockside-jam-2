@@ -25,62 +25,62 @@ Procenta jsou přesné pravděpodobnosti modelů nad všemi dosažitelnými volb
 | 39 | Trasa | Expres | 12 | 6 | 2 | 13.70 | 93.92 | 2 |
 | 40 | Zkouška | Klíč + Lístek + Expres + Expres | 12 | 5 | 1 | 11.11 | 77.44 | 2 |
 | 41 | Ukázka | Dvojice | 11 | 6 | 1 | 11.46 | 81.49 | 1 |
-| 42 | Procvičení | Klíč + Lístek + Dvojice | 11 | 4 | 1 | 12.28 | 80.15 | 1 |
-| 43 | Procvičení | Klíč + Lístek + Dvojice | 11 | 4 | 2 | 11.69 | 89.02 | 1 |
-| 44 | Trasa | Klíč + Lístek + Expres + Dvojice | 11 | 4 | 2 | 9.88 | 81.87 | 3 |
-| 45 | Trasa | Klíč + Lístek + Expres + Dvojice | 10 | 3 | 1 | 12.50 | 81.13 | 2 |
-| 46 | Trasa | Klíč + Lístek + Expres + Dvojice | 12 | 5 | 1 | 10.36 | 87.87 | 1 |
-| 47 | Trasa | Klíč + Lístek + Expres + Dvojice | 12 | 4 | 1 | 11.34 | 77.47 | 1 |
-| 48 | Trasa | Klíč + Lístek + Dvojice | 12 | 5 | 1 | 9.03 | 83.43 | 1 |
-| 49 | Trasa | Klíč + Lístek + Expres + Dvojice | 10 | 4 | 1 | 10.07 | 81.52 | 2 |
-| 50 | Zkouška | Klíč + Lístek + Expres + Dvojice | 12 | 4 | 1 | 8.33 | 88.81 | 1 |
-| 51 | Trasa | Klíč + Lístek + Dvojice | 9 | 3 | 3 | 9.72 | 95.51 | 2 |
-| 52 | Trasa | Klíč + Lístek + Expres + Dvojice | 11 | 4 | 3 | 11.11 | 87.11 | 3 |
-| 53 | Trasa | Klíč + Lístek + Dvojice | 10 | 4 | 2 | 9.38 | 78.31 | 2 |
-| 54 | Trasa | Klíč + Lístek + Expres + Dvojice | 12 | 4 | 2 | 5.56 | 85.38 | 2 |
-| 55 | Trasa | Klíč + Lístek + Expres + Dvojice | 10 | 4 | 2 | 17.59 | 87.27 | 3 |
-| 56 | Trasa | Klíč + Lístek + Expres + Dvojice | 12 | 4 | 2 | 7.60 | 77.18 | 2 |
-| 57 | Trasa | Klíč + Lístek + Expres + Dvojice | 11 | 4 | 2 | 8.80 | 85.50 | 2 |
-| 58 | Trasa | Klíč + Lístek + Dvojice | 12 | 4 | 2 | 6.60 | 75.32 | 2 |
-| 59 | Trasa | Klíč + Lístek + Expres + Dvojice | 12 | 4 | 2 | 7.87 | 80.81 | 2 |
-| 60 | Zkouška | Klíč + Lístek + Expres + Dvojice | 12 | 5 | 1 | 5.21 | 78.40 | 2 |
+| 42 | Procvičení | Dvojice | 11 | 4 | 1 | 21.00 | 82.84 | 0 |
+| 43 | Procvičení | Dvojice | 11 | 4 | 2 | 16.61 | 91.01 | 2 |
+| 44 | Trasa | Klíč + Expres + Dvojice | 11 | 4 | 2 | 16.12 | 90.81 | 2 |
+| 45 | Trasa | Klíč + Dvojice | 10 | 3 | 1 | 20.29 | 86.00 | 1 |
+| 46 | Trasa | Klíč + Dvojice | 12 | 5 | 1 | 16.49 | 85.85 | 1 |
+| 47 | Trasa | Expres + Dvojice | 12 | 4 | 1 | 18.42 | 78.73 | 1 |
+| 48 | Trasa | Lístek + Expres + Dvojice | 12 | 5 | 1 | 15.10 | 81.14 | 3 |
+| 49 | Trasa | Dvojice | 10 | 4 | 1 | 16.10 | 92.51 | 0 |
+| 50 | Zkouška | Klíč + Lístek + Expres + Dvojice | 12 | 4 | 1 | 12.50 | 91.80 | 0 |
+| 51 | Trasa | Klíč + Dvojice | 9 | 3 | 3 | 13.19 | 93.11 | 2 |
+| 52 | Trasa | Lístek + Expres + Dvojice | 11 | 4 | 3 | 16.39 | 93.62 | 3 |
+| 53 | Trasa | Lístek + Dvojice | 10 | 4 | 2 | 13.89 | 82.91 | 2 |
+| 54 | Trasa | Lístek + Dvojice | 12 | 4 | 2 | 11.34 | 84.24 | 2 |
+| 55 | Trasa | Expres + Dvojice | 10 | 4 | 2 | 12.50 | 90.54 | 1 |
+| 56 | Trasa | Klíč + Expres + Dvojice | 12 | 4 | 2 | 12.25 | 79.33 | 2 |
+| 57 | Trasa | Klíč + Dvojice | 11 | 4 | 2 | 13.00 | 86.47 | 2 |
+| 58 | Trasa | Klíč + Lístek + Dvojice | 12 | 4 | 2 | 9.38 | 90.30 | 2 |
+| 59 | Trasa | Expres + Dvojice | 12 | 4 | 2 | 10.28 | 86.94 | 3 |
+| 60 | Zkouška | Lístek + Expres + Dvojice | 12 | 5 | 1 | 9.81 | 90.63 | 0 |
 | 61 | Ukázka | Příliv | 10 | 5 | 2 | 9.11 | 93.45 | 2 |
-| 62 | Procvičení | Klíč + Lístek + Příliv | 12 | 5 | 2 | 8.08 | 82.85 | 2 |
-| 63 | Procvičení | Klíč + Lístek + Příliv | 12 | 4 | 1 | 6.12 | 85.56 | 1 |
-| 64 | Trasa | Klíč + Lístek + Dvojice + Příliv | 11 | 4 | 2 | 5.84 | 78.82 | 2 |
-| 65 | Trasa | Klíč + Lístek + Dvojice + Expres + Příliv | 12 | 4 | 2 | 7.20 | 79.83 | 2 |
-| 66 | Trasa | Klíč + Lístek + Dvojice + Příliv | 12 | 5 | 1 | 6.02 | 80.59 | 1 |
-| 67 | Trasa | Klíč + Lístek + Expres + Příliv | 10 | 4 | 3 | 6.25 | 81.39 | 3 |
-| 68 | Trasa | Klíč + Lístek + Příliv | 10 | 4 | 2 | 5.25 | 75.03 | 3 |
-| 69 | Trasa | Klíč + Lístek + Expres + Příliv | 12 | 4 | 2 | 6.05 | 84.48 | 1 |
-| 70 | Zkouška | Klíč + Lístek + Expres + Dvojice + Příliv | 12 | 4 | 2 | 4.75 | 75.82 | 3 |
-| 71 | Trasa | Klíč + Lístek + Příliv | 10 | 4 | 1 | 7.87 | 79.04 | 1 |
-| 72 | Trasa | Klíč + Lístek + Dvojice + Příliv | 11 | 4 | 3 | 6.25 | 95.44 | 2 |
-| 73 | Trasa | Klíč + Lístek + Příliv | 12 | 4 | 2 | 5.23 | 71.49 | 3 |
-| 74 | Trasa | Klíč + Lístek + Dvojice + Příliv | 12 | 4 | 1 | 4.34 | 78.80 | 1 |
-| 75 | Trasa | Klíč + Lístek + Expres + Příliv | 10 | 4 | 1 | 5.56 | 79.89 | 2 |
-| 76 | Trasa | Klíč + Lístek + Dvojice + Příliv | 12 | 5 | 2 | 4.30 | 83.62 | 2 |
-| 77 | Trasa | Klíč + Lístek + Dvojice + Expres + Příliv | 12 | 5 | 2 | 5.02 | 87.21 | 1 |
-| 78 | Trasa | Klíč + Lístek + Příliv | 12 | 4 | 2 | 3.73 | 70.23 | 2 |
-| 79 | Trasa | Klíč + Lístek + Expres + Příliv | 10 | 4 | 1 | 4.94 | 77.39 | 1 |
-| 80 | Zkouška | Lístek + Dvojice + Příliv + Expres | 12 | 5 | 1 | 4.38 | 73.35 | 2 |
+| 62 | Procvičení | Příliv | 12 | 5 | 2 | 14.64 | 92.08 | 2 |
+| 63 | Procvičení | Příliv | 12 | 4 | 1 | 12.99 | 88.09 | 0 |
+| 64 | Trasa | Lístek + Expres + Příliv | 11 | 4 | 2 | 12.67 | 93.78 | 1 |
+| 65 | Trasa | Klíč + Příliv | 12 | 4 | 2 | 15.45 | 86.75 | 2 |
+| 66 | Trasa | Klíč + Lístek + Příliv | 12 | 5 | 1 | 13.89 | 85.10 | 1 |
+| 67 | Trasa | Expres + Příliv | 10 | 4 | 3 | 11.62 | 90.53 | 2 |
+| 68 | Trasa | Klíč + Expres + Příliv | 10 | 4 | 2 | 11.88 | 76.08 | 1 |
+| 69 | Trasa | Klíč + Příliv | 12 | 4 | 2 | 12.29 | 90.95 | 1 |
+| 70 | Zkouška | Klíč + Lístek + Dvojice + Příliv | 12 | 4 | 2 | 9.32 | 81.09 | 3 |
+| 71 | Trasa | Lístek + Příliv | 10 | 4 | 1 | 11.11 | 81.81 | 2 |
+| 72 | Trasa | Klíč + Expres + Příliv | 11 | 4 | 3 | 11.46 | 94.86 | 2 |
+| 73 | Trasa | Klíč + Příliv | 12 | 4 | 2 | 10.55 | 70.39 | 3 |
+| 74 | Trasa | Klíč + Lístek + Příliv | 12 | 4 | 1 | 11.46 | 88.46 | 2 |
+| 75 | Trasa | Expres + Příliv | 10 | 4 | 1 | 11.11 | 87.11 | 0 |
+| 76 | Trasa | Lístek + Expres + Příliv | 12 | 5 | 2 | 8.96 | 75.65 | 2 |
+| 77 | Trasa | Klíč + Příliv | 12 | 5 | 2 | 9.64 | 80.39 | 2 |
+| 78 | Trasa | Klíč + Lístek + Příliv | 12 | 4 | 2 | 7.41 | 73.71 | 2 |
+| 79 | Trasa | Expres + Příliv | 10 | 4 | 1 | 7.02 | 80.47 | 2 |
+| 80 | Zkouška | Klíč + Lístek + Expres + Příliv | 12 | 5 | 1 | 7.41 | 84.21 | 1 |
 | 81 | Ukázka | Váhy | 10 | 4 | 1 | 4.17 | 82.02 | 1 |
-| 82 | Procvičení | Klíč + Lístek + Váhy | 10 | 4 | 2 | 4.46 | 80.70 | 2 |
-| 83 | Procvičení | Klíč + Lístek + Váhy | 11 | 5 | 1 | 2.80 | 74.89 | 1 |
-| 84 | Trasa | Klíč + Lístek + Expres + Váhy | 11 | 5 | 1 | 3.47 | 73.80 | 2 |
-| 85 | Trasa | Klíč + Lístek + Příliv + Dvojice + Váhy | 12 | 5 | 1 | 4.07 | 81.05 | 2 |
-| 86 | Trasa | Klíč + Lístek + Příliv + Váhy | 12 | 5 | 2 | 3.70 | 77.28 | 2 |
-| 87 | Trasa | Klíč + Lístek + Expres + Váhy | 10 | 5 | 1 | 6.25 | 80.64 | 1 |
-| 88 | Trasa | Klíč + Lístek + Váhy | 11 | 5 | 1 | 4.86 | 76.39 | 2 |
-| 89 | Trasa | Klíč + Lístek + Příliv + Váhy | 12 | 5 | 1 | 3.40 | 78.45 | 1 |
-| 90 | Zkouška | Klíč + Lístek + Dvojice + Příliv + Váhy | 12 | 5 | 2 | 2.60 | 76.06 | 3 |
-| 91 | Trasa | Klíč + Lístek + Dvojice + Váhy | 9 | 4 | 1 | 2.92 | 78.88 | 2 |
-| 92 | Trasa | Klíč + Lístek + Příliv + Váhy | 12 | 5 | 2 | 3.53 | 77.16 | 2 |
-| 93 | Trasa | Klíč + Lístek + Váhy | 11 | 5 | 1 | 2.73 | 77.38 | 1 |
-| 94 | Trasa | Klíč + Lístek + Dvojice + Váhy | 11 | 5 | 2 | 2.23 | 75.31 | 2 |
-| 95 | Trasa | Klíč + Lístek + Příliv + Váhy | 11 | 5 | 1 | 3.09 | 71.45 | 2 |
-| 96 | Trasa | Klíč + Lístek + Expres + Váhy | 12 | 5 | 2 | 2.27 | 79.65 | 2 |
-| 97 | Trasa | Klíč + Lístek + Příliv + Dvojice + Váhy | 12 | 5 | 2 | 2.64 | 78.26 | 3 |
-| 98 | Trasa | Klíč + Lístek + Váhy | 12 | 5 | 1 | 2.08 | 74.16 | 1 |
-| 99 | Trasa | Klíč + Lístek + Expres + Váhy | 12 | 5 | 1 | 2.67 | 69.21 | 2 |
-| 100 | Zkouška | Klíč + Lístek + Dvojice + Příliv + Váhy + Expres | 12 | 5 | 2 | 1.97 | 74.09 | 3 |
+| 82 | Procvičení | Váhy | 10 | 4 | 2 | 13.47 | 90.87 | 1 |
+| 83 | Procvičení | Váhy | 11 | 5 | 1 | 13.12 | 82.25 | 0 |
+| 84 | Trasa | Klíč + Dvojice + Váhy | 11 | 5 | 1 | 9.89 | 83.00 | 1 |
+| 85 | Trasa | Klíč + Váhy | 12 | 5 | 1 | 11.73 | 83.60 | 1 |
+| 86 | Trasa | Klíč + Váhy | 12 | 5 | 2 | 10.50 | 76.93 | 2 |
+| 87 | Trasa | Expres + Váhy | 10 | 5 | 1 | 11.11 | 80.43 | 1 |
+| 88 | Trasa | Lístek + Příliv + Váhy | 11 | 5 | 1 | 8.64 | 77.38 | 2 |
+| 89 | Trasa | Lístek + Váhy | 12 | 5 | 1 | 10.14 | 79.10 | 1 |
+| 90 | Zkouška | Klíč + Příliv + Váhy | 12 | 5 | 2 | 7.18 | 76.53 | 2 |
+| 91 | Trasa | Lístek + Váhy | 9 | 4 | 1 | 7.71 | 82.48 | 1 |
+| 92 | Trasa | Lístek + Expres + Váhy | 12 | 5 | 2 | 8.54 | 81.54 | 2 |
+| 93 | Trasa | Klíč + Váhy | 11 | 5 | 1 | 7.58 | 80.42 | 1 |
+| 94 | Trasa | Klíč + Váhy | 11 | 5 | 2 | 6.26 | 88.58 | 3 |
+| 95 | Trasa | Příliv + Váhy | 11 | 5 | 1 | 8.09 | 87.44 | 0 |
+| 96 | Trasa | Klíč + Dvojice + Váhy | 12 | 5 | 2 | 6.26 | 85.86 | 1 |
+| 97 | Trasa | Lístek + Váhy | 12 | 5 | 2 | 6.74 | 78.13 | 2 |
+| 98 | Trasa | Klíč + Lístek + Váhy | 12 | 5 | 1 | 5.36 | 75.90 | 0 |
+| 99 | Trasa | Expres + Váhy | 12 | 5 | 1 | 5.81 | 75.77 | 2 |
+| 100 | Zkouška | Klíč + Expres + Příliv + Váhy | 12 | 5 | 2 | 5.03 | 77.19 | 2 |

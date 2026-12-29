@@ -1,0 +1,29 @@
+{
+ "method": "tests/campaign045/qa-motion.mjs, 15 seeded random games a level and mode, real car hulls, 60 Hz",
+ "withoutTools": {
+  "levels": "21–100 and 60 daily puzzles",
+  "games": 2100,
+  "taps": 11657,
+  "frames": 921608,
+  "refused": 0,
+  "contacts": 0,
+  "rampNotReady": 0,
+  "reversing": 0,
+  "wrongCar": 0,
+  "errors": 0,
+  "maxBackstroke": 0.00004876964550781793
+ },
+ "withTools": {
+  "levels": "21–100 and 60 daily puzzles",
+  "games": 2100,
+  "taps": 17138,
+  "frames": 1261849,
+  "refused": 0,
+  "contacts": 0,
+  "rampNotReady": 0,
+  "reversing": 0,
+  "wrongCar": 0,
+  "errors": 0,
+  "maxBackstroke": 0.00004890712073635228
+ }
+}

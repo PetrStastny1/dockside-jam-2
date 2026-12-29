@@ -1,15 +1,11 @@
 import {signalBoards} from './quay-rule-art.mjs';
 import {destination,preview} from './rework-core.mjs';
 import {openWaitingSlots} from './waiting-slots.mjs';
-import {gridPoint,waitPoint} from './three-paths.mjs';
+import {waitPoint} from './three-paths.mjs';
 
 // An express car skips this real available bay. Never place its crossed P on water.
 export function expressDemoBay(s){return openWaitingSlots(s).slice().sort((a,b)=>Math.abs(a-2)-Math.abs(b-2)||a-b)[0]??null}
 
-export function turnCounterOffset(c,cars,width,height){
- const free=[[-1,0],[1,0],[0,1],[0,-1]].find(([dx,dy])=>c.x+dx>=0&&c.x+dx<width&&c.y+dy>=0&&c.y+dy<height&&!cars.some(a=>a.x===c.x+dx&&a.y===c.y+dy));
- return {dx:free?free[0]*.63:(c.x<width*.5?.50:-.50),dz:free?free[1]*.60:0};
-}
 export function balanceCatchup(s){
  const r=s.rules?.find(r=>r.type==='balance');if(!r||s.status!=='playing')return [];
  const parked=new Set(s.cars.map(c=>c.id)),gone=ids=>ids.filter(id=>!parked.has(id)).length,diff=gone(r.left)-gone(r.right);
@@ -36,15 +32,18 @@ export function updateDispatchSigns(h){
   if(entry.kind==='nodwell'){
    const slot=expressDemoBay(s);if(slot===null){b.visible=false;continue}
    const p=waitPoint(w,slot);b.position.set(p.x,.29,p.z);b.scale.setScalar(.57);
-  }else if(entry.rule.type==='deadline'){
-   // The number belongs to THIS car, not to the capacity of either ferry.
-   // Pick the nearest open parking square; on a full grid attach it to the
-   // inboard side of the flagged car instead. Never put a tide counter on a ramp.
-   const car=s.cars.find(c=>c.id===entry.rule.car),p=gridPoint(w,car.x,car.y);
-   const {dx,dz}=turnCounterOffset(car,h.authoredSignsLayout||s.cars,s.width,s.height);
-   b.position.set(p.x+dx,.61,p.z+dz);b.scale.setScalar(.56);
-  }else{b.position.set((w.A.x+w.B.x)*.5,.57+i*.74,w.EDGE-.78);b.scale.setScalar(.78)}
+  }else{b.position.set((w.A.x+w.B.x)*.5,.57+i*.74,w.EDGE-.78);b.scale.setScalar(.96)}
  }
+}
+/** The rope between a linked pair. It lies over the roofs of both parked cars, so the pair reads without any text. */
+export function drawChain(h){
+ const w=h.world,r=h.state?.rules?.find(r=>r.type==='tandem'),links=h.chainLinks??=[],a=r&&badge(h,r.first,'link1'),b=r&&badge(h,r.second,'link2');let n=0;
+ if(a&&b&&h.cars.get(r.first).userData.status==='parked'&&h.cars.get(r.second).userData.status==='parked'&&h.state.status!=='won'){
+  const p=markPoint(h,h.cars.get(r.first),h.chainA??=a.position.clone())&&h.chainA,q=markPoint(h,h.cars.get(r.second),h.chainB??=b.position.clone())&&h.chainB,length=Math.hypot(q.x-p.x,q.z-p.z);n=Math.max(3,Math.round(length/.17));
+  for(let i=0;i<n;i++){let o=links[i];if(!o){o=links[i]=new w.THREE.Sprite(w.symbolMaterial('chain','turquoise').clone());o.name='pair-chain';o.renderOrder=9;w.scene.add(o)}
+   const k=(i+.5)/n;o.visible=true;o.position.set(p.x+(q.x-p.x)*k,.36,p.z+(q.z-p.z)*k);o.scale.setScalar(.21);o.material.rotation=Math.atan2(p.z-q.z,q.x-p.x)}
+ }
+ for(let i=n;i<links.length;i++)links[i].visible=false;
 }
 function badge(h,id,kind){const c=h.cars.get(id);return c?.visible&&c.signs?.find(b=>b.visible&&(!kind||b.userData.markerKind===kind))}
 function markPoint(h,m,out){if(!m)return false;m.updateWorldMatrix(true,false);m.getWorldPosition(out);return true;}
@@ -73,23 +72,14 @@ export function drawDispatchLesson(h,t){
   cid=r.car;sign=badge(h,cid,'exp');
   from=markPoint(h,sign,a);to=ferryFor(h,cid,b);
  }else if(r.type==='tandem'){
-  if(pending){
-   // The convoy's second car is the only next choice. Tie the real, departing
-   // lead vehicle to its mate until it leaves the quay; the mate then stays lit.
-   const car=h.cars.get(r.second),lead=h.cars.get(r.first);
-   if(car?.visible)car.glow.visible=true;
-   sign=badge(h,r.second,'link2');to=markPoint(h,sign,b);
-   if(lead?.visible&&['parked','driving','yielding','waiting'].includes(lead.userData.status)){from=markPoint(h,lead,a);a.y+=.36;from=from&&a.z>w.EDGE-.2}
-  }else{
-   cid=r.first;sign=badge(h,r.first,'link1');
-   from=markPoint(h,sign,a);to=markPoint(h,badge(h,r.second,'link2'),b);
-  }
+  // The second car is the only next choice: it stays lit until it leaves.
+  if(pending){const car=h.cars.get(r.second);if(car?.visible)car.glow.visible=true}
+  return; // before that the rope and the pulsing number 1 say it
  }else if(r.type==='deadline'){
-  cid=r.car;sign=badge(h,cid,'turn');const car=h.cars.get(h.demoCar);
-  // When the flagged car is behind another, show the setup move and the
-  // counter beside the flagged car. Never draw/send a flag to either ramp.
-  if(s.moves===0&&h.demoCar!==cid&&car?.visible){from=markPoint(h,car,a);a.y+=.36;}else from=markPoint(h,sign,a);
-  to=markPoint(h,signal,b);
+  cid=r.car;sign=h.cars.get(cid)?.signs?.find(b=>b.visible&&String(b.userData.markerKind).startsWith('turn:'));
+  // When the flagged car is behind another, the glowing car opens its way first. Then the flag points to its ferry.
+  if(s.moves===0&&h.demoCar!==cid)return;
+  from=markPoint(h,sign,a);to=ferryFor(h,cid,b);
  }else if(r.type==='balance'){
   // Both pans can be played from level start; at +/-1 only the opposite pan can go.
   const gone=ids=>ids.filter(id=>!s.cars.some(c=>c.id===id)).length;
@@ -101,5 +91,5 @@ export function drawDispatchLesson(h,t){
  const head=h.reduced?.55:Math.min(1,Math.max(0,(stage-.12)/.65));
  const arc=(o,k)=>{o.position.lerpVectors(a,b,k);o.position.y+=.05+.28*Math.sin(Math.PI*k)};
  h.demoDots.forEach((d,i)=>{const k=(i+1)/(h.demoDots.length+1);arc(d,k);d.visible=true;d.material=w.dotMaterial('turquoise');d.scale.setScalar(.11+(h.reduced?0:.065*Math.max(0,1-Math.abs(head-k)*6)))});
- if(!h.reduced&&stage>.12&&stage<.83){token.visible=true;arc(token,head);token.material=r.type==='deadline'?w.symbolMaterial('oneTurn','turquoise'):sign.material;token.scale.setScalar(.40+.07*Math.sin(Math.PI*head))}
+ if(!h.reduced&&stage>.12&&stage<.83){token.visible=true;arc(token,head);token.material=sign.material;token.scale.setScalar(.40+.07*Math.sin(Math.PI*head))}
 }

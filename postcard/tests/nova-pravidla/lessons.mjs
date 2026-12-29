@@ -7,7 +7,7 @@ const data={
  41:{rows:['GBRY','GYRG','BBR.'],ships:[['G2','Y1'],['B3','G1','R3','Y1']],wait:1,
      rules:[{type:'tandem',first:'c0_0',second:'c0_1'}],demoCar:'c0_0',name:['Two at a time','Dvojice na cestě']},
  61:{rows:['YRBB','G.YR','.RGB'],ships:[['Y2','B2'],['G2','B1','R3']],wait:2,
-     rules:[{type:'deadline',car:'c0_1',by:3}],demoCar:'c0_0',name:['The third buoy','Třetí bóje']},
+     rules:[{type:'deadline',car:'c0_1',by:3}],demoCar:'c0_0',name:['Flag number three','Vlajka se trojkou']},
  81:{rows:['GBRY','BBY.','R.RG'],ships:[['G2','B3'],['R3','Y2']],wait:1,
      rules:[{type:'balance',left:['c0_0','c0_1'],right:['c2_0','c2_1']}],demoCar:'c0_0',name:['Level the quay','Vyvaž molo']}
 };

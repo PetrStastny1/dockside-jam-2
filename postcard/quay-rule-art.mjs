@@ -1,6 +1,6 @@
 /** Original painted dispatch pennants, drawn locally. They have no physics or hit geometry. */
-const CREAM='#fff3d4', NAVY='#193c47', GOLD='#f4bf59', MINT='#9fe4cf', CORAL='#f68a65';
-const names=new Set(['exp','link1','link2','turn','panL','panR','nodwell','scaleboard','turnboard','oneTurn']);
+const CREAM='#fff3d4', NAVY='#193c47', GOLD='#f4bf59', CORAL='#f68a65';
+const names=new Set(['exp','link1','link2','chain','turn','panL','panR','nodwell','scaleboard']);
 export function isQuayEmblem(kind){return names.has(String(kind).split(':')[0]);}
 function shape(g,points,fill,stroke=CREAM,line=5){
  g.beginPath();for(let i=0;i<points.length;i++){const [x,y]=points[i];if(i)g.lineTo(x,y);else g.moveTo(x,y)}
@@ -13,15 +13,26 @@ function disk(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,Math.PI*2
 function num(g,n,x,y,size,c=CREAM){
  g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.font='900 '+size+'px system-ui, sans-serif';g.fillText(String(n),x,y);
 }
-// Two cargo silhouettes (never 1/2 or left/right arrows). The same emblems
-// also sit on the scale pans, so their meaning survives monochrome screenshots.
-function cargo(g,x,y,h,triangle,color,ink){
- if(triangle){shape(g,[[x-h,y+h*.68],[x,y-h*.92],[x+h,y+h*.68]],color,ink,Math.max(1,h*.11));line(g,[x-h*.36,y+h*.30,x+h*.36,y+h*.30],ink,Math.max(1,h*.13));}
- else{shape(g,[[x-h*.78,y-h*.72],[x+h*.78,y-h*.72],[x+h*.78,y+h*.7],[x-h*.78,y+h*.7]],color,ink,Math.max(1,h*.11));line(g,[x-h*.43,y+h*.36,x+h*.43,y-h*.38],ink,Math.max(1,h*.14));}
+// Two loads everybody knows without a word: a round barrel and a square crate. The same two hang on the scale.
+function barrel(g,x,y,h){
+ g.save();g.translate(x,y);g.scale(h/40,h/40);g.lineJoin=g.lineCap='round';
+ g.beginPath();g.moveTo(-24,-38);g.quadraticCurveTo(-42,0,-24,38);g.quadraticCurveTo(0,46,24,38);g.quadraticCurveTo(42,0,24,-38);g.quadraticCurveTo(0,-46,-24,-38);g.closePath();
+ g.fillStyle='#d58a3c';g.fill();g.lineWidth=4.5;g.strokeStyle='#5b3216';g.stroke();
+ g.lineWidth=3;for(const a of [-11,11]){g.beginPath();g.moveTo(a,-41);g.quadraticCurveTo(a*1.75,0,a,41);g.stroke()}
+ g.lineWidth=8;g.strokeStyle='#f6e3b5';for(const [yy,w] of [[-20,31],[20,31]]){g.beginPath();g.moveTo(-w,yy);g.quadraticCurveTo(0,yy+7,w,yy);g.stroke()}
+ g.restore();
 }
+function crate(g,x,y,h){
+ g.save();g.translate(x,y);g.scale(h/40,h/40);g.lineJoin='miter';
+ g.fillStyle='#e2b266';g.fillRect(-37,-37,74,74);g.lineWidth=4;g.strokeStyle='#6b4a1f';for(const a of [-12,12]){g.beginPath();g.moveTo(-34,a);g.lineTo(34,a);g.stroke()}
+ g.lineWidth=17;g.strokeStyle='#6b4a1f';g.beginPath();g.moveTo(-29,29);g.lineTo(29,-29);g.stroke();g.lineWidth=11;g.strokeStyle='#f6dca2';g.stroke();
+ g.lineWidth=11;g.strokeStyle='#f6dca2';g.strokeRect(-32,-32,64,64);g.lineWidth=4;g.strokeStyle='#6b4a1f';g.strokeRect(-38,-38,76,76);g.strokeRect(-26,-26,52,52);
+ g.restore();
+}
+const cargo=(g,x,y,h,left)=>(left?barrel:crate)(g,x,y,h);
 /** Draw at 160² like the existing roof signs. Every mechanism has its own exterior silhouette. */
 export function drawQuayEmblem(g,kind){
- const [k,value='0',sub='0']=kind.split(':'),v=+value||0;
+ const [k,value='0']=kind.split(':'),v=+value||0;
  if(!names.has(k))return false;
  g.save();g.lineJoin=g.lineCap='round';g.shadowColor='rgba(12,30,40,.44)';g.shadowBlur=5;g.shadowOffsetY=3;
  const noShadow=()=>{g.shadowBlur=g.shadowOffsetY=0};
@@ -29,42 +40,26 @@ export function drawQuayEmblem(g,kind){
   shape(g,[[13,41],[102,41],[149,78],[102,117],[13,117],[36,78]],'#075b72');noShadow();
   for(const x of [51,82])line(g,[x,59,x+25,78,x,97],CREAM,12);
  }else if(k==='link1'||k==='link2'){
-  g.beginPath();g.roundRect(11,28,138,101,32);g.fillStyle=k==='link1'?'#844026':'#714025';g.fill();g.lineWidth=7;g.strokeStyle=CREAM;g.stroke();noShadow();
-  g.save();g.translate(48,79);g.rotate(-.63);for(const y of [-12,11]){g.beginPath();g.roundRect(-12,y-17,24,34,11);g.lineWidth=7;g.strokeStyle=GOLD;g.stroke()}g.restore();num(g,k==='link1'?1:2,103,78,74);
- }else if(k==='oneTurn'){
-  // One dispatch: a tiny vehicle nose, wheels and a rightward arrow.
-  g.beginPath();g.roundRect(11,42,138,76,23);g.fillStyle=NAVY;g.fill();g.lineWidth=7;g.strokeStyle=CREAM;g.stroke();noShadow();
-  shape(g,[[25,78],[35,76],[45,61],[68,61],[78,76],[88,78],[88,91],[25,91]],CREAM,null);
-  for(const x of [40,74])disk(g,x,92,7,GOLD);line(g,[96,78,129,78,118,65],GOLD,7);line(g,[129,78,118,90],GOLD,7);
- }else if(k==='turn'||k==='turnboard'){
-  shape(g,[[29,19],[109,19],[139,50],[139,126],[103,145],[24,131],[19,41]],'#345669');noShadow();
-  if(k==='turnboard'){
-   // Counting *turns*, not seconds: the dial advances only on a dispatched car.
-   const max=Math.min(12,Math.max(1,+sub||1)),active=Math.min(max,Math.max(0,v));
-   for(let i=0;i<max;i++){const a=-Math.PI*.83+i/Math.max(1,max-1)*Math.PI*1.65;disk(g,78+49*Math.cos(a-1.57),78+46*Math.sin(a-1.57),5.4,i<active?GOLD:'#677e84')}
-   num(g,v,79,76,69);
-   // A miniature car under the count means cars sent, not ferry seats or seconds.
-   shape(g,[[53,112],[58,110],[65,101],[80,101],[88,110],[94,112],[94,119],[53,119]],v<=1?CORAL:GOLD,null);
-   disk(g,63,120,4,CREAM);disk(g,85,120,4,CREAM);line(g,[102,113,116,113,110,107],CREAM,4);
-  }else{
-   line(g,[51,114,51,43],CREAM,9);shape(g,[[55,42],[113,42],[95,61],[112,75],[55,75]],GOLD,null);
-   line(g,[43,116,69,116],CREAM,7);
-  }
+  g.beginPath();g.arc(80,77,63,0,Math.PI*2);g.fillStyle=k==='link1'?'#c2541d':'#7a3d1f';g.fill();g.lineWidth=7;g.strokeStyle=CREAM;g.stroke();noShadow();
+  g.lineWidth=5;g.strokeStyle=GOLD;g.setLineDash([13,9]);g.beginPath();g.arc(80,77,51,0,Math.PI*2);g.stroke();g.setLineDash([]);num(g,k==='link1'?1:2,80,81,88);
+ }else if(k==='chain'){
+  noShadow();for(const [w,c] of [[34,'#4a2a10'],[20,GOLD]]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.ellipse(80,80,50,34,0,0,Math.PI*2);g.stroke()}
+ }else if(k==='turn'){
+  // A signal flag with the number of cars that may still leave, this one included. Red on its last call.
+  const last=v<=1;line(g,[24,20,24,146],CREAM,17);line(g,[24,20,24,146],'#7a4a22',9);
+  shape(g,[[30,22],[150,22],[128,69],[150,116],[30,116]],last?'#d43a2f':'#f2b52f',CREAM,7);noShadow();num(g,v,78,72,86,last?CREAM:'#173a47');
  }else if(k==='panL'||k==='panR'){
-  const left=k==='panL',fill=left?'#14666e':'#703b63';
-  g.beginPath();g.roundRect(17,29,127,99,left?40:14);g.fillStyle=fill;g.fill();g.lineWidth=7;g.strokeStyle=CREAM;g.stroke();noShadow();
-  cargo(g,80,80,35,left,CREAM,fill);
+  const left=k==='panL';
+  g.beginPath();if(left)g.arc(80,78,64,0,Math.PI*2);else g.roundRect(18,16,124,124,16);g.fillStyle=left?'#0f5a66':'#5d2f55';g.fill();g.lineWidth=7;g.strokeStyle=CREAM;g.stroke();noShadow();
+  cargo(g,80,78,left?42:38,left);
  }else if(k==='nodwell'){
   g.beginPath();g.roundRect(18,20,124,122,23);g.fillStyle=NAVY;g.fill();g.lineWidth=7;g.strokeStyle=CREAM;g.stroke();noShadow();num(g,'P',78,78,92);line(g,[33,125,124,34],CORAL,12);
  }else if(k==='scaleboard'){
-  g.beginPath();g.roundRect(5,22,150,117,20);g.fillStyle=NAVY;g.fill();g.lineWidth=6;g.strokeStyle=CREAM;g.stroke();noShadow();
-  const a=Math.max(-1,Math.min(1,v))*17,l=57+a,r=57-a;
-  line(g,[80,45,80,116],CREAM,6);line(g,[60,119,101,119],CREAM,7);line(g,[25,l,135,r],GOLD,7);
-  for(const [x,y,side] of [[37,l,true],[123,r,false]]){const lag=side?v<0:v>0,c=lag?CREAM:side?MINT:'#ecc6e4';
-   line(g,[x,y+3,x-16,y+35,x+16,y+35,x,y+3],c,lag?6:4);
-   shape(g,[[x-19,y+34],[x+19,y+34],[x+10,y+44],[x-11,y+44]],c,null);cargo(g,x,y+28,11,side,c,NAVY);}
-
-  disk(g,80,57,7,GOLD);
+  g.beginPath();g.roundRect(5,14,150,132,20);g.fillStyle=NAVY;g.fill();g.lineWidth=6;g.strokeStyle=CREAM;g.stroke();noShadow();
+  // Every car sent lands on its pan. The light pan, drawn in coral, is the one that is due.
+  const a=Math.max(-1,Math.min(1,v))*17,l=44+a,r=44-a;
+  line(g,[80,34,80,131],CREAM,7);line(g,[58,133,102,133],CREAM,8);line(g,[39,l,121,r],GOLD,8);disk(g,80,42,8,GOLD);
+  for(const [x,y,left] of [[39,l,true],[121,r,false]]){line(g,[x,y,x-20,y+52],CREAM,3);line(g,[x,y,x+20,y+52],CREAM,3);cargo(g,x,y+33,17,left);shape(g,[[x-26,y+51],[x+26,y+51],[x+16,y+62],[x-16,y+62]],v&&(v<0)===left?CORAL:CREAM,null);}
  }
  g.restore();return true;
 }
@@ -73,7 +68,7 @@ export function ruleRoofMarks(rules,id,s){
  if(!rules?.length||!s.cars.some(c=>c.id===id))return [];
  const marks=[];
  for(const r of rules){
-  const k=r.type==='express'&&id===r.car?'exp':r.type==='deadline'&&id===r.car?'turn':r.type==='tandem'?(id===r.first?'link1':id===r.second?'link2':''):r.type==='balance'?(r.left?.includes(id)?'panL':r.right?.includes(id)?'panR':''):'';
+  const k=r.type==='express'&&id===r.car?'exp':r.type==='deadline'&&id===r.car?'turn:'+Math.max(0,r.by-s.moves):r.type==='tandem'?(id===r.first?'link1':id===r.second?'link2':''):r.type==='balance'?(r.left?.includes(id)?'panL':r.right?.includes(id)?'panR':''):'';
   if(k)marks.push({kind:k,color:'turquoise',id});
  }
  return marks;
@@ -82,7 +77,6 @@ export function ruleRoofMarks(rules,id,s){
 export function signalBoards(rules,s,demoType){
  const parked=new Set(s.cars.map(c=>c.id)),signals=[];
  for(const rule of rules||[]){
-  if(rule.type==='deadline'&&parked.has(rule.car)){signals.push({kind:'turnboard:'+Math.max(0,rule.by-s.moves)+':'+rule.by,rule});continue}
   if(rule.type==='balance'){
    const gone=ids=>ids.filter(id=>!parked.has(id)).length,l=gone(rule.left),r=gone(rule.right);
    if(l<rule.left.length||r<rule.right.length)signals.push({kind:'scaleboard:'+(l-r),rule});continue

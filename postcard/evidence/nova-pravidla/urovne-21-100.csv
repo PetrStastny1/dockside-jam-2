@@ -20,62 +20,62 @@
 39;Trasa;Expres;12;6;2;13.4842;13.6986;93.9174;2
 40;Zkouška;Klíč + Lístek + Expres + Expres;12;5;1;12;11.1111;77.4377;2
 41;Ukázka;Dvojice;11;6;1;12;11.4583;81.4924;1
-42;Procvičení;Klíč + Lístek + Dvojice;11;4;1;13.5368;12.283;80.1523;1
-43;Procvičení;Klíč + Lístek + Dvojice;11;4;2;11.9537;11.6898;89.0225;1
-44;Trasa;Klíč + Lístek + Expres + Dvojice;11;4;2;10.1305;9.8765;81.8717;3
-45;Trasa;Klíč + Lístek + Expres + Dvojice;10;3;1;12.5074;12.5;81.1348;2
-46;Trasa;Klíč + Lístek + Expres + Dvojice;12;5;1;10.2042;10.3588;87.8729;1
-47;Trasa;Klíč + Lístek + Expres + Dvojice;12;4;1;11.3211;11.3426;77.4697;1
-48;Trasa;Klíč + Lístek + Dvojice;12;5;1;9.2579;9.0278;83.4343;1
-49;Trasa;Klíč + Lístek + Expres + Dvojice;10;4;1;10.3747;10.0694;81.5216;2
-50;Zkouška;Klíč + Lístek + Expres + Dvojice;12;4;1;8.1316;8.3333;88.8069;1
-51;Trasa;Klíč + Lístek + Dvojice;9;3;3;9.3684;9.7222;95.5072;2
-52;Trasa;Klíč + Lístek + Expres + Dvojice;11;4;3;10.9053;11.1111;87.1111;3
-53;Trasa;Klíč + Lístek + Dvojice;10;4;2;9.3221;9.375;78.3126;2
-54;Trasa;Klíč + Lístek + Expres + Dvojice;12;4;2;7.4989;5.5556;85.3806;2
-55;Trasa;Klíč + Lístek + Expres + Dvojice;10;4;2;9.8758;17.5926;87.2676;3
-56;Trasa;Klíč + Lístek + Expres + Dvojice;12;4;2;7.5726;7.6003;77.1831;2
-57;Trasa;Klíč + Lístek + Expres + Dvojice;11;4;2;8.6895;8.7963;85.5021;2
-58;Trasa;Klíč + Lístek + Dvojice;12;4;2;6.6263;6.5972;75.3179;2
-59;Trasa;Klíč + Lístek + Expres + Dvojice;12;4;2;7.7432;7.8704;80.8098;2
-60;Zkouška;Klíč + Lístek + Expres + Dvojice;12;5;1;7;5.2083;78.3987;2
+42;Procvičení;Dvojice;11;4;1;21.4737;21.0041;82.8433;0
+43;Procvičení;Dvojice;11;4;2;18.9474;16.6088;91.0122;2
+44;Trasa;Klíč + Expres + Dvojice;11;4;2;16.4211;16.1208;90.8123;2
+45;Trasa;Klíč + Dvojice;10;3;1;20.3947;20.2932;86.0039;1
+46;Trasa;Klíč + Dvojice;12;5;1;17.3684;16.4931;85.8481;1
+47;Trasa;Expres + Dvojice;12;4;1;18.3421;18.4221;78.7274;1
+48;Trasa;Lístek + Expres + Dvojice;12;5;1;14.8158;15.1042;81.136;3
+49;Trasa;Dvojice;10;4;1;16.2895;16.1049;92.5066;0
+50;Zkouška;Klíč + Lístek + Expres + Dvojice;12;4;1;12.2632;12.5;91.7965;0
+51;Trasa;Klíč + Dvojice;9;3;3;14.7368;13.1944;93.1149;2
+52;Trasa;Lístek + Expres + Dvojice;11;4;3;16.2105;16.3918;93.6212;3
+53;Trasa;Lístek + Dvojice;10;4;2;13.6842;13.8889;82.9134;2
+54;Trasa;Lístek + Dvojice;12;4;2;11.1579;11.3426;84.2404;2
+55;Trasa;Expres + Dvojice;10;4;2;15.1316;12.5;90.536;1
+56;Trasa;Klíč + Expres + Dvojice;12;4;2;12.1053;12.2452;79.3341;2
+57;Trasa;Klíč + Dvojice;11;4;2;13.0789;12.9991;86.4699;2
+58;Trasa;Klíč + Lístek + Dvojice;12;4;2;9.5526;9.375;90.2955;2
+59;Trasa;Expres + Dvojice;12;4;2;11.0263;10.2773;86.9377;3
+60;Zkouška;Lístek + Expres + Dvojice;12;5;1;10;9.8056;90.6324;0
 61;Ukázka;Příliv;10;5;2;7;9.1146;93.4507;2
-62;Procvičení;Klíč + Lístek + Příliv;12;5;2;7.8921;8.0832;82.8476;2
-63;Procvičení;Klíč + Lístek + Příliv;12;4;1;6.9642;6.1172;85.5594;1
-64;Trasa;Klíč + Lístek + Dvojice + Příliv;11;4;2;5.8963;5.8449;78.8248;2
-65;Trasa;Klíč + Lístek + Dvojice + Expres + Příliv;12;4;2;7.2784;7.1952;79.8304;2
-66;Trasa;Klíč + Lístek + Dvojice + Příliv;12;5;1;5.9305;6.0185;80.5925;1
-67;Trasa;Klíč + Lístek + Expres + Příliv;10;4;3;6.5776;6.25;81.3886;3
-68;Trasa;Klíč + Lístek + Příliv;10;4;2;5.3697;5.2469;75.0285;3
-69;Trasa;Klíč + Lístek + Expres + Příliv;12;4;2;6.0168;6.0502;84.4793;1
-70;Zkouška;Klíč + Lístek + Expres + Dvojice + Příliv;12;4;2;4.7039;4.7454;75.8228;3
-71;Trasa;Klíč + Lístek + Příliv;10;4;1;5.4211;7.8704;79.0423;1
-72;Trasa;Klíč + Lístek + Dvojice + Příliv;11;4;3;6.3132;6.2487;95.4437;2
-73;Trasa;Klíč + Lístek + Příliv;12;4;2;5.3853;5.2276;71.4875;3
-74;Trasa;Klíč + Lístek + Dvojice + Příliv;12;4;1;4.3174;4.3403;78.799;1
-75;Trasa;Klíč + Lístek + Expres + Příliv;10;4;1;5.6995;5.5556;79.894;2
-76;Trasa;Klíč + Lístek + Dvojice + Příliv;12;5;2;4.3516;4.2985;83.6157;2
-77;Trasa;Klíč + Lístek + Dvojice + Expres + Příliv;12;5;2;4.9987;5.0189;87.2123;1
-78;Trasa;Klíč + Lístek + Příliv;12;4;2;3.7908;3.7271;70.2328;2
-79;Trasa;Klíč + Lístek + Expres + Příliv;10;4;1;4.4379;4.9383;77.3856;1
-80;Zkouška;Lístek + Dvojice + Příliv + Expres;12;5;1;4;4.3837;73.3546;2
+62;Procvičení;Příliv;12;5;2;16.0053;14.6412;92.0827;2
+63;Procvičení;Příliv;12;4;1;14.2105;12.9861;88.0855;0
+64;Trasa;Lístek + Expres + Příliv;11;4;2;12.4158;12.6736;93.7846;1
+65;Trasa;Klíč + Příliv;12;4;2;15.1711;15.4514;86.754;2
+66;Trasa;Klíč + Lístek + Příliv;12;5;1;13.0263;13.8889;85.0989;1
+67;Trasa;Expres + Příliv;10;4;3;13.6816;11.6234;90.5294;2
+68;Trasa;Klíč + Expres + Příliv;10;4;2;11.1868;11.8827;76.0832;1
+69;Trasa;Klíč + Příliv;12;4;2;12.1921;12.2938;90.9531;1
+70;Zkouška;Klíč + Lístek + Dvojice + Příliv;12;4;2;9.3474;9.3171;81.0882;3
+71;Trasa;Lístek + Příliv;10;4;1;11.0526;11.1111;81.8098;2
+72;Trasa;Klíč + Expres + Příliv;11;4;3;12.0579;11.4583;94.8624;2
+73;Trasa;Klíč + Příliv;12;4;2;10.2632;10.5517;70.3931;3
+74;Trasa;Klíč + Lístek + Příliv;12;4;1;8.4684;11.4583;88.4596;2
+75;Trasa;Expres + Příliv;10;4;1;11.2237;11.1111;87.1111;0
+76;Trasa;Lístek + Expres + Příliv;12;5;2;9.0789;8.9627;75.6469;2
+77;Trasa;Klíč + Příliv;12;5;2;9.7342;9.641;80.3939;2
+78;Trasa;Klíč + Lístek + Příliv;12;4;2;7.2395;7.4074;73.7081;2
+79;Trasa;Expres + Příliv;10;4;1;8.2447;7.0216;80.4694;2
+80;Zkouška;Klíč + Lístek + Expres + Příliv;12;5;1;7.5;7.4074;84.2074;1
 81;Ukázka;Váhy;10;4;1;4;4.1667;82.0167;1
-82;Procvičení;Klíč + Lístek + Váhy;10;4;2;4.4947;4.4615;80.7035;2
-83;Procvičení;Klíč + Lístek + Váhy;11;5;1;3.9495;2.7975;74.8893;1
-84;Trasa;Klíč + Lístek + Expres + Váhy;11;5;1;3.3242;3.4722;73.7952;2
-85;Trasa;Klíč + Lístek + Příliv + Dvojice + Váhy;12;5;1;4.0989;4.0741;81.0453;2
-86;Trasa;Klíč + Lístek + Příliv + Váhy;12;5;2;3.3137;3.7037;77.2787;2
-87;Trasa;Klíč + Lístek + Expres + Váhy;10;5;1;3.6684;6.25;80.6404;1
-88;Trasa;Klíč + Lístek + Váhy;11;5;1;2.9632;4.8611;76.39;2
-89;Trasa;Klíč + Lístek + Příliv + Váhy;12;5;1;3.3179;3.4028;78.4464;1
-90;Zkouška;Klíč + Lístek + Dvojice + Příliv + Váhy;12;5;2;2.5526;2.6042;76.0573;3
-91;Trasa;Klíč + Lístek + Dvojice + Váhy;9;4;1;2.9474;2.9167;78.8793;2
-92;Trasa;Klíč + Lístek + Příliv + Váhy;12;5;2;3.4421;3.5301;77.1603;2
-93;Trasa;Klíč + Lístek + Váhy;11;5;1;2.8968;2.7344;77.3806;1
-94;Trasa;Klíč + Lístek + Dvojice + Váhy;11;5;2;2.2716;2.2315;75.3085;2
-95;Trasa;Klíč + Lístek + Příliv + Váhy;11;5;1;3.0463;3.0864;71.4537;2
-96;Trasa;Klíč + Lístek + Expres + Váhy;12;5;2;2.2611;2.2708;79.6456;2
-97;Trasa;Klíč + Lístek + Příliv + Dvojice + Váhy;12;5;2;2.6158;2.6389;78.2639;3
-98;Trasa;Klíč + Lístek + Váhy;12;5;1;1.9105;2.0833;74.1592;1
-99;Trasa;Klíč + Lístek + Expres + Váhy;12;5;1;2.2653;2.6693;69.2076;2
-100;Zkouška;Klíč + Lístek + Dvojice + Příliv + Váhy + Expres;12;5;2;2;1.9676;74.0921;3
+82;Procvičení;Váhy;10;4;2;12.6316;13.4722;90.8653;1
+83;Procvičení;Váhy;11;5;1;11.2632;13.1165;82.2476;0
+84;Trasa;Klíč + Dvojice + Váhy;11;5;1;9.8947;9.891;82.9986;1
+85;Trasa;Klíč + Váhy;12;5;1;11.7763;11.7284;83.5994;1
+86;Trasa;Klíč + Váhy;12;5;2;10.1579;10.5035;76.9264;2
+87;Trasa;Expres + Váhy;10;5;1;10.5395;11.1111;80.4292;1
+88;Trasa;Lístek + Příliv + Váhy;11;5;1;8.6711;8.6372;77.3835;2
+89;Trasa;Lístek + Váhy;12;5;1;9.3026;10.1447;79.1043;1
+90;Zkouška;Klíč + Příliv + Váhy;12;5;2;7.1842;7.1759;76.5263;2
+91;Trasa;Lístek + Váhy;9;4;1;8.3158;7.7083;82.4794;1
+92;Trasa;Lístek + Expres + Váhy;12;5;2;8.9474;8.5391;81.5447;2
+93;Trasa;Klíč + Váhy;11;5;1;7.5789;7.581;80.4159;1
+94;Trasa;Klíč + Váhy;11;5;2;6.2105;6.263;88.576;3
+95;Trasa;Příliv + Váhy;11;5;1;8.0921;8.0857;87.4415;0
+96;Trasa;Klíč + Dvojice + Váhy;12;5;2;6.4737;6.2555;85.8591;1
+97;Trasa;Lístek + Váhy;12;5;2;6.8553;6.7387;78.1315;2
+98;Trasa;Klíč + Lístek + Váhy;12;5;1;4.9868;5.3602;75.8957;0
+99;Trasa;Expres + Váhy;12;5;1;5.6184;5.8085;75.7731;2
+100;Zkouška;Klíč + Expres + Příliv + Váhy;12;5;2;5;5.0251;77.1896;2

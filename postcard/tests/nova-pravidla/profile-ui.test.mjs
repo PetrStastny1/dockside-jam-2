@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {profileNamespace,previewStart} from '../../preview-profile.mjs';
 import {initial,step} from '../../rework-core.mjs';
 import {boardStamp,compatibleAttempt,restoreProfile,observation,award} from '../../campaign-economy.mjs';
-import {ruleHelp,blockedRuleText} from '../../rule-copy.mjs';
+import {ruleHelp,blockedRuleText,firstHint} from '../../rule-copy.mjs';
+import {isQuayEmblem} from '../../quay-rule-art.mjs';
 import {lossReason,lossText} from '../../loss-reason.mjs';
 import {createPortal} from '../../portal.mjs';
 
@@ -54,4 +55,15 @@ test('lost rule points to a parked car and one direct sentence in both languages
  for(const reason of ['express','tandem-first','tandem-next','deadline','balance']){
   assert(blockedRuleText(reason,'cs').length>10);assert.notEqual(blockedRuleText(reason,'en'),blockedRuleText(reason,'cs'));
  }
+});
+test('the first meeting with a rule has its signs and one short text, and a met rule survives reload',()=>{
+ for(const kind of ['colors','key','ticket','express','tandem','deadline','balance'])for(const lang of ['en','cs']){
+  const h=firstHint(kind,lang);assert(h.text.length>15&&h.text.length<=80,kind+' '+lang+' '+h.text.length);assert(h.signs.every(s=>isQuayEmblem(s)||['key','lock','ticket'].includes(s)));
+ }
+ assert.equal(firstHint(undefined),null);
+ assert.deepEqual(restoreProfile({version:4,rulesMet:['tandem','nonsense','balance']}).rulesMet,['tandem','balance']);assert.deepEqual(restoreProfile({version:4}).rulesMet,[]);
+});
+test('a refused barrel asks for a crate and a refused crate for a barrel',()=>{
+ const rule={type:'balance',left:['a'],right:['b']};
+ assert.match(blockedRuleText('balance','en',{rule,carId:'a'}),/Send a crate/);assert.match(blockedRuleText('balance','en',{rule,carId:'b'}),/Send a barrel/);
 });

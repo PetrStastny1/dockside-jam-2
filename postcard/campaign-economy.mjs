@@ -64,7 +64,7 @@ export const dayUTC=(date=new Date())=>date.toISOString().slice(0,10);
 export const epochDay=d=>Math.floor(Date.parse(d+'T00:00:00Z')/864e5);
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(epochDay(d));
 function plain(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
-export function fresh(){return {version:4,lang:'en',settings:{music:true,sfx:true,reducedMotion:false},coins:0,records:{},owned:[],equipped:{},attempts:{},lastLevel:1,tutorialSeen:false,chests:[],paints:[],daily:{},streak:{days:0,last:''},legacy:null,edition:'0.4.3'}}
+export function fresh(){return {version:4,lang:'en',settings:{music:true,sfx:true,reducedMotion:false},coins:0,records:{},owned:[],equipped:{},attempts:{},lastLevel:1,tutorialSeen:false,chests:[],paints:[],rulesMet:[],daily:{},streak:{days:0,last:''},legacy:null,edition:'0.4.3'}}
 export function restoreProfile(raw,old,fallback=null,reduced=false,locale='en'){
  const p=fresh(),v=plain(raw?.version===4?raw:null),o=plain(old||fallback),src=Object.keys(v).length?v:o;
  p.lang=src.lang==='cs'?'cs':src.lang==='en'?'en':browserLocale(locale,null);
@@ -73,7 +73,7 @@ export function restoreProfile(raw,old,fallback=null,reduced=false,locale='en'){
   p.coins=integer(integer(v.coins)+(Array.isArray(v.owned)&&v.owned.includes('lookout')?LOOKOUT:0));p.lastLevel=Math.max(1,integer(v.lastLevel,100));p.tutorialSeen=!!v.tutorialSeen;p.legacy=v.legacy?{stars:integer(v.legacy.stars,3),score:integer(v.legacy.score),moves:integer(v.legacy.moves),unfinished:!!v.legacy.unfinished}:null;
   for(const [k,r] of Object.entries(plain(v.records)))if(/^[1-9]\d{0,2}$/.test(k)&&+k<=100&&integer(r?.stars,3)>0)p.records[k]={stars:integer(r.stars,3),score:integer(r.score),moves:integer(r.moves),paid:integer(r.paid)};
   p.owned=catalogue.filter(i=>Array.isArray(v.owned)&&v.owned.includes(i.id)).map(i=>i.id);p.chests=(Array.isArray(v.chests)?v.chests:[]).filter(n=>Number.isInteger(n)&&n>=5&&n<=100&&n%5===0);
-  p.paints=(Array.isArray(v.paints)?v.paints:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=5);
+  p.paints=(Array.isArray(v.paints)?v.paints:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=5);p.rulesMet=(Array.isArray(v.rulesMet)?v.rulesMet:[]).filter(k=>['express','tandem','deadline','balance'].includes(k));
   for(const type of ['car','ferry','horn','flag']){const id=v.equipped?.[type];if(p.owned.includes(id)&&catalogue.find(i=>i.id===id)?.type===type||type==='ferry'&&p.paints.some(c=>id==='chapter-'+c))p.equipped[type]=id}
   p.attempts=Object.fromEntries(Object.entries(plain(v.attempts)).filter(([k,a])=>(/^c:[1-9]\d{0,2}$/.test(k)||/^d:\d{4}-\d\d-\d\d$/.test(k))&&Array.isArray(a?.commands)&&a.commands.length<=128));
   // Keep the most recent 14 calendar visits; daily record cannot balloon indefinitely.

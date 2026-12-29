@@ -2752,29 +2752,105 @@
    "starGoal": 1
   },
   "42": {
-   "tutorialCar": "c0_0",
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 4
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c3_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "tandem",
-     "first": "c0_1",
-     "second": "c2_2"
+     "first": "c2_0",
+     "second": "c0_1"
     }
    ],
-   "starGoal": 1
+   "starGoal": 0
   },
   "43": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
    "tutorialCar": "c1_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "tandem",
-     "first": "c3_2",
-     "second": "c1_2"
+     "first": "c2_0",
+     "second": "c0_2"
     }
    ],
-   "starGoal": 1
+   "starGoal": 2
   },
   "44": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 3,
+      "releaseBy": "c3_0"
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
    "tutorialCar": "c3_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
@@ -2782,182 +2858,162 @@
     },
     {
      "type": "tandem",
-     "first": "c3_1",
-     "second": "c2_0"
-    }
-   ],
-   "starGoal": 3
-  },
-  "45": {
-   "tutorialCar": "c2_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c3_0"
-    },
-    {
-     "type": "tandem",
-     "first": "c3_2",
-     "second": "c1_0"
+     "first": "c2_0",
+     "second": "c3_2"
     }
    ],
    "starGoal": 2
   },
-  "46": {
-   "tutorialCar": "c1_0",
+  "45": {
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 4
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 4,
+      "releaseBy": "c2_2"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
-     "type": "express",
-     "car": "c3_0"
-    },
+     "type": "tandem",
+     "first": "c3_2",
+     "second": "c3_0"
+    }
+   ],
+   "starGoal": 1
+  },
+  "46": {
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 3,
+      "releaseBy": "c0_1"
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
+   "rules": [
     {
      "type": "tandem",
      "first": "c2_0",
-     "second": "c0_2"
+     "second": "c3_0"
     }
    ],
    "starGoal": 1
   },
   "47": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 4
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
    "tutorialCar": "c1_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
-     "car": "c1_2"
+     "car": "c2_1"
     },
     {
      "type": "tandem",
-     "first": "c2_1",
+     "first": "c0_0",
      "second": "c2_2"
     }
    ],
    "starGoal": 1
   },
   "48": {
-   "tutorialCar": "c3_0",
-   "rules": [
-    {
-     "type": "tandem",
-     "first": "c2_1",
-     "second": "c2_2"
-    }
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 3,
+      "manifest": [
+       null,
+       null,
+       "c0_2"
+      ]
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     }
+    ]
    ],
-   "starGoal": 1
-  },
-  "49": {
-   "tutorialCar": "c1_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c3_0"
-    },
-    {
-     "type": "tandem",
-     "first": "c3_2",
-     "second": "c2_2"
-    }
-   ],
-   "starGoal": 2
-  },
-  "50": {
+   "relayCount": 0,
+   "ticketCount": 1,
    "tutorialCar": "c2_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c0_0"
-    },
-    {
-     "type": "tandem",
-     "first": "c3_0",
-     "second": "c1_2"
-    }
-   ],
-   "starGoal": 1
-  },
-  "51": {
-   "tutorialCar": "c3_0",
-   "rules": [
-    {
-     "type": "tandem",
-     "first": "c2_0",
-     "second": "c3_1"
-    }
-   ],
-   "starGoal": 2
-  },
-  "52": {
-   "tutorialCar": "c1_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c1_1"
-    },
-    {
-     "type": "tandem",
-     "first": "c1_0",
-     "second": "c2_0"
-    }
-   ],
-   "starGoal": 3
-  },
-  "53": {
-   "tutorialCar": "c1_0",
-   "rules": [
-    {
-     "type": "tandem",
-     "first": "c1_2",
-     "second": "c3_2"
-    }
-   ],
-   "starGoal": 2
-  },
-  "54": {
-   "tutorialCar": "c3_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c1_2"
-    },
-    {
-     "type": "tandem",
-     "first": "c1_0",
-     "second": "c1_1"
-    }
-   ],
-   "starGoal": 2
-  },
-  "55": {
-   "tutorialCar": "c2_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c3_2"
-    },
-    {
-     "type": "tandem",
-     "first": "c3_1",
-     "second": "c1_2"
-    }
-   ],
-   "starGoal": 3
-  },
-  "56": {
-   "tutorialCar": "c0_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c2_0"
-    },
-    {
-     "type": "tandem",
-     "first": "c1_2",
-     "second": "c3_2"
-    }
-   ],
-   "starGoal": 2
-  },
-  "57": {
-   "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
@@ -2965,57 +3021,506 @@
     },
     {
      "type": "tandem",
-     "first": "c2_0",
+     "first": "c0_1",
      "second": "c3_2"
+    }
+   ],
+   "starGoal": 3
+  },
+  "49": {
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c2_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "tandem",
+     "first": "c1_0",
+     "second": "c3_0"
+    }
+   ],
+   "starGoal": 0
+  },
+  "50": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 4
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 4
+     },
+     {
+      "color": "green",
+      "capacity": 2,
+      "manifest": [
+       null,
+       "c1_1"
+      ]
+     },
+     {
+      "color": "blue",
+      "capacity": 2,
+      "releaseBy": "c0_2"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c2_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c1_2"
+    },
+    {
+     "type": "tandem",
+     "first": "c1_0",
+     "second": "c3_2"
+    }
+   ],
+   "starGoal": 0
+  },
+  "51": {
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 4,
+      "releaseBy": "c2_2"
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c2_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "tandem",
+     "first": "c3_2",
+     "second": "c1_2"
+    }
+   ],
+   "starGoal": 2
+  },
+  "52": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 4,
+      "manifest": [
+       "c3_1",
+       null,
+       null,
+       null
+      ]
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 1,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c1_1"
+    },
+    {
+     "type": "tandem",
+     "first": "c3_0",
+     "second": "c2_2"
+    }
+   ],
+   "starGoal": 3
+  },
+  "53": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 2,
+      "manifest": [
+       "c1_0",
+       null
+      ]
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 1,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "tandem",
+     "first": "c0_1",
+     "second": "c3_2"
+    }
+   ],
+   "starGoal": 2
+  },
+  "54": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 4
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 3,
+      "manifest": [
+       "c0_0",
+       null,
+       "c1_1"
+      ]
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 2,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "tandem",
+     "first": "c0_1",
+     "second": "c2_0"
+    }
+   ],
+   "starGoal": 2
+  },
+  "55": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c1_1",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c3_0"
+    },
+    {
+     "type": "tandem",
+     "first": "c2_0",
+     "second": "c2_1"
+    }
+   ],
+   "starGoal": 1
+  },
+  "56": {
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 3,
+      "releaseBy": "c0_1"
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 4
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c2_0"
+    },
+    {
+     "type": "tandem",
+     "first": "c3_2",
+     "second": "c1_2"
+    }
+   ],
+   "starGoal": 2
+  },
+  "57": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 4,
+      "releaseBy": "c0_2"
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "tandem",
+     "first": "c1_0",
+     "second": "c3_1"
     }
    ],
    "starGoal": 2
   },
   "58": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 4,
+      "releaseBy": "c0_0",
+      "manifest": [
+       null,
+       null,
+       null,
+       "c3_2"
+      ]
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 1,
    "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "tandem",
-     "first": "c3_0",
-     "second": "c3_2"
+     "first": "c3_1",
+     "second": "c0_2"
     }
    ],
    "starGoal": 2
   },
   "59": {
-   "tutorialCar": "c0_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c3_2"
-    },
-    {
-     "type": "tandem",
-     "first": "c2_1",
-     "second": "c0_1"
-    }
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 4
+     }
+    ]
    ],
-   "starGoal": 2
-  },
-  "60": {
+   "relayCount": 0,
+   "ticketCount": 0,
    "tutorialCar": "c2_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
-     "car": "c0_0"
+     "car": "c3_0"
     },
     {
      "type": "tandem",
      "first": "c1_2",
-     "second": "c2_2"
+     "second": "c1_1"
     }
    ],
-   "starGoal": 2
+   "starGoal": 3
+  },
+  "60": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 2,
+      "manifest": [
+       "c1_1",
+       "c0_0"
+      ]
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 2,
+   "tutorialCar": "c2_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c2_1"
+    },
+    {
+     "type": "tandem",
+     "first": "c0_1",
+     "second": "c3_2"
+    }
+   ],
+   "starGoal": 0
   },
   "61": {
    "name": {
-    "en": "The third buoy",
-    "cs": "Třetí bóje"
+    "en": "Flag number three",
+    "cs": "Vlajka se trojkou"
    },
    "cars": [
     {
@@ -3137,196 +3642,611 @@
    "starGoal": 2
   },
   "62": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
    "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "deadline",
-     "car": "c3_0",
-     "by": 7
+     "car": "c3_2",
+     "by": 5
     }
    ],
    "starGoal": 2
   },
   "63": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 4
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 4
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
    "tutorialCar": "c3_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "deadline",
-     "car": "c1_0",
-     "by": 8
+     "car": "c3_2",
+     "by": 4
+    }
+   ],
+   "starGoal": 0
+  },
+  "64": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 4,
+      "manifest": [
+       null,
+       "c0_1",
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 1,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c2_1"
+    },
+    {
+     "type": "deadline",
+     "car": "c3_2",
+     "by": 7
     }
    ],
    "starGoal": 1
   },
-  "64": {
-   "tutorialCar": "c1_0",
-   "rules": [
-    {
-     "type": "tandem",
-     "first": "c1_2",
-     "second": "c0_2"
-    },
-    {
-     "type": "deadline",
-     "car": "c1_0",
-     "by": 2
-    }
-   ],
-   "starGoal": 2
-  },
   "65": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 4
+     },
+     {
+      "color": "blue",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 3,
+      "releaseBy": "c0_1"
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
    "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
-     "type": "tandem",
-     "first": "c0_0",
-     "second": "c0_1"
-    },
-    {
-     "type": "express",
-     "car": "c3_2"
-    },
-    {
      "type": "deadline",
-     "car": "c1_2",
-     "by": 7
+     "car": "c1_1",
+     "by": 5
     }
    ],
    "starGoal": 2
   },
   "66": {
-   "tutorialCar": "c1_0",
-   "rules": [
-    {
-     "type": "tandem",
-     "first": "c3_2",
-     "second": "c0_1"
-    },
-    {
-     "type": "deadline",
-     "car": "c1_2",
-     "by": 5
-    }
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 2,
+      "releaseBy": "c2_0"
+     },
+     {
+      "color": "red",
+      "capacity": 3,
+      "manifest": [
+       null,
+       null,
+       "c3_2"
+      ]
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ]
    ],
-   "starGoal": 1
-  },
-  "67": {
-   "tutorialCar": "c2_0",
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
-    {
-     "type": "express",
-     "car": "c0_0"
-    },
     {
      "type": "deadline",
      "car": "c0_1",
      "by": 3
     }
    ],
-   "starGoal": 3
+   "starGoal": 1
   },
-  "68": {
-   "tutorialCar": "c1_0",
-   "rules": [
-    {
-     "type": "deadline",
-     "car": "c0_2",
-     "by": 9
-    }
+  "67": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ]
    ],
-   "starGoal": 3
-  },
-  "69": {
-   "tutorialCar": "c3_0",
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
-     "car": "c1_1"
+     "car": "c3_2"
     },
     {
      "type": "deadline",
-     "car": "c1_2",
+     "car": "c1_1",
+     "by": 8
+    }
+   ],
+   "starGoal": 2
+  },
+  "68": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 3,
+      "releaseBy": "c1_0"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c0_2"
+    },
+    {
+     "type": "deadline",
+     "car": "c0_1",
      "by": 7
     }
    ],
    "starGoal": 1
   },
-  "70": {
-   "tutorialCar": "c1_0",
+  "69": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 4
+     },
+     {
+      "color": "blue",
+      "capacity": 3,
+      "releaseBy": "c2_2"
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c2_0",
+   "newQuay": true,
    "rules": [
     {
-     "type": "express",
-     "car": "c0_0"
-    },
+     "type": "deadline",
+     "car": "c1_2",
+     "by": 8
+    }
+   ],
+   "starGoal": 1
+  },
+  "70": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 4,
+      "manifest": [
+       null,
+       null,
+       null,
+       "c3_2"
+      ]
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 3,
+      "releaseBy": "c1_0"
+     },
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
+   "rules": [
     {
      "type": "tandem",
-     "first": "c2_0",
-     "second": "c2_1"
+     "first": "c3_0",
+     "second": "c0_0"
     },
     {
      "type": "deadline",
-     "car": "c3_0",
-     "by": 6
+     "car": "c2_1",
+     "by": 4
     }
    ],
    "starGoal": 3
   },
   "71": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 2,
+      "manifest": [
+       null,
+       "c2_0"
+      ]
+     },
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 1,
    "tutorialCar": "c3_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "deadline",
-     "car": "c1_1",
-     "by": 6
+     "car": "c0_2",
+     "by": 7
     }
    ],
-   "starGoal": 1
+   "starGoal": 2
   },
   "72": {
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 4,
+      "releaseBy": "c0_0"
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
    "tutorialCar": "c1_0",
+   "newQuay": true,
    "rules": [
     {
-     "type": "tandem",
-     "first": "c0_2",
-     "second": "c3_1"
+     "type": "express",
+     "car": "c2_0"
     },
     {
      "type": "deadline",
-     "car": "c2_0",
+     "car": "c2_1",
      "by": 5
     }
    ],
    "starGoal": 2
   },
   "73": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 3,
+      "releaseBy": "c1_0"
+     },
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
    "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "deadline",
-     "car": "c2_0",
-     "by": 8
+     "car": "c0_2",
+     "by": 4
     }
    ],
    "starGoal": 3
   },
   "74": {
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 2,
+      "manifest": [
+       null,
+       "c1_0"
+      ]
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 4,
+      "releaseBy": "c2_0"
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 1,
    "tutorialCar": "c3_0",
+   "newQuay": true,
    "rules": [
     {
-     "type": "tandem",
-     "first": "c0_2",
-     "second": "c2_2"
+     "type": "deadline",
+     "car": "c0_1",
+     "by": 7
+    }
+   ],
+   "starGoal": 2
+  },
+  "75": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c3_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c0_1"
     },
     {
      "type": "deadline",
-     "car": "c1_1",
-     "by": 5
+     "car": "c2_2",
+     "by": 3
     }
    ],
-   "starGoal": 1
+   "starGoal": 0
   },
-  "75": {
-   "tutorialCar": "c1_0",
+  "76": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 3,
+      "manifest": [
+       null,
+       "c0_1",
+       null
+      ]
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 1,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
@@ -3335,180 +4255,139 @@
     {
      "type": "deadline",
      "car": "c1_2",
-     "by": 3
-    }
-   ],
-   "starGoal": 2
-  },
-  "76": {
-   "tutorialCar": "c0_0",
-   "rules": [
-    {
-     "type": "tandem",
-     "first": "c0_2",
-     "second": "c1_0"
-    },
-    {
-     "type": "deadline",
-     "car": "c2_2",
-     "by": 5
+     "by": 8
     }
    ],
    "starGoal": 2
   },
   "77": {
-   "tutorialCar": "c2_0",
-   "rules": [
-    {
-     "type": "tandem",
-     "first": "c0_0",
-     "second": "c0_1"
-    },
-    {
-     "type": "express",
-     "car": "c2_0"
-    },
-    {
-     "type": "deadline",
-     "car": "c1_1",
-     "by": 6
-    }
-   ],
-   "starGoal": 1
-  },
-  "78": {
-   "tutorialCar": "c2_0",
-   "rules": [
-    {
-     "type": "deadline",
-     "car": "c0_0",
-     "by": 6
-    }
-   ],
-   "starGoal": 2
-  },
-  "79": {
-   "tutorialCar": "c3_1",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c0_0"
-    },
-    {
-     "type": "deadline",
-     "car": "c2_0",
-     "by": 6
-    }
-   ],
-   "starGoal": 1
-  },
-  "80": {
-   "cars": [
-    {
-     "id": "c0_0",
-     "x": 0,
-     "y": 0,
-     "color": "yellow",
-     "dir": "N"
-    },
-    {
-     "id": "c1_0",
-     "x": 1,
-     "y": 0,
-     "color": "yellow",
-     "dir": "S"
-    },
-    {
-     "id": "c2_0",
-     "x": 2,
-     "y": 0,
-     "color": "green",
-     "dir": "N"
-    },
-    {
-     "id": "c3_0",
-     "x": 3,
-     "y": 0,
-     "color": "yellow",
-     "dir": "N"
-    },
-    {
-     "id": "c0_1",
-     "x": 0,
-     "y": 1,
-     "color": "blue",
-     "dir": "N"
-    },
-    {
-     "id": "c1_1",
-     "x": 1,
-     "y": 1,
-     "color": "yellow",
-     "dir": "W"
-    },
-    {
-     "id": "c2_1",
-     "x": 2,
-     "y": 1,
-     "color": "red",
-     "dir": "W"
-    },
-    {
-     "id": "c3_1",
-     "x": 3,
-     "y": 1,
-     "color": "yellow",
-     "dir": "N"
-    },
-    {
-     "id": "c0_2",
-     "x": 0,
-     "y": 2,
-     "color": "red",
-     "dir": "N"
-    },
-    {
-     "id": "c1_2",
-     "x": 1,
-     "y": 2,
-     "color": "blue",
-     "dir": "W"
-    },
-    {
-     "id": "c2_2",
-     "x": 2,
-     "y": 2,
-     "color": "green",
-     "dir": "E"
-    },
-    {
-     "id": "c3_2",
-     "x": 3,
-     "y": 2,
-     "color": "red",
-     "dir": "N"
-    }
-   ],
-   "closedCells": [],
-   "par": 12,
-   "waitingCapacity": 1,
-   "sourceQuay": 80,
    "ferries": [
     [
      {
       "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "green",
       "capacity": 2
      }
     ],
     [
      {
       "color": "yellow",
-      "capacity": 3,
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 2,
+      "releaseBy": "c3_2"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "deadline",
+     "car": "c3_1",
+     "by": 6
+    }
+   ],
+   "starGoal": 2
+  },
+  "78": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 2,
+      "releaseBy": "c0_1",
       "manifest": [
        null,
-       "c0_0",
-       null
+       "c0_2"
       ]
+     },
+     {
+      "color": "blue",
+      "capacity": 4
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "deadline",
+     "car": "c2_2",
+     "by": 6
+    }
+   ],
+   "starGoal": 2
+  },
+  "79": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c2_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c0_2"
+    },
+    {
+     "type": "deadline",
+     "car": "c0_0",
+     "by": 7
+    }
+   ],
+   "starGoal": 2
+  },
+  "80": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 2
      },
      {
       "color": "green",
@@ -3519,36 +4398,38 @@
       ]
      },
      {
-      "color": "red",
-      "capacity": 3
+      "color": "blue",
+      "capacity": 2
      },
      {
       "color": "yellow",
-      "capacity": 2
+      "capacity": 3,
+      "releaseBy": "c3_2"
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 3
      }
     ]
    ],
-   "relayCount": 0,
-   "ticketCount": 2,
-   "tutorialCar": "c3_0",
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c0_0",
    "newQuay": true,
    "rules": [
     {
-     "type": "tandem",
-     "first": "c1_2",
-     "second": "c2_1"
+     "type": "express",
+     "car": "c0_0"
     },
     {
      "type": "deadline",
      "car": "c2_2",
-     "by": 6
-    },
-    {
-     "type": "express",
-     "car": "c3_1"
+     "by": 5
     }
    ],
-   "starGoal": 2
+   "starGoal": 1
   },
   "81": {
    "name": {
@@ -3677,30 +4558,38 @@
    "starGoal": 1
   },
   "82": {
-   "tutorialCar": "c0_1",
-   "rules": [
-    {
-     "type": "balance",
-     "left": [
-      "c3_2",
-      "c3_0"
-     ],
-     "right": [
-      "c2_1",
-      "c2_0"
-     ]
-    }
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 4
+     }
+    ]
    ],
-   "starGoal": 2
-  },
-  "83": {
-   "tutorialCar": "c1_0",
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c0_1",
+   "newQuay": true,
    "rules": [
     {
      "type": "balance",
      "left": [
-      "c2_1",
-      "c2_2"
+      "c1_2",
+      "c2_0"
      ],
      "right": [
       "c1_0",
@@ -3710,70 +4599,193 @@
    ],
    "starGoal": 1
   },
-  "84": {
-   "tutorialCar": "c2_0",
+  "83": {
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 1
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 4
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c0_1",
+   "newQuay": true,
    "rules": [
-    {
-     "type": "express",
-     "car": "c0_0"
-    },
     {
      "type": "balance",
      "left": [
-      "c3_1",
-      "c0_1"
+      "c1_2",
+      "c1_0"
      ],
      "right": [
-      "c3_0",
-      "c1_0"
+      "c0_2",
+      "c3_2"
      ]
     }
    ],
-   "starGoal": 2
+   "starGoal": 0
   },
-  "85": {
-   "tutorialCar": "c2_0",
+  "84": {
+   "ferries": [
+    [
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 1
+     },
+     {
+      "color": "blue",
+      "capacity": 2,
+      "releaseBy": "c0_1"
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
    "rules": [
     {
-     "type": "deadline",
-     "car": "c0_1",
-     "by": 7
-    },
-    {
      "type": "tandem",
-     "first": "c0_0",
-     "second": "c3_0"
+     "first": "c1_0",
+     "second": "c1_1"
     },
     {
      "type": "balance",
      "left": [
-      "c2_0",
-      "c0_2"
+      "c2_1",
+      "c3_0"
      ],
      "right": [
-      "c3_2",
+      "c3_1",
+      "c0_0"
+     ]
+    }
+   ],
+   "starGoal": 1
+  },
+  "85": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 1
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 4,
+      "releaseBy": "c2_2"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "balance",
+     "left": [
+      "c2_1",
+      "c1_0"
+     ],
+     "right": [
+      "c1_1",
       "c1_2"
      ]
     }
    ],
-   "starGoal": 2
+   "starGoal": 1
   },
   "86": {
-   "tutorialCar": "c2_0",
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 3,
+      "releaseBy": "c2_0"
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 4
+     },
+     {
+      "color": "green",
+      "capacity": 2,
+      "releaseBy": "c1_2"
+     }
+    ]
+   ],
+   "relayCount": 2,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
-    {
-     "type": "deadline",
-     "car": "c3_2",
-     "by": 4
-    },
     {
      "type": "balance",
      "left": [
-      "c3_0",
-      "c1_1"
+      "c2_1",
+      "c3_2"
      ],
      "right": [
-      "c0_1",
+      "c2_2",
       "c1_0"
      ]
     }
@@ -3781,7 +4793,36 @@
    "starGoal": 2
   },
   "87": {
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     },
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
    "tutorialCar": "c2_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
@@ -3790,155 +4831,274 @@
     {
      "type": "balance",
      "left": [
-      "c1_1",
-      "c0_2"
+      "c0_1",
+      "c1_1"
      ],
      "right": [
-      "c1_2",
-      "c1_0"
+      "c2_1",
+      "c1_2"
      ]
     }
    ],
    "starGoal": 1
   },
   "88": {
-   "tutorialCar": "c3_0",
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2,
+      "manifest": [
+       null,
+       "c2_2"
+      ]
+     },
+     {
+      "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 4
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 1,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
    "rules": [
+    {
+     "type": "deadline",
+     "car": "c0_1",
+     "by": 8
+    },
     {
      "type": "balance",
      "left": [
-      "c2_0",
-      "c3_0"
+      "c2_1",
+      "c0_0"
      ],
      "right": [
-      "c1_0",
-      "c0_2"
+      "c3_0",
+      "c1_1"
      ]
     }
    ],
    "starGoal": 2
   },
   "89": {
-   "tutorialCar": "c2_0",
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "blue",
+      "capacity": 2
+     },
+     {
+      "color": "red",
+      "capacity": 4,
+      "manifest": [
+       "c1_2",
+       null,
+       null,
+       null
+      ]
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 1,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
    "rules": [
-    {
-     "type": "deadline",
-     "car": "c0_0",
-     "by": 3
-    },
     {
      "type": "balance",
      "left": [
-      "c1_0",
-      "c2_2"
+      "c2_1",
+      "c3_1"
      ],
      "right": [
-      "c3_1",
-      "c3_0"
+      "c2_0",
+      "c0_0"
      ]
     }
    ],
    "starGoal": 1
   },
   "90": {
-   "tutorialCar": "c0_0",
-   "rules": [
-    {
-     "type": "tandem",
-     "first": "c0_0",
-     "second": "c0_1"
-    },
-    {
-     "type": "deadline",
-     "car": "c2_1",
-     "by": 8
-    },
-    {
-     "type": "balance",
-     "left": [
-      "c3_1",
-      "c3_2"
-     ],
-     "right": [
-      "c3_0",
-      "c1_0"
-     ]
-    }
-   ],
-   "starGoal": 3
-  },
-  "91": {
    "ferries": [
     [
+     {
+      "color": "blue",
+      "capacity": 1
+     },
      {
       "color": "yellow",
       "capacity": 2
      },
      {
+      "color": "yellow",
+      "capacity": 2,
+      "releaseBy": "c1_0"
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
       "color": "red",
-      "capacity": 1,
-      "releaseBy": "c0_2"
+      "capacity": 4,
+      "releaseBy": "c1_2"
+     }
+    ]
+   ],
+   "relayCount": 2,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "deadline",
+     "car": "c0_2",
+     "by": 5
+    },
+    {
+     "type": "balance",
+     "left": [
+      "c0_0",
+      "c3_1"
+     ],
+     "right": [
+      "c0_1",
+      "c1_1"
+     ]
+    }
+   ],
+   "starGoal": 2
+  },
+  "91": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 1
      },
      {
       "color": "yellow",
-      "capacity": 2,
-      "releaseBy": "c3_2"
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
      }
     ],
     [
      {
       "color": "green",
       "capacity": 4,
-      "releaseBy": "c1_0",
       "manifest": [
        null,
-       "c3_2",
+       null,
        "c2_0",
        null
       ]
      }
     ]
    ],
-   "relayCount": 3,
-   "ticketCount": 2,
+   "relayCount": 0,
+   "ticketCount": 1,
    "tutorialCar": "c0_1",
    "newQuay": true,
    "rules": [
     {
-     "type": "tandem",
-     "first": "c3_0",
-     "second": "c3_2"
-    },
-    {
-     "type": "balance",
-     "left": [
-      "c2_1",
-      "c1_2"
-     ],
-     "right": [
-      "c1_0",
-      "c2_2"
-     ]
-    }
-   ],
-   "starGoal": 2
-  },
-  "92": {
-   "tutorialCar": "c0_0",
-   "rules": [
-    {
-     "type": "deadline",
-     "car": "c0_1",
-     "by": 4
-    },
-    {
      "type": "balance",
      "left": [
       "c2_2",
-      "c2_1"
+      "c3_2"
      ],
      "right": [
-      "c3_2",
+      "c3_0",
+      "c1_2"
+     ]
+    }
+   ],
+   "starGoal": 1
+  },
+  "92": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "yellow",
+      "capacity": 3,
+      "manifest": [
+       null,
+       "c2_0",
+       null
+      ]
+     },
+     {
+      "color": "blue",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 1,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "express",
+     "car": "c2_1"
+    },
+    {
+     "type": "balance",
+     "left": [
+      "c0_0",
+      "c0_2"
+     ],
+     "right": [
+      "c3_0",
       "c3_1"
      ]
     }
@@ -3946,59 +5106,244 @@
    "starGoal": 2
   },
   "93": {
-   "tutorialCar": "c2_0",
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 2,
+      "releaseBy": "c2_0"
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     },
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 4
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "balance",
      "left": [
-      "c1_1",
-      "c0_0"
+      "c0_2",
+      "c1_2"
      ],
      "right": [
-      "c2_1",
-      "c1_0"
+      "c0_0",
+      "c3_2"
      ]
     }
    ],
    "starGoal": 1
   },
   "94": {
-   "tutorialCar": "c1_1",
+   "ferries": [
+    [
+     {
+      "color": "green",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     },
+     {
+      "color": "green",
+      "capacity": 3,
+      "releaseBy": "c2_2"
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 2,
+      "releaseBy": "c0_2"
+     }
+    ]
+   ],
+   "relayCount": 2,
+   "ticketCount": 0,
+   "tutorialCar": "c2_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "balance",
+     "left": [
+      "c2_0",
+      "c1_2"
+     ],
+     "right": [
+      "c1_1",
+      "c2_1"
+     ]
+    }
+   ],
+   "starGoal": 3
+  },
+  "95": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 2
+     },
+     {
+      "color": "green",
+      "capacity": 2
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
+   "rules": [
+    {
+     "type": "deadline",
+     "car": "c2_1",
+     "by": 4
+    },
+    {
+     "type": "balance",
+     "left": [
+      "c1_0",
+      "c0_1"
+     ],
+     "right": [
+      "c0_0",
+      "c1_2"
+     ]
+    }
+   ],
+   "starGoal": 0
+  },
+  "96": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 1
+     },
+     {
+      "color": "yellow",
+      "capacity": 4
+     },
+     {
+      "color": "green",
+      "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 4
+     },
+     {
+      "color": "blue",
+      "capacity": 2,
+      "releaseBy": "c0_0"
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "tandem",
-     "first": "c2_0",
+     "first": "c3_0",
      "second": "c0_2"
     },
     {
      "type": "balance",
      "left": [
-      "c2_1",
-      "c0_1",
-      "c1_2"
+      "c1_1",
+      "c3_1"
      ],
      "right": [
-      "c1_1",
-      "c3_0",
-      "c3_1"
+      "c2_2",
+      "c0_1"
      ]
     }
    ],
-   "starGoal": 2
+   "starGoal": 1
   },
-  "95": {
-   "tutorialCar": "c2_0",
+  "97": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 2,
+      "manifest": [
+       null,
+       "c2_0"
+      ]
+     },
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "red",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 4
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 1,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
-    {
-     "type": "deadline",
-     "car": "c1_2",
-     "by": 5
-    },
     {
      "type": "balance",
      "left": [
-      "c2_1",
-      "c3_2"
+      "c3_1",
+      "c2_2"
      ],
      "right": [
       "c3_0",
@@ -4008,126 +5353,161 @@
    ],
    "starGoal": 2
   },
-  "96": {
-   "tutorialCar": "c2_0",
-   "rules": [
-    {
-     "type": "express",
-     "car": "c2_2"
-    },
-    {
-     "type": "balance",
-     "left": [
-      "c1_1",
-      "c0_0",
-      "c1_0"
-     ],
-     "right": [
-      "c0_1",
-      "c1_2",
-      "c0_2"
-     ]
-    }
+  "98": {
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 2
+     },
+     {
+      "color": "yellow",
+      "capacity": 4,
+      "releaseBy": "c3_1"
+     },
+     {
+      "color": "red",
+      "capacity": 1,
+      "manifest": [
+       "c2_2"
+      ]
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 2
+     }
+    ]
    ],
-   "starGoal": 2
-  },
-  "97": {
-   "tutorialCar": "c2_0",
+   "relayCount": 1,
+   "ticketCount": 1,
+   "tutorialCar": "c1_0",
+   "newQuay": true,
    "rules": [
-    {
-     "type": "deadline",
-     "car": "c1_2",
-     "by": 6
-    },
-    {
-     "type": "tandem",
-     "first": "c3_0",
-     "second": "c0_0"
-    },
     {
      "type": "balance",
      "left": [
-      "c1_1",
+      "c1_2",
       "c3_2"
      ],
      "right": [
-      "c3_1",
-      "c1_0"
-     ]
-    }
-   ],
-   "starGoal": 3
-  },
-  "98": {
-   "tutorialCar": "c1_0",
-   "rules": [
-    {
-     "type": "balance",
-     "left": [
-      "c1_0",
       "c1_1",
-      "c2_0"
-     ],
-     "right": [
-      "c0_0",
-      "c0_1",
-      "c0_2"
+      "c2_1"
      ]
     }
    ],
-   "starGoal": 1
+   "starGoal": 0
   },
   "99": {
-   "tutorialCar": "c1_0",
+   "ferries": [
+    [
+     {
+      "color": "yellow",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 1
+     }
+    ],
+    [
+     {
+      "color": "blue",
+      "capacity": 4
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     },
+     {
+      "color": "green",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 0,
+   "ticketCount": 0,
+   "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
      "type": "express",
-     "car": "c2_1"
+     "car": "c3_1"
     },
     {
      "type": "balance",
      "left": [
-      "c1_2",
+      "c0_0",
       "c3_2"
      ],
      "right": [
-      "c2_0",
-      "c3_1"
+      "c1_1",
+      "c0_1"
      ]
     }
    ],
    "starGoal": 2
   },
   "100": {
+   "ferries": [
+    [
+     {
+      "color": "red",
+      "capacity": 1,
+      "releaseBy": "c2_1"
+     },
+     {
+      "color": "blue",
+      "capacity": 1
+     },
+     {
+      "color": "red",
+      "capacity": 4
+     }
+    ],
+    [
+     {
+      "color": "green",
+      "capacity": 3
+     },
+     {
+      "color": "yellow",
+      "capacity": 3
+     }
+    ]
+   ],
+   "relayCount": 1,
+   "ticketCount": 0,
    "tutorialCar": "c0_0",
+   "newQuay": true,
    "rules": [
     {
-     "type": "tandem",
-     "first": "c0_1",
-     "second": "c0_2"
+     "type": "express",
+     "car": "c1_1"
     },
     {
      "type": "deadline",
-     "car": "c1_0",
-     "by": 6
+     "car": "c0_2",
+     "by": 8
     },
     {
      "type": "balance",
      "left": [
-      "c3_0",
-      "c3_1"
+      "c0_0",
+      "c1_2"
      ],
      "right": [
-      "c2_0",
-      "c2_2"
+      "c2_1",
+      "c3_1"
      ]
-    },
-    {
-     "type": "express",
-     "car": "c1_2"
     }
    ],
-   "starGoal": 3
+   "starGoal": 2
   }
  },
  "days": {
