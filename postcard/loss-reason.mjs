@@ -22,9 +22,10 @@ export function lossReason(s){
 const EN={red:'red',blue:'blue',yellow:'yellow',green:'green'},FERRY={red:'Červený',blue:'Modrý',yellow:'Žlutý',green:'Zelený'},ON={red:'červeném',blue:'modrém',yellow:'žlutém',green:'zeleném'},CAR={red:'červené',blue:'modré',yellow:'žluté',green:'zelené'};
 /** Two short sentences: what is full, and which car the ferry is missing. */
 export function lossText(r,s,lang='en'){
- const cs=lang==='cs',n=s.waitingCapacity,first=r.full?(cs?(n===1?'Jediné čekací místo je obsazené.':`Všechna čekací místa jsou obsazená (${n} z ${n}).`):(n===1?'The only waiting bay is taken.':`All ${n} waiting bays are taken.`)):(cs?'Žádné auto už nemůže vyjet.':'No car can get out any more.');
+ const cs=lang==='cs',n=s.waitingCapacity,first=r.full?(cs?(n===1?'Jediné čekací místo je obsazené.':n===2?'Obě čekací místa jsou obsazená.':`Všechna čekací místa jsou obsazená (${n} z ${n}).`):(n===1?'The only waiting bay is taken.':n===2?'Both waiting bays are taken.':`All ${n} waiting bays are taken.`)):(cs?'Žádné auto už nemůže vyjet.':'No car can get out any more.');
  let second='';
- const way=r.blockerId?(cs?` V cestě mu stojí ${CAR[r.blockerColor]} auto.`:` The ${EN[r.blockerColor]} car is in its way.`):'';
+ // Two cars of one colour: say that it is the other one.
+ const twin=r.blockerColor===r.carColor,way=r.blockerId?(cs?` V cestě mu stojí ${twin?'jiné ':''}${CAR[r.blockerColor]} auto.`:twin?` Another ${EN[r.blockerColor]} car is in its way.`:` The ${EN[r.blockerColor]} car is in its way.`):'';
  if(r.kind==='key')second=r.waits?(cs?`Auto s klíčem od lodi samo čeká na svůj trajekt.`:`The car with the key is itself waiting for its own ferry.`):(cs?`${FERRY[r.ferry]} trajekt je zamčený a auto s klíčem ještě nenastoupilo.${way}`:`The ${EN[r.ferry]} ferry is locked and the car with its key has not boarded.${way}`);
  else if(r.kind==='ticket')second=cs?`Další místo na ${ON[r.ferry]} trajektu je rezervované pro auto s lístkem.${way}`:`The next seat on the ${EN[r.ferry]} ferry is reserved for the car with the ticket.${way}`;
  else if(r.plain)second=cs?`${FERRY[r.ferry]} trajekt teď potřebuje ${CAR[r.ferry]} auto bez lístku.${way}`:`The ${EN[r.ferry]} ferry now needs a ${EN[r.ferry]} car without a ticket.${way}`;

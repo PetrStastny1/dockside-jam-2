@@ -71,3 +71,7 @@ The 0.4.5 source painting is restored outside the narrow P-bay strip. Only the o
 ## 0.5.0 — 25 harbours, one waiting rule, daily puzzles
 
 The 24 painted harbours of the first project return, four levels each. All levels use one waiting rule (38 rebalanced), a loss names its reason and marks the car, 60 daily puzzles stand outside the campaign. Traffic, rules, prices and saves are unchanged. See [QA-0.5.0.md](QA-0.5.0.md).
+
+## 0.5.1 — two clearer loss sentences
+
+"Both waiting bays are taken" instead of "All 2 …", and "Another yellow car is in its way" when the stuck car has the same colour as the one blocking it. Text only; everything measured for 0.5.0 still holds. See [QA-0.5.0.md](QA-0.5.0.md).
