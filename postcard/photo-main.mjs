@@ -27,6 +27,7 @@ const dailyNumber=()=>{const d=dayUTC();return dailyPuzzle(d,dailyLevels.length,
 const dailyOpen=()=>cleared(profile)>=DAILY_OPENS_AFTER;
 const list=()=>mode==='daily'?dailyLevels:levels;
 const harbourHere=()=>mode==='daily'?harbourOfDay(epochDay(date)):harbourOf(number);
+document.documentElement.style.setProperty('--logo',`url("${new URL('./scene3d/logo.webp',document.baseURI).href}")`);
 /** The page around the game belongs to the same harbour: town, sea and quay continue left and right on a wide screen. */
 let dressedWide=null;const wideWindow=()=>window.innerWidth>window.innerHeight*.6;
 function dress(){
@@ -87,15 +88,17 @@ function open(n,m='campaign',restore=true,review=false){
 }
 function score(){return Math.max(0,physical.delivered*100+physical.bonuses*80)}
 function upcoming(){
- const depth=profile.owned.includes('lookout')?2:1;
- return state.boats.map((b,d)=>b?state.ferries[d].slice(b.index+1,b.index+1+depth).map(f=>({color:f.color,capacity:f.capacity,relay:!!f.releaseBy})):[]);
+ return state.boats.map((b,d)=>b?state.ferries[d].slice(b.index+1,b.index+4).map(f=>({color:f.color,capacity:f.capacity,relay:!!f.releaseBy})):[]);
 }
+/** How many moves back the crossing could still be won: a loss often begins long before the last car. */
+let rewindSteps=0;
+function lastGood(){for(let k=1;k<=snapshots.length;k++)if(solve(snapshots[snapshots.length-k]).solved!==false)return k;return 0}
 /** The third star while playing: how many cars had to wait, how many may, and whether it can still be won. */
 function starLine(){const waits=observed.filter(r=>!r.direct).length,waitGoal=starGoals[state.levelId]??0;return {waits,waitGoal,goalHeld:waits<=waitGoal&&!assists&&!undos,goalShown:mode==='daily'||number>=3}}
 function update(){if(!state)return;
  const legal=legalMoves(state),towTargets=(towPick||screen==='helpers')?state.cars.filter(c=>scene?.canTow?.(state,c.id)!==false&&tow(state,c.id).ok).map(c=>c.id):null;
- scene?.setForecastDepth?.(profile.owned.includes('lookout')?2:1);if(towPick)scene?.highlight?.(towTargets||[]);scene?.setCapacity?.(state.waitingCapacity);scene?.setReachable?.(legal.map(a=>Array.isArray(a)?a[0]:a));const d=dayUTC();modalDay=d;
- ui.update({lang:profile.lang,level:number,total:levels.length,boardWon:committed,recordCount:cleared(profile),available:unlocked(profile,levels.length),mode,day:d,harbour:harbourHere(),lossText:screen==='lost'&&loss?lossText(loss,state,profile.lang):null,lossMarked:!!loss?.blockerId,dailyOpen:dailyOpen(),dailyAfter:DAILY_OPENS_AFTER,dailyHarbour:harbourOfDay(epochDay(d)),waitingPolicy:state.waitingPolicy,chapterLabels:seas.map(n=>n[profile.lang==='cs'?1:0]),levelTitle:level.name?.[profile.lang]||'',score:screen==='won'?earned.score:score(),delivered:physical.delivered,totalCars:state.totalCars,waiting:state.waiting.length,capacity:state.waitingCapacity,stars:earned?.stars||0,earned,coins:profile.coins,records:profile.records,settings:profile.settings,screen,canUndo:!!snapshots.length&&!committed,canTow:!committed&&tows===0&&(!towTargets||towTargets.length>0)&&profile.coins>=assistCost(profile,'tow',tows),bayUnsafe:usesForwardBays(state)&&!state.extraSlotUsed&&!canBuyBay(state),towUnsafe:usesForwardBays(state)&&tows===0&&!!towTargets&&!towTargets.length,canBay:!committed&&!state.extraSlotUsed&&canBuyBay(state)&&profile.coins>=assistCost(profile,'bay'),towPrice:assistCost(profile,'tow',tows),bayPrice:assistCost(profile,'bay'),bayUsed:!!state.extraSlotUsed,towUsed:tows>0,...starLine(),towPick,shopTab,subPage,owned:profile.owned,equipped:profile.equipped,paints:profile.paints,legacy:profile.legacy,streak:profile.streak.days,daily:profile.daily[d]||{},missions:missions(d),dailyN:dailyNumber(),next:nextReward(profile),upcoming:upcoming(),moves:state.moves,best:mode==='daily'?(profile.daily[date]?.best||0):(profile.records[number]?.score||0),tutorial:mode==='campaign'&&number===1&&!profile.tutorialSeen&&!commands.length,pilots:state.pilots||[],relays:state.relays||[]});
+ if(towPick)scene?.highlight?.(towTargets||[]);scene?.setCapacity?.(state.waitingCapacity);scene?.setReachable?.(legal.map(a=>Array.isArray(a)?a[0]:a));const d=dayUTC();modalDay=d;
+ ui.update({lang:profile.lang,level:number,total:levels.length,boardWon:committed,recordCount:cleared(profile),available:unlocked(profile,levels.length),mode,day:d,harbour:harbourHere(),lossText:screen==='lost'&&loss?lossText(loss,state,profile.lang):null,lossMarked:!!loss?.blockerId,rewindSteps:screen==='lost'?rewindSteps:0,dailyOpen:dailyOpen(),dailyAfter:DAILY_OPENS_AFTER,dailyHarbour:harbourOfDay(epochDay(d)),waitingPolicy:state.waitingPolicy,chapterLabels:seas.map(n=>n[profile.lang==='cs'?1:0]),levelTitle:level.name?.[profile.lang]||'',score:screen==='won'?earned.score:score(),delivered:physical.delivered,totalCars:state.totalCars,waiting:state.waiting.length,capacity:state.waitingCapacity,stars:earned?.stars||0,earned,coins:profile.coins,records:profile.records,settings:profile.settings,screen,canUndo:!!snapshots.length&&!committed,canTow:!committed&&tows===0&&(!towTargets||towTargets.length>0)&&profile.coins>=assistCost(profile,'tow',tows),bayUnsafe:usesForwardBays(state)&&!state.extraSlotUsed&&!canBuyBay(state),towUnsafe:usesForwardBays(state)&&tows===0&&!!towTargets&&!towTargets.length,canBay:!committed&&!state.extraSlotUsed&&canBuyBay(state)&&profile.coins>=assistCost(profile,'bay'),towPrice:assistCost(profile,'tow',tows),bayPrice:assistCost(profile,'bay'),bayUsed:!!state.extraSlotUsed,towUsed:tows>0,...starLine(),towPick,shopTab,subPage,owned:profile.owned,equipped:profile.equipped,paints:profile.paints,legacy:profile.legacy,streak:profile.streak.days,daily:profile.daily[d]||{},missions:missions(d),dailyN:dailyNumber(),next:nextReward(profile),upcoming:upcoming(),moves:state.moves,best:mode==='daily'?(profile.daily[date]?.best||0):(profile.records[number]?.score||0),tutorial:mode==='campaign'&&number===1&&!profile.tutorialSeen&&!commands.length,pilots:state.pilots||[],relays:state.relays||[]});
  document.documentElement.lang=profile.lang;canvas.setAttribute('aria-label',t('Tap one car with space ahead. Arrow keys select; Enter sends it.','Klepni na auto, které má před sebou volno. Šipky vybírají, Enter ho pošle.'));lifecycle();
 }
 /** A finger shows the very first tap and, once each, the first car with a key and the first car with a ticket. */
@@ -106,7 +109,7 @@ function guide(){
  if(p){const k=Math.round(p.x)+':'+Math.round(p.y);if(k!==guideKey){guideKey=k;ui.guide(p)}}
 }
 function settle(immediate=false){if(state.status==='playing')return;const mine=++token;
- function finish(){if(mine!==token)return;if(state.status==='won'){if(!committed){earned=award(profile,{number,mode,day:mode==='daily'?date:dayUTC(),stats:observation(state,observed,assists,undos)});committed=true;if(mode==='campaign')profile.lastLevel=unlocked(profile,levels.length);save();audio.effect(earned.chest?'chest':'success')}screen='won'}else screen='lost';
+ function finish(){if(mine!==token)return;if(state.status==='won'){if(!committed){earned=award(profile,{number,mode,day:mode==='daily'?date:dayUTC(),stats:observation(state,observed,assists,undos)});committed=true;if(mode==='campaign')profile.lastLevel=unlocked(profile,levels.length);save();audio.effect(earned.chest?'chest':'success')}screen='won'}else{screen='lost';rewindSteps=lastGood()}
  update();if(earned?.coins&&!profile.settings.reducedMotion)ui.flyCoins?.();}
  // Wait for the final car to board, not the boat's long cinematic departure.
  // A loss points at the quay first: the car in the way gets a red sign, then the card explains it.
@@ -150,6 +153,7 @@ function onAction(action,value){
  case 'daily':if(dailyOpen())open(dailyNumber(),'daily');break;
  case 'next':if(mode==='daily'||number>=levels.length)changePage('home');else sail(number+1);break;
  case 'restart':open(number,mode,false);break;
+ case 'rewind':if(rewindSteps&&!committed){token++;loss=null;for(let k=0;k<rewindSteps;k++){state=snapshots.pop();commands.pop();observed.pop()}undos++;rewindSteps=0;screen='play';towPick=false;sync();save();update();}break;
  case 'undo':if(snapshots.length&&!committed){token++;loss=null;state=snapshots.pop();commands.pop();observed.pop();undos++;screen='play';towPick=false;sync();save();update();}break;
  case 'tow':if(!committed&&tows===0&&profile.coins>=assistCost(profile,'tow',tows)){token++;screen='play';towPick=true;ui.guide(null);update();ui.toast(t('Tap the car to lift. The cross cancels.','Klepni na auto, které chceš odtáhnout. Křížkem to zrušíš.'));}break;
  case 'cancelTow':towPick=false;scene.highlight([]);update();if(state.status==='lost')settle();break;
@@ -165,7 +169,7 @@ function onAction(action,value){
 const ui=createUI(hud,{onAction});
 function clearPress(){const p=press;press=null;if(p){try{canvas.releasePointerCapture(p.pointer)}catch{}}scene?.highlight?.([])}
 canvas.addEventListener('pointerdown',e=>{if(screen!=='play'||!state||state.status==='won'||(state.status==='lost'&&!towPick)||document.hidden||press||e.button>0)return;if(!towPick&&scene.inspectLockedShip?.(e.clientX,e.clientY)){e.preventDefault();audio.unlock();return}const id=scene.pick(e.clientX,e.clientY);if(id==null)return;audio.unlock();e.preventDefault();press={id,pointer:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);scene.highlight([id]);ui.guide(null);guideKey=''});
-canvas.addEventListener('pointerup',e=>{if(press?.pointer!==e.pointerId)return;const p=press;clearPress();if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<20)act(p.id)});
+canvas.addEventListener('pointerup',e=>{if(press?.pointer!==e.pointerId)return;const p=press;clearPress();if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<20){ui.tap(e.clientX,e.clientY);act(p.id)}});
 for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(press?.pointer===e.pointerId)clearPress()});
 // Esc leaves the portal's full screen, so it only closes windows; P pauses.
 window.addEventListener('keydown',e=>{if(e.key?.toLowerCase()==='p'&&['play','pause'].includes(screen)&&!e.repeat){e.preventDefault();onAction(screen==='play'?'pause':'resume');return}if(e.key==='Escape'){if(towPick)onAction('cancelTow');else if(screen==='play')return;else if(['pause','home','arrival'].includes(screen))onAction('resume');else onAction(['won','lost'].includes(screen)?'home':'back');return}if(screen==='arrival'&&[' ','Enter'].includes(e.key)&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();onAction('resume');return}if(e.target instanceof HTMLButtonElement||screen!=='play'||!state||!['playing','lost'].includes(state.status))return;

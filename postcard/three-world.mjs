@@ -209,7 +209,7 @@ const animated = []
   // signage on the original donor meshes, not replacement vehicles.
   const enamel={blue:'#2870ad',red:'#bd4146',green:'#477e55',yellow:'#a56b13',violet:'#82588f',turquoise:'#228680',alarm:'#d32f2a'};
   const symbolMaterial=(kind,color)=>cached('quay041/'+kind+'/'+color,()=>{
-    const a=document.createElement('canvas');a.width=a.height=160;const g=a.getContext('2d');const fill=enamel[color]||enamel.blue;
+    const a=document.createElement('canvas');a.width=a.height=160;const g=a.getContext('2d');const [tint,twin=0]=color.split(':'),fill=enamel[tint]||enamel.blue;
     g.lineJoin=g.lineCap='round';g.shadowColor='rgba(12,30,40,.44)';g.shadowBlur=5;g.shadowOffsetY=3;
     g.fillStyle=fill;g.strokeStyle='#fff5ce';g.lineWidth=7;
     if(kind==='ticket'){
@@ -229,6 +229,8 @@ const animated = []
         g.beginPath();g.roundRect(51,67,58,43,9);g.fill();g.fillStyle=fill;g.beginPath();g.arc(80,82,6,0,Math.PI*2);g.fill();g.fillRect(77,82,6,13);
       }
     }
+    // The second and third sign of the same kind and colour: one or two dots more than its brother.
+    if(+twin){g.shadowBlur=g.shadowOffsetY=0;for(let i=0;i<=+twin;i++){g.beginPath();g.arc(80+(i-twin/2)*24,kind==='ticket'?123:134,9.5,0,7);g.fillStyle='#fffae5';g.fill();g.lineWidth=4;g.strokeStyle=fill;g.stroke()}}
     const m=new THREE.CanvasTexture(a);m.colorSpace=THREE.SRGBColorSpace;
     return new THREE.SpriteMaterial({map:m,transparent:true,depthTest:false,depthWrite:false,toneMapped:false})
   });
@@ -240,12 +242,12 @@ const animated = []
       if(!mark){b.visible=false;b.userData.id=null;continue}
       const mat=symbolMaterial(mark.kind,mark.color);
       if(!b){b=o.signs[i]=new THREE.Sprite(mat);(boat?o.swim:o.tilt).add(b);b.renderOrder=10}
-      b.name='harbor-sign-'+mark.kind;Object.assign(b.userData,{markerKind:mark.kind,markerColor:mark.color,id:mark.id??null,size:boat?(mark.kind==='ticket'?.55:.61):marks.length>1?.44:.51});
+      b.name='harbor-sign-'+mark.kind;Object.assign(b.userData,{markerKind:mark.kind,markerColor:mark.color,id:mark.id??null,size:boat?(mark.kind==='ticket'?.55:.61):marks.length>1?.42:.47});
       b.visible=true;b.material=mat;
       if(boat&&mark.kind==='ticket')b.position.copy(SLOTS[Math.max(0,Math.min(3,mark.slot||0))]).add(new THREE.Vector3(0,.15,0));
       else if(boat)b.position.set(0,DECK+.52,STERN+.34);
-      else if(marks.length>1){b.position.set(0,.52,-.04);b.center.set(i?-.02:1.02,.5)} // side by side on the screen, whichever way the car points
-      else {b.position.set(-.12,.52,-.04);b.center.set(.5,.5)}
+      else if(marks.length>1){b.position.set(0,.36,-.02);b.center.set(i?-.02:1.02,.5)} // side by side on the screen, whichever way the car points
+      else {b.position.set(0,.36,-.02);b.center.set(.5,.5)}
       b.scale.setScalar(b.userData.size);
     }
     o.badge=o.signs[0]?.visible?o.signs[0]:null;
@@ -253,23 +255,23 @@ const animated = []
   // Ferry forecast pennants: no HUD laid across a real hull or the lighthouse.
   // The hull is a miniature painted side view on a mooring sign.
   // One dot of the path that leads from a key to its lock or from a ticket to its seat.
-  const dotMaterial=color=>cached('lesson070/'+color,()=>{const a=document.createElement('canvas');a.width=a.height=48;const g=a.getContext('2d');g.beginPath();g.arc(24,24,17,0,7);g.fillStyle=enamel[color]||enamel.blue;g.fill();g.lineWidth=6;g.strokeStyle='#fff5ce';g.stroke();
+  const dotMaterial=color=>cached('lesson070/'+color,()=>{const a=document.createElement('canvas');a.width=a.height=48;const g=a.getContext('2d');g.beginPath();g.arc(24,24,17,0,7);g.fillStyle=enamel[color.split(':')[0]]||enamel.blue;g.fill();g.lineWidth=6;g.strokeStyle='#fff5ce';g.stroke();
     const m=new THREE.CanvasTexture(a);m.colorSpace=THREE.SRGBColorSpace;return new THREE.SpriteMaterial({map:m,transparent:true,depthTest:false,depthWrite:false,toneMapped:false})});
-  const forecastMat=({color,lock,ticket})=>cached('forecast070/'+[color,lock,ticket].join(),()=>{
-    const a=document.createElement('canvas');a.width=160;a.height=112;const g=a.getContext('2d');g.lineJoin=g.lineCap='round';
-    g.fillStyle='rgba(16,54,70,.85)';g.strokeStyle='#e3d8b8';g.lineWidth=3;g.beginPath();g.roundRect(5,19,149,82,27);g.fill();g.stroke();
-    g.fillStyle='#fff1c8';g.beginPath();g.moveTo(20,37);g.lineTo(32,44);g.lineTo(20,51);g.closePath();g.fill();
-    g.strokeStyle='#173f4c';g.lineWidth=9;g.fillStyle='#fff4d8';
-    g.beginPath();g.moveTo(45,69);g.lineTo(58,36);g.lineTo(94,36);g.lineTo(98,58);g.lineTo(119,58);g.lineTo(121,73);g.closePath();g.fill();g.stroke();
-    g.fillStyle='#48859b';g.fillRect(65,44,12,11);g.fillRect(80,44,8,11);
-    g.strokeStyle='#fff5da';g.lineWidth=9;g.fillStyle=HEX[color]||'#48859b';g.beginPath();g.moveTo(17,68);g.lineTo(144,65);g.lineTo(127,90);g.lineTo(38,90);g.closePath();g.fill();g.stroke();g.strokeStyle='#1d4554';g.lineWidth=3;g.stroke();
-    // What the player has to plan for: a lock and a reserved seat in their own colours, as on the ferry itself.
-    const mark=(kind,tint,x)=>{const im=symbolMaterial(kind,tint).map?.image;if(im)g.drawImage(im,x,0,58,58)};
-    if(lock)mark('lock',lock,102);if(ticket)mark('ticket',ticket,lock?52:102);
-    const tex=new THREE.CanvasTexture(a);tex.colorSpace=THREE.SRGBColorSpace;return new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false,toneMapped:false});
+  // The ferries that wait their turn, nearest first: colour, seats, lock and reserved seats, as on the ferry itself.
+  const forecastMat=({color,seats,lock,tickets})=>cached('forecast080/'+[color,seats,lock,tickets].join(),()=>{
+    const a=document.createElement('canvas');a.width=288;a.height=176;const g=a.getContext('2d');g.lineJoin=g.lineCap='round';
+    g.fillStyle='rgba(13,46,62,.88)';g.strokeStyle='#efe2ba';g.lineWidth=5;g.beginPath();g.roundRect(5,5,278,166,34);g.fill();g.stroke();
+    // hull with its bridge at the bow, painted in the ferry's colour
+    g.lineWidth=7;g.strokeStyle='#fff6dc';g.fillStyle=HEX[color]||'#48859b';g.beginPath();g.moveTo(24,98);g.lineTo(262,98);g.lineTo(238,150);g.quadraticCurveTo(234,156,226,156);g.lineTo(58,156);g.quadraticCurveTo(48,156,43,147);g.closePath();g.fill();g.stroke();
+    g.fillStyle='#fff4d8';g.beginPath();g.roundRect(26,48,44,48,7);g.fill();g.fillStyle='#48859b';g.fillRect(33,57,13,14);g.fillRect(50,57,13,14);
+    // one white car on deck for every seat
+    const n=Math.max(1,Math.min(4,seats||1)),step=n>3?43:47;for(let i=0;i<n;i++){const x=88+i*step;g.fillStyle='#fffdf2';g.beginPath();g.moveTo(x,94);g.lineTo(x,79);g.lineTo(x+7,77);g.lineTo(x+12,64);g.lineTo(x+26,64);g.lineTo(x+31,77);g.lineTo(x+38,80);g.lineTo(x+38,94);g.closePath();g.fill();g.fillStyle='#1c4655';g.beginPath();g.arc(x+10,94,5.5,0,7);g.arc(x+28,94,5.5,0,7);g.fill()}
+    const mark=(kind,tint,x)=>{const im=symbolMaterial(kind,tint).map?.image;if(im)g.drawImage(im,x,96,74,74)};
+    const marks=[...(lock?[['lock',lock]]:[]),...tickets.slice(0,lock?2:3).map(t=>['ticket',t])];marks.forEach(([k,t],i)=>mark(k,t,144-marks.length*37+i*74));
+    const tex=new THREE.CanvasTexture(a);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;return new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false,toneMapped:false});
   });
-  const previews=[0,1].map(d=>[0,1].map(i=>{const o=new THREE.Sprite();o.name='next-ferry-'+d+'-'+i;const p=P(d?840:148,559-i*58);o.position.copy(p);o.position.y=.08;o.scale.set(i?.56:.70,i?.39:.49,1);o.renderOrder=9;o.visible=false;scene.add(o);return o}));
-  const forecast=(d,colors)=>{for(const [i,o] of previews[d].entries()){o.visible=!!colors[i];if(o.visible){o.material=forecastMat(colors[i]);o.userData.color=colors[i].color}}};
+  const previews=[0,1].map(d=>[0,1,2].map(i=>{const o=new THREE.Sprite(),k=[1.02,.86,.78][i];o.name='next-ferry-'+d+'-'+i;const p=P(d?838:80,552-[0,138,256][i]);o.position.copy(p);o.position.y=.08;o.scale.set(k,k*176/288,1);o.renderOrder=9-i;o.visible=false;scene.add(o);return o}));
+  const forecast=(d,ferries)=>{for(const [i,o] of previews[d].entries()){o.visible=!!ferries[i];if(o.visible){o.material=forecastMat(ferries[i]);o.userData.color=ferries[i].color}}};
   // Empty circulation aisles: subtle diagonal paint only, never a waiting-bay sign.
   const hatch=document.createElement('canvas');hatch.width=hatch.height=192;const h=hatch.getContext('2d');
   h.strokeStyle='rgba(255,244,215,.24)';h.lineWidth=3;h.beginPath();for(let x=-160;x<344;x+=32){h.moveTo(x,178);h.lineTo(x+95,15)}h.stroke();

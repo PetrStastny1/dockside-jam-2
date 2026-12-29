@@ -106,3 +106,13 @@ In a window wider than the game the town is one panorama over the whole width, a
 ## 0.7.3 — a real first harbour on computers
 
 The owner saw at once that the first quay was mirrored on a wide screen. It has its own wide picture now: open sea to the horizon, a quiet coast, the lighthouse out at sea and asphalt without an edge around the game (`home-wide.webp`). Sea and quay of all 25 harbours are laid from unmirrored pieces cut where they differ least. Phones are unchanged.
+
+## 0.8.0 — a bigger quay and the whole queue of ferries
+
+Answers to the second independent review (0.7.2):
+
+- On computers (window wider than 5:4) the quay is 28 % bigger; undo, restart, menu and tools stand beside the cars, name and coins in the corners.
+- Every waiting ferry of both berths is on screen for free, with its seats, lock and reserved seats. "Lookout" left the shop; whoever bought it gets the 72 coins back.
+- Keys and tickets sit on the roof of their own car and have its colour. Two of a kind and colour differ by the dots under the picture.
+- After a loss one button goes back to the last position that can still be won.
+- An extra bay costs 10 coins (6 with the permit), the daily puzzle pays 20. The chest counts 0–5, the sea chart opens at the current level, the name in the game is the one from the covers, a tap leaves a ring.

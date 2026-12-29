@@ -41,7 +41,7 @@ function convoyStart(jobs,drive,limit,notBefore){
 }
 export class HarborScene {
  constructor(canvas,{harbour='home'}={}){
-  this.forecastDepth=1;this.canvas=canvas;this.clock=0;this.last=null;this.yieldJobs=[];this.jobs=[];this.boatJobs=[];this.arrivals=new Map();
+  this.canvas=canvas;this.clock=0;this.last=null;this.yieldJobs=[];this.jobs=[];this.boatJobs=[];this.arrivals=new Map();
   this.cars=new Map();this.ferries=new Map();this.plan=new Map();this.boatPlan=[null,null];
   this.events=[];this.roadBarrier=0;this.tail=this.roadTail=this.seaTail=0;this.berthReady=new Map();this.lastUse=new Map();this.visualDelivered=0;this.visualBonuses=0;this.reduced=false;this.reach=[];this.select=[];
   this.ready=createWorld(canvas,{harbour}).then(world=>{
@@ -101,9 +101,8 @@ export class HarborScene {
   this.bump={c,blocker:this.cars.get(blockerId),until:this.clock+.62};this.emit('blocked');
  }
  setCosmetics(value={}){this.cosmetics={...value};if(this.world)this.refreshMarks()}
- setForecastDepth(n){this.forecastDepth=n>=2?2:1;if(this.world&&this.state)this.refreshForecast()}
  refreshForecast(){const s=this.state;if(!s)return;for(let d=0;d<2;d++){
-  const index=this.visualIndex?.[d]??s.boats[d]?.index;this.world.forecast?.(d,index==null?[]:(s.ferries[d]||[]).slice(index+1,index+1+this.forecastDepth).map(b=>({color:b.color,lock:b.releaseBy&&!s.relays?.includes(b.releaseBy)?this.signs.get(b.releaseBy)?.color:null,ticket:this.signs.get(b.manifest?.find(id=>id&&this.signs.has(id)))?.color??null})));
+  const index=this.visualIndex?.[d]??s.boats[d]?.index;this.world.forecast?.(d,index==null?[]:(s.ferries[d]||[]).slice(index+1,index+4).map(b=>({color:b.color,seats:b.capacity,lock:b.releaseBy&&!s.relays?.includes(b.releaseBy)?this.signs.get(b.releaseBy)?.color:null,tickets:(b.manifest||[]).filter(id=>id&&this.signs.has(id)).map(id=>this.signs.get(id).color)})));
  }}
  rampFloor(f,t){const id=f.userData.spec?.releaseBy;if(!id)return 0;
   if(!this.visualRelays.has(id))return 1;const a=this.unlockAt?.get(id);return a==null?0:1-smooth((t-a)/RAMP_OPEN);
@@ -162,9 +161,10 @@ export class HarborScene {
  setState(s,level=null,physicalSlots=null){
   const w=this.world;this.yieldJobs=[];this.jobs=[];this.boatJobs=[];this.events=[];this.arrivals=new Map();this.roadBarrier=this.clock;this.tail=this.roadTail=this.seaTail=this.clock;this.lanes=[this.clock,this.clock];this.apronUse=[this.clock,this.clock];this.berthReady.clear();this.lastUse.clear();this.plan.clear();this.select=[];this.reach=[];this.state=s;this.bump=null;this.markIds=[...new Set([...(s.pilots||[]),...(s.tickets||[])])];this.visualRelays=new Set(s.relays||[]);this.introAt=this.clock;this.headId=s.waitingPolicy==='fifo'?s.waiting[0]?.id:null;
   w.chapter041=true;w.forward043=true;this.unlockAt=new Map();this.pilotBoardAt=new Map();this.focusPilot=null;this.alert=null;this.lossGlow=null;
-  this.visualIndex=s.boats.map(b=>b?.index??null);this.signs=new Map();const colors=['blue','red','green','yellow','violet','turquoise'],used=new Set();
+  this.visualIndex=s.boats.map(b=>b?.index??null);this.signs=new Map();const same=new Map();
   for(const id of this.markIds){let color=(level?.cars||s.cars).find(c=>c.id===id)?.color||s.waiting.find(c=>c.id===id)?.color;
-   if(!color||used.has(color))color=colors.find(c=>!used.has(c))||'blue';used.add(color);
+   // A sign has the colour of the car that carries it. Two of a kind and colour differ by the dots under the picture (color:1, color:2).
+   const kind=(s.pilots?.includes(id)?'key':'ticket')+(color||='blue'),n=same.get(kind)||0;same.set(kind,n+1);if(n)color+=':'+n;
    this.signs.set(id,{key:!!s.pilots?.includes(id),ticket:!!s.tickets?.includes(id),color});
   }
   this.demo=s.moves===0?(level?.demo??s.demo):null;this.demoCar=level?.demoCar??s.demoCar??(this.demo==='lock'?s.pilots[0]:this.demo==='ticket'?s.tickets[0]:null);
