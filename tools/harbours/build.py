@@ -64,4 +64,16 @@ for n in ONLY or sorted(EDGE):
 home=read(os.path.join(OUT,'../scene3d/plate.webp')); save(cv2.resize(home[40:440,0:600],(360,240),interpolation=cv2.INTER_AREA),f'{OUT}/home-card.webp',80)
 # The first quay beside the game on wide screens: the same enlargement as `enlarged` and `wall` in three-world.mjs.
 Z=1.225; big=cv2.resize(home,None,fx=Z*.9,fy=Z,interpolation=cv2.INTER_LANCZOS4); x=(big.shape[1]-1080)//2; p=big[:1920,x:x+1080].astype(np.float32)
-t=np.clip((np.arange(1920)-1612)/40,0,1); t=(t*t*(3-2*t))[:,None,None]; save(np.clip(p*(1-t)+home.astype(np.float32)*t,0,255).astype(np.uint8),f'{OUT}/home-side.webp',80)
+t=np.clip((np.arange(1920)-1612)/40,0,1); t=(t*t*(3-2*t))[:,None,None]; p=np.clip(p*(1-t)+home.astype(np.float32)*t,0,255).astype(np.uint8)
+# Mirrored at the edge of the game, so the house and the lighthouse are whole; farther out only sea and quay go on,
+# laid from different pieces of the same painting with soft joints (a plain mirror looks like a kaleidoscope).
+def beyond(first,pieces,W=1800,J=120):
+    row=first.astype(np.float32)
+    for x0,x1,flip in pieces:
+        n=p[:,x0:x1].astype(np.float32); n=n[:,::-1] if flip else n
+        k=np.linspace(0,1,J); k=(k*k*(3-2*k))[None,:,None]; row=np.hstack([row[:,:-J],row[:,-J:]*(1-k)+n[:,:J]*k,n[:,J:]])
+        if row.shape[1]>=W: return np.clip(row[:,:W],0,255).astype(np.uint8)
+    raise SystemExit('too few pieces')
+left=beyond(p[:,0:640],[(300,780,False),(320,770,True),(300,760,False),(310,780,True)])[:,::-1]
+right=beyond(p[:,440:1080][:,::-1],[(300,780,True),(330,780,False),(300,750,True),(300,780,False)])
+for name,im in (('home-side',left),('home-side2',right)): save(cv2.resize(im,(900,960),interpolation=cv2.INTER_AREA),f'{OUT}/{name}.webp',80)

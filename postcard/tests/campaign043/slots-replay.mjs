@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';import fs from 'node:fs';import {createH
 import {initial,dispatch,tow,legalMoves,extraBay} from '../../rework-core.mjs';
 import {levels} from '../../rework-levels.mjs';
 import {chooseWaitingSlot,restoreWaitingSlots,openWaitingSlots,replayWaitingSlots,slotDock} from '../../waiting-slots.mjs';
+const fixedBays=JSON.parse(fs.readFileSync(new URL('../../open-bays060.json',import.meta.url)));
+// 0.6.0 keeps the same bays open instead of one side per ferry, so crossing over is allowed there; its routes are proved in tests/campaign050/verify.mjs and verify-forward.mjs.
 const permitted=process.argv.includes('--permitted'),assisted=permitted||process.argv.includes('--helpers'), report=process.env.QA_REPLAY_REPORT;
 const {canLift,canBuyBay}=permitted?await import('../../three-tow-policy.mjs'):{};
 const files=['rework-levels.mjs','waiting-slots.mjs',...(permitted?['three-tow-043.json']:[])];
@@ -28,7 +30,7 @@ for(const l of levels.slice(0,20)){
     const r=(cmd.kind==='tow'?tow:dispatch)(s,cmd.id);if(!r.ok)continue;rec.commands++;
     const mm=new Map(m);let ok=true;
     for(const e of r.events){if(e.type==='wait'){const i=chooseWaitingSlot(s,e,mm);if(i<0){rec.failedAllocations++;if(rec.exampleFailures.length<2)rec.exampleFailures.push({path:[...path,cmd],e});ok=false;break;}mm.set(e.id,i);}
-      else if(e.type==='board'&&e.source!=='convoy'){const i=mm.get(e.id);assert.notEqual(i,undefined);if(i===2)rec.boughtBayBoardings++;else if(slotDock(i)!==e.dock)rec.crossDockBoardings++;mm.delete(e.id);}}
+      else if(e.type==='board'&&e.source!=='convoy'){const i=mm.get(e.id);assert.notEqual(i,undefined);if(fixedBays[l.id]);else if(i===2)rec.boughtBayBoardings++;else if(slotDock(i)!==e.dock)rec.crossDockBoardings++;mm.delete(e.id);}}
     if(ok)pending.push([r.after,mm,[...path,cmd],lift]);
    }
  }

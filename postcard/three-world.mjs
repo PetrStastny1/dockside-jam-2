@@ -250,7 +250,10 @@ const animated = []
   };
   // Ferry forecast pennants: no HUD laid across a real hull or the lighthouse.
   // The hull is a miniature painted side view on a mooring sign.
-  const forecastMat=color=>cached('forecast041/'+color,()=>{
+  // One dot of the path that leads from a key to its lock or from a ticket to its seat.
+  const dotMaterial=color=>cached('lesson070/'+color,()=>{const a=document.createElement('canvas');a.width=a.height=48;const g=a.getContext('2d');g.beginPath();g.arc(24,24,17,0,7);g.fillStyle=enamel[color]||enamel.blue;g.fill();g.lineWidth=6;g.strokeStyle='#fff5ce';g.stroke();
+    const m=new THREE.CanvasTexture(a);m.colorSpace=THREE.SRGBColorSpace;return new THREE.SpriteMaterial({map:m,transparent:true,depthTest:false,depthWrite:false,toneMapped:false})});
+  const forecastMat=({color,lock,ticket})=>cached('forecast070/'+[color,lock,ticket].join(),()=>{
     const a=document.createElement('canvas');a.width=160;a.height=112;const g=a.getContext('2d');g.lineJoin=g.lineCap='round';
     g.fillStyle='rgba(16,54,70,.85)';g.strokeStyle='#e3d8b8';g.lineWidth=3;g.beginPath();g.roundRect(5,19,149,82,27);g.fill();g.stroke();
     g.fillStyle='#fff1c8';g.beginPath();g.moveTo(20,37);g.lineTo(32,44);g.lineTo(20,51);g.closePath();g.fill();
@@ -258,10 +261,13 @@ const animated = []
     g.beginPath();g.moveTo(45,69);g.lineTo(58,36);g.lineTo(94,36);g.lineTo(98,58);g.lineTo(119,58);g.lineTo(121,73);g.closePath();g.fill();g.stroke();
     g.fillStyle='#48859b';g.fillRect(65,44,12,11);g.fillRect(80,44,8,11);
     g.strokeStyle='#fff5da';g.lineWidth=9;g.fillStyle=HEX[color]||'#48859b';g.beginPath();g.moveTo(17,68);g.lineTo(144,65);g.lineTo(127,90);g.lineTo(38,90);g.closePath();g.fill();g.stroke();g.strokeStyle='#1d4554';g.lineWidth=3;g.stroke();
+    // What the player has to plan for: a lock and a reserved seat in their own colours, as on the ferry itself.
+    const mark=(kind,tint,x)=>{const im=symbolMaterial(kind,tint).map?.image;if(im)g.drawImage(im,x,0,58,58)};
+    if(lock)mark('lock',lock,102);if(ticket)mark('ticket',ticket,lock?52:102);
     const tex=new THREE.CanvasTexture(a);tex.colorSpace=THREE.SRGBColorSpace;return new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,depthTest:false,toneMapped:false});
   });
   const previews=[0,1].map(d=>[0,1].map(i=>{const o=new THREE.Sprite();o.name='next-ferry-'+d+'-'+i;const p=P(d?840:148,559-i*58);o.position.copy(p);o.position.y=.08;o.scale.set(i?.56:.70,i?.39:.49,1);o.renderOrder=9;o.visible=false;scene.add(o);return o}));
-  const forecast=(d,colors)=>{for(const [i,o] of previews[d].entries()){o.visible=!!colors[i];if(o.visible){o.material=forecastMat(colors[i]);o.userData.color=colors[i]}}};
+  const forecast=(d,colors)=>{for(const [i,o] of previews[d].entries()){o.visible=!!colors[i];if(o.visible){o.material=forecastMat(colors[i]);o.userData.color=colors[i].color}}};
   // Empty circulation aisles: subtle diagonal paint only, never a waiting-bay sign.
   const hatch=document.createElement('canvas');hatch.width=hatch.height=192;const h=hatch.getContext('2d');
   h.strokeStyle='rgba(255,244,215,.24)';h.lineWidth=3;h.beginPath();for(let x=-160;x<344;x+=32){h.moveTo(x,178);h.lineTo(x+95,15)}h.stroke();
@@ -341,6 +347,6 @@ const animated = []
   dressPaint();
   // The point on the water under the painted horizon, where ferries appear and vanish.
   const farOf=id=>{const y=(HORIZON[id]??40)+16,v=new THREE.Vector3(0,1-2*y/H,.5).unproject(camera).sub(camera.position);return camera.position.z+(WATER-camera.position.y)/v.y*v.z};
-  return {get far(){return farOf(harbourId)},setHarbour,preloadHarbour,get harbour(){return harbourId},symbolMaterial,forecast,setClosedCells,previews,hatches,setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
+  return {get far(){return farOf(harbourId)},setHarbour,preloadHarbour,get harbour(){return harbourId},symbolMaterial,dotMaterial,forecast,setClosedCells,previews,hatches,setCapacity,setHeadingArrow,markCar,markBoat,THREE,scene,camera,renderer,P,EDGE,WATER,DECK,STERN,RAMP,RAMP_FOOT,LEN,SLOTS,A,B,OUT,car,ferry,lift,sail,height,board,bob,
     get seaMask(){return seaUniform.value.image}, viewport, resize, render(t){for(const update of animated)update(t);renderer.render(scene,camera)}};
 }

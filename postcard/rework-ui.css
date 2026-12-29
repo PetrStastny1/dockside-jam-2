@@ -302,3 +302,23 @@
 #game progress::-webkit-progress-value{background:linear-gradient(90deg,#2f8b9b,#1d6b80);border-radius:99px}
 #game progress::-moz-progress-bar{background:#278290;border-radius:99px}
 #game .dj2-shade:is([data-screen=won],[data-screen=lost]) .dj2-close{z-index:2}
+
+/* 0.7.0: tools that say why they are off, the star goal during play, notes over the open sea. */
+#game .dj2-cta:disabled{opacity:1;background:#e4d7bb;border:1px dashed #b7a57f;box-shadow:none;color:#85795f;cursor:default}
+#game .dj2-cta:disabled svg{opacity:.55}
+#game .dj2-cta small{display:block;margin-top:2px;font:600 11px/1.2 system-ui,sans-serif;color:#8a4b32}
+#game .dj6-goal{position:absolute;left:6%;top:100%;margin-top:.7cqw;display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 5px;border-radius:99px;background:#133e52d9;color:#fff4d3;font:700 11px/1.45 system-ui,sans-serif;text-shadow:none;white-space:nowrap}
+#game .dj6-goal[hidden]{display:none}
+#game .dj6-goal i{font-style:normal;color:#ffd257;font-size:13px;line-height:1}
+#game .dj6-goal b{font-weight:700}
+#game .dj6-goal.lost{background:#4b5a60cc;color:#d5d9d6}
+#game .dj6-goal.lost i{color:#a9b0ad;animation:dj6-drop .5s ease-in}
+@keyframes dj6-drop{0%{transform:none;color:#ffd257}45%{transform:translateY(-5px) rotate(-18deg);color:#ffd257}100%{transform:none}}
+#game .dj2-toast{top:20.5%;left:50%;max-width:86%;transform:translate(-50%,-50%)}
+#game .dj6-tile{display:grid;place-items:center;width:100%;height:100%;min-height:56px;border-radius:9px;background:linear-gradient(160deg,#2f7385,#174f63);color:#ffe9b4}
+#game .dj6-tile svg{width:34px;height:34px}
+/* Only the keyboard needs a ring around the focused button. */
+.dj2-shell:is([data-input=touch],[data-input=mouse]) button:focus-visible{outline:none;box-shadow:revert-layer}
+@media(max-height:620px){#game .dj2-shade[data-screen=won] .dj5-chest svg{width:62px;height:47px}#game .dj2-shade[data-screen=won] .dj5-chest{margin:0 auto;font-size:13px}#game .dj2-shade[data-screen=won] .dj5-chest~.dj2-scores,#game .dj2-shade[data-screen=won] .dj2-flourish{display:none}}
+#game .dj6-goal em{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:3px;background:#fff4d3;color:#1d5468;font:800 10px/1 system-ui,sans-serif}
+#game .dj6-goal.lost em{background:#d5d9d6;color:#4b5a60}

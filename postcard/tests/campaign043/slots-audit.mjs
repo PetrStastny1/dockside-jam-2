@@ -5,6 +5,8 @@ import {initial,legalMoves,dispatch} from '../../rework-core.mjs';
 import {openWaitingSlots,chooseWaitingSlot,restoreWaitingSlots,slotDock,preferredDock} from '../../waiting-slots.mjs';
 import {levels} from '../../rework-levels.mjs';
 import fs from 'node:fs';import {pathToFileURL} from 'node:url';
+const fixedBays=JSON.parse(fs.readFileSync(new URL('../../open-bays060.json',import.meta.url)));
+// 0.6.0 keeps the same bays open instead of one side per ferry, so crossing over is allowed there; its routes are proved in tests/campaign050/verify.mjs and verify-forward.mjs.
 export function auditSlots(level,{onEvent=null,includeRestores=true,stopEarly=false}={}){
  const init=initial(level);if(level.waitingLayout)init.waitingLayout=[...level.waitingLayout];const seen=new Set(),pending=[[init,new Map(),[]]],failures=new Map();
  let edges=0,waitEvents=0,autoEvents=0,win=0,lost=0,restoreAlternatives=0;
@@ -19,7 +21,7 @@ export function auditSlots(level,{onEvent=null,includeRestores=true,stopEarly=fa
    for(const e of r.events){
     onEvent?.({s,r,event:e,level,physical:new Map(mm)});
     if(e.type==='wait'){waitEvents++;const slot=chooseWaitingSlot(s,e,mm);if(slot<0){add('wrong-side-overflow',s,p,{id:e.id,forecast:preferredDock(s,e),occupied:[...mm]});ok=false;break;}mm.set(e.id,slot);}
-    else if(e.type==='board'&&e.source!=='convoy'){autoEvents++;if(!mm.has(e.id)||slotDock(mm.get(e.id))!==e.dock){add('wrong-side-board',s,p,{id:e.id,slot:mm.get(e.id),dock:e.dock});ok=false;break;}mm.delete(e.id);}
+    else if(e.type==='board'&&e.source!=='convoy'){autoEvents++;if(!mm.has(e.id)||!fixedBays[level.id]&&slotDock(mm.get(e.id))!==e.dock){add('wrong-side-board',s,p,{id:e.id,slot:mm.get(e.id),dock:e.dock});ok=false;break;}mm.delete(e.id);}
    }
    if(stopEarly&&failures.size)return {pass:false,level:level.number,failures:[...failures.values()],states:seen.size,edges};
    if(ok)pending.push([r.after,mm,p]);

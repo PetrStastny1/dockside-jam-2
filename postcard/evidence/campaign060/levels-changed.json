@@ -1,0 +1,190 @@
+[
+ {
+  "level": 3,
+  "name": "The bell pilot",
+  "beforeCapacity": 4,
+  "beforeRandom": 100,
+  "beforeCareful": 100,
+  "beforeTraps": 0,
+  "beforeGoal": 0,
+  "afterCapacity": 3,
+  "afterRandom": 85.2,
+  "afterCareful": 100,
+  "afterTraps": 2,
+  "afterGoal": 0,
+  "changes": [
+   "míst 4→3",
+   "lodivod c3_0",
+   "swap c3_1/c1_2"
+  ]
+ },
+ {
+  "level": 4,
+  "name": "Borrowed berth",
+  "beforeCapacity": 4,
+  "beforeRandom": 89.4,
+  "beforeCareful": 99.8,
+  "beforeTraps": 1,
+  "beforeGoal": 1,
+  "afterCapacity": 3,
+  "afterRandom": 78.7,
+  "afterCareful": 96.8,
+  "afterTraps": 1,
+  "afterGoal": 1,
+  "changes": [
+   "míst 4→3",
+   "swap c3_1/c1_0"
+  ]
+ },
+ {
+  "level": 5,
+  "name": "A seat with your flag",
+  "beforeCapacity": 4,
+  "beforeRandom": 100,
+  "beforeCareful": 100,
+  "beforeTraps": 0,
+  "beforeGoal": 0,
+  "afterCapacity": 2,
+  "afterRandom": 80.6,
+  "afterCareful": 99,
+  "afterTraps": 2,
+  "afterGoal": 1,
+  "changes": [
+   "loď P1↔2",
+   "swap c1_1/c3_2",
+   "swap c0_1/c2_2"
+  ]
+ },
+ {
+  "level": 6,
+  "name": "The reserved crossing",
+  "beforeCapacity": 4,
+  "beforeRandom": 95.8,
+  "beforeCareful": 99.7,
+  "beforeTraps": 0,
+  "beforeGoal": 1,
+  "afterCapacity": 2,
+  "afterRandom": 71.2,
+  "afterCareful": 95.8,
+  "afterTraps": 3,
+  "afterGoal": 2,
+  "changes": [
+   "míst 4→2",
+   "swap c2_2/c3_1",
+   "loď P1↔2",
+   "c2_1 N→E"
+  ]
+ },
+ {
+  "level": 7,
+  "name": "The olive turn",
+  "beforeCapacity": 3,
+  "beforeRandom": 100,
+  "beforeCareful": 100,
+  "beforeTraps": 0,
+  "beforeGoal": 1,
+  "afterCapacity": 2,
+  "afterRandom": 65.6,
+  "afterCareful": 92.4,
+  "afterTraps": 4,
+  "afterGoal": 2,
+  "changes": [
+   "míst 3→2",
+   "c1_0 E→W",
+   "swap c0_0/c1_0"
+  ]
+ },
+ {
+  "level": 8,
+  "name": "Leave a gap",
+  "beforeCapacity": 3,
+  "beforeRandom": 87.4,
+  "beforeCareful": 100,
+  "beforeTraps": 2,
+  "beforeGoal": 0,
+  "afterCapacity": 2,
+  "afterRandom": 61.2,
+  "afterCareful": 99.2,
+  "afterTraps": 3,
+  "afterGoal": 2,
+  "changes": [
+   "míst 3→2",
+   "loď L1↔2"
+  ]
+ },
+ {
+  "level": 9,
+  "name": "Two whistles",
+  "beforeCapacity": 3,
+  "beforeRandom": 78.7,
+  "beforeCareful": 90,
+  "beforeTraps": 4,
+  "beforeGoal": 2,
+  "afterCapacity": 3,
+  "afterRandom": 55.6,
+  "afterCareful": 90.1,
+  "afterTraps": 3,
+  "afterGoal": 2,
+  "changes": [
+   "c1_0 N→E",
+   "c0_1 N→E",
+   "c1_1 E→N"
+  ]
+ },
+ {
+  "level": 11,
+  "name": "Second sailing",
+  "beforeCapacity": 3,
+  "beforeRandom": 44,
+  "beforeCareful": 99,
+  "beforeTraps": 3,
+  "beforeGoal": 1,
+  "afterCapacity": 3,
+  "afterRandom": 45.4,
+  "afterCareful": 99.8,
+  "afterTraps": 3,
+  "afterGoal": 1,
+  "changes": [
+   "c2_1 E→W",
+   "swap c2_0/c3_1"
+  ]
+ },
+ {
+  "level": 12,
+  "name": "Lemon crates",
+  "beforeCapacity": 3,
+  "beforeRandom": 50,
+  "beforeCareful": 98.2,
+  "beforeTraps": 3,
+  "beforeGoal": 2,
+  "afterCapacity": 3,
+  "afterRandom": 43.1,
+  "afterCareful": 97.5,
+  "afterTraps": 4,
+  "afterGoal": 2,
+  "changes": [
+   "swap c2_2/c1_2",
+   "c3_0 W→N",
+   "c1_0 E→N"
+  ]
+ },
+ {
+  "level": 14,
+  "name": "Long way round",
+  "beforeCapacity": 3,
+  "beforeRandom": 50,
+  "beforeCareful": 50,
+  "beforeTraps": 3,
+  "beforeGoal": 2,
+  "afterCapacity": 2,
+  "afterRandom": 41.7,
+  "afterCareful": 91.4,
+  "afterTraps": 4,
+  "afterGoal": 1,
+  "changes": [
+   "míst 3→2",
+   "swap c0_0/c3_1",
+   "loď L1↔2"
+  ]
+ }
+]

@@ -83,3 +83,16 @@ A cross (and Esc) on both cards leads to the harbour office. The postcard of a n
 ## 0.6.0 — a lower camera
 
 The owner found the ferries flat and in the way of the towns. The camera is lower (36° instead of 52°): ferries stand in the water, the whole town stays visible and a ferry sails to the painted horizon until it is a dot. Paintings, sea masks and desktop sides are rebuilt for the new view (`tools/harbours/build.py`). The planned courses, times, routes and rules are unchanged; only what is drawn is (`seenVoyage` in `voyage044.mjs`, checked by `tests/campaign060/voyage.test.mjs`).
+
+## 0.7.0 — lessons that show, levels that matter from the third on
+
+Answers to an independent review of 0.5.2:
+
+- Levels 3–9, 11, 12 and 14 are new: a player who taps at random now loses some of them (won at random 100 → 85 % in level 3, 100 → 66 % in level 7), a careful player still wins 90 % and more. Before and after for each level: `evidence/campaign060/levels-changed.json`.
+- The first key (level 3) and the first ticket (level 5) are shown by a dotted path from the car to the ferry, a travelling sign and a ring on the car to tap. The small ferry that waits its turn carries its lock and ticket too.
+- The limit for the third star is on screen during play (★ P 1/2: one car has waited, two may).
+- 158 of 160 boards keep the same open waiting bays from the first car to the last (`open-bays060.json`), so an extra bay can be opened in every level. A tool that cannot be used is grey and says why.
+- The first quay continues on wide screens as one painting: one house, one lighthouse, open sea beyond.
+- Pause leads to the harbour office and switches music; P pauses and Esc only closes windows, because Esc leaves the portal's full screen.
+
+Rules, routes and saves are unchanged. The generators of the new levels are in `tests/campaign070/made-with/`.

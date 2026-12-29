@@ -1,0 +1,16 @@
+import fs from 'node:fs'
+const R='/home/claude/dockside-crazygames/postcard/',J=f=>JSON.parse(fs.readFileSync(R+f)),W=(f,o)=>fs.writeFileSync(R+f,JSON.stringify(o))
+const {levels}=await import(R+'rework-levels.mjs'),{dailyLevels}=await import(R+'daily-levels.mjs'),{starGoals}=await import(R+'star-goals.mjs'),{evaluate}=await import(R+'tests/campaign04/model.mjs'),core=await import(R+'rework-core.mjs')
+const early=JSON.parse(fs.readFileSync('/tmp/w050/early.json')),fixed=JSON.parse(fs.readFileSync('/tmp/w050/fixed.json')),rows=[]
+const minWaits=l=>{const memo=new Map(),dp=s=>{if(s.status!=='playing')return s.status==='won'?0:Infinity;const k=core.key(s);if(memo.has(k))return memo.get(k);let b=Infinity;for(const m of core.legalMoves(s)){const r=core.dispatch(s,m);b=Math.min(b,Number(r.destinations[0].type==='wait')+dp(r.after))}memo.set(k,b);return b};return dp(core.initial(l))}
+const goals={...starGoals},alloc=J('waiting-allocator045.json'),restore=J('waiting-restore045.json'),towp=J('three-tow-policy.json'),help=J('three-tow-043.json'),open={}
+const next=levels.map(l=>{const b=early[l.number];if(!b)return l;const L={...l,cars:b.level.cars,ferries:b.level.ferries,waitingCapacity:b.level.waitingCapacity,revision:'0.6.0'},v=evaluate(L,{trace:true});L.tutorialCar=v.solution[0]
+ const pilots=L.ferries.flat().map(f=>f.releaseBy).filter(Boolean),tickets=L.ferries.flat().flatMap(f=>f.manifest||[]).filter(Boolean);if(L.demo==='lock')L.demoCar=pilots[0];if(L.demo==='ticket')L.demoCar=tickets[0]
+ const g=minWaits(L);rows.push({level:l.number,name:l.name.en,beforeCapacity:l.waitingCapacity,beforeRandom:+(100*b.before.random).toFixed(1),beforeCareful:+(100*b.before.cautious).toFixed(1),beforeTraps:b.before.traps,beforeGoal:starGoals[l.id],afterCapacity:L.waitingCapacity,afterRandom:+(100*v.random).toFixed(1),afterCareful:+(100*v.cautious).toFixed(1),afterTraps:v.traps,afterGoal:g,changes:b.changes});goals[l.id]=g
+ fixed[l.id]={...b,denied:0};return L})
+let n=0,kept=[];for(const l of [...next,...dailyLevels]){const f=fixed[l.id];if(!f||f.denied>30){kept.push(l.number);continue}n++;open[l.id]=f.open.join('')+(f.spare==null?'':'+'+f.spare);alloc[l.id]=f.overrides;help[l.id]={deny:true,keys:f.deny||{}};delete towp[l.id];delete restore[l.id]}
+fs.writeFileSync(R+'rework-levels.mjs','// Stable campaign IDs. 0.5.0: one waiting rule everywhere, 38 of the levels 51–100 rebalanced for it. 0.6.0: levels 3–9, 11, 12 and 14 can be lost earlier.\nexport const levels='+JSON.stringify(next)+';\nexport const LEVELS=levels;\nexport default levels;\n')
+fs.writeFileSync(R+'star-goals.mjs','// Fewest cars that must wait in a clean win; exact, re-proved by tests/campaign050/verify.mjs.\nexport const starGoals='+JSON.stringify(goals)+';\n')
+fs.writeFileSync(R+'open-bays060.json',JSON.stringify(open).replace(/","/g,'",\n"')+'\n');W('waiting-allocator045.json',alloc);W('waiting-restore045.json',restore);W('three-tow-policy.json',towp);W('three-tow-043.json',help)
+fs.mkdirSync(R+'evidence/campaign060',{recursive:true});fs.writeFileSync(R+'evidence/campaign060/levels-changed.json',JSON.stringify(rows,null,1))
+for(const r of rows)console.log(r.level,'náhodně',r.beforeRandom,'→',r.afterRandom,'opatrně',r.beforeCareful,'→',r.afterCareful,'hvězdy',r.beforeGoal,'→',r.afterGoal);console.log('pevná místa',n,'zůstává po staru',kept)

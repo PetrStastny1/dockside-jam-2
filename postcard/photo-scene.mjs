@@ -65,7 +65,7 @@ export class HarborScene {
  createGuides(){
   const w=this.world,T=w.THREE,mk=(r,col,ord)=>{const a=new T.InstancedMesh(new T.CircleGeometry(r,20).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:col,toneMapped:false,transparent:true,depthWrite:false}),64);a.renderOrder=ord;a.frustumCulled=false;a.count=0;w.scene.add(a);return a};
   this.dots=[mk(.062,0xffffff,5),mk(.044,0x1766ea,6)];this.dotMatrix=new T.Matrix4();this.ring=new T.Mesh(new T.RingGeometry(.88,1,48).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true,depthWrite:false}));
-  this.demoToken=new T.Sprite();this.demoToken.name='quay-teaching-token';this.demoToken.renderOrder=12;this.demoToken.visible=false;this.demoA=new T.Vector3();this.demoB=new T.Vector3();w.scene.add(this.demoToken);
+  this.demoToken=new T.Sprite();this.demoToken.name='quay-teaching-token';this.demoToken.renderOrder=12;this.demoToken.visible=false;this.demoDots=Array.from({length:11},()=>{const d=new T.Sprite();d.renderOrder=11;d.visible=false;w.scene.add(d);return d});this.demoA=new T.Vector3();this.demoB=new T.Vector3();w.scene.add(this.demoToken);
   this.ring.renderOrder=7;this.ring.visible=false;w.scene.add(this.ring);
  }
  updateGuides(t){
@@ -103,7 +103,7 @@ export class HarborScene {
  setCosmetics(value={}){this.cosmetics={...value};if(this.world)this.refreshMarks()}
  setForecastDepth(n){this.forecastDepth=n>=2?2:1;if(this.world&&this.state)this.refreshForecast()}
  refreshForecast(){const s=this.state;if(!s)return;for(let d=0;d<2;d++){
-  const index=this.visualIndex?.[d]??s.boats[d]?.index;this.world.forecast?.(d,index==null?[]:(s.ferries[d]||[]).slice(index+1,index+1+this.forecastDepth).map(b=>b.color));
+  const index=this.visualIndex?.[d]??s.boats[d]?.index;this.world.forecast?.(d,index==null?[]:(s.ferries[d]||[]).slice(index+1,index+1+this.forecastDepth).map(b=>({color:b.color,lock:b.releaseBy&&!s.relays?.includes(b.releaseBy)?this.signs.get(b.releaseBy)?.color:null,ticket:this.signs.get(b.manifest?.find(id=>id&&this.signs.has(id)))?.color??null})));
  }}
  rampFloor(f,t){const id=f.userData.spec?.releaseBy;if(!id)return 0;
   if(!this.visualRelays.has(id))return 1;const a=this.unlockAt?.get(id);return a==null?0:1-smooth((t-a)/RAMP_OPEN);
@@ -390,7 +390,7 @@ export class HarborScene {
     const k=bodyRoom(c);c.tilt.rotation.set(shake*k,0,shake*.45*k);c.tilt.position.y=this.reduced?0:.008*Math.abs(Math.sin(u*27))*Math.max(0,1-u/.28);c.glow.visible=true;
   }
   if(render){
-   const demo=this.demo&&this.state.moves===0&&t-this.introAt<5.4,stage=(t-this.introAt)%2.4;
+   const demo=this.demo&&this.state.moves===0,stage=(t-this.introAt)%2.4;
    if(this.focusPilot&&this.focusPilot.until<t)this.focusPilot=null;
    for(const [id,c] of this.cars){if(!c.visible)continue;
     const teach=demo&&id===this.demoCar,focus=id===this.focusPilot?.id,teachingCar=teach&&(stage<1||stage>1.82);
@@ -404,15 +404,17 @@ export class HarborScene {
     for(const b of f.signs||[])if(b.visible)b.scale.setScalar(b.userData.size*(teach&&b.userData.id===this.demoCar&&!this.reduced?1.2+.1*Math.sin(t*7):1))}
    // Ghost enamel token demonstrates the relation, not the action: it never
    // commits a turn, plays the reward sound, opens the real ramp or earns coins.
-   const token=this.demoToken;token.visible=false;
+   const token=this.demoToken;token.visible=false;for(const d of this.demoDots)d.visible=false;
    if(demo&&(this.demo==='lock'||this.demo==='ticket')&&!this.reduced){
     const kind=this.demo==='lock'?['key','lock']:['ticket','ticket'],c=this.cars.get(this.demoCar),from=c?.signs?.find(b=>b.visible&&b.userData.markerKind===kind[0]);
     const to=[...this.ferries.values()].filter(f=>f.visible).flatMap(f=>f.signs||[]).find(b=>b.visible&&b.userData.id===this.demoCar&&b.userData.markerKind===kind[1]);
+    // Dots in the colour of the sign stay between the car and its ferry until the first car leaves.
+    if(from&&to){from.getWorldPosition(this.demoA);to.getWorldPosition(this.demoB);const arc=(o,k)=>{o.position.lerpVectors(this.demoA,this.demoB,k);o.position.y+=.16+.58*Math.sin(Math.PI*k)};
+     const head=(stage-.48)/1.12;this.demoDots.forEach((d,i)=>{const k=(i+1)/(this.demoDots.length+1);arc(d,k);d.visible=true;d.material=w.dotMaterial(from.userData.markerColor);d.scale.setScalar(.17+.1*Math.max(0,1-Math.abs(head-k)*6))});}
     if(from&&to&&stage>.48&&stage<2.10){
-     from.getWorldPosition(this.demoA);to.getWorldPosition(this.demoB);const k=smooth((stage-.48)/1.12);
-     token.visible=true;token.position.lerpVectors(this.demoA,this.demoB,k);token.position.y+=.16+.58*Math.sin(Math.PI*k);
-     if(this.demo==='lock'&&k>.999){token.position.copy(this.demoB);token.position.y+=.05;token.scale.setScalar(.68);token.material=w.symbolMaterial('open',from.userData.markerColor)}
-     else{token.scale.setScalar(.37+.05*Math.sin(Math.PI*k));token.material=from.material}
+     const k=smooth((stage-.48)/1.12);token.visible=true;token.position.lerpVectors(this.demoA,this.demoB,k);token.position.y+=.16+.58*Math.sin(Math.PI*k);
+     if(this.demo==='lock'&&k>.999){token.position.copy(this.demoB);token.position.y+=.05;token.scale.setScalar(.86);token.material=w.symbolMaterial('open',from.userData.markerColor)}
+     else{token.scale.setScalar(.5+.12*Math.sin(Math.PI*k));token.material=from.material}
     }
    }
    this.updateGuides(t);w.render(t)}else w.scene.updateMatrixWorld(true);

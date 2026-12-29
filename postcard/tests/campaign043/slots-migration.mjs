@@ -9,4 +9,4 @@ for(let i=0;i<20;i++){
  if(retain){retained.push(i+1);let state=initial(l);for(let n=0;n<route.length;n++){const q=replayWaitingSlots(l,route.slice(0,n));assert.deepEqual([...q.keys()].sort(),state.waiting.map(c=>c.id).sort());let r=dispatch(state,route[n].id);assert(r.ok);state=r.after;prefixes++;}}
  else changed.push(i+1);
 }
-assert.deepEqual(retained,[1,2,5,16,17]);console.log('Previous board-stamped active attempts retained:',retained.join(','),'; opened fresh on changed dispatch:',changed.join(','),'; valid route prefixes: '+prefixes+'; records and wallet preserved in all 20 profiles.');
+assert.deepEqual(retained,[1,2,16,17]); // 0.6.0 changed level 5console.log('Previous board-stamped active attempts retained:',retained.join(','),'; opened fresh on changed dispatch:',changed.join(','),'; valid route prefixes: '+prefixes+'; records and wallet preserved in all 20 profiles.');

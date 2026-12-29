@@ -1,6 +1,7 @@
 import {initial,dispatch,tow,extraBay} from './rework-core.mjs';
 import parkingPolicy from './waiting-allocator045.json' with {type:'json'};
 import canonicalLayout from './waiting-restore045.json' with {type:'json'};
+import openBays from './open-bays060.json' with {type:'json'};
 import {assistKey043} from './three-tow-policy.mjs';
 // Display-only waiting bays. The logical waiting queue and the price/capacity
 // never change. Numeric IDs are world-space parking positions, zero from left.
@@ -12,10 +13,19 @@ const layouts=[
 const num=s=>s?.number??Number(String(s?.levelId??s?.id??'').match(/(\d+)$/)?.[1]);
 // All campaign states, including daily/replayed levels, use one traffic engine.
 export const usesForwardBays=s=>!!s;
-const adaptive=s=>!(s?.waitingLayout??layouts[num(s)-1]);
+/**
+ * 0.7.0: a level keeps the same open bays from the first car to the last, so the crosses never move. `open` are its
+ * bays, `spare` the one an extra permit opens; tests/campaign060/open-bays.mjs proves a route for every move with them.
+ * The few levels missing here (no fixed set works) still open whichever bays suit the traffic.
+ */
+const fixedBays=Object.fromEntries(Object.entries(openBays).map(([id,v])=>{const [a,b]=v.split('+');return [id,{open:Object.freeze([...a].map(Number)),spare:b===undefined?null:+b}]}));
+const fixedFor=s=>s?.waitingLayout?null:fixedBays[s?.levelId??s?.id]??null;
+const baysOf=s=>{const f=fixedFor(s);return f&&(s.extraSlotUsed||s.waitingCapacity>f.open.length)&&f.spare!==null?[...f.open,f.spare]:f?[...f.open]:null};
+const adaptive=s=>!!fixedFor(s)||!(s?.waitingLayout??layouts[num(s)-1]);
 const bestSlots=d=>d===1?[3,4,0,1,2]:[0,1,3,4,2];
 export const slotDock=n=>n===0||n===1?0:n===3||n===4?1:-1;
 export function openWaitingSlots(s,physicalSlots=null){
+ const fixed=baysOf(s);if(fixed)return fixed;
  const base=s?.waitingLayout??layouts[num(s)-1];
  if(!base){
   const ids=physicalSlots instanceof Map?[...physicalSlots.values()]:s.waiting?[...restoreWaitingSlots(s).values()]:[];
@@ -54,7 +64,7 @@ export function chooseWaitingSlot(s,car,occupied){
    const source=s.cars.find(c=>c.id===id);
    if(source&&occupied instanceof Map){const key=assistKey043(s)+';'+s.waiting.map(c=>occupied.get(c.id)??'x').join('')+';'+(4*source.y+source.x).toString(16);
     const n=parkingPolicy[s.levelId]?.[key];if(Number.isInteger(n)&&!used.has(n))return n;}
-   return bestSlots(d).find(i=>!used.has(i))??-1;
+   const may=baysOf(s);return bestSlots(d).find(i=>!used.has(i)&&(!may||may.includes(i)))??-1;
  }
  const slots=openWaitingSlots(s);
  if(!usesForwardBays(s))return slots.find(i=>!used.has(i))??-1;
