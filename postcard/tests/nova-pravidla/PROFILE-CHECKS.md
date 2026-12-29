@@ -13,4 +13,6 @@ npm run build
 QA_BUILD=dist node tests/nova-pravidla/profile-browser.mjs
 ```
 
-The browser script serves the same release files from two paths on one local origin, seeds an old profile on the shipping path, and checks touch-driven menus, a fresh preview, deep links, reloading and live-save migration. It is not a physical phone test.
+The browser script serves the same release files from two paths on one local origin, seeds an old profile on the shipping path, and checks touch-driven menus, a fresh preview, deep links, reopening and live-save migration. With `QA_STORAGE_ONLY=1`, only WebGL draw calls are disabled (no fake input, no changes to game logic or saves). It is not a physical phone or frame-rate test.
+
+Final measured result: **12/12 passed**, release `index-DRdxeTwB.js`, Chromium 151.0.7922.34, 390×844 emulated touch, `QA_STORAGE_ONLY=1`. Production remained byte-identical throughout preview play. When the game itself migrated the old test profile, all 20 level records and 111 coins survived unchanged, and the incompatible level 21 attempt restarted. Exact bundle hash, checks and output: [profile-browser.json](../../evidence/nova-pravidla/profile-browser.json). Earlier full-raster trial independently reached the EN/CS rules panels and unlocked level 81 from the preview map, but the same-tab navigation following the arrival card timed out under software rendering; it is not counted as a complete full-raster migration run.
