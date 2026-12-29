@@ -13,11 +13,11 @@ function item(id,type,en,cs,price,gate=0,style=id){items.push({id,type,en,cs,pri
 item('car-stripe','car','Racing stripe','Závodní pruh',42,2,'stripe');
 // Until 0.8.0 the shop sold the view of the second waiting ferry. Everybody sees the whole queue now; who paid gets the coins back.
 const LOOKOUT=72;
-item('flag-sun','flag','Sun pennant','Sluneční vlajka',100,7,'sun');
+item('flag-sun','flag','Sun pennant','Sluneční vlajka',56,5,'sun');
 item('quay-permit','upgrade','Quay permit: extra bay costs 6 instead of 10','Čekací místo levněji: 6 mincí místo 10',72,4);
-item('harbor','horn','Harbour bell','Přístavní zvon',100,10,'harbor');
+item('harbor','horn','Harbor bell','Přístavní zvon',64,8,'harbor');
 item('chest-seal','upgrade','Brass seal: +4 coins in each unassisted chest','Mosazná pečeť: +4 mince v každé truhle bez pomoci',82,13);
-item('ferry-cream','ferry','Ivory cabin trim','Slonovinový lem kajuty',110,14,'cream');
+item('ferry-cream','ferry','Ivory cabin trim','Slonovinový lem kajuty',84,11,'cream');
 item('dividend','upgrade','Perfect cargo: +2 coins per clean ferry','Čistý náklad: +2 mince za čistou loď',108,17);
 item('car-duo','car','Twin stripes','Dvojitý pruh',124,21,'duo');
 item('towpass','upgrade','Tug pass: first tow free each level','Odtahová karta: první odtah v úrovni zdarma',122,24);
@@ -103,7 +103,7 @@ export function dailyPuzzle(d,count,pinned=0){if(Number.isInteger(pinned)&&pinne
 export function pinDaily(p,d,puzzle){const a=daily(p,d);if(!a.puzzle)a.puzzle=puzzle;return a.puzzle}
 // About one short, five-crossing shift. 'flow' is the sum of each crossing’s
 // longest direct boarding chain; a peak from a single easy crossing no longer pays.
-export const missionPool=[['cars',40,6],['boats',15,5],['clean',5,5],['stars',13,5],['wins',5,5],['flow',32,6]];
+export const missionPool=[['cars',80,11],['boats',30,10],['clean',9,9],['stars',25,10],['wins',10,10],['flow',60,11]];
 export function missions(d){const a=Math.abs(epochDay(d))%missionPool.length;return [a,(a+1)%6,(a+3)%6].map(i=>{const [key,goal,reward]=missionPool[i];return {key,goal,reward}})}
 function daily(p,d){return p.daily[d]??={cars:0,boats:0,clean:0,stars:0,wins:0,chain:0,flow:0,claims:[],challenge:0,best:0}}
 export function observation(state,commands,assists,undos,goalOverride){

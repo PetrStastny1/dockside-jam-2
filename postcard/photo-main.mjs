@@ -4,7 +4,8 @@ import {canBuyBay,canLift} from './three-tow-policy.mjs';
 import {levels as fullCampaign} from './rework-levels.mjs';
 import {dailyLevels,dailyForProgress} from './daily-levels.mjs';
 import {previewStart} from './preview-profile.mjs';
-import {ruleHelp,blockedRuleText,firstHint} from './rule-copy.mjs';
+import {ruleHelp,blockedRuleText,firstHint,heldText} from './rule-copy.mjs';
+import {heldBy} from './way-out.mjs';
 import {starGoals} from './star-goals.mjs';
 import {harbours,seas,harbourOf,harbourOfDay,opensHarbour} from './harbours.mjs';
 import {lossReason,lossText} from './loss-reason.mjs';
@@ -161,7 +162,9 @@ function act(id){if(screen!=='play'||(!towPick&&state.status!=='playing')||state
  if(scene.animate(r)===false){rendererFailures++;return reject(id,r)}
  recordCommand({kind:towing?'tow':'drive',id},r.after,r);
  if(towing){profile.coins-=cost;assists++;tows++;towPick=false}
- profile.tutorialSeen=true;guideKey='';ui.guide(null);audio.effect('drive');save();update();if(state.status!=='playing')settle();return true;
+ profile.tutorialSeen=true;guideKey='';ui.guide(null);audio.effect('drive');save();update();if(state.status!=='playing')settle();
+ else{const why=heldBy(r);scene.hold?.(why);if(why)ui.toast(heldText(why.kind,profile.lang),3600)}
+ return true;
 }
 /** Opens a campaign level; the first visit to a new harbour starts with its postcard. */
 function sail(n){
@@ -188,7 +191,8 @@ function onAction(action,value){
  case 'restart':open(number,mode,false,false,mode==='daily'?date:dayUTC());break;
  case 'rewind':if(rewindSteps&&!committed){token++;loss=null;for(let k=0;k<rewindSteps;k++){state=snapshots.pop();commands.pop();observed.pop()}undos++;rewindSteps=0;screen='play';towPick=false;sync();save();update();}break;
  case 'undo':if(snapshots.length&&!committed){token++;loss=null;state=snapshots.pop();commands.pop();observed.pop();undos++;screen='play';towPick=false;sync();save();update();}break;
- case 'tow':if(!committed&&tows===0&&profile.coins>=assistCost(profile,'tow',tows)){token++;screen='play';towPick=true;ui.guide(null);update();ui.toast(t('Tap the car to lift. The cross cancels.','Klepni na auto, které chceš odtáhnout. Křížkem to zrušíš.'));}break;
+ case 'goal':{const {waits,waitGoal}=starLine();ui.toast(t(`For 3 stars, at most ${waitGoal} cars may wait in P. So far: ${waits}.`,`Na 3 hvězdy smí na P čekat nejvýš aut: ${waitGoal}. Zatím: ${waits}.`),4200);break}
+ case 'tow':if(!committed&&tows===0&&profile.coins>=assistCost(profile,'tow',tows)){token++;screen='play';towPick=true;ui.guide(null);update();ui.toast(t('Tap the car to lift. The cross cancels.','Klepni na auto, které chceš odtáhnout. Křížkem to zrušíš.'),6000);}break;
  case 'cancelTow':towPick=false;scene.highlight([]);update();if(state.status==='lost')settle();break;
  case 'bay':if(!committed&&!state.extraSlotUsed&&canUseExtraBay()&&profile.coins>=assistCost(profile,'bay')){const a=extraBay(state);if(a!==state){profile.coins-=assistCost(profile,'bay');recordCommand({kind:'bay'},a);assists++;token++;screen='play';save();update();if(a.status!=='playing')settle()}}break;
  case 'previewHorn':{const item=catalogue.find(i=>i.id===value&&i.type==='horn');if(item){if(profile.settings.sfx)audio.previewHorn?.(item.style);else ui.toast(t('Sound effects are off in Pause.','Zvukové efekty jsou v pauze vypnuté.'))}break;}
@@ -219,5 +223,5 @@ async function bootGame(){try{
  open(first,'campaign',true);
  const resize=()=>{scene.resize();if(dressedFor!==null&&dressedFor!==windowKind())dress();guideKey='';guide()};window.addEventListener('resize',resize);new ResizeObserver(resize).observe(canvas);resize();boot.hidden=true;portal.loaded();requestAnimationFrame(raf);
  if(import.meta.env.DEV||import.meta.env.VITE_REVIEW_QA==='1')window.__dockReview=Object.freeze({getState:()=>structuredClone(state),getProfile:()=>structuredClone(profile),pointForCar:id=>scene.pointForCar(id),solve:()=>solve(state),legalMoves:()=>legalMoves(state),level:()=>number,levelCount:()=>levels.length,dailyCount:()=>dailyLevels.length,act:id=>act(id),action:(a,v)=>onAction(a,v),openLevel:(n,m='campaign')=>open(n,m,false,true),loss:()=>loss&&structuredClone(loss),harbour:()=>scene.world.harbour,mode:()=>mode,visual:()=>({...physical,score:score(),rendererFailures,busy:!!scene.busy,screen}),audit:()=>scene.audit?.(),viewport:()=>({width:scene.width,height:scene.height,canvasWidth:canvas.width,canvasHeight:canvas.height})});
- }catch(e){boot.innerHTML='<div>Dockside Jam<small>'+t('The 3D harbour could not load. Enable WebGL and reload.','3D přístav se nenačetl. Povol WebGL a obnov stránku.')+'</small></div>';console.error(e)}}
+ }catch(e){boot.innerHTML='<div>Dockside Jam<small>'+t('The 3D harbor could not load. Enable WebGL and reload.','3D přístav se nenačetl. Povol WebGL a obnov stránku.')+'</small></div>';console.error(e)}}
 bootGame();

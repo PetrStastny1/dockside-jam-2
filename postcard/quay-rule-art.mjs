@@ -37,8 +37,9 @@ export function drawQuayEmblem(g,kind){
  g.save();g.lineJoin=g.lineCap='round';g.shadowColor='rgba(12,30,40,.44)';g.shadowBlur=5;g.shadowOffsetY=3;
  const noShadow=()=>{g.shadowBlur=g.shadowOffsetY=0};
  if(k==='exp'){
-  shape(g,[[13,41],[102,41],[149,78],[102,117],[13,117],[36,78]],'#075b72');noShadow();
-  for(const x of [51,82])line(g,[x,59,x+25,78,x,97],CREAM,12);
+  // A bolt, never an arrow: an arrow on a roof would read as the way the car drives.
+  shape(g,[[80,6],[154,78],[80,150],[6,78]],'#0d6b8a',CREAM,8);noShadow();
+  shape(g,[[92,26],[48,86],[76,86],[66,130],[112,68],[84,68]],'#ffd34d','#5a3c00',5);
  }else if(k==='link1'||k==='link2'){
   g.beginPath();g.arc(80,77,63,0,Math.PI*2);g.fillStyle=k==='link1'?'#c2541d':'#7a3d1f';g.fill();g.lineWidth=7;g.strokeStyle=CREAM;g.stroke();noShadow();
   g.lineWidth=5;g.strokeStyle=GOLD;g.setLineDash([13,9]);g.beginPath();g.arc(80,77,51,0,Math.PI*2);g.stroke();g.setLineDash([]);num(g,k==='link1'?1:2,80,81,88);

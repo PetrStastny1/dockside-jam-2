@@ -3,7 +3,7 @@
 Pravidla navrhl a naprogramoval DOT (PR #17). Po kontrole náhledu dostaly úrovně 42–100 méně značek a pravidla nové obrázky.
 
 ## Pravidla
-- 21 **Expres** (dvojitá šipka, přeškrtnuté P): auto nesmí čekat na P.
+- 21 **Expres** (blesk, přeškrtnuté P): auto nesmí čekat na P.
 - 41 **Dvojice na řetězu** (čísla 1 a 2, mezi auty řetěz): po jedničce musí hned v dalším tahu vyjet dvojka.
 - 61 **Vlajka s číslem**: číslo na vlajce klesá s každým vyslaným autem, auto s vlajkou musí vyjet dřív, než dojde. Žádný skutečný čas.
 - 81 **Sudy a bedny**: žádný náklad nesmí vést o víc než jedno auto, váhy mezi trajekty ukazují stav.
@@ -30,3 +30,12 @@ V 78 z 80 úrovní pravidlo přidává skutečnou past (povolený tah, po které
 - Skutečná klepnutí na telefonu i počítači, česky i anglicky: zakázaný tah, prohra s vysvětlením, vrácení, výhra.
 
 Neověřeno: fyzický telefon, zábavnost a návratnost u lidí.
+
+# 0.9.1 – po nezávislém kritikovi
+Kritik (hrál 0.9.0): šance 75–80 %, dva závažné nálezy. Opraveno:
+- Tlačítko ✕ při odtahu zakrývalo na širokých oknech auto vlevo dole. Teď stojí na místě tlačítka pomůcek.
+- Když auto musí čekat, i když jeho loď stojí u mola, hra řekne proč (zamčená loď, místo pro auto s lístkem, lístek na pozdější místo) a tečkami spojí značku na lodi s autem, kterému patří.
+
+Menší: zablokované auto ukáže červenou cestu k překážce, text u klíče i lístku je přesnější, prohra v úrovni 3 zmíní uvízlý klíč, expres má blesk místo šipky, odtah má lano až nahoru a žádný useknutý stín, Split nemá zbytky vody u domu, klepnutí na „★ P“ vysvětlí třetí hvězdu, denní zakázky jsou zhruba dvojnásobné (i odměny), první vzhledy v obchodě jsou levnější a dřív, angličtina je všude americká.
+
+1 600 her s odtahem a místem navíc po úpravě jeřábu: 0 odmítnutých tahů, 0 dotyků.

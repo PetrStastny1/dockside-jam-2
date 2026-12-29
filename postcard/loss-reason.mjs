@@ -36,12 +36,14 @@ const EN={red:'red',blue:'blue',yellow:'yellow',green:'green'},FERRY={red:'Červ
 export function lossText(r,s,lang='en'){
  if(r.ruleIssue)return lostRuleText(r.ruleIssue.code,lang);
  const cs=lang==='cs',n=s.waitingCapacity,first=r.full?(cs?(n===1?'Jediné čekací místo je obsazené.':n===2?'Obě čekací místa jsou obsazená.':`Všechna čekací místa jsou obsazená (${n} z ${n}).`):(n===1?'The only waiting bay is taken.':n===2?'Both waiting bays are taken.':`All ${n} waiting bays are taken.`)):(cs?'Žádné auto už nemůže vyjet.':'No car can get out any more.');
- let second='';
+ let second='',stuck=!!r.full&&s.boats.some(b=>b?.releaseBy&&!s.relays.includes(b.releaseBy)&&s.waiting.some(c=>c.id===b.releaseBy));
  // Two cars of one colour: say that it is the other one.
  const twin=r.blockerColor===r.carColor,way=r.blockerId?(cs?` V cestě mu stojí ${twin?'jiné ':''}${CAR[r.blockerColor]} auto.`:twin?` Another ${EN[r.blockerColor]} car is in its way.`:` The ${EN[r.blockerColor]} car is in its way.`):'';
  if(r.kind==='key')second=r.waits?(cs?`Auto s klíčem od lodi samo čeká na svůj trajekt.`:`The car with the key is itself waiting for its own ferry.`):(cs?`${FERRY[r.ferry]} trajekt je zamčený a auto s klíčem ještě nenastoupilo.${way}`:`The ${EN[r.ferry]} ferry is locked and the car with its key has not boarded.${way}`);
  else if(r.kind==='ticket')second=cs?`Další místo na ${ON[r.ferry]} trajektu je rezervované pro auto s lístkem.${way}`:`The next seat on the ${EN[r.ferry]} ferry is reserved for the car with the ticket.${way}`;
  else if(r.plain)second=cs?`${FERRY[r.ferry]} trajekt teď potřebuje ${CAR[r.ferry]} auto bez lístku.${way}`:`The ${EN[r.ferry]} ferry now needs a ${EN[r.ferry]} car without a ticket.${way}`;
  else if(r.kind==='color')second=cs?`${FERRY[r.ferry]} trajekt čeká na ${CAR[r.ferry]} auto.${way}`:`The ${EN[r.ferry]} ferry needs a ${EN[r.ferry]} car.${way}`;
+ // The key is lost in the queue: worth saying even when another car is the one in the way.
+ if(stuck&&r.kind!=='key')return [cs?'Čekací místa jsou plná a uvízlo tam i auto s klíčem.':'The waiting bays are full and the key car is stuck in one.',second];
  return [first,second];
 }

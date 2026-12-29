@@ -313,7 +313,7 @@
 #game .dj2-cta:disabled{opacity:1;background:#e4d7bb;border:1px dashed #b7a57f;box-shadow:none;color:#85795f;cursor:default}
 #game .dj2-cta:disabled svg{opacity:.55}
 #game .dj2-cta small{display:block;margin-top:2px;font:600 11px/1.2 system-ui,sans-serif;color:#8a4b32}
-#game .dj6-goal{position:absolute;left:6%;top:100%;margin-top:.7cqw;display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 5px;border-radius:99px;background:#133e52d9;color:#fff4d3;font:700 11px/1.45 system-ui,sans-serif;text-shadow:none;white-space:nowrap}
+#game .dj6-goal{position:absolute;border:0;min-width:0;min-height:0;width:auto;height:auto;left:6%;top:100%;margin-top:.7cqw;display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 5px;border-radius:99px;background:#133e52d9;color:#fff4d3;font:700 11px/1.45 system-ui,sans-serif;text-shadow:none;white-space:nowrap}
 #game .dj6-goal[hidden]{display:none}
 #game .dj6-goal i{font-style:normal;color:#ffd257;font-size:13px;line-height:1}
 #game .dj6-goal b{font-weight:700}
@@ -352,8 +352,8 @@
  #game .dj2-shell .dj2-foot>button{translate:none;right:auto;top:auto;width:max(48px,11.4vh);height:max(48px,11.4vh);min-width:0;min-height:0}
  #game .dj2-shell .dj2-foot>[data-cmd=undo]{left:117%;bottom:max(62px,15.6vh)}
  #game .dj2-shell .dj2-foot>[data-cmd=restart]{left:calc(117% + max(56px,13.4vh));bottom:max(62px,15.6vh)}
- #game .dj2-shell .dj2-foot>[data-cmd=home]{left:117%;bottom:max(6px,2.6vh)}
- #game .dj2-shell .dj2-foot>[data-cmd=helpers]{left:calc(117% + max(56px,13.4vh));bottom:max(6px,2.6vh)}
+ #game .dj2-shell .dj2-foot>.dj4-office{left:117%;bottom:max(6px,2.6vh)}
+ #game .dj2-shell .dj2-foot>.dj4-tools{left:calc(117% + max(56px,13.4vh));bottom:max(6px,2.6vh)}
  #game .dj2-shell .dj2-foot>.dj4-office>.dj2-icon,#game .dj2-shell .dj2-foot>.dj4-tools>.dj2-icon{width:max(18px,4vh);height:max(18px,4vh)}
  #game .dj2-toast{top:24%}
 }

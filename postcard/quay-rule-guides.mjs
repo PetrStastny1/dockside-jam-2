@@ -93,3 +93,10 @@ export function drawDispatchLesson(h,t){
  h.demoDots.forEach((d,i)=>{const k=(i+1)/(h.demoDots.length+1);arc(d,k);d.visible=true;d.material=w.dotMaterial('turquoise');d.scale.setScalar(.11+(h.reduced?0:.065*Math.max(0,1-Math.abs(head-k)*6)))});
  if(!h.reduced&&stage>.12&&stage<.83){token.visible=true;arc(token,head);token.material=sign.material;token.scale.setScalar(.40+.07*Math.sin(Math.PI*head))}
 }
+/** The way of a refused car as red dots. They run towards the car that blocks it. */
+export function drawWay(h,t){
+ const w=h.world,pts=h.wall.way,n=h.demoDots.length,last=pts.length-1,run=h.reduced?-1:((t*1.3)%1);
+ // Start past the bonnet and stop in front of the other car.
+ const from=.42,to=last-.42;h.demoDots.forEach((d,i)=>{const u=from+(to-from)*(n>1?i/(n-1):0),k=Math.min(last-1,Math.floor(u)),f=u-k,a=pts[k],b=pts[k+1],use=last>1||i%2===0;
+  d.visible=use;d.position.set(a.x+(b.x-a.x)*f,.42,a.z+(b.z-a.z)*f);d.material=w.dotMaterial('alarm');d.scale.setScalar(.15+(run<0?0:.07*Math.max(0,1-Math.abs(run-i/n)*5)))});
+}
