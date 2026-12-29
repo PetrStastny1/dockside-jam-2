@@ -320,5 +320,5 @@
 /* Only the keyboard needs a ring around the focused button. */
 .dj2-shell:is([data-input=touch],[data-input=mouse]) button:focus-visible{outline:none;box-shadow:revert-layer}
 @media(max-height:620px){#game .dj2-shade[data-screen=won] .dj5-chest svg{width:62px;height:47px}#game .dj2-shade[data-screen=won] .dj5-chest{margin:0 auto;font-size:13px}#game .dj2-shade[data-screen=won] .dj5-chest~.dj2-scores,#game .dj2-shade[data-screen=won] .dj2-flourish{display:none}}
-#game .dj6-goal em{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:3px;background:#fff4d3;color:#1d5468;font:800 10px/1 system-ui,sans-serif}
+#game .dj6-goal em{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:3px;background:#fff4d3;color:#1d5468;font:800 11px/1 system-ui,sans-serif}
 #game .dj6-goal.lost em{background:#d5d9d6;color:#4b5a60}

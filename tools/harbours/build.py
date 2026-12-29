@@ -67,6 +67,7 @@ def broad(n,p,wide,wh,hz):
     src=pong((np.arange(T)-T/2)/kx+mid,a,b).astype(np.float32); low=hz+10
     my,mx=np.meshgrid(np.arange(low)*wh/hz,src,indexing='ij'); t=cv2.remap(wide,mx.astype(np.float32),my.astype(np.float32),cv2.INTER_LANCZOS4); t=np.clip(t+(t-cv2.GaussianBlur(t,(0,0),1.5))*.45,0,255)
     v=ease(np.clip((np.arange(low)-(hz-1))/10,0,1))[:,None,None]; g[:low]=t*(1-v)+g[:low]*v; g=np.clip(g,0,255).astype(np.uint8)
+    if os.environ.get('FULL'): Image.fromarray(cv2.cvtColor(g,cv2.COLOR_BGR2RGB)).save(f"{os.environ['FULL']}/{n}.png"); return # for the film: everything at full size
     save(g[:,L:R],f'{OUT}/{n}-wide.webp',82)
     for name,im in (('side',g[:,:L]),('side2',g[:,R:])): save(cv2.resize(im,(SIDE//2,960),interpolation=cv2.INTER_AREA),f'{OUT}/{n}-{name}.webp',78)
 FREE=dict(split=(162,1410,1.4),gibraltar=(112,1420),venice=(105,1372),honfleur=(115,1430),hamburg=(115,1430),barcelona=(135,1415),athinios=(50,1400),naples=(190,1400,1.45),lisbon=(158,1420,1.4),dover=(195,1350),dublin=(195,1350),helsinki=(195,1350),istanbul=(195,1350),kotor=(195,1350),stockholm=(195,1350)) # from, to, stretch: columns without houses and branches in front

@@ -100,3 +100,5 @@ Rules, routes and saves are unchanged. The generators of the new levels are in `
 ## 0.7.1 — one panorama on computers
 
 In a window wider than the game the town is one panorama over the whole width, and sea and quay go on left and right without a visible edge (`<id>-wide.webp`, `-side.webp`, `-side2.webp`, all from `tools/harbours/build.py`). Phones load and show the same pictures as before.
+
+0.7.2: no text on screen is smaller than 11 px in an 800×450 window (portal rule) and page text cannot be selected by accident.
