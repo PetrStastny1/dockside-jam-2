@@ -42,3 +42,7 @@ Menší: zablokované auto ukáže červenou cestu k překážce, text u klíče
 
 # 0.9.2 – po druhém kole
 Tentýž kritik znovu odehrál 0.9.1: oba závažné nálezy opravené, verdikt ODESLAT, šance asi 85 %. Podle jeho drobností: hlášky mají 13–18 px a zmizí při dalším tahu i při zrušení odtahu, věta o třetí hvězdě správně skloňuje, vrácený odtah nebo místo navíc vrátí mince (a odtah jde použít znovu).
+
+# 0.9.3 – rychlejší auta (přání majitele)
+Auta mají o 30 % vyšší rychlost (`TEMPO` v `motion044.mjs`) a 1,7× větší zrychlení, mez natáčení zůstala na 320°/s, aby se netočila na místě. Výměna trajektů je o 18 % kratší (`FERRY_TEMPO` ve `voyage044.mjs`), jinak by auta u mola jen déle čekala. Průměrná jízda trvá 2,78 s místo 3,59 s, volná cesta na loď 1,4 s místo 1,8 s, celá úroveň při klepání po 0,55 s je o 16 % kratší.
+3 840 náhodných her (100 úrovní a 60 denních, bez pomůcek i s nimi): 0 odmítnutých tahů, 0 dotyků, 0 couvání.

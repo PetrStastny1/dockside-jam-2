@@ -1,4 +1,5 @@
 import {occupiedDrive,occupiedStop,sweptClear} from "./traffic-bounds046.mjs";
+import {ACC} from "./motion044.mjs";
 // Continuous time/space reservations. All times are seconds in the same scene clock.
 // A certificate covers the full two OBBs, not just a distance between their centres.
 const W=.247, L=.531, R=Math.hypot(W+.022,L+.022), EPS=.00025;
@@ -149,7 +150,7 @@ function warped(base,delay,wallAt,inverse,meta){
  const T=duration(base),get=(t,fast)=>{
    const [u,k,k2]=inverse(t),o=fast&&base.sample?base.sample(u):base.pose(u);
    const acceleration=(o.acceleration??0)*k*k+(o.speed??0)*k2;
-   return {...o,turn:(o.turn??0)*k,speed:(o.speed??0)*k,acceleration,acc:o.acceleration!=null?clamp(acceleration/17,-1,1):(o.acc??0)*k*k};
+   return {...o,turn:(o.turn??0)*k,speed:(o.speed??0)*k,acceleration,acc:o.acceleration!=null?clamp(acceleration/ACC,-1,1):(o.acc??0)*k*k};
  };
  return {...base,T:T+delay,duration:T+delay,wallAt,rampEntryTime:Number.isFinite(base.rampEntryTime)?wallAt(base.rampEntryTime):undefined,
  distanceAtTime:base.distanceAtTime?(t=>base.distanceAtTime(inverse(t,true))):undefined,timeAtDistance:base.timeAtDistance?(s=>wallAt(base.timeAtDistance(s))):undefined,

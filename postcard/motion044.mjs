@@ -1,7 +1,11 @@
 // Retiming and C1 fillets for the certified, forward-only first chapter.
 // The old bank remains the source of geometry. Every OBB corner moves by
 // at most EASE relative to the old interpolation at the same path coordinate.
-const R=Math.hypot(.247,.531),EASE=.00052,MAX_V=4.5,MAX_W=319.99994*Math.PI/180,ACC=17,BRAKE=17;
+const R=Math.hypot(.247,.531),EASE=.00052;
+/** How much faster than the first releases every car drives. Speed grows with it, acceleration with its square; the steering limit
+ * stays, so no car spins on the spot. The road is the same and reservations are always computed from the drive itself. */
+export const TEMPO=1.3;
+const MAX_V=4.5*TEMPO,MAX_W=319.99994*Math.PI/180;export const ACC=17*TEMPO*TEMPO;const BRAKE=ACC;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function locate(grid,x){let a=0,b=grid.length-1;while(b-a>1){let m=(a+b)>>1;if(grid[m]<=x)a=m;else b=m;}return a;}
 export function forwardMotion044(w,input,dock=null){
@@ -38,7 +42,7 @@ export function forwardMotion044(w,input,dock=null){
   for(let j=1;j<=n;j++){
    const a=D.at(-1),b=j===n?S[i+1]:S[i]+g.L*j/n,K=Math.max(Math.abs(g.k),Math.abs(arc(a).k),Math.abs(arc(b).k));
    // Slow down as steering builds, not merely when heading crosses a threshold.
-   const bend=clamp(K/1.35,0,1),v=MAX_V-2*bend*bend*(3-2*bend);
+   const bend=clamp(K/1.35,0,1),v=MAX_V-2*TEMPO*bend*bend*(3-2*bend);
    D.push(b);caps.push(Math.min(v,K?MAX_W/K:MAX_V));
   }
  }

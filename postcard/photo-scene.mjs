@@ -17,7 +17,7 @@ import {drawChain,drawWay,drawDispatchLesson,updateDispatchSigns,ruleLessonAt,fi
 const clamp=(a,b=0,c=1)=>Math.max(b,Math.min(c,a));
 const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
-const RAMP_OPEN=.72;
+const RAMP_OPEN=.58;
 const DIR={N:0,W:Math.PI/2,S:Math.PI,E:-Math.PI/2};
 const AHEAD={N:[0,-1],W:[-1,0],S:[0,1],E:[1,0]};
 /** Is the very next square taken? Then the arrow has to lie on top, or that car would cover it. */
@@ -258,8 +258,8 @@ export class HarborScene {
    if(crane){
     // The crane lifts vertically before turning and translating. It never
     // drags tyres backwards; rotation occurs while suspended and stationary.
-    const target=aboard?this.seat(e.dock,slot):waitPoint(w,slot),dx=target.x-from.x,dz=target.z-from.z,heading=Math.atan2(-dx,-dz),a=.48,b=.91,c=Math.max(.45,Math.hypot(dx,dz)*1.5/3.5),d=.91,T=a+b+c+d+a;
-    drive={duration:T,tow:true,verified:true,maxLinear:3.5,maxAngular:Math.PI*1.5/b,groundSegments:[[0,a],[T-a,T]],pose(u){
+    const target=aboard?this.seat(e.dock,slot):waitPoint(w,slot),dx=target.x-from.x,dz=target.z-from.z,heading=Math.atan2(-dx,-dz),a=.37,b=.7,c=Math.max(.35,Math.hypot(dx,dz)*1.5/4.55),d=.7,T=a+b+c+d+a;
+    drive={duration:T,tow:true,verified:true,maxLinear:4.55,maxAngular:Math.PI*1.5/b,groundSegments:[[0,a],[T-a,T]],pose(u){
      const h=smooth(u/a)*(1-smooth((u-T+a)/a)),p=smooth((u-a-b)/c),x=from.x+dx*p,z=from.z+dz*p,point=new w.THREE.Vector3(x,0,z);
      const yaw=u<a+b?from.yaw+wrap(heading-from.yaw)*smooth((u-a)/b):heading+wrap(-heading)*smooth((u-a-b-c)/d);
      return {x,z,p:point,a:point,b:point,yaw,lift:h*.95,turn:0,acc:0};}};

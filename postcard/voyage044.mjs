@@ -63,7 +63,9 @@ export function apronIntervals044(w,drive){
 // 0.4.5: same unaltered GLB and quay; hull exchanges split behind the mouth of
 // the navigable channel. Arrivals stay on the original dock axis. Departures
 // peel outward only near the open sea, never toward their sister berth.
-export const FERRY_LEG_045=1.52, FERRY_HEADWAY_045=.97, FERRY_RAMP_045=.50;
+// All three were 1/FERRY_TEMPO longer until 0.9.2; the same course, so the hulls keep the same distances.
+const FERRY_TEMPO=1.22;
+export const FERRY_LEG_045=1.52/FERRY_TEMPO, FERRY_HEADWAY_045=.97/FERRY_TEMPO, FERRY_RAMP_045=.50/FERRY_TEMPO;
 const FPAD=.02, SERVICE=FERRY_LEG_045+FERRY_HEADWAY_045;
 export function ferryPose045(berth,dock,t,out){
  const u=clamp(t/FERRY_LEG_045),distance=ease(out?u:1-u),z=berth.z-9.75*distance;
